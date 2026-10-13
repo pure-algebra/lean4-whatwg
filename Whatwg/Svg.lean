@@ -157,6 +157,11 @@ import Whatwg.Svg.Geometry.Tube.Coalesce
 import Whatwg.Svg.Geometry.Tube.Bulge
 import Whatwg.Svg.Geometry.Comb
 import Whatwg.Svg.Geometry.Tube.Route
+import Whatwg.Svg.Geometry.Tube.Share
+import Whatwg.Svg.Geometry.Tube.Moments
+import Whatwg.Svg.Geometry.Tube.Carry
+import Whatwg.Svg.Geometry.Tube.Stage
+import Whatwg.Svg.Geometry.Tube.Rows
 
 /-!
 # Whatwg.Svg
@@ -280,6 +285,14 @@ The library has five layers:
   comb of any list of cubics, with no root, and the marks of its joints. `Tube.Route` draws graph
   edges as tubes: a route of stubs and bend-law arcs that arrives square, a split by da Vinci's rule
   (angled at Murray's 75° or tangential), and an arrival docked on a frame.
+
+  Since slice S25: `Tube.Share` splits a stroke under its tracks into its tube under its bends and its
+  scalars under the rest, so a stroke that shares a line's bends is the line's tube with its own
+  scalars at every moment of a film. `Tube.Moments` chooses the moments of a bend so that a browser's
+  straight reading between them stays within a stated distance of the mix, and checks it. `Tube.Carry`
+  moves a stretch and a bulb along a straight run by a translation. `Tube.Stage` gives tube motions the
+  scene's order in time through a timing shadow, less motion, a plan and a run. `Tube.Rows` writes a
+  film's samples as rows whose straight reading is SMIL's linear one.
 
 The library imports no module of `Whatwg.Html` (ruling SV-6). The seam that admits `svg` in an
 HTML tree is in `Whatwg.Html`, and so is the judgment of the values of a tree.

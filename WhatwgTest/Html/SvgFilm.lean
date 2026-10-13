@@ -1,0 +1,155 @@
+import Whatwg.Html.Node.SvgFilm
+import Whatwg.Svg.Geometry.Tube.Stage
+import Whatwg.Svg.Geometry.Tube.Rows
+
+/-!
+# WhatwgTest.Html.SvgFilm
+
+The battery of the film writer of slice S25 (`Whatwg/Html/Node/SvgFilm.lean`), of the staged changes of
+tubes (`Whatwg/Svg/Geometry/Tube/Stage.lean`) and of a film's stream rows
+(`Whatwg/Svg/Geometry/Tube/Rows.lean`). Each line is a reader (a law at a real carrier), a control (a red
+case that shows why a premise stands or where a law stops) or a finite evaluation that no theorem covers.
+The fixture of the Queue's shape, whose two films' bytes the receipt reports, is `workshop/FilmProbe.lean`.
+-/
+
+namespace WhatwgTest.Html.SvgFilm
+
+open Whatwg.Html
+open Whatwg.Svg.Value
+open Whatwg.Svg.Value.Tube
+open Whatwg.Svg.Scene (Transition Easing)
+
+def pi : Rat := Angle.pi
+def straightRun : Tube := ⟨⟨40, 70⟩, 0, 0, [⟨240, 0⟩]⟩
+def esse : Tube := ⟨⟨40, 70⟩, 0, 0, [⟨60, 0⟩, ⟨24 * pi / 2, -(pi / 2)⟩, ⟨40, 0⟩, ⟨24 * pi / 2, pi / 2⟩, ⟨60, 0⟩]⟩
+
+/-! ## Two values and a spline -/
+
+-- a cubic easing with both heights in `[0, 1000]` is written as a spline; control: the `back` easing,
+-- whose first height is 1567, is not, since SMIL refuses a control point outside `[0, 1]`
+#guard Smil.splineHeights (.cubic 420 1000) = some (420, 1000)
+#guard Smil.splineHeights Easing.backOut = none
+-- control: a stops easing keeps its samples
+#guard Smil.splineHeights Easing.linear = none
+
+def look : Smil.Look := {}
+def eased : Transition := { delay := 100, duration := 800, ease := .cubic 420 1000 }
+
+-- a width and a window with no pose between, under it, take two values; control: a window through a pose
+-- and a swell keep their samples
+#guard (Smil.splineOf look (⟨0, .width 6 14, eased⟩ : Track Nat)).map (·.1.length) = some 1
+#guard (Smil.splineOf look (⟨0, .window (0, 40) (180, 60) none, eased⟩ : Track Nat)).map (·.1.length) = some 2
+#guard (Smil.splineOf look (⟨0, .window (0, 40) (180, 60) (some (200, 60)), eased⟩ : Track Nat)).isNone
+#guard (Smil.splineOf look (⟨0, .swell 6 4, eased⟩ : Track Nat)).isNone
+
+/-- Reader: half way through the transition, the kit's width is the spline's at the eased progress, that
+progress rounded down to a thousandth. -/
+example : (⟨0, .width 6 14, eased⟩ : Track Nat).at 500 =
+    .width (lerp 6 14 (((1000 * Easing.cubicExact 420 1000 (((500 - 100 : Nat) : Rat) / (800 : Rat))).floor : Rat) / 1000)) :=
+  Smil.spline_reading 0 6 14 eased 420 1000 rfl 500 (by decide) (by decide)
+
+/-- Reader: the rise of a swell, up as `2u - u²` and down as `1 - u²`, at a quarter of each half. -/
+example : 3 * (2 / 3) * (1 / 4 : Rat) * (1 - 1 / 4) * (1 - 1 / 4) + 3 * 1 * (1 / 4) * (1 / 4) * (1 - 1 / 4) +
+    (1 / 4) * (1 / 4) * (1 / 4) = 4 * ((1 / 4) / 2) * (1 - (1 / 4) / 2) :=
+  Smil.rise_up (1 / 4)
+
+-- the moments of a keyed animation are written as shares of its span
+#guard (Smil.animateAt {} 0 (0, 1000) "d" [0, 250, 1000] ["a", "b", "c"]).map (fun n => match n.toRaw with
+  | .element _ attrs _ => (attrs.lookup "values", attrs.lookup "keyTimes")
+  | _ => (none, none)) == [(some "a;b;c", some "0;0.25;1")]
+
+/-! ## The two writers -/
+
+def line : Mark String := { key := "L", tube := straightRun, width := 0 }
+def stroke : Mark String := { key := "s", tube := straightRun, width := 6, window := some (0, 40) }
+def other : Mark String := { key := "t", tube := straightRun, width := 6, window := some (100, 40) }
+def bendTiming : Transition := { duration := 1000, ease := .cubic 0 1000 }
+def film : Film String :=
+  { lines := [line], strokes := [stroke, other], follows := [("s", "L"), ("t", "L")],
+    steps := [[⟨"L", .bend straightRun esse none, bendTiming⟩, ⟨"s", .bend straightRun esse none, bendTiming⟩,
+               ⟨"s", .window (0, 40) (180, 60) none, eased⟩,
+               -- the red control: the second stroke takes the bend on its own timing
+               ⟨"t", .bend straightRun esse none, eased⟩]] }
+
+/-- The tags of a forest's top elements. -/
+def tags (ns : List SvgNode) : List String := ns.filterMap fun n => match n.toRaw with
+  | .element t _ _ => some t
+  | _ => none
+
+-- the unshared film writes a path for each stroke; the shared film writes the line once, a `use` for the
+-- stroke that shares it, and a path of its own for the one that does not (the red control)
+#guard tags (Smil.filmAlone look {} film) = ["path", "path"]
+#guard tags (Smil.filmShared look {} film "f") = ["defs", "use", "path"]
+#guard film.shares line stroke ∧ !film.shares line other
+
+/-! ## A swell moved by a translation -/
+
+def swell : Smil.Swell :=
+  { o := ⟨20, 60⟩, d := ⟨1, 0⟩, stretch := ⟨34, 18, 18, 18, 9⟩, from_ := 10, to := 270, peak := 8, step := 0,
+    timing := eased, profile := (Profile.cubics .trapezoid).getD [] }
+
+/-- Reader: the swell's outline at its first place, moved by the distance it has come, is its outline
+where it stands. -/
+example : (swell.outlineAt swell.from_ 22).map (Cubic.move (Vec.scale (140 - swell.from_) swell.d)) =
+    swell.outlineAt 140 22 :=
+  Smil.Swell.moved_reading swell 140 22
+
+-- the moved swell writes its rise as one spline animation of three outlines and its place as one
+-- translation of two values; the swell written at each moment writes eleven outlines
+#guard (swell.moved look {}).children.length = 2
+#guard (swell.alone look {}).children.length = 1
+
+/-! ## Staged changes of tubes -/
+
+/-- Two strokes and an order: the stroke `a` before the stroke `b`. -/
+def before (x y : String) : Prop := x = "a" ∧ y = "b"
+instance (x y : String) : Decidable (before x y) := inferInstanceAs (Decidable (_ ∧ _))
+def rank (k : String) : Nat := if k = "b" then 1 else 0
+def motion : List (Track String) :=
+  [⟨"b", .width 6 14, { duration := 600 }⟩, ⟨"a", .bend straightRun esse none, { duration := 800 }⟩]
+
+-- control: as given, the two overlap, and the motion does not respect the order
+#guard !decide (Tube.Respects before motion)
+-- placed in the windows of their ranks, it does
+#guard decide (Tube.Respects before (slotted motion 0 500 rank))
+
+/-- Reader: tracks placed by rank keep the order, since the order follows the ranks. -/
+example : Tube.Respects before (slotted motion 0 500 rank) :=
+  slotted_respects before motion 0 500 rank (fun x y h => by
+    simp only [before] at h
+    simp only [rank, h.1, h.2]
+    decide) (by decide)
+
+/-- Reader: a reduced bend stands at its second tube at every moment. -/
+example (e : Int) : (Change.bend straightRun esse none).reduced.at e = .bend esse :=
+  Change.reduced_bend straightRun esse none e
+
+/-- Reader: the reduced motion keeps the order the slotted motion keeps. -/
+example : Tube.Respects before (reduced (slotted motion 0 500 rank)) :=
+  reduced_respects before _ (by decide)
+
+/-- A run of two pictures under the plan that follows each stroke. -/
+def reel : Tube.Reel String :=
+  { plan := Plan.follow { duration := 800 }, first := [stroke], rest := [[{ stroke with tube := esse, width := 10 }]] }
+
+/-- Reader: at the joint, the run is the step's end. -/
+example : reel.at 1000 = (reel.picture 1).map (fun m => m.under (reel.step 0) 1000) := Reel.at_joint reel 0
+
+-- finite evaluation: and the step's end is the picture there, the stroke at its new width and tube
+#guard (reel.at 1000).map (·.width) = [10]
+#guard (reel.at 1000).map (·.tube) = [esse]
+
+/-! ## A film as stream rows -/
+
+/-- Reader: the straight reading of an animation's rows at any moment is SMIL's linear reading. -/
+example (T : Rat) :
+    Rows.at (rowsOf 500 800 [0, 1 / 4, 1] [[0], [10], [30]]) T = linearAt 500 800 [0, 1 / 4, 1] [[0], [10], [30]] T :=
+  rows_at 500 800 (by decide) _ _ T
+
+-- finite evaluation: half way between the first two rows, the reading is half way between their values
+#guard Rows.at (rowsOf 500 800 [0, 1 / 4, 1] [[0], [10], [30]]) 600 = [5]
+-- before the first row the first value, after the last the last (the animation holds its end)
+#guard Rows.at (rowsOf 500 800 [0, 1 / 4, 1] [[0], [10], [30]]) 0 = [0] ∧
+  Rows.at (rowsOf 500 800 [0, 1 / 4, 1] [[0], [10], [30]]) 2000 = [30]
+
+end WhatwgTest.Html.SvgFilm

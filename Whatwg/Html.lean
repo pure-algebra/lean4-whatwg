@@ -56,6 +56,7 @@ import Whatwg.Html.Node.SvgKit
 import Whatwg.Html.Node.SvgSmil
 import Whatwg.Html.Node.SvgCasing
 import Whatwg.Html.Node.SvgInspect
+import Whatwg.Html.Node.SvgFilm
 import Whatwg.Html.Node.Erasure
 import Whatwg.Html.Node.Admit
 import Whatwg.Html.Node.Evidence
@@ -139,5 +140,8 @@ no CSS `d`, with every segment of an outline a `C`; `Whatwg.Html.Node.SvgCasing`
 bodies as casings and then interiors, so that it is outlined by one line.
 `Whatwg.Html.Node.SvgInspect` draws an inspection over a list of cubics: the curvature comb, its
 envelope, and a mark at every joint below one curvature.
+`Whatwg.Html.Node.SvgFilm` writes a film of strokes on lines twice, each stroke alone or each line's
+centreline once with every stroke that shares it a `use`, a scalar change under a cubic easing as two
+values and a spline, a bend at its fewest moments, and a swell on a straight run moved by a translation.
 `Whatwg.Html.Audit` is still a docstring and nothing else.
 -/
