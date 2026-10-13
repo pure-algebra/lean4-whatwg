@@ -150,6 +150,9 @@ import Whatwg.Svg.Geometry.Tube.Parting
 import Whatwg.Svg.Geometry.Tube.Dock
 import Whatwg.Svg.Geometry.CatmullRom
 import Whatwg.Svg.Geometry.Tube.Motion
+import Whatwg.Svg.Geometry.Corner
+import Whatwg.Svg.Geometry.Joint
+import Whatwg.Svg.Geometry.Tube.Blend
 
 /-!
 # Whatwg.Svg
@@ -259,6 +262,12 @@ The library has five layers:
   bend, every piece of it longer than nothing, has no kink at a joint; `Tube.Stretch` a width that changes along a tube; `Tube.Parting` an air gap
   between two round ends; `Tube.Dock` the fillet where a branch leaves a body; `Tube.Motion` the
   changes of a stroke and a mark under its tracks. `CatmullRom` is d3's spline with `alpha`.
+
+  Since slice S24: `Corner` rounds a corner with no jump of curvature, exactly: the cubic smooth
+  minimum of two straight edges, the one-cubic corner, and the Hermite cubic from a straight edge
+  into an arc. `Joint` reads the class of every joint of an outline from its control points. `Tube.Blend`
+  is the one join: every notch where two bodies meet, found in closed form where their walls cross
+  and blended by those corners, or by a ball where the walls are arcs, in the figure's own frame.
 
 The library imports no module of `Whatwg.Html` (ruling SV-6). The seam that admits `svg` in an
 HTML tree is in `Whatwg.Html`, and so is the judgment of the values of a tree.

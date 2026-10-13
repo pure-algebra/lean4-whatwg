@@ -1574,11 +1574,47 @@ tangent. As data in `Whatwg/Svg/Geometry/Comb.lean` and as an SVG overlay in
 `Whatwg/Html/Node/SvgInspect.lean`. A probe page draws every form of this slice eight times larger
 with its combs, at the widths 10, 14, 20 and 28.
 
+**Adopted from the research note (2026-10-13, mid-slice).** lean4-effect4's research seat wrote
+`docs/research/2026-10-13-tube-language/algorithms.md` (its commit `d826610a9`), and the
+coordinator directed that it be adopted where it improves on the brief. It does in one main way,
+and this design follows it. The rolling ball is G1: the curvature jumps from the wall's to `1/ρ` at
+both touching points. The note's joins are G2 and exact in rationals, between straight runs:
+
+- **The cubic smooth minimum** (its A3; Quilez's `smin` with `k h³ / 6`): between two straight
+  edges that meet at `X`, exactly two cubics, whose control points in the edges' distance
+  coordinates are `(k/6, k/6)`, `(0, k/3)`, `(0, 2k/3)`, `(0, k)` and the mirror; three of each
+  half's points lie on its edge, so the curvature there is nothing, and the halves meet with one
+  velocity and one second difference. It touches each edge `k / sin φ` from the corner and passes
+  `(k/6) / sin(φ/2)` from it, so one `k` gives a deep crotch and a gentle outer blend.
+- **The one-cubic corner** `(T₁, X, X, T₂)` (its A6), for collars and arrivals, its legs unequal
+  where a branch should widen gradually.
+- **A cubic from a straight edge into an arc** (its A8, geometric Hermite with a flat start): its two
+  handles in closed form, curvature nothing at the start and the arc's at the end, where the
+  handles are positive.
+
+So the blend of a corner finds where the two walls cross, in closed form as before, and draws the
+smooth minimum where both walls are straight there, the Hermite cubic where one is an arc, and the
+rolling ball otherwise, the G1 fallback, which coalescence keeps for its exact area. `k` is a rule of
+the widths, clamped to the straight run that holds it, in closed form. This needs a straight run at
+every joint: the note's first ranked change gives every branch, arm and graph edge a short straight
+stub where it leaves or arrives, and keeps centre lines to arcs and lines so that every outline is an
+exact parallel. Also adopted: the ramp of five exact cubics (the trapezoid spline of its B3, whose
+control points are tabulated in 1/24 and 1/72) in place of the smoothstep, and a natural spline where
+a ramp must be sampled; a swell drawn as a bulb, a circle round the unit joined to the pipe (B4); an
+exact G0/G1/G2 joint check from control points, with red controls, beside the combs (F); the guard
+that no bend is tighter than half of any width (G2, G3); and for coalescence, the neck at equal
+steps of its half width at the moments `T (k/n)²`, so a film's `keyTimes` are squares and no root is
+taken (E5). The note's three questions for the owner (how an edge shows its direction at arrival;
+an angled or a tangential fork; widths by da Vinci's rule or by sum) stay open: each recommendation
+is built behind a parameter where that is cheap, and the receipt says which.
+
 **The modules**, new but for the stretch and the two roots:
 
 | Module | Public declarations | Laws |
 | --- | --- | --- |
-| `Geometry/Tube/Blend.lean` | `Tube.Medial`, `Tube.Body`, `Tube.Blend`, `Tube.blend`, `Blend.radius`, `Blend.web`, `Tube.Corner`, `Join.dock`, `Join.wye`, `Join.fork`, `Join.arrival`, `Join.webs` | the web is closed; a moved and scaled figure has the moved and scaled blend; the arc leaves each wall along it; the inset has the same centre |
+| `Geometry/Corner.lean` | `Corner.smin`, `Corner.one`, `Corner.hermite` | the smooth minimum's halves lie on their edges at their ends and meet with one velocity and one second difference; the one-cubic corner and the Hermite cubic start with no curvature; the Hermite cubic ends with the arc's |
+| `Geometry/Joint.lean` | `Joint`, `Cubic.joint`, `Cubic.joints` | the class of a joint read from control points, exactly |
+| `Geometry/Tube/Blend.lean` | `Tube.Medial`, `Tube.Blend`, `Tube.Notch`, `Notch.blend`, `Notch.web`, `Join.dock`, `Join.crotch`, `Join.wye`, `Join.fork`, `Join.arrival`, `Join.webs` | the web is closed; a moved and scaled figure has the moved and scaled blend; the arc leaves each wall along it |
 | `Geometry/Tube/Coalesce.lean` | `Coalesce.pair`, `Coalesce.outline`, `Coalesce.area`, `Coalesce.at` | the outline is closed and has no kink; it is moved and scaled with its discs; the bisection keeps the target between its ends |
 | `Geometry/Clamped.lean` | `Curve.clamped` | the curve passes through its points with its end tangents; C² at every inner point; reproduces a cubic on its knots |
 | `Geometry/Tube/Bulge.lean` | `Tube.Profile`, `Profile.at`, `Stretch.rampFor`, `Tube.bulge` | closed; moved; the sides leave and reach the edge along the tube |
