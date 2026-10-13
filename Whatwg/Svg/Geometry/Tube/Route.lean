@@ -35,6 +35,10 @@ recommendation (b) is a smaller flare at the target than at the source. A taper 
 (`Tube.taper`), the note's (c) and Holten and van Wijk's tapered edge ("A user study on visualizing
 directed edges in graphs", CHI 2009), is a stretch whose width eases from the edge's to the tip's.
 
+**The bend guard** (`Tube.bendGuard`): every width of a pen less than twice its least bend, so that no
+inner parallel reverses (the note's G2 and G3); with it every body of a guarded width that keeps the bend
+law is firm on both edges (`bendGuard_firm`), the premise of slice S23's no-kink law.
+
 What this module does not claim: that a route keeps out of other boxes; a route between ports that do
 not face the same way; that a split's arms reach their targets.
 -/
@@ -126,7 +130,26 @@ def arrival (frame edge : Tube) (side : Rat) (share : Rat := 1) (grow : Rat := 0
     List (List Cubic) :=
   Join.webs (Join.arrival frame edge side places) grow 2 9 share
 
+/-! ## The bend guard -/
+
+/-- **The bend guard** (the research note's G2 and G3): every width of a pen is less than twice its least
+bend, `BEND > body / 2`, so no inner parallel of any of its bodies reverses. -/
+def bendGuard (bend : Rat) (widths : List Rat) : Bool := widths.all fun w => decide (w / 2 < bend)
+
 /-! ## Laws -/
+
+/-- **A body of a guarded width is firm on both edges**: where the guard holds for the widths, a tube of
+one of them that keeps the bend law at the guard's radius, every piece longer than nothing, is firm at
+its half width on both sides, the premise of slice S23's no-kink law of an outline
+(`Tube.kinklessLoop_outline`). -/
+theorem bendGuard_firm {bend : Rat} {widths : List Rat} {t : Tube} (hg : bendGuard bend widths = true)
+    (hw : t.width ∈ widths) (h0 : 0 ≤ t.width) (hpos : ∀ p ∈ t.pieces, 0 < p.len) (hb : t.Bends bend) :
+    t.Firm (t.width / 2) ∧ t.Firm (-(t.width / 2)) := by
+  have hlt : t.width / 2 < bend := by
+    have := List.all_eq_true.mp hg t.width hw
+    simpa only [decide_eq_true_eq] using this
+  exact firm_of_bends (by grind) hlt hpos hb
+
 
 /-- The turns of an S cancel. -/
 theorem sPieces_turns (stub R θ σ m rest : Rat) : ((sPieces stub R θ σ m rest).map (·.turn)).sum = 0 := by

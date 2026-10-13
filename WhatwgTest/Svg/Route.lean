@@ -58,4 +58,17 @@ def frame : Tube := straight ⟨-20, 120⟩ 0 0 100
   some [some .smin, some .smin]
 #guard edge.map (fun t => (arrival frame t (-1) (1 / 2)).length) = some 2
 
+-- the bend guard of lean4-effect4's proportion: its bend of 24 is more than half of every body, 10, 14,
+-- 20 and 28; control: a body of 50 would reverse its inner parallel at that bend
+#guard bendGuard 24 [10, 14, 20, 28] ∧ !bendGuard 24 [10, 14, 20, 28, 50]
+
+/-- Reader: the edge, 6 wide and guarded at 24, is firm at its half width on both sides. -/
+example (t : Tube) (h : edge = some t) (hw : t.width = 6) (hpos : ∀ p ∈ t.pieces, 0 < p.len) :
+    t.Firm (t.width / 2) ∧ t.Firm (-(t.width / 2)) := by
+  have hg : bendGuard 24 [6] = true := by
+    simp only [bendGuard, List.all_cons, List.all_nil, Bool.and_true, decide_eq_true_eq]
+    grind
+  exact bendGuard_firm (bend := 24) hg (by rw [hw]; exact List.mem_singleton_self _) (by grind) hpos
+    (route_bends (by grind) (by grind) h)
+
 end WhatwgTest.Svg.Route
