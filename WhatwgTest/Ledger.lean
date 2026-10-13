@@ -113,7 +113,10 @@ def svgGrammar : Leaf where
     `Whatwg.Svg.Value.Curve.Through.commutes, `Whatwg.Svg.Value.Stack.pile,
     `Whatwg.Svg.Value.Stack.heights_pile, `Whatwg.Svg.Value.Curve.natural,
     `Whatwg.Svg.Value.Curve.smooth_natural, `Whatwg.Svg.Value.Cubic.around,
-    `Whatwg.Svg.Value.Curve.monotoneX_falls]
+    `Whatwg.Svg.Value.Curve.monotoneX_falls, `Whatwg.Svg.Value.Angle.dir, `Whatwg.Svg.Value.Anchor,
+    `Whatwg.Svg.Value.Tube, `Whatwg.Svg.Value.Tube.mix_bends, `Whatwg.Svg.Value.Tube.outline,
+    `Whatwg.Svg.Value.Tube.stretch, `Whatwg.Svg.Value.Tube.parting, `Whatwg.Svg.Value.Tube.fillet,
+    `Whatwg.Svg.Value.Curve.catmullRomCubics]
   parent := some ("SVG-PG-SEAM", .representation)
   receipts := [
     .theorems [`Whatwg.Svg.Value.Syn.read_print, `Whatwg.Svg.Value.Syn.check_print,
@@ -182,7 +185,18 @@ def svgGrammar : Leaf where
       `Whatwg.Svg.Value.Stack.over_level, `Whatwg.Svg.Value.Curve.chained_natural,
       `Whatwg.Svg.Value.Curve.smooth_natural, `Whatwg.Svg.Value.Curve.natural_move,
       `Whatwg.Svg.Value.Cubic.around_x_le, `Whatwg.Svg.Value.Cubic.around_touches,
-      `Whatwg.Svg.Value.Curve.monotoneX_falls, `Whatwg.Svg.Value.Curve.monotoneY_within],
+      `Whatwg.Svg.Value.Curve.monotoneX_falls, `Whatwg.Svg.Value.Curve.monotoneY_within,
+      `Whatwg.Svg.Value.Angle.dir_normSq, `Whatwg.Svg.Value.Anchor.closed_loop,
+      `Whatwg.Svg.Value.Anchor.path_move, `Whatwg.Svg.Value.Anchor.kinklessLoop_loop,
+      `Whatwg.Svg.Value.Tube.Piece.mix_bends, `Whatwg.Svg.Value.Tube.mix_bends,
+      `Whatwg.Svg.Value.Tube.cubics_move, `Whatwg.Svg.Value.Tube.kinkless_cubics,
+      `Whatwg.Svg.Value.Tube.Piece.parallel_bends, `Whatwg.Svg.Value.Tube.closed_outline,
+      `Whatwg.Svg.Value.Tube.outline_move, `Whatwg.Svg.Value.Tube.kinklessLoop_outline,
+      `Whatwg.Svg.Value.Tube.anchor_dist, `Whatwg.Svg.Value.Tube.closed_stretch,
+      `Whatwg.Svg.Value.Tube.stretch_move, `Whatwg.Svg.Value.Tube.closed_parting,
+      `Whatwg.Svg.Value.Tube.parting_move, `Whatwg.Svg.Value.Tube.closed_web,
+      `Whatwg.Svg.Value.Tube.fillet_centre_line, `Whatwg.Svg.Value.Curve.catmullRom_move,
+      `Whatwg.Svg.Value.Curve.catmullRomSegment_meets],
     .modules [`WhatwgTest.Svg.Grammar, `WhatwgTest.Svg.Number, `WhatwgTest.Svg.Path,
       `WhatwgTest.Svg.Points, `WhatwgTest.Svg.ViewBox, `WhatwgTest.Svg.Transform,
       `WhatwgTest.Svg.Length, `WhatwgTest.Svg.Extent, `WhatwgTest.Svg.Lists,
@@ -190,7 +204,8 @@ def svgGrammar : Leaf where
       `WhatwgTest.Svg.Deterministic,
       `WhatwgTest.Svg.Refusal, `WhatwgTest.Svg.D3Shape, `WhatwgTest.Svg.D3Monotone,
       `WhatwgTest.Svg.Monotone, `WhatwgTest.Svg.D3Through, `WhatwgTest.Svg.StackLayers,
-      `WhatwgTest.Svg.D3Natural, `WhatwgTest.Svg.Around]]
+      `WhatwgTest.Svg.D3Natural, `WhatwgTest.Svg.Around, `WhatwgTest.Svg.Tube,
+      `WhatwgTest.Svg.D3CatmullRom]]
 
 /-- The leaf-receipt record `SVG-LF-SCENE`: the passive data of the layer with no rational
 number, `Whatwg.Svg.Scene`, under the strict axiom ceiling (ruling SV-79 of

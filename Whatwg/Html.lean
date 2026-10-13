@@ -133,5 +133,8 @@ from exact geometry: a path of cubic segments, of closed outlines or of a curve 
 points, a `rect` of a box, and a `circle`, a `line` and a `text` at points.
 `Whatwg.Html.Node.SvgMotion` writes the motion of a step as CSS animations: a `style` element
 of `@keyframes` rules and a `style` attribute for each thing that moves.
+`Whatwg.Html.Node.SvgSmil` writes a motion as SVG `animate` elements, for a browser that animates
+no CSS `d`, with every segment of an outline a `C`; `Whatwg.Html.Node.SvgCasing` draws a union of
+bodies as casings and then interiors, so that it is outlined by one line.
 `Whatwg.Html.Audit` is still a docstring and nothing else.
 -/

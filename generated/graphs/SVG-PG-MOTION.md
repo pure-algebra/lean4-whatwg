@@ -3,7 +3,7 @@
 # Current state of `SVG-PG-MOTION`
 
 Graph document: `docs/SVG-MOTION-DAG.md`. Receipts log: `docs/receipts/SVG-PG-MOTION.md`.
-Fence: `Whatwg.Svg.Scene.Motion`, `Whatwg.Svg.Scene.Motion.Laws`, `Whatwg.Svg.Scene.Between`, `Whatwg.Svg.Scene.Score`, `Whatwg.Svg.Scene.Plan`, `Whatwg.Svg.Scene.Stage`, `Whatwg.Svg.Scene.Frame`, `Whatwg.Svg.Scene.Together`, `Whatwg.Svg.Scene.Resume`, `Whatwg.Svg.Geometry.Easing`, `Whatwg.Svg.Geometry.Moment`, `Whatwg.Svg.Scene.Step`, `Whatwg.Svg.Scene.Step.Laws`, `Whatwg.Svg.Geometry.Spring`, `Whatwg.Svg.Geometry.Spring.Laws`, `Whatwg.Svg.Geometry.Spring.Resume`, `Whatwg.Svg.Geometry.Spring.Follow`, `Whatwg.Svg.Scene.Vector`, `Whatwg.Svg.Scene.Machine`, `Whatwg.Svg.Scene.Ease`, `Whatwg.Svg.Scene.Timeline`, `Whatwg.Svg.Geometry.Ease`, `Whatwg.Svg.Scene.Nearest`, `Whatwg.Svg.Geometry.Nearest`, `Whatwg.Svg.Scene.Reel` and `Whatwg.Svg.Geometry.Ease.Turn`.
+Fence: `Whatwg.Svg.Scene.Motion`, `Whatwg.Svg.Scene.Motion.Laws`, `Whatwg.Svg.Scene.Between`, `Whatwg.Svg.Scene.Score`, `Whatwg.Svg.Scene.Plan`, `Whatwg.Svg.Scene.Stage`, `Whatwg.Svg.Scene.Frame`, `Whatwg.Svg.Scene.Together`, `Whatwg.Svg.Scene.Resume`, `Whatwg.Svg.Geometry.Easing`, `Whatwg.Svg.Geometry.Moment`, `Whatwg.Svg.Scene.Step`, `Whatwg.Svg.Scene.Step.Laws`, `Whatwg.Svg.Geometry.Spring`, `Whatwg.Svg.Geometry.Spring.Laws`, `Whatwg.Svg.Geometry.Spring.Resume`, `Whatwg.Svg.Geometry.Spring.Follow`, `Whatwg.Svg.Scene.Vector`, `Whatwg.Svg.Scene.Machine`, `Whatwg.Svg.Scene.Ease`, `Whatwg.Svg.Scene.Timeline`, `Whatwg.Svg.Geometry.Ease`, `Whatwg.Svg.Scene.Nearest`, `Whatwg.Svg.Geometry.Nearest`, `Whatwg.Svg.Scene.Reel`, `Whatwg.Svg.Geometry.Ease.Turn` and `Whatwg.Svg.Geometry.Tube.Motion`.
 Depends on: none.
 
 | Edge | Status | Ground |

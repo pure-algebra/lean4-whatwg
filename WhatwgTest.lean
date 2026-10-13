@@ -148,6 +148,9 @@ import WhatwgTest.Svg.UseOrder
 import WhatwgTest.Svg.UsePlaces
 import WhatwgTest.Svg.UseUnits
 import WhatwgTest.Svg.UseNetwork
+import WhatwgTest.Svg.Tube
+import WhatwgTest.Svg.D3CatmullRom
+import WhatwgTest.Html.SvgTube
 import WhatwgTest.Css.Syntax
 import WhatwgTest.Css.Corpus
 import WhatwgTest.Css.Values

@@ -251,6 +251,15 @@ The library has five layers:
   sequence in the room of a word: lanes of states over the steps of a run, where one more step
   changes no earlier box.
 
+  Since slice S23: `Angle` is a direction of length one exactly, as a point of the unit circle with
+  a rational half-angle tangent, and `Anchor` a curve through anchors, with the law that smooth
+  anchors make no kink. `Tube` is the one body of lean4-effect4's marks: a centre line of pieces,
+  each a length and a turn, its bend law and its intrinsic mix, every moment of which keeps the law.
+  `Tube.Body` is a tube's parallels and its outline, with the law that a body thinner than its least
+  bend has no kink; `Tube.Stretch` a width that changes along a tube; `Tube.Parting` an air gap
+  between two round ends; `Tube.Dock` the fillet where a branch leaves a body; `Tube.Motion` the
+  changes of a stroke and a mark under its tracks. `CatmullRom` is d3's spline with `alpha`.
+
 The library imports no module of `Whatwg.Html` (ruling SV-6). The seam that admits `svg` in an
 HTML tree is in `Whatwg.Html`, and so is the judgment of the values of a tree.
 `generated/svg-dangling.tsv` lists the names the definitions cite and never declare.
