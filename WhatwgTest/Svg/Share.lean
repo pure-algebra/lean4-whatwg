@@ -126,7 +126,22 @@ def unloadBend : Change := .bend sag₃ sag₂ (some (sag (98 / 1000 - 45 / 1000
   (Bend.momentsOf unloadBend unloading (1 / 10)) ≤ 1 / 100
 
 -- S23's bend into an S under an easing slow at both ends: the bound asks 77 moments
-#guard (Bend.momentsOf (.bend straightRun esse none) { duration := 1000, ease := .cubic 0 1000 } (1 / 10)).length = 77
+def sTiming : Transition := { duration := 1000, ease := .cubic 0 1000 }
+#guard (Bend.momentsOf (.bend straightRun esse none) sTiming (1 / 10)).length = 77
+-- control: there the kit's own reading, which rounds the eased progress down to a thousandth, stands more
+-- than a tenth of a pixel off the exact bend, here at the moment 999; so the written film keeps `ε` only
+-- with that rounding
+#guard gapOf (model (.bend straightRun esse none) sTiming 999) (truth straightRun esse none sTiming 999) > 1 / 100
+
+-- a tube moved 100 down with no bend: its start moves, and the velocity counts it
+def lower : Tube := { straightRun with start := ⟨40, 170⟩ }
+#guard (Bend.momentsOf (.bend straightRun lower none) sTiming (1 / 10)).length > 2
+-- finite evaluation: at every whole moment between them within a tenth of a pixel of the exact move and
+-- the kit's rounding, the velocity of 100 over a thousand: two tenths
+#guard chordGap (model (.bend straightRun lower none) sTiming) (truth straightRun lower none sTiming)
+  (Bend.momentsOf (.bend straightRun lower none) sTiming (1 / 10)) ≤ 4 / 100
+-- control: its two ends alone, which a velocity blind to the start gave, stand far off it
+#guard chordGap (model (.bend straightRun lower none) sTiming) (truth straightRun lower none sTiming) [0, 1000] > 1
 
 /-! ## A swell moved along a straight run -/
 

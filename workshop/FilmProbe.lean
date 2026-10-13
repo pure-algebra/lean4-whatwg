@@ -12,14 +12,16 @@ repository root after `lake build`:
 (`tools/view/out/docs/tubes.html` of that repository, measured by its slice M1 at `9cc3ae42d`): a pipe
 that sags under what waits in it, a vessel of thirteen slots and an outlet, each message a stroke on each
 of the three tubes, carried from slot to slot under the pen's `settle` easing with a stagger, a swell round
-each moving message in each tube it passes, and the inlet's cased body bending when the load on it
+each moving message in each straight tube it passes, and the inlet's cased body bending when the load on it
 changes; 27 pictures, 26 steps, the run of the pen's scene: sixteen offers (three wait), six takes, four
-offers. Its geometry is simpler than the pen's (no physics, no valve, no takers), and its counts are of
-the same order.
+offers. In the vessel a swell is carried as the pen's law carries a unit: its place and its rise sampled at
+21 moments, the rise read from the unit's speed (`carriedTrack`); in the outlet a swell bumps as the pen's
+eased events do. Its geometry is simpler than the pen's (no physics, no valve, no takers), and its counts
+are of the same order.
 
 It writes two films of the fixture, `queue-alone.svg` (every stroke alone and every swell written at each
 moment, as the pen writes them today) and `queue-shared.svg` (each line once, each stroke a `use`, each
-swell on a straight piece moved by a translation, each bend at its fewest moments), and prints their bytes
+swell on a straight piece moved by a translation, each bend at the greedy moments of its bound), and prints their bytes
 and what they hold. It also writes `index.html`, the probe page for WebKit and Firefox: the three new SVG
 features, each drawn twice over itself, the unshared writing in red and the shared in blue, so a browser
 that plays both alike shows one purple stroke at every moment. No module imports this file, and no gate
@@ -141,6 +143,15 @@ def film : Film String :=
   { lines, strokes, steps := (List.range (run.length - 1)).map stepTracks
     follows := messages.flatMap fun x => (List.range 3).map fun j => (key x j, names.getD j "") }
 
+/-- **A carried swell's track**: 21 samples of its place, the unit's move under `settle` clamped to the
+tube, and of its top, the peak times the unit's speed there over its mean speed, at most the peak. -/
+def carriedTrack (p₀ p₁ : Rat) (clamp : Rat → Rat) (top peak : Rat) : List (Rat × Rat) :=
+  let at_ (k : Nat) : Rat := p₀ + (p₁ - p₀) * Tube.easingExact settle ((k : Rat) / 20)
+  let mean : Rat := max (1 / 1000) (Tube.size (p₁ - p₀) / 20)
+  (List.range 21).map fun k =>
+    let speed := Tube.size (at_ (min 20 (k + 1)) - at_ (k - 1)) / (if k == 0 || k == 20 then 1 else 2)
+    (clamp (at_ k), top + peak * min 1 (speed / mean))
+
 /-- The swells of the step `i`: round each moving message, in each straight tube its move crosses. -/
 def swells (i : Nat) : List Smil.Swell :=
   let a := run.getD i default
@@ -156,9 +167,13 @@ def swells (i : Nat) : List Smil.Swell :=
       let sl := UNIT + 24
       if hi + UNIT < 0 ∨ len < lo then none else
       let clamp (p : Rat) : Rat := max 0 (min (len - sl) (p - 12))
-      some { o := t.start, d := ⟨1, 0⟩, stretch := ⟨sl, w - 2, w - 2, w - 2, 9⟩,
-             from_ := clamp (s₀ - o), to := clamp (s₁ - o), peak := 4, step := i,
-             timing := timingOf b x, profile := (Profile.cubics .trapezoid).getD [] }
+      let sw : Smil.Swell :=
+        { o := t.start, d := ⟨1, 0⟩, stretch := ⟨sl, w - 2, w - 2, w - 2, 9⟩, from_ := clamp (s₀ - o),
+          to := clamp (s₁ - o), peak := 4, step := i, timing := timingOf b x,
+          profile := (Profile.cubics .trapezoid).getD [] }
+      -- in the vessel a swell is carried, as the pen's law carries a unit: its place sampled on the
+      -- unit's move at 21 moments, its rise the peak times its speed over the mean speed, at most the peak
+      if j == 1 then some { sw with track := carriedTrack (s₀ - o) (s₁ - o) clamp (w - 2) 4 } else some sw
 
 def allSwells : List Smil.Swell := (List.range (run.length - 1)).flatMap swells
 
@@ -312,7 +327,8 @@ def page : String :=
   "shapes where they stand at eleven moments. The two fills should cover each other.</p>" ++
   pageC.renderXmlUnchecked ++
   "<input type=\"range\" min=\"0\" max=\"1000\" value=\"0\" oninput=\"stopAt('c', this.value)\"><button onclick=\"replay('c')\">play</button>" ++
-  "<h2>4. A fixture of the Queue's shape</h2><p>Two films of one run of a Queue of thirteen slots, 26 steps: " ++
+  "<h2>4. A fixture of the Queue's shape</h2><p>Two films of one run of a Queue of thirteen slots, 26 steps, its " ++
+  "swells in the vessel carried on sampled tracks and those in the outlet eased: " ++
   "<a href=\"queue-alone.svg\">queue-alone.svg</a>, every stroke a path of its own and every swell written at each " ++
   "moment, as lean4-effect4's pen writes them today, and <a href=\"queue-shared.svg\">queue-shared.svg</a>, as slice " ++
   "S25 writes them. Each plays half a second after it opens, and again on a click. The two should play alike.</p>" ++
@@ -320,7 +336,8 @@ def page : String :=
   "browser shows: for figure 1 the greatest distance between the red path and the blue line at 21 points along them, " ++
   "and the dash offset, dash and width of each (<code>getComputedStyle</code>); for figures 2 and 3 each swell's and " ++
   "each disc's box, the blue one moved by its translation. Headless Chrome 155 read the two paths of figure 1 within 0.19 px of each other at " ++
-  "every 50 ms (the blue line takes the bend at the 77 moments that keep it within 0.1 px of the mix, the red at 21), " ++
+  "every 50 ms (the blue line takes the bend at the 77 moments of its bound, within 0.1 px and the kit's rounding of the " ++
+  "mix, the red at 21), " ++
   "the dashes and widths within 0.2 px, the swells' boxes within 0.13 px at the red film's eleven moments and " ++
   "within 1.1 px between them, where the red film's straight lines cut the eased move, and the bulbs' boxes within " ++
   "1.02 px in the same way.</p>" ++

@@ -278,7 +278,8 @@ def Reel.step [BEq κ] (r : Reel κ) (k : Nat) : List (Track κ) := r.plan.track
 
 /-- **The run at the moment `T`**: the first picture at the start; in the step `k`, at the moment `t` of it,
 `0 < t ≤ 1000`, every stroke of the picture after it under the step's tracks, and the strokes that leave,
-before the step's end. -/
+before the step's end. Past the run's end it reads the step from the last picture to itself, which under
+`Plan.follow` stands still. -/
 def Reel.at [BEq κ] (r : Reel κ) (T : Nat) : List (Mark κ) :=
   if T = 0 then r.first
   else

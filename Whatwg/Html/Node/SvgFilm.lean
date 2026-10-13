@@ -3,6 +3,7 @@ import Whatwg.Html.Node.SvgDefs
 import Whatwg.Svg.Geometry.Tube.Share
 import Whatwg.Svg.Geometry.Tube.Carry
 import Whatwg.Svg.Geometry.Tube.Moments
+import Whatwg.Svg.Geometry.Tube.Rows
 import Whatwg.Svg.Geometry.Easing
 
 /-!
@@ -32,10 +33,12 @@ values.
 changed in a step by one track, linearly in its eased progress, under the cubic easing `cubic y1 y2` with
 both heights in `[0, 1000]` (`splineHeights`): its two ends, `calcMode="spline"`, `keyTimes="0;1"` and
 `keySplines="0.333333 y1 0.666667 y2"`, begun at the track's delay for its duration. The spline's abscissa
-is its parameter (`Whatwg.Svg.Scene.Easing.segment_pointAt`), so a browser reads it at the progress `p` as
-`cubicExact y1 y2 p` (`splineValue`). The kit's own reading is that value with the eased progress rounded
-down to a thousandth (`spline_reading`), so the two stand less than a thousandth of the change apart
-(`spline_near`). Every other scalar keeps its samples: a swell, a window through a pose, a kind with two
+is its parameter where its controls' abscissae are a third and two thirds
+(`Whatwg.Svg.Scene.Easing.segment_pointAt`), so a browser reads it at the progress `p` as
+`cubicExact y1 y2 p` (`splineValue`); the written `0.333333` and `0.666667` stand within `4·10⁻⁷` of those,
+and the abscissa within the same of the parameter. The kit's own reading is that value with the eased
+progress rounded down to a thousandth (`spline_share`, `spline_reading`, `spline_reading_window`), so the
+two stand less than a thousandth of the change apart (`spline_near`). Every other scalar keeps its samples: a swell, a window through a pose, a kind with two
 tracks in one step (SMIL's priority is not the kit's order), a stops easing, and a height outside
 `[0, 1000]`.
 
@@ -61,7 +64,10 @@ control points must lie in `[0, 1]`, and that a `use` shows the animated value o
 are from memory: SVG Animations is not sealed. The probe page of slice S25 shows each in a browser.
 
 What this module does not claim: that a browser computes in exact numbers; that the moments of a line
-and of its strokes line up, since each is sampled over its own span.
+and of its strokes line up, since each is sampled over its own span; that a track which runs past its
+step's end is read as a browser plays it: the film reads the next step from the end of this one
+(`Film.base`), while a browser plays the track on until a later animation of the attribute begins, so a
+caller who wants the two to agree holds each track within its step (`Transition.within`).
 -/
 
 namespace Whatwg.Html
@@ -107,10 +113,14 @@ def scalarTexts {κ : Type} (look : Look) (m : Mark κ) : List String :=
 /-- The attributes whose values `scalarTexts` gives. -/
 def scalarAttrs : List String := ["stroke-width", "stroke-dasharray", "stroke-dashoffset"]
 
-/-- **The span of some tracks**: from the first start to the last end, in per mille of the step. -/
+/-- **The span of some tracks**: from the first start to the last end, in per mille of the step, a track
+that runs past the step's end included; none for no track. -/
 def spanOf {κ : Type} (trs : List (Track κ)) : Nat × Nat :=
-  (trs.foldl (fun a tr => min a tr.timing.delay) 1000,
-   trs.foldl (fun a tr => max a (tr.timing.delay + tr.timing.duration)) 0)
+  match trs with
+  | [] => (0, 0)
+  | first :: _ =>
+    (trs.foldl (fun a tr => min a tr.timing.delay) first.timing.delay,
+     trs.foldl (fun a tr => max a (tr.timing.delay + tr.timing.duration)) 0)
 
 /-- The tracks of one key. -/
 def own {κ : Type} [BEq κ] (k : κ) (trs : List (Track κ)) : List (Track κ) :=
@@ -132,12 +142,13 @@ def animateAt (play : Play) (at_ : Nat) (span : Nat × Nat) (attr : String) (ts 
         .attr .dur s!"{max 1 (play.ms (span.2 - span.1))}ms", .attr .fill "freeze", .attr .calcMode "linear",
         .attr .keyTimes (";".intercalate keys)] []]
 
-/-- **The moments of a line's bends in a step**: where the step has one bend of the line, the fewest
-that keep the browser's straight reading within `ε` of the mix (`Bend.momentsOf`), `extra` the half width
-of an outline; otherwise `n + 1` moments of their span. -/
-def bendMoments {κ : Type} (ε : Rat) (extra : Rat) (n : Nat) (bends : List (Track κ)) : List Nat :=
+/-- **The moments of a line's bends in a step**: where the step has one bend of the line, the greedy's
+(`Bend.momentsOf`), whose straight reading stands within `ε` and the kit's rounding of the mix, `extra` the
+half width of an outline and `widen` its change; otherwise `n + 1` moments of their span. -/
+def bendMoments {κ : Type} (ε : Rat) (extra : Rat) (n : Nat) (bends : List (Track κ)) (widen : Rat := 0) :
+    List Nat :=
   match bends with
-  | [tr] => Bend.momentsOf tr.change tr.timing ε extra
+  | [tr] => Bend.momentsOf tr.change tr.timing ε extra widen
   | _ => moments (spanOf bends) n
 
 /-! ## Two values and a spline -/
@@ -250,7 +261,7 @@ def filmAlone {κ : Type} [BEq κ] (look : Look) (play : Play) (f : Film κ) (n 
     List SvgNode :=
   f.strokes.map fun s => alone look play f s n
 
-/-- **The shared film**: every line a definition, its bends at their fewest moments within `ε`, and every
+/-- **The shared film**: every line a definition, its bends at the greedy moments of `Bend.momentsOf`, and every
 stroke a `use` of its line where it shares it, alone otherwise. -/
 def filmShared {κ : Type} [BEq κ] [DecidableEq κ] (look : Look) (play : Play) (f : Film κ)
     (stem : String) (n : Nat := 20) (ε : Rat := 1 / 10) : List SvgNode :=
@@ -281,6 +292,10 @@ structure Swell where
   step : Nat
   timing : Transition := {}
   profile : List Cubic
+  /-- Where given, the swell's place and top at moments spread evenly over its span, straight between
+  them, in place of the eased move and the bump: a swell round a unit that a law carries, its rise read
+  from the unit's speed, as lean4-effect4's `Event.track` has it. -/
+  track : List (Rat × Rat) := []
 
 /-- **The outline of a swell** at a place along its run and a top. -/
 def Swell.outlineAt (sw : Swell) (place top : Rat) : List Cubic :=
@@ -289,7 +304,13 @@ def Swell.outlineAt (sw : Swell) (place top : Rat) : List Cubic :=
 /-- **The place and the top of a swell** at the moment `t` of its step. -/
 def Swell.at (sw : Swell) (t : Nat) : Rat × Rat :=
   let l := Piece.clampShare (share (({ sw.timing with ease := Easing.linear } : Transition).at t))
-  (lerp sw.from_ sw.to (share (sw.timing.at t)), sw.stretch.top + 4 * sw.peak * l * (1 - l))
+  if sw.track.isEmpty then
+    (lerp sw.from_ sw.to (share (sw.timing.at t)), sw.stretch.top + 4 * sw.peak * l * (1 - l))
+  else
+    let n : Rat := ((sw.track.length - 1 : Nat) : Rat)
+    let ks : List Rat := (List.range sw.track.length).map fun (k : Nat) => (k : Rat) / max 1 n
+    (lerpAt (ks.zip (sw.track.map fun pr => [pr.1])) l |>.headD 0,
+     lerpAt (ks.zip (sw.track.map fun pr => [pr.2])) l |>.headD 0)
 
 /-- The span of a swell's transition. -/
 def Swell.span (sw : Swell) : Nat × Nat := (sw.timing.delay, sw.timing.delay + sw.timing.duration)
@@ -309,11 +330,46 @@ def riseSplines : String := "0.333333 0.666667 0.666667 1;0.333333 0 0.666667 0.
 def beginsAt (play : Play) (at_ : Nat) : String :=
   ";".intercalate (s!"{at_}ms" :: (play.replay.map fun ident => s!"{ident}.click+{at_ - min at_ play.lead}ms").toList)
 
+/-- **Samples thinned within `ε`**: the first and the last kept, and from each kept sample the next kept the
+farthest whose straight line from it passes within `ε` of every sample between, so the straight reading
+through the kept samples stands within `ε` of the straight reading through all of them at every sample;
+with `ε = 0`, a sample is dropped only where it lies on that line, and the two readings are one. Each
+sample is a share of a span and a value. -/
+def thinWithin (ε : Rat) : List (Rat × Rat) → List (Rat × Rat)
+  | [] => []
+  | first :: rest =>
+    let near (k q : Rat × Rat) (ps : List (Rat × Rat)) : Bool :=
+      ps.all fun p => Tube.size (p.2 - (k.2 + (q.2 - k.2) * ((p.1 - k.1) / (q.1 - k.1)))) ≤ ε
+    let step (st : (Rat × Rat) × List (Rat × Rat) × List (Rat × Rat)) (q : Rat × Rat) :
+        (Rat × Rat) × List (Rat × Rat) × List (Rat × Rat) :=
+      match st.2.1.getLast? with
+      | none => (st.1, [q], st.2.2)
+      | some last =>
+        if near st.1 q st.2.1 then (st.1, st.2.1 ++ [q], st.2.2) else (last, [q], st.2.2 ++ [last])
+    let st := rest.foldl step (first, [], [first])
+    match st.2.1.getLast? with
+    | some last => st.2.2 ++ [last]
+    | none => st.2.2
+
+/-- One animation of a sampled value: its samples thinned within `ε`, their values at their shares as
+`keyTimes`, straight between them. -/
+def sampledAnim (play : Play) (b0 : Nat) (dur : String) (tag : Whatwg.Svg.Schema.Tag) (attr : String)
+    (extra : List (SvgAttr tag)) (ε : Rat) (samples : List (Rat × Rat)) (text : Rat → String) : List SvgNode :=
+  let kept := thinWithin ε samples
+  if kept.all (fun pr => pr.2 == (kept.headD (0, 0)).2) then [] else
+  [.element tag
+    ([.attr .attributeName attr] ++ extra ++
+      [.attr .values (";".intercalate (kept.map fun pr => text pr.2)), .attr .begin (beginsAt play b0),
+        .attr .dur dur, .attr .fill "freeze", .attr .calcMode "linear",
+        .attr .keyTimes (";".intercalate (kept.map fun pr => Svg.num pr.1 6))]) []]
+
 /-- **A swell carried by a translation**: its outline once at its first place; its `d` through three
 outlines, at its top, its peak and its top again, under two splines; and its place by a translation
 along the run, two values and a spline where its easing is a cubic SMIL can write, its samples
-otherwise. -/
-def Swell.moved (look : Look) (play : Play) (sw : Swell) (n : Nat := 20) : Svg.Def :=
+otherwise. A swell with a track writes its `d` through the outlines at its sampled tops and its place
+through its sampled places, each thinned (`thinWithin`) and placed by `keyTimes`: its places within `ε`, and
+its tops within `2 ε`, since a straight bulge's control points move at most half as far as its top. -/
+def Swell.moved (look : Look) (play : Play) (sw : Swell) (n : Nat := 20) (ε : Rat := 1 / 10) : Svg.Def :=
   let at_ := sw.step * play.beat
   let b0 := play.lead + at_ + play.ms sw.timing.delay
   let dur := s!"{max 1 (play.ms sw.timing.duration)}ms"
@@ -341,7 +397,15 @@ def Swell.moved (look : Look) (play : Play) (sw : Swell) (n : Nat := 20) : Svg.D
         [.attr .attributeName "transform", .attr .«type» "translate", .attr .values (";".intercalate vs),
           .attr .begin (beginsAt play (play.lead + at_ + play.ms sw.span.1)), .attr .dur dur,
           .attr .fill "freeze", .attr .calcMode "linear"] []]
-  ⟨.path, [.attr .d (.path (curves (sw.outlineAt sw.from_ sw.stretch.top) look.places))], rise ++ move⟩
+  let sampled : List SvgNode :=
+    let k : Rat := ((sw.track.length - 1 : Nat) : Rat)
+    let shares := (List.range sw.track.length).map fun (i : Nat) => (i : Rat) / max 1 k
+    sampledAnim play b0 dur .animate "d" [] (2 * ε) (shares.zip (sw.track.map (·.2)))
+        (fun top => curvesText (sw.outlineAt sw.from_ top) look.places) ++
+      sampledAnim play b0 dur .animateTransform "transform" [.attr .«type» "translate"] ε
+        (shares.zip (sw.track.map (·.1))) shift
+  ⟨.path, [.attr .d (.path (curves (sw.outlineAt sw.from_ sw.stretch.top) look.places))],
+    if sw.track.isEmpty then rise ++ move else sampled⟩
 
 /-! ## A bulb carried along a straight run -/
 
@@ -441,6 +505,16 @@ theorem shared_values {κ : Type} [BEq κ] (look : Look) (f : Film κ) {line s :
 its parameter (`Easing.segment_pointAt`), so its height at `p` is the easing's exact polynomial. -/
 def splineValue (a b : Rat) (y1 y2 : Int) (p : Rat) : Rat := lerp a b (Easing.cubicExact y1 y2 p)
 
+/-- **The share that a change linear in its eased progress reads under a cubic easing** is the spline's
+height, rounded down to a thousandth, at every moment inside its transition: what a width and a window
+with no pose between read (`spline_reading`, `spline_reading_window`). -/
+theorem spline_share (tr : Transition) (y1 y2 : Int) (he : tr.ease = .cubic y1 y2) (t : Nat)
+    (h1 : tr.delay < t) (h2 : t < tr.delay + tr.duration) :
+    share (tr.at t) =
+      ((1000 * Easing.cubicExact y1 y2 (((t - tr.delay : Nat) : Rat) / (tr.duration : Rat))).floor : Rat) / 1000 := by
+  simp only [share]
+  rw [Transition.at_cubic tr y1 y2 he t h1 h2]
+
 /-- **The kit's reading of a width under a cubic easing is the spline's, its eased progress rounded
 down to a thousandth**, at every moment inside the track's transition. -/
 theorem spline_reading {κ : Type} (k : κ) (a b : Rat) (tr : Transition) (y1 y2 : Int)
@@ -449,8 +523,22 @@ theorem spline_reading {κ : Type} (k : κ) (a b : Rat) (tr : Transition) (y1 y2
       .width (lerp a b
         (((1000 * Easing.cubicExact y1 y2 (((t - tr.delay : Nat) : Rat) / (tr.duration : Rat))).floor : Rat) /
           1000)) := by
-  simp only [Track.at, Change.at, share]
-  rw [Transition.at_cubic tr y1 y2 he t h1 h2]
+  simp only [Track.at, Change.at]
+  rw [spline_share tr y1 y2 he t h1 h2]
+
+/-- **And so is its reading of a window with no pose between**, its start and its length alike. -/
+theorem spline_reading_window {κ : Type} (k : κ) (a b : Rat × Rat) (tr : Transition) (y1 y2 : Int)
+    (he : tr.ease = .cubic y1 y2) (t : Nat) (h1 : tr.delay < t) (h2 : t < tr.delay + tr.duration) :
+    (⟨k, .window a b none, tr⟩ : Track κ).at t =
+      .window
+        (lerp a.1 b.1
+          (((1000 * Easing.cubicExact y1 y2 (((t - tr.delay : Nat) : Rat) / (tr.duration : Rat))).floor : Rat) /
+            1000))
+        (lerp a.2 b.2
+          (((1000 * Easing.cubicExact y1 y2 (((t - tr.delay : Nat) : Rat) / (tr.duration : Rat))).floor : Rat) /
+            1000)) := by
+  simp only [Track.at, Change.at]
+  rw [spline_share tr y1 y2 he t h1 h2]
 
 /-- A share rounded down to a thousandth stands below it by less than a thousandth. -/
 theorem floor_thousandth (c : Rat) :
@@ -459,12 +547,16 @@ theorem floor_thousandth (c : Rat) :
   have h2 := Rat.lt_floor_add_one (1000 * c)
   constructor <;> grind
 
-/-- **The spline and the kit's reading stand less than a thousandth of the change apart**: the kit's
-value is the spline's value at the eased progress rounded down to a thousandth. -/
-theorem spline_near (a b c : Rat) :
-    lerp a b c - lerp a b (((1000 * c).floor : Rat) / 1000) =
-      (b - a) * (c - ((1000 * c).floor : Rat) / 1000) ∧
-    0 ≤ c - ((1000 * c).floor : Rat) / 1000 ∧ c - ((1000 * c).floor : Rat) / 1000 < 1 / 1000 := by
+/-- **The spline and the kit's reading stand less than a thousandth of the change apart**: what a browser
+reads of the spline at the progress `p` (`splineValue`) less the kit's value there is the change times the
+part of a thousandth that the kit rounds away. -/
+theorem spline_near (a b : Rat) (y1 y2 : Int) (p : Rat) :
+    splineValue a b y1 y2 p - lerp a b (((1000 * Easing.cubicExact y1 y2 p).floor : Rat) / 1000) =
+      (b - a) * (Easing.cubicExact y1 y2 p - ((1000 * Easing.cubicExact y1 y2 p).floor : Rat) / 1000) ∧
+    0 ≤ Easing.cubicExact y1 y2 p - ((1000 * Easing.cubicExact y1 y2 p).floor : Rat) / 1000 ∧
+    Easing.cubicExact y1 y2 p - ((1000 * Easing.cubicExact y1 y2 p).floor : Rat) / 1000 < 1 / 1000 := by
+  simp only [splineValue]
+  generalize Easing.cubicExact y1 y2 p = c
   have h := floor_thousandth c
   refine ⟨?_, ?_, h.2⟩
   · simp only [lerp]

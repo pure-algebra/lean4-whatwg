@@ -54,8 +54,6 @@ theorem side_move (o v d : Vec) (σ : Rat) (s : Stretch) (cs : List Cubic) :
   · simp only [List.map_cons, List.map_nil, Cubic.move_line]
   · rfl
 
-theorem reverse_move (c : Cubic) (v : Vec) : (c.move v).reverse = c.reverse.move v := rfl
-
 theorem reverseAll_move (cs : List Cubic) (v : Vec) :
     Cubic.reverseAll (cs.map (Cubic.move v)) = (Cubic.reverseAll cs).map (Cubic.move v) := by
   simp only [Cubic.reverseAll, ← List.map_reverse, List.map_map]
@@ -86,7 +84,9 @@ theorem straightBulge_move (o v d : Vec) (s : Stretch) (cs : List Cubic) :
 
 /-- **A bulb on a straight run**: a disc of radius `R` round the point `o` of a run of width `w` that
 heads `h`, and the four notches where its circle crosses the run's walls, as `Join.bulb` has them, the
-run being the part of the pipe `reach` on each side of `o`. -/
+run being the part of the pipe `reach` on each side of `o`. The part must hold every corner the blend
+finds: a reach of at least the radius and the band on each side of the disc, as the battery's 60 does for
+radii up to 16 on a pipe of 20; a shorter reach can give a ball the part's own round ends to touch. -/
 def Join.bulbOn (o : Vec) (h w reach R : Rat) (places : Nat := 12) : Tube × List Notch :=
   let d := Angle.dir h places
   let pipe : Tube := ⟨o + Vec.scale (-reach) d, h, w, [⟨2 * reach, 0⟩]⟩

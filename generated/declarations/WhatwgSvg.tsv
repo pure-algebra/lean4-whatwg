@@ -1,4 +1,4 @@
-#declarations format=1 generator=Gates.DeclSnapshot library=WhatwgSvg rows=10715 regenerate=lake exe whatwg_declsnapshot --write
+#declarations format=1 generator=Gates.DeclSnapshot library=WhatwgSvg rows=10714 regenerate=lake exe whatwg_declsnapshot --write
 #name	module	kind	origin	universes	type-sha256	axioms	frozen-by	mask	anchor	graph	counterexamples	record	route
 Whatwg.Svg.Content.Content	Whatwg.Svg.Content.Context	inductive	authored	0	50bdba2d5863881f005509db232fe17f42bf02f6331fd501f1607c7d6004b6f7	-	-	-	-	-	-	-	-
 Whatwg.Svg.Content.Content.casesOn	Whatwg.Svg.Content.Context	definition	authored	1	ec85af42764af02e42698ff8b5e58ba281a06be64cb8fdd8d6de91802cc8b6f0	-	-	-	-	-	-	-	-
@@ -8999,17 +8999,18 @@ Whatwg.Svg.Value.Tube.Bend.exactAt	Whatwg.Svg.Geometry.Tube.Moments	definition	a
 Whatwg.Svg.Value.Tube.Bend.exactAt.match_1	Whatwg.Svg.Geometry.Tube.Moments	definition	generated	1	86d80ee3f03f0ccfb054b5adce70f465440d2c9dec68737c9c5bfd88a23fa664	-	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.Bend.greedy	Whatwg.Svg.Geometry.Tube.Moments	definition	authored	0	48bdeb1f8ec2189301815cfe058c98758aa02f0fe3894f386c423647c7922907	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.Bend.greedy.match_1	Whatwg.Svg.Geometry.Tube.Moments	definition	generated	1	294dccdcd165d93388705e229784666b767643abdaf448f8b8a4396dce16108e	-	-	-	-	-	-	-	-
-Whatwg.Svg.Value.Tube.Bend.momentsOf	Whatwg.Svg.Geometry.Tube.Moments	definition	authored	0	7fe234034c5dc05ab6d66a3b8b7315f35c5daceca6c1440a4deb1a9ef2d510e6	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
-Whatwg.Svg.Value.Tube.Bend.momentsOf.match_1	Whatwg.Svg.Geometry.Tube.Moments	definition	generated	1	83302bb75526dc58df17c46569a2fd537f821f6d2411726a15d9697ee61b5eae	-	-	-	-	-	-	-	-
-Whatwg.Svg.Value.Tube.Bend.momentsOf.match_3	Whatwg.Svg.Geometry.Tube.Moments	definition	generated	1	920a622145a4d9a0e14ff07635f187fbba76be90ded2d3ec78b9e0ebd0698e65	propext	-	-	-	-	-	-	-
-Whatwg.Svg.Value.Tube.Bend.need	Whatwg.Svg.Geometry.Tube.Moments	definition	authored	0	141520bef3a06a00635eca5bbef04d119f2ba1f57ce0f89b989bfad1d3438283	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
+Whatwg.Svg.Value.Tube.Bend.momentsOf	Whatwg.Svg.Geometry.Tube.Moments	definition	authored	0	b297a38d223a134d9ee044c3b417e1e060239b60e8fa176a0d7acd07d294e697	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
+Whatwg.Svg.Value.Tube.Bend.momentsOf.match_1	Whatwg.Svg.Geometry.Tube.Moments	definition	generated	1	0d7d783fb6ef9c012cae9fc8ad34d384c4e1e27f923b2a15ab2125db5d84aecd	-	-	-	-	-	-	-	-
+Whatwg.Svg.Value.Tube.Bend.momentsOf.match_3	Whatwg.Svg.Geometry.Tube.Moments	definition	generated	1	cab8eab4098039108158697cf07cd520bbafbb82db319763f92f010835847fa7	propext	-	-	-	-	-	-	-
+Whatwg.Svg.Value.Tube.Bend.need	Whatwg.Svg.Geometry.Tube.Moments	definition	authored	0	cec9a1592296a1f392f4eeef921e6cfd37154c20180251ffc0486ab3712eb9b0	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.Bend.reach	Whatwg.Svg.Geometry.Tube.Moments	definition	authored	0	8256922acb65fb9f4e76743019d70de23ccec8c348868def72f7c98beda7c8c6	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.Bend.reachFrom	Whatwg.Svg.Geometry.Tube.Moments	definition	authored	0	555cde0e10bc5ab6a671cebee764a162b42f7b47250ee5337d0b926c9beeefab	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.Bend.reachFrom.match_1	Whatwg.Svg.Geometry.Tube.Moments	definition	generated	1	f731f1e178101fbd0fabd5ab7419d04d85cf6d79b918d71556f2b145b0f6cd31	-	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.Bend.shareAt	Whatwg.Svg.Geometry.Tube.Moments	definition	authored	0	c36cdc0339c468bc1afbfabcbdc8e9e803e869ec017abf5600470b09cebacdd5	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
+Whatwg.Svg.Value.Tube.Bend.shift	Whatwg.Svg.Geometry.Tube.Moments	definition	authored	0	1edc1abc980541f968b63a61fbcbfa6d4bdcb84ccfa36af3e6589bfa940514c5	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.Bend.stretch	Whatwg.Svg.Geometry.Tube.Moments	definition	authored	0	1edc1abc980541f968b63a61fbcbfa6d4bdcb84ccfa36af3e6589bfa940514c5	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.Bend.turn	Whatwg.Svg.Geometry.Tube.Moments	definition	authored	0	1edc1abc980541f968b63a61fbcbfa6d4bdcb84ccfa36af3e6589bfa940514c5	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
-Whatwg.Svg.Value.Tube.Bend.velocity	Whatwg.Svg.Geometry.Tube.Moments	definition	authored	0	141520bef3a06a00635eca5bbef04d119f2ba1f57ce0f89b989bfad1d3438283	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
+Whatwg.Svg.Value.Tube.Bend.velocity	Whatwg.Svg.Geometry.Tube.Moments	definition	authored	0	cec9a1592296a1f392f4eeef921e6cfd37154c20180251ffc0486ab3712eb9b0	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.Bends	Whatwg.Svg.Geometry.Tube	definition	authored	0	87cfc42443c29a3aef7983f34dab01c32d302f34969f0f1fed6069bde2b38719	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.Blend	Whatwg.Svg.Geometry.Tube.Blend	inductive	authored	0	50bdba2d5863881f005509db232fe17f42bf02f6331fd501f1607c7d6004b6f7	-	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.Blend.Kind	Whatwg.Svg.Geometry.Tube.Blend	inductive	authored	0	50bdba2d5863881f005509db232fe17f42bf02f6331fd501f1607c7d6004b6f7	-	-	-	-	-	-	-	-
@@ -9282,7 +9283,6 @@ Whatwg.Svg.Value.Tube.Mark.under	Whatwg.Svg.Geometry.Tube.Motion	definition	auth
 Whatwg.Svg.Value.Tube.Mark.under.eq_1	Whatwg.Svg.Geometry.Tube.Stage	theorem	generated	0	4527372b7019dc2be9b909fbeb690c6d3d2508f16637cd8cce3e5a8fe782fcaa	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.Mark.under_eq	Whatwg.Svg.Geometry.Tube.Share	theorem	authored	0	dda1d4875a220a66aca1f37e17e7f06072e23f35937385e025ef1c069dcddef6	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.Mark.under_key	Whatwg.Svg.Geometry.Tube.Motion	theorem	authored	0	5014b515e6d73009922dba4e73a638ac8512a64f139161ee9197f2bd04af7aa4	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
-Whatwg.Svg.Value.Tube.Mark.under_key'	Whatwg.Svg.Geometry.Tube.Share	theorem	authored	0	0e5f6a0af3a46206bde56164306a8f27f8f0e0032e4fd1b6b7cb8553f244108c	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.Mark.under_own	Whatwg.Svg.Geometry.Tube.Stage	theorem	authored	0	292cc3096921fd433484fda20cb57d1a6a4cec7a6c1010ac683cc9c51ef9ff20	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.Mark.under_split	Whatwg.Svg.Geometry.Tube.Share	theorem	authored	0	41fdc1f7b1439fe14c8a0731fb01b2c99f95693e13fbc50e521f82f8da62e894	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.Mark.width	Whatwg.Svg.Geometry.Tube.Motion	definition	authored	0	7ed20a8f893640f0726154a856be65ee56a2166953a71b8eae5c5887b1f432a5	-	-	-	-	-	-	-	-
@@ -9940,7 +9940,6 @@ Whatwg.Svg.Value.Tube.reverse	Whatwg.Svg.Geometry.Tube	definition	authored	0	d60
 Whatwg.Svg.Value.Tube.reverse.eq_1	Whatwg.Svg.Geometry.Tube.Laws	theorem	generated	0	97ee7727f3617711eb303d98e5a7034eb74f4caf7aa88f963678a9cfcaff85a5	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.reverseAll_move	Whatwg.Svg.Geometry.Tube.Carry	theorem	authored	0	81ba2be6affb42c2ef118a57010ef7bd2392777c6c26a2c165227182251a3c9b	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.reverse_bends	Whatwg.Svg.Geometry.Tube.Laws	theorem	authored	0	6c6c51f258b9268605f8052a274f76dd885a9e430b7b8aafa149847ad7c53640	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
-Whatwg.Svg.Value.Tube.reverse_move	Whatwg.Svg.Geometry.Tube.Carry	theorem	authored	0	cd77446568d85db82948ead325d35589e2da893e0d20cc419de6356febfb9b57	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.reverse_reverse_pieces	Whatwg.Svg.Geometry.Tube.Laws	theorem	authored	0	525ffa57718d44159a267d60bb4105fd683c67805a32657062c0523f22a00a8b	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.rightsOf	Whatwg.Svg.Geometry.Tube.Stretch	definition	authored	0	a509296dbdf5f54ef69b8a86bb79b27370b6583127710dfae75c3bb2ac7e8efb	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.rightsOf.eq_1	Whatwg.Svg.Geometry.Tube.Stretch	theorem	generated	0	6163c50c48abe57a55bd5e26cd223668b7694ff4b20070dccf162d49d8fc26d7	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-

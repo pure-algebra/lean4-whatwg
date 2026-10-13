@@ -309,7 +309,7 @@ def Film.lineOf (f : Film κ) (s : Mark κ) : Option (Mark κ) :=
   (f.follows.find? (·.1 == s.key)).bind fun (_, k) => f.lines.find? (·.key == k)
 
 /-- **A mark at the start of the step `i`**: as the steps before it left it, each at its end, the
-moment `1000`. -/
+moment `1000`. A track that runs past its step's end is read there, part way. -/
 def Film.base (f : Film κ) (m : Mark κ) (i : Nat) : Mark κ :=
   (f.steps.take i).foldl (fun x trs => x.under trs 1000) m
 
@@ -333,10 +333,6 @@ def Film.Shares (f : Film κ) (line s : Mark κ) : Prop :=
 def Film.shares [DecidableEq κ] (f : Film κ) (line s : Mark κ) : Bool :=
   decide (s.tube = line.tube) && f.steps.all fun trs => decide (bendsOf s.key trs = bendsOf line.key trs)
 
-/-- A stroke under its tracks keeps its key. -/
-theorem Mark.under_key' (m : Mark κ) (trs : List (Track κ)) (t : Nat) : (m.under trs t).key = m.key := by
-  rw [Mark.under_eq]
-
 /-- The marks at a step's start keep their keys, and a stroke that shares a line through the steps
 before it stands on the line's tube there. -/
 theorem Film.base_shares (line s : Mark κ) : ∀ (steps : List (List (Track κ))),
@@ -351,11 +347,11 @@ theorem Film.base_shares (line s : Mark κ) : ∀ (steps : List (List (Track κ)
     have hs : Tube.Shares line s trs := ⟨h0, h trs List.mem_cons_self⟩
     have ih := Film.base_shares (line.under trs 1000) (s.under trs 1000) rest (hs.tube 1000)
       (fun trs' h' => by
-        rw [Mark.under_key', Mark.under_key']
+        rw [Mark.under_key, Mark.under_key]
         exact h trs' (List.mem_cons_of_mem _ h'))
     refine ⟨?_, ?_, ih.2.2⟩
-    · rw [ih.1, Mark.under_key']
-    · rw [ih.2.1, Mark.under_key']
+    · rw [ih.1, Mark.under_key]
+    · rw [ih.2.1, Mark.under_key]
 
 /-- **The law of sharing**: where a stroke shares its line in a film, at every moment of every step the
 shared film's reading is the unshared film's. -/

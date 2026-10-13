@@ -4,7 +4,7 @@ import Whatwg.Svg.Geometry.Easing
 /-!
 # Whatwg.Svg.Geometry.Tube.Moments
 
-Owner: the fewest moments at which a film samples a bend (slice S25 of `docs/SVG-PACKAGE-PLAN.md`;
+Owner: the moments at which a film samples a bend (slice S25 of `docs/SVG-PACKAGE-PLAN.md`;
 ruling SV-136; lean4-effect4's ask W38). Between two samples a browser moves each number of a path on a
 straight line, so a point that moves on a curve cuts a chord off it. lean4-effect4's research note
 (`docs/research/2026-10-13-tube-language/algorithms.md` of that repository, G6) gives the rule for a point
@@ -18,23 +18,31 @@ G6's or more, by at most one step for an `ε` well below `r`. `fewest need ε` i
 `need ≤ 8 ε n²`: it holds (`fewest_holds`), and one step fewer does not (`fewest_least`). The two facts of
 real numbers above are standard and are not proved in the kit.
 
-**The need of a bend** (`Bend.need`, `Bend.velocity`). A mix of two tubes moves each point of the centre
-line by its start, which moves on a straight line, and by its chords, each of which changes its length
-and its heading linearly in the share. So a point's speed in the share is at most `θ L + ΔL`, and its
-second derivative at most `θ² L + 2 θ ΔL`: `θ` the greatest change of heading at an end of a piece
-(`Bend.turn`), `L` the longer length, `ΔL` the change of length summed over the pieces (`Bend.stretch`).
-An outline's edge adds its half width to `L`.
+**The need of a bend** (`Bend.need`, `Bend.velocity`). A point of a centre line is its start and the integral
+of its direction along the pieces before it. A mix moves the start on a straight line, and moves every
+piece's length and the heading at every place of it linearly in the share, at a rate no more than the
+greatest change of heading at an end of a piece, `θ` (`Bend.turn`), since the heading inside a piece is a
+mean of its ends'. So a point's speed in the share is at most `θ L + ΔL + |Δstart|`, and its second
+derivative at most `θ² L + 2 θ ΔL`: `L` the longer length, `ΔL` the change of length summed over the
+pieces (`Bend.stretch`), `|Δstart|` the start's move (`Bend.shift`). An outline's edge stands a half width
+`h` off the centre line along its normal: it adds `θ h` and the change of `h` (`widen`) to the speed, and
+`θ² h` and `2 θ widen` to the second derivative.
 
 **The moments** (`Bend.momentsOf`). A browser reads a film's samples on a straight line in time, and the
 mix moves through its share at the eased progress, which is not straight in time: a stops easing has a
 corner at each stop, and a bend through a pose turns back at the pose. Between two samples `t₀ < t₁` the
-straight reading stands off the mix by at most `need (s₁ - s₀)² / 8` (the chord of the path in the share)
-and `velocity` times the share's greatest distance from the straight line between its ends at the whole
-moments between (the lag in time): `Bend.bound`, with the share read at the exact eased progress
-(`Bend.shareAt`, `transitionExact`). From each sample the next is the farthest whole moment that keeps the
-bound within `ε` (`Bend.greedy`), and a pose's two mixes are sampled apart, so the moment the bend turns
-back is a sample. These are the moments of the research note's alternative, arc-length `keyTimes`: the
-writer places each by `keyTimes`.
+straight reading of exact samples stands off the exact mix by at most `need (s₁ - s₀)² / 8` (the chord of
+the path in the share) and `velocity` times the share's greatest distance from the straight line between
+its ends at the whole moments between (the lag in time): `Bend.bound`, with the share read at the exact
+eased progress (`Bend.shareAt`, `transitionExact`). From each sample the next is the farthest whole moment
+that keeps the bound within `ε` (`Bend.greedy`), and a pose's two mixes are sampled apart, the last whole
+moment before the turn and the first after it both samples. The writer places the moments by `keyTimes`.
+These are greedy moments, not the fewest: the bound is an upper bound.
+
+**What a written film keeps.** The written samples are the kit's reading, which rounds the eased progress
+down to a thousandth, so each sample stands off the exact mix by up to `velocity / 1000` (twice that inside
+a pose, whose halves read twice the progress). The straight reading of the written samples therefore stands
+within `ε` and that rounding of the exact mix.
 
 **The check** (`chordGap`): the greatest squared distance between the straight reading of samples and
 the truth, at every whole moment between two samples. The batteries evaluate it on real bends, the
@@ -44,8 +52,7 @@ stand no farther from another cubic's than its control points do, so control poi
 
 What this module does not claim: the laws of real numbers behind the two bounds; that the handles of the
 drawn cubics, which follow the turn of a piece, keep them; that the greedy's moments are the fewest that
-keep the chords within `ε`, since its bound is an upper bound; the kit's reading rounds the eased progress
-down to a thousandth, so a sample stands off the exact mix by up to `velocity / 1000` before any chord.
+keep the chords within `ε`; that the share between two whole moments keeps the bound checked at them.
 -/
 
 namespace Whatwg.Svg.Value
@@ -175,15 +182,20 @@ def Bend.stretch (a b : Tube) : Rat :=
   let n := max a.pieces.length b.pieces.length
   ((pad n a.pieces).zip (pad n b.pieces)).foldl (fun s pq => s + size (pq.2.len - pq.1.len)) 0
 
-/-- **What a moving point of a bend needs**: `θ² (L + extra) + 2 θ ΔL`, with `extra` the half width of an
-outline's edge. -/
-def Bend.need (a b : Tube) (extra : Rat := 0) : Rat :=
-  let θ := Bend.turn a b
-  θ * θ * (max a.length b.length + extra) + 2 * θ * Bend.stretch a b
+/-- **How far a bend moves its start**, at most: the start moves on a straight line, by no more than the
+sum of the sizes of its two steps. -/
+def Bend.shift (a b : Tube) : Rat := size (b.start.x - a.start.x) + size (b.start.y - a.start.y)
 
-/-- **How fast a moving point of a bend goes**, at most, per unit of share: `θ (L + extra) + ΔL`. -/
-def Bend.velocity (a b : Tube) (extra : Rat := 0) : Rat :=
-  Bend.turn a b * (max a.length b.length + extra) + Bend.stretch a b
+/-- **What a moving point of a bend needs**: `θ² (L + extra) + 2 θ (ΔL + widen)`, with `extra` the half
+width of an outline's edge and `widen` how much that half width changes over the bend. -/
+def Bend.need (a b : Tube) (extra : Rat := 0) (widen : Rat := 0) : Rat :=
+  let θ := Bend.turn a b
+  θ * θ * (max a.length b.length + extra) + 2 * θ * (Bend.stretch a b + widen)
+
+/-- **How fast a moving point of a bend goes**, at most, per unit of share: `θ (L + extra) + ΔL + widen`
+and the start's own move (`Bend.shift`). -/
+def Bend.velocity (a b : Tube) (extra : Rat := 0) (widen : Rat := 0) : Rat :=
+  Bend.turn a b * (max a.length b.length + extra) + Bend.stretch a b + widen + Bend.shift a b
 
 /-- **An easing at the exact share `p` of its progress**, as a share of its change, with no rounding: a
 cubic's polynomial (`Easing.cubicExact`), and the straight line between two stops. -/
@@ -261,25 +273,28 @@ def Bend.greedy (need vel ε : Rat) (sh : Nat → Rat) (tE : Nat) : Nat → Nat 
     else t₀ :: Bend.greedy need vel ε sh tE fuel (min tE (Bend.reach (upThousandth need) (upThousandth vel) ε sh t₀ tE))
 
 /-- **The moments at which a film samples a change**, within the span of its transition: for a bend, the
-fewest that the greedy keeps within `ε` of the mix, each mix of a pose apart, so the pose's corner is a
-sample; for any other change, the two ends. `extra` is the half width of an outline. -/
-def Bend.momentsOf (c : Change) (timing : Transition) (ε : Rat) (extra : Rat := 0) : List Nat :=
+greedy's, whose bound keeps the straight reading of exact samples within `ε` of the mix, a pose's two mixes
+apart, so the whole moments on each side of its turn are samples; for any other change, the two ends.
+`extra` is the half width of an outline and `widen` its change over the bend. -/
+def Bend.momentsOf (c : Change) (timing : Transition) (ε : Rat) (extra : Rat := 0) (widen : Rat := 0) :
+    List Nat :=
   let t₀ := timing.delay
   let tE := timing.delay + timing.duration
   match c with
   | .bend a b none =>
-    Bend.greedy (Bend.need a b extra) (Bend.velocity a b extra) ε (fun t => (Bend.shareAt false timing t).2) tE
-      (tE - t₀ + 1) t₀
+    Bend.greedy (Bend.need a b extra widen) (Bend.velocity a b extra widen) ε (fun t => (Bend.shareAt false timing t).2)
+      tE (tE - t₀ + 1) t₀
   | .bend a b (some v) =>
     let sh := fun t => (Bend.shareAt true timing t).2
     let first := ((List.range (tE - t₀ + 1)).map (· + t₀)).find? fun t => (Bend.shareAt true timing t).1 == 1
     match first with
     | none =>
-      Bend.greedy (Bend.need a v extra) (Bend.velocity a v extra) ε sh tE (tE - t₀ + 1) t₀
+      Bend.greedy (Bend.need a v extra widen) (Bend.velocity a v extra widen) ε sh tE (tE - t₀ + 1) t₀
     | some tm =>
       (if t₀ + 1 ≤ tm then
-        Bend.greedy (Bend.need a v extra) (Bend.velocity a v extra) ε sh (tm - 1) (tm - t₀) t₀ else []) ++
-      Bend.greedy (Bend.need v b extra) (Bend.velocity v b extra) ε sh tE (tE - tm + 1) tm
+        Bend.greedy (Bend.need a v extra widen) (Bend.velocity a v extra widen) ε sh (tm - 1) (tm - t₀) t₀
+       else []) ++
+      Bend.greedy (Bend.need v b extra widen) (Bend.velocity v b extra widen) ε sh tE (tE - tm + 1) tm
   | _ => [t₀, tE]
 
 /-! ## The check -/

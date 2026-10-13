@@ -110,6 +110,30 @@ example : (swell.outlineAt swell.from_ 22).map (Cubic.move (Vec.scale (140 - swe
 #guard (swell.moved look {}).children.length = 2
 #guard (swell.alone look {}).children.length = 1
 
+-- thinning: with `ε = 0` a run on one line keeps its ends alone, and the reading through the kept samples
+-- is the reading through all of them; within a tenth, a slowing move keeps fewer samples
+def evenRun : List (Rat × Rat) := (List.range 11).map fun (k : Nat) => ((k : Rat) / 10, 3 * k)
+#guard Smil.thinWithin 0 evenRun = [(0, 0), (1, 30)]
+def slowing : List (Rat × Rat) := (List.range 21).map fun (k : Nat) => ((k : Rat) / 20, 100 * (1 - (1 - (k : Rat) / 20) ^ 3))
+#guard (Smil.thinWithin 0 slowing).length = 21
+#guard (Smil.thinWithin (1 / 10) slowing).length < 21
+-- finite evaluation: at every sample, the straight reading through the samples kept within a tenth stands
+-- within a tenth of the sample
+#guard slowing.all fun pr =>
+  Tube.size (((Tube.lerpAt ((Smil.thinWithin (1 / 10) slowing).map fun kv => (kv.1, [kv.2])) pr.1).headD 0) - pr.2) ≤ 1 / 10
+
+/-- A swell carried on a track: its place moving evenly, its top rising over four samples, held over
+thirteen, and falling over four. -/
+def carried : Smil.Swell :=
+  { swell with track := (List.range 21).map fun (k : Nat) =>
+      (10 + 13 * (k : Rat), 18 + (if k < 4 then 2 * k else if k > 16 then 2 * (20 - k) else 8)) }
+
+-- its place on one line and its top on three: the moved swell keeps two places and four tops of 21
+#guard (carried.moved look {}).children.length = 2
+#guard (carried.moved look {}).children.map (fun n => match n.toRaw with
+  | .element _ attrs _ => ((attrs.lookup "values").map fun v => (v.splitOn ";").length).getD 0
+  | _ => 0) = [4, 2]
+
 /-- S24's bulb round a unit carried along a straight pipe of 20, its radius rising from 13 by 3. -/
 def bulb : Smil.Bulb :=
   { o := ⟨20, 60⟩, heading := 0, width := 20, reach := 60, radius := 13, peak := 3, from_ := 40, to := 280,
@@ -190,11 +214,20 @@ example (T : Rat) :
 def strokeRows : List (Rat × List Rat) := film.rows stroke 1000 fun trs => Smil.moments (Smil.spanOf trs) 20
 
 -- finite evaluation: a row at each of the 21 moments of the step, in increasing moments, each the
--- stroke's reading there: its width, its window's two numbers, and the 80 of its centreline's ten
--- cubics, since the mix has five pieces
+-- stroke's reading there: its width, its window's flag and two numbers, and the 80 of its centreline's
+-- ten cubics, since the mix has five pieces
 #guard strokeRows.length = 21
 #guard (strokeRows.zip strokeRows.tail).all fun ab => ab.1.1 < ab.2.1
-#guard strokeRows.all fun r => r.2.length = 83
+#guard strokeRows.all fun r => r.2.length = 84
+-- finite evaluation against the writer: the rows' window starts are the dash offsets the stroke alone
+-- writes, value by value, at the same moments
+#guard (strokeRows.map fun r => Smil.numText look (-(r.2.getD 2 0))) ==
+  (match (Smil.alone look {} film stroke).toRaw with
+   | .element _ _ anims => (anims.filterMap fun a => match a with
+       | .element _ attrs _ =>
+         if attrs.lookup "attributeName" == some "stroke-dashoffset" then attrs.lookup "values" else none
+       | _ => none).headD "" |>.splitOn ";"
+   | _ => [])
 #guard (strokeRows.head?.map (·.1)) = some 0 ∧ (strokeRows.getLast?.map (·.1)) = some 1000
 
 -- finite evaluation: half way between the first two rows, the reading is half way between their values

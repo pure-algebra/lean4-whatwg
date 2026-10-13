@@ -288,8 +288,9 @@ The library has five layers:
 
   Since slice S25: `Tube.Share` splits a stroke under its tracks into its tube under its bends and its
   scalars under the rest, so a stroke that shares a line's bends is the line's tube with its own
-  scalars at every moment of a film. `Tube.Moments` chooses the moments of a bend so that a browser's
-  straight reading between them stays within a stated distance of the mix, and checks it. `Tube.Carry`
+  scalars at every moment of a film. `Tube.Moments` chooses the moments of a bend greedily, so that a
+  browser's straight reading between exact samples stays within a stated distance of the mix, and checks the
+  written film's reading against the exact mix. `Tube.Carry`
   moves a stretch and a bulb along a straight run by a translation. `Tube.Stage` gives tube motions the
   scene's order in time through a timing shadow, less motion, a plan and a run. `Tube.Rows` writes a
   film's samples as rows whose straight reading is SMIL's linear one.

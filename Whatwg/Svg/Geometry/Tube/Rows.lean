@@ -9,9 +9,10 @@ README.md` of that repository, its slice M8) asks its C player to replay a film'
 straight line between two samples as SMIL's linear mode does, and to check the player by a differential.
 
 **SMIL's linear reading** (`linearAt`): values at key times, shares of a duration that begins at a
-moment; before the beginning the first value, after the end the last (`fill="freeze"`), and between two
-key times the straight line between their values, at the share of the way from the one to the other
-(from memory: SVG Animations is not sealed). **A stream** (`rowsOf`) is the same values, each at its
+moment; after the end the last (`fill="freeze"`), and between two key times the straight line between their
+values, at the share of the way from the one to the other (from memory: SVG Animations is not sealed).
+Before the beginning a browser shows what is under the animation; `linearAt` holds the first value there,
+which is what is under it in a film whose every step starts where the one before ended. **A stream** (`rowsOf`) is the same values, each at its
 moment, the beginning and the key time's share of the duration; its straight reading (`Rows.at`) is the
 line between the two rows round a moment. **The law** (`rows_at`): for a duration longer than nothing,
 the straight reading of the rows at every moment is SMIL's linear reading of the values. Both are the
@@ -20,7 +21,9 @@ one reading of points along a line (`lerpAt`), and the rows are the key times ca
 
 A value is a list of numbers: a scalar is one, a path's control points are each two. The rows of a
 stroke's film are its reading at the moments that the writer samples (`Film.rows`), so the C player and
-the SMIL writer read the same samples.
+the SMIL writer read the same samples. The rows of two steps are joined: between the last row of one step
+and the first of the next the straight reading holds one value where the film is continuous, as a frozen
+animation does; a track that runs past its step's end breaks that (`Film.base` reads it at the end).
 
 What this module does not claim: that a browser computes in exact numbers; that the samples are the
 change between them, which is the question of `Whatwg/Svg/Geometry/Tube/Moments.lean`.
@@ -116,10 +119,11 @@ theorem rows_at (begin dur : Rat) (hd : 0 < dur) (keys : List Rat) (vals : List 
 section
 variable {κ : Type} [BEq κ]
 
-/-- The numbers of a stroke's reading: its width, its window's start and length (nothing where it has
-none), and its centreline's control points. -/
+/-- The numbers of a stroke's reading: its width; a one and its window's start and length where it is a
+dash, three noughts where it has none, so no dash reads as an empty one; and its centreline's control
+points. -/
 def Mark.numbers (m : Mark κ) : List Rat :=
-  let w := match m.window with | some (s, l) => [s, l] | none => [0, 0]
+  let w := match m.window with | some (s, l) => [1, s, l] | none => [0, 0, 0]
   m.width :: w ++ m.tube.cubics.flatMap fun c => [c.p0.x, c.p0.y, c.p1.x, c.p1.y, c.p2.x, c.p2.y, c.p3.x, c.p3.y]
 
 /-- **The rows of a stroke in a film**, a beat of `beat` milliseconds: in each step where its key has
