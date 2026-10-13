@@ -1,4 +1,5 @@
 import Whatwg.Html.Node.SvgFilm
+import Whatwg.Html.Node.SvgBoard
 import Whatwg.Html.Node.SvgCasing
 import Whatwg.Svg.Geometry.Tube.Moments
 import Whatwg.Html.Print.Picture
@@ -296,6 +297,31 @@ def pageC : SvgNode :=
       pure (alone.map (fun r => Svg.use r ⟨0, 0⟩ [.fill (.rgb (.ofNat 0xd02020)), .attr .fill_opacity "0.5"]) ++
         moved.map (fun r => Svg.use r ⟨0, 0⟩ [.fill (.rgb (.ofNat 0x2f6fd0)), .attr .fill_opacity "0.5"])))
 
+/-- A node with these children in place of its own. -/
+def withChildren (n : SvgNode) (cs : List SvgNode) : SvgNode :=
+  match n with
+  | .element t attrs _ => .element t attrs cs
+  | other => other
+
+/-- **A light board**: a lane of twelve pegs that one cadence of four ticks lights in turn, each a tick after
+the one before; and a string whose lit slots a stepped dash chaser carries forward one slot a tick. -/
+def board : Smil.Play := { lead := 0, replay := some "d" }
+def boardTick : Nat := 250
+def lanePegs : List SvgNode :=
+  (Smil.phased board 0 boardTick "opacity" ["1", "0.15", "0.15", "0.15"]
+      ((List.range 12).map fun (i : Nat) => (i, i % 4)) 8).map fun (i, anims) =>
+    withChildren (Svg.dot ⟨30 + 25 * (i : Rat), 30⟩ 7 [.fill (.rgb ink), .attr .opacity "0.15"]) anims
+def laneString : List Bool := [true, false, false, true, true, false, false, false, true, false, false, false]
+def stringChaser : SvgNode :=
+  let (dashes, anims) := Smil.chaser board 0 boardTick 25 laneString 8
+  withChildren (Svg.path (Smil.curves [Cubic.line ⟨18, 80⟩ ⟨318, 80⟩] 3 (closed := false))
+    [.fill .none, .stroke (.rgb ink), .strokeWidth 12, .attr .stroke_linecap "butt",
+      .attr .stroke_dasharray dashes, .attr .stroke_dashoffset "0"]) anims
+
+def pageD : SvgNode :=
+  svgOf "d" 340 110 ([Svg.path (Smil.curves [Cubic.line ⟨18, 80⟩ ⟨318, 80⟩] 3 (closed := false))
+      [.fill .none, .stroke (.rgb (.ofNat 0xd8d0c4)), .strokeWidth 12]] ++ lanePegs ++ [stringChaser])
+
 def page : String :=
   "<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width\">" ++
   "<title>S25 probe: cheap films</title><style>body{font:15px/1.45 system-ui,sans-serif;background:#f4efe6;color:#1b1b1b;" ++
@@ -327,12 +353,18 @@ def page : String :=
   "shapes where they stand at eleven moments. The two fills should cover each other.</p>" ++
   pageC.renderXmlUnchecked ++
   "<input type=\"range\" min=\"0\" max=\"1000\" value=\"0\" oninput=\"stopAt('c', this.value)\"><button onclick=\"replay('c')\">play</button>" ++
-  "<h2>4. A fixture of the Queue's shape</h2><p>Two films of one run of a Queue of thirteen slots, 26 steps, its " ++
+  "<h2>4. A light board</h2><p>Discrete animations on ticks of 250 ms, eight periods: above, twelve pegs share one " ++
+  "cadence of four ticks (lit, then dim three ticks), each peg's beginning delayed by its phase, so a light runs " ++
+  "along the lane; below, a string's dash pattern marks its lit slots and its dash offset steps back one slot a tick, " ++
+  "so the lit slots move forward one slot a tick. Nothing should glide between ticks.</p>" ++
+  pageD.renderXmlUnchecked ++
+  "<button onclick=\"replay('d')\">play</button>" ++
+  "<h2>5. A fixture of the Queue's shape</h2><p>Two films of one run of a Queue of thirteen slots, 26 steps, its " ++
   "swells in the vessel carried on sampled tracks and those in the outlet eased: " ++
   "<a href=\"queue-alone.svg\">queue-alone.svg</a>, every stroke a path of its own and every swell written at each " ++
   "moment, as lean4-effect4's pen writes them today, and <a href=\"queue-shared.svg\">queue-shared.svg</a>, as slice " ++
   "S25 writes them. Each plays half a second after it opens, and again on a click. The two should play alike.</p>" ++
-  "<h2>5. The two writings, measured</h2><p>The button stops the three figures at every 50 ms and reads what the " ++
+  "<h2>6. The two writings, measured</h2><p>The button stops the three figures at every 50 ms and reads what the " ++
   "browser shows: for figure 1 the greatest distance between the red path and the blue line at 21 points along them, " ++
   "and the dash offset, dash and width of each (<code>getComputedStyle</code>); for figures 2 and 3 each swell's and " ++
   "each disc's box, the blue one moved by its translation. Headless Chrome 155 read the two paths of figure 1 within 0.19 px of each other at " ++

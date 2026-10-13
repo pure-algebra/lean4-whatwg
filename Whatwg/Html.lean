@@ -57,6 +57,7 @@ import Whatwg.Html.Node.SvgSmil
 import Whatwg.Html.Node.SvgCasing
 import Whatwg.Html.Node.SvgInspect
 import Whatwg.Html.Node.SvgFilm
+import Whatwg.Html.Node.SvgBoard
 import Whatwg.Html.Node.Erasure
 import Whatwg.Html.Node.Admit
 import Whatwg.Html.Node.Evidence
@@ -143,6 +144,8 @@ envelope, and a mark at every joint below one curvature.
 `Whatwg.Html.Node.SvgFilm` writes a film of strokes on lines twice, each stroke alone or each line's
 centreline once with every stroke that shares it a `use`, a scalar change under a cubic easing as two
 values and a spline, a bend at the greedy moments of a bound, and a swell or a bulb on a straight run moved by a
-translation.
+translation. `Whatwg.Html.Node.SvgBoard` writes motion as a light board: an element's marking on ticks as one
+discrete animation of its changes, one cadence shared by many elements each with its phase as its delay, and
+a stepped dash chaser along one path.
 `Whatwg.Html.Audit` is still a docstring and nothing else.
 -/

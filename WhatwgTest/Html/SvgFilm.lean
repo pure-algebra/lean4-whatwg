@@ -1,4 +1,5 @@
 import Whatwg.Html.Node.SvgFilm
+import Whatwg.Html.Node.SvgBoard
 import Whatwg.Svg.Geometry.Tube.Stage
 import Whatwg.Svg.Geometry.Tube.Rows
 
@@ -10,6 +11,7 @@ tubes (`Whatwg/Svg/Geometry/Tube/Stage.lean`) and of a film's stream rows
 (`Whatwg/Svg/Geometry/Tube/Rows.lean`). Each line is a reader (a law at a real carrier), a control (a red
 case that shows why a premise stands or where a law stops) or a finite evaluation that no theorem covers.
 The fixture of the Queue's shape, whose two films' bytes the receipt reports, is `workshop/FilmProbe.lean`.
+The light board of `Whatwg/Html/Node/SvgBoard.lean` is read at the end.
 -/
 
 namespace WhatwgTest.Html.SvgFilm
@@ -235,5 +237,47 @@ def strokeRows : List (Rat × List Rat) := film.rows stroke 1000 fun trs => Smil
 -- before the first row the first value, after the last the last (the animation holds its end)
 #guard Rows.at (rowsOf 500 800 [0, 1 / 4, 1] [[0], [10], [30]]) 0 = [0] ∧
   Rows.at (rowsOf 500 800 [0, 1 / 4, 1] [[0], [10], [30]]) 2000 = [30]
+
+/-! ## A light board -/
+
+/-- A peg's marking over eight ticks: unlit, lit for three, unlit, lit for two, unlit. -/
+def peg : List String := ["0", "1", "1", "1", "0", "1", "1", "0"]
+
+/-- Reader: written as its changes and read back tick by tick, the marking is itself. -/
+example : Smil.replay "" (Smil.changesOf peg) peg.length = peg := Smil.replay_changesOf "" peg
+
+-- only the five ticks where it changes are written, as one discrete animation over the eight
+#guard Smil.changesOf peg = [(0, "0"), (1, "1"), (4, "0"), (5, "1"), (7, "0")]
+#guard (Smil.marking {} 0 125 "opacity" peg).map (fun n => match n.toRaw with
+  | .element _ attrs _ => (attrs.lookup "values", attrs.lookup "keyTimes", attrs.lookup "calcMode", attrs.lookup "dur")
+  | _ => (none, none, none, none)) = [(some "0;1;0;1;0", some "0;0.125;0.5;0.625;0.875", some "discrete", some "1000ms")]
+-- control: a peg that never changes writes nothing
+#guard Smil.marking {} 0 125 "opacity" ["1", "1", "1"] = []
+
+-- one cadence for a lane of four pegs, each a tick later than the one before: one animation each, its
+-- beginning delayed by its phase
+#guard (Smil.phased {} 0 125 "opacity" ["1", "0", "0", "0"] [(0, 0), (1, 1), (2, 2), (3, 3)] 6).map (fun kn =>
+  kn.2.map fun n => match n.toRaw with
+    | .element _ attrs _ => (attrs.lookup "begin", attrs.lookup "repeatCount")
+    | _ => (none, none)) =
+  [[(some "500ms", some "6")], [(some "625ms", some "6")], [(some "750ms", some "6")], [(some "875ms", some "6")]]
+
+-- the dash pattern of a lane's slots: lit runs as dashes, unlit as gaps, from a dash and of an even count
+#guard (Smil.dashRuns 10 [true, false, false, true, true, false]) = [10, 20, 20, 10]
+#guard (Smil.dashRuns 10 [false, true]) = [0, 10, 10, 0]
+#guard (Smil.dashRuns 10 [true, true, false, true]) = [20, 10, 10, 0]
+-- finite evaluation: read back as slots, each dash pattern is its lane's pattern
+#guard [[true, false, false, true, true, false], [false, true], [true, true, false, true], [false, false, true],
+    [true]].all fun p => Smil.dashSlots 10 (Smil.dashRuns 10 p) == p
+
+/-- Reader: the runs of a lane's pattern read back as the pattern. -/
+example : Smil.expand (Smil.runsOf [true, false, false, true]) = [true, false, false, true] :=
+  Smil.expand_runsOf _
+
+/-- Reader: the chaser's offset at each tick of its period is one slot further back. -/
+example : Smil.replay "" (Smil.ticked 0 (Smil.chaserOffsets 10 4)) 4 = Smil.chaserOffsets 10 4 :=
+  Smil.chaser_offsets 10 4 3
+
+#guard Smil.chaserOffsets 10 4 = ["0", "-10", "-20", "-30"]
 
 end WhatwgTest.Html.SvgFilm
