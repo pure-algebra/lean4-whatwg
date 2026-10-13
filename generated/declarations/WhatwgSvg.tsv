@@ -1,4 +1,4 @@
-#declarations format=1 generator=Gates.DeclSnapshot library=WhatwgSvg rows=10700 regenerate=lake exe whatwg_declsnapshot --write
+#declarations format=1 generator=Gates.DeclSnapshot library=WhatwgSvg rows=10714 regenerate=lake exe whatwg_declsnapshot --write
 #name	module	kind	origin	universes	type-sha256	axioms	frozen-by	mask	anchor	graph	counterexamples	record	route
 Whatwg.Svg.Content.Content	Whatwg.Svg.Content.Context	inductive	authored	0	50bdba2d5863881f005509db232fe17f42bf02f6331fd501f1607c7d6004b6f7	-	-	-	-	-	-	-	-
 Whatwg.Svg.Content.Content.casesOn	Whatwg.Svg.Content.Context	definition	authored	1	ec85af42764af02e42698ff8b5e58ba281a06be64cb8fdd8d6de91802cc8b6f0	-	-	-	-	-	-	-	-
@@ -4545,6 +4545,7 @@ Whatwg.Svg.Scene.instReprTransition	Whatwg.Svg.Scene.Motion	definition	authored	
 Whatwg.Svg.Scene.instReprTransition.repr	Whatwg.Svg.Scene.Motion	definition	authored	0	e0e4cc2e469645b60e500fca723f3194241e1b345807b07bc0ddc2f78c467a14	propext	-	-	-	-	-	-	-
 Whatwg.Svg.Scene.instStoreForallOption	Whatwg.Svg.Scene.Patch	definition	authored	0	36f293eb6d7af99dbeb6b2fd7777716982560414104cecaf7a55a346e80c093d	-	-	-	-	-	-	-	-
 Whatwg.Svg.Scene.join	Whatwg.Svg.Scene.Join	definition	authored	0	b3ba5861c762775b29e9964f0904016331a2fb7c92e803b73de5674441853577	-	-	-	-	-	-	-	-
+Whatwg.Svg.Scene.join.eq_1	Whatwg.Svg.Geometry.Tube.Stage	theorem	generated	0	d63c3ed731c37674437feeda30b2294b36e0e23bcd1c003db1e091ba028c24c1	-	-	-	-	-	-	-	-
 Whatwg.Svg.Scene.join_map	Whatwg.Svg.Scene.Join.Whole	theorem	authored	0	c17fe4c8d54d7e2bc56b508283274f0c962f2e573e713e14f5f6c5ed1ff6ffc3	propext	-	-	-	-	-	-	-
 Whatwg.Svg.Scene.join_map_key	Whatwg.Svg.Scene.Join.Whole	theorem	authored	0	c45dc7dc4b03ac314b98bb71889f6fae27a9c8ba68c7f7a96309c7e6c3f99da6	propext	-	-	-	-	-	-	-
 Whatwg.Svg.Scene.join_move	Whatwg.Svg.Scene.Join.Whole	theorem	authored	0	4d87d564064c5c84d9201b48d7cf3fe29aac4feeb151fbf0d4a8ced93ac5e66b	propext,Quot.sound	-	-	-	-	-	-	-
@@ -9282,6 +9283,7 @@ Whatwg.Svg.Value.Tube.Mark.under.eq_1	Whatwg.Svg.Geometry.Tube.Stage	theorem	gen
 Whatwg.Svg.Value.Tube.Mark.under_eq	Whatwg.Svg.Geometry.Tube.Share	theorem	authored	0	dda1d4875a220a66aca1f37e17e7f06072e23f35937385e025ef1c069dcddef6	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.Mark.under_key	Whatwg.Svg.Geometry.Tube.Motion	theorem	authored	0	5014b515e6d73009922dba4e73a638ac8512a64f139161ee9197f2bd04af7aa4	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.Mark.under_key'	Whatwg.Svg.Geometry.Tube.Share	theorem	authored	0	0e5f6a0af3a46206bde56164306a8f27f8f0e0032e4fd1b6b7cb8553f244108c	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
+Whatwg.Svg.Value.Tube.Mark.under_own	Whatwg.Svg.Geometry.Tube.Stage	theorem	authored	0	292cc3096921fd433484fda20cb57d1a6a4cec7a6c1010ac683cc9c51ef9ff20	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.Mark.under_split	Whatwg.Svg.Geometry.Tube.Share	theorem	authored	0	41fdc1f7b1439fe14c8a0731fb01b2c99f95693e13fbc50e521f82f8da62e894	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.Mark.width	Whatwg.Svg.Geometry.Tube.Motion	definition	authored	0	7ed20a8f893640f0726154a856be65ee56a2166953a71b8eae5c5887b1f432a5	-	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.Mark.window	Whatwg.Svg.Geometry.Tube.Motion	definition	authored	0	a01ec0c9cffa7c495a50d9f686e33a3f34a1d061836a851fce664aab751ce126	-	-	-	-	-	-	-	-
@@ -9466,6 +9468,7 @@ Whatwg.Svg.Value.Tube.Plan.noConfusionType	Whatwg.Svg.Geometry.Tube.Stage	defini
 Whatwg.Svg.Value.Tube.Plan.rec	Whatwg.Svg.Geometry.Tube.Stage	recursor	authored	1	4773b1de76447dcd45bcff40aa7d28817c177d1650d0588d7c2bcc75eec087ec	-	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.Plan.recOn	Whatwg.Svg.Geometry.Tube.Stage	definition	authored	1	f26b51c9bce68457da3bc0ae1db3f7e6dc2a2eb5e16686951c835d0a030e140f	-	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.Plan.tracks	Whatwg.Svg.Geometry.Tube.Stage	definition	authored	0	4e5d6a12a60b2c5dfe5055a424e62fa95eb78cf02df5c095118fcfe4243c45db	-	-	-	-	-	-	-	-
+Whatwg.Svg.Value.Tube.Plan.tracks.eq_1	Whatwg.Svg.Geometry.Tube.Stage	theorem	generated	0	dddc4178c3267e1bbc2de6794e08ddab8c07edecc3071a26aebab5ef7acaa269	-	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.Port	Whatwg.Svg.Geometry.Tube.Route	inductive	authored	0	50bdba2d5863881f005509db232fe17f42bf02f6331fd501f1607c7d6004b6f7	-	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.Port.at_	Whatwg.Svg.Geometry.Tube.Route	definition	authored	0	7ad2ef0b553f2f55ffe6f4edd50f7372cb4c1cdd8bef40682fbe3f97e4ddc00e	-	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.Port.casesOn	Whatwg.Svg.Geometry.Tube.Route	definition	authored	1	2e0a8d636a4815beb0a419412ef201da10145378178e0c567f298ef46025dc10	-	-	-	-	-	-	-	-
@@ -9552,6 +9555,7 @@ Whatwg.Svg.Value.Tube.Reel	Whatwg.Svg.Geometry.Tube.Stage	inductive	authored	0	b
 Whatwg.Svg.Value.Tube.Reel.at	Whatwg.Svg.Geometry.Tube.Stage	definition	authored	0	5a84855143ea066aa88b2b3f842843ca69e4d30366ab2fe1c677f801f8ddee5c	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.Reel.at.eq_1	Whatwg.Svg.Geometry.Tube.Stage	theorem	generated	0	53c7d900980d6a798c5d01b7c4b6eabca94ac87e790740627a75d857fe7397cc	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.Reel.at_joint	Whatwg.Svg.Geometry.Tube.Stage	theorem	authored	0	7c68921cf5dd3c4c7f96919d7bdddbf17ddd263f6be9e08e7317aad2ad4ce73e	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
+Whatwg.Svg.Value.Tube.Reel.at_joint_follow	Whatwg.Svg.Geometry.Tube.Stage	theorem	authored	0	8cbde388ea3432d317461b0bb5088c7fccfbf60fe94ac2833113b490f6a4ae7f	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.Reel.casesOn	Whatwg.Svg.Geometry.Tube.Stage	definition	authored	1	cede4ffad08f75e66da394be78d38e15a32e92f6b74516356ce2c12c7b17b71f	-	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.Reel.ctorIdx	Whatwg.Svg.Geometry.Tube.Stage	definition	generated	0	b75445c553b5bd5737a8f93393cca10db759308b83daa3210d62ba4ed87e1cea	-	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.Reel.first	Whatwg.Svg.Geometry.Tube.Stage	definition	authored	0	834fc1077dad837c981636cd59a6ae98ad3cf9114d7443ba3bdecbec053c118b	-	-	-	-	-	-	-	-
@@ -9563,11 +9567,13 @@ Whatwg.Svg.Value.Tube.Reel.mk.sizeOf_spec	Whatwg.Svg.Geometry.Tube.Stage	theorem
 Whatwg.Svg.Value.Tube.Reel.noConfusion	Whatwg.Svg.Geometry.Tube.Stage	definition	authored	1	734e61c857725c9fa883ef47151c5416a2236a009cfd8f260a50d73354a909a5	-	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.Reel.noConfusionType	Whatwg.Svg.Geometry.Tube.Stage	definition	generated	1	11b07b31de5c886c845123f166feae64d4667e23012eed29717f4c4288fa9154	-	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.Reel.picture	Whatwg.Svg.Geometry.Tube.Stage	definition	authored	0	4070870b4df43c9593ed9b93048a5cb85929ce1f7c79fce68d2c09eb8e334039	-	-	-	-	-	-	-	-
+Whatwg.Svg.Value.Tube.Reel.picture.eq_1	Whatwg.Svg.Geometry.Tube.Stage	theorem	generated	0	2103620aed1527dbd69056526b2006446c6caeb8325f3ce012d5923085b246f0	-	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.Reel.plan	Whatwg.Svg.Geometry.Tube.Stage	definition	authored	0	baaf2179e5587c6cf3fda3376350e443efdc6753558ae1da7e19c9a95e9e753c	-	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.Reel.rec	Whatwg.Svg.Geometry.Tube.Stage	recursor	authored	1	d672bd7486aa657a1032278661e0ecfae9ff4dbadb736cd43d631c63a6a0b2b1	-	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.Reel.recOn	Whatwg.Svg.Geometry.Tube.Stage	definition	authored	1	cede4ffad08f75e66da394be78d38e15a32e92f6b74516356ce2c12c7b17b71f	-	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.Reel.rest	Whatwg.Svg.Geometry.Tube.Stage	definition	authored	0	f46f8ad59846bfb376d16887b595682c7b9b1b860f10ec7517556033f5bb3c51	-	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.Reel.step	Whatwg.Svg.Geometry.Tube.Stage	definition	authored	0	e5f91cc521785cde436bc315d31dbc746493720841b9b157015d4a55a6f3d0e2	-	-	-	-	-	-	-	-
+Whatwg.Svg.Value.Tube.Reel.step.eq_1	Whatwg.Svg.Geometry.Tube.Stage	theorem	generated	0	91c816c43d7c8dda3801303472291093cb1a9dded402c5f7dd2f736b7edc440a	-	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.Respects	Whatwg.Svg.Geometry.Tube.Stage	definition	authored	0	3d2e052278c2c0f37a41c65bf8426fc2dbda2fc5e152844ee12b259b2d2f7c9a	-	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.Rows.at	Whatwg.Svg.Geometry.Tube.Rows	definition	authored	0	b5b46feaaac5a09bca59babda3cfedaa8bc0de44519f2831418332012fe8a872	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.Rows.at.eq_1	Whatwg.Svg.Geometry.Tube.Rows	theorem	generated	0	9f8d5247f715739106076a6cc6c55bc387598aa5709fd316196c82f0e2d0bb9d	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
@@ -9696,6 +9702,10 @@ Whatwg.Svg.Value.Tube.fillet.eq_1	Whatwg.Svg.Geometry.Tube.Dock	theorem	generate
 Whatwg.Svg.Value.Tube.fillet.match_1	Whatwg.Svg.Geometry.Tube.Dock	definition	generated	1	8302c265ee5b6b8aab96842cd94b4ef772d179d29ec4de18b6f3228ef9a58eeb	-	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.fillet_centre_line	Whatwg.Svg.Geometry.Tube.Dock	theorem	authored	0	427ec42378c68816d20b006663252ccce63a8c9777bb45849debbe9af38f35b6	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.fillet_touches	Whatwg.Svg.Geometry.Tube.Dock	theorem	authored	0	73f3bf435e70791bd1af70ac5c8c7b0ea8039f55ba840b7a45ace97384ad828b	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
+Whatwg.Svg.Value.Tube.filter_flatMap_keyed	Whatwg.Svg.Geometry.Tube.Stage	theorem	authored	0	9dd60fbb316d69cd1ebeb52faaf0db381fd8f69b49b2a7a4a32c747d2f9d4cfe	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
+Whatwg.Svg.Value.Tube.filter_flatMap_keyed.match_1_1	Whatwg.Svg.Geometry.Tube.Stage	definition	generated	0	c4b950b83df08ff5c8f3b62ec7cfa08c5d5c43986489856386e0ed4f1504e15f	-	-	-	-	-	-	-	-
+Whatwg.Svg.Value.Tube.filter_flatMap_keyed.match_1_3	Whatwg.Svg.Geometry.Tube.Stage	definition	generated	0	bf367aba9062e3eb0293be3d90bae3f93ff4b50d90931601b701a22d7962ce4e	-	-	-	-	-	-	-	-
+Whatwg.Svg.Value.Tube.filter_flatMap_none	Whatwg.Svg.Geometry.Tube.Stage	theorem	authored	0	3276a288d2e2d29ada40db9f732f2217af87829e025a9c884dc6a47eab21c09c	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.finish	Whatwg.Svg.Geometry.Tube	definition	authored	0	bdd3e818e94ff6fe3028934d7ea9aedf00663c3d300d2217a478d0fe19bed8ce	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.finishHeading	Whatwg.Svg.Geometry.Tube	definition	authored	0	68216dc6e72e3147c97070c250703cd0c81c6e4f81e0db53130de1b619de9a1f	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.finishHeading.eq_1	Whatwg.Svg.Geometry.Tube.Route	theorem	generated	0	5a23a1421002fa19056523c43d0ca5861388d90e7878abbcb9ba18cb6d3c1b0e	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
@@ -9708,6 +9718,8 @@ Whatwg.Svg.Value.Tube.firstSide.match_1	Whatwg.Svg.Geometry.Tube.Blend	definitio
 Whatwg.Svg.Value.Tube.flip_move	Whatwg.Svg.Geometry.Tube.Body	theorem	authored	0	b57f38e02ab8349e58b69094d47ad62dfa7541acbacb4a6c7014c05e42498328	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.foldl_apply_eq	Whatwg.Svg.Geometry.Tube.Share	theorem	authored	0	0e88fd6a7250c4eda337fea618228790f0d74f97d64315d3fceb4c8812d401da	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.foldl_apply_eq.match_1_1	Whatwg.Svg.Geometry.Tube.Share	definition	generated	0	45f5d7c93e6971d3cb5dcb81648d9b49f78d63d88a31027f61a50b9bfe7acb36	-	-	-	-	-	-	-	-
+Whatwg.Svg.Value.Tube.foldl_filter_guard	Whatwg.Svg.Geometry.Tube.Stage	theorem	authored	0	652aa22212bf4bc739cf31919b4cbdc716a338f33a4fe0ef5437330718574dde	propext	-	-	-	-	-	-	-
+Whatwg.Svg.Value.Tube.foldl_filter_guard.match_1_1	Whatwg.Svg.Geometry.Tube.Stage	definition	generated	0	8b22ddd80abce2165a5136a5a7d607d73e3853e49027317e360b74e21ad09178	-	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.foldl_keep	Whatwg.Svg.Geometry.Tube.Motion	theorem	authored	0	6db8e7164014dc282ed6870876d96d26aa3c508506b703e0517f71a99eda7c48	-	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.foldl_keep.match_1_1	Whatwg.Svg.Geometry.Tube.Motion	definition	generated	0	d1d8d7cc1b5602400a80644741caa99cc7832618f874daa264e8f36da748ad34	-	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.frameAt	Whatwg.Svg.Geometry.Tube	definition	authored	0	bc86f531b214364591cd0fcc122121e555d00049edbb77f46a7b3c05ffa34186	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
@@ -9835,6 +9847,7 @@ Whatwg.Svg.Value.Tube.instReprStation	Whatwg.Svg.Geometry.Tube	definition	author
 Whatwg.Svg.Value.Tube.instReprStation.repr	Whatwg.Svg.Geometry.Tube	definition	authored	0	4d3e84b3f53d934ad72ef00dcc46f032bdf1f9b3dedfff5636fdb699449961d0	propext	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.instReprStretch	Whatwg.Svg.Geometry.Tube.Stretch	definition	authored	0	54c3102590a5d48865b09597e89eab42b200a6b7346b4ae3483a0afc2e41335b	propext	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.instReprStretch.repr	Whatwg.Svg.Geometry.Tube.Stretch	definition	authored	0	f3f72cb9a3fb88391b84af0bb9764d4ed9e6f9078c14580430c30b6a5f6df20b	propext	-	-	-	-	-	-	-
+Whatwg.Svg.Value.Tube.key_mem_tracksOf	Whatwg.Svg.Geometry.Tube.Stage	theorem	authored	0	497e87a7eaac41f1257cc25b6025b40a6db3611bd6557ab74fdf7b510d3dd1eb	propext,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.kinklessLoop_outline	Whatwg.Svg.Geometry.Tube.Body	theorem	authored	0	ddbe264bd40f5483a5669be72622182a6275c349def936b7541c9ad45899526c	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.kinkless_cubics	Whatwg.Svg.Geometry.Tube.Laws	theorem	authored	0	59f3e0a5a8412155bb33c58f161a3bc425664f067fe01f7030703fd409ef03bc	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.leftsOf	Whatwg.Svg.Geometry.Tube.Stretch	definition	authored	0	a509296dbdf5f54ef69b8a86bb79b27370b6583127710dfae75c3bb2ac7e8efb	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
@@ -10041,6 +10054,7 @@ Whatwg.Svg.Value.Tube.under.eq_1	Whatwg.Svg.Geometry.Tube.Stage	theorem	generate
 Whatwg.Svg.Value.Tube.under_nil	Whatwg.Svg.Geometry.Tube.Motion	theorem	authored	0	cf39b884c416fcc6c9005e3ad73afc89dd6803a230caf11ae9bb37a1a6b9d6b7	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.under_none	Whatwg.Svg.Geometry.Tube.Motion	theorem	authored	0	b18746d9334132b5807aa8d4ab43c69bb3c5ff424d5eac9eb0af660cf38b2931	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.upThousandth	Whatwg.Svg.Geometry.Tube.Moments	definition	authored	0	0f73d7a6806e58ee367aedbed1ee8d0bc77a25fdf91247761831d1bfe17c811c	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
+Whatwg.Svg.Value.Tube.update_keys_nodup	Whatwg.Svg.Geometry.Tube.Stage	theorem	authored	0	d44d756aaebde967fba5fb34aaa6ed7d13d5ba45a32f05a5ccbbcfd422999aac	propext	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.walk	Whatwg.Svg.Geometry.Tube	definition	authored	0	f9eb1574e04aada6a613f906924b72234011f9544c4abd05110be5dfdf0bf68c	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.walk.eq_1	Whatwg.Svg.Geometry.Tube.Laws	theorem	generated	0	4a43b368604de24284cf212c0295ecd1d8b54fd1b5f64f520ab53f6043326a8a	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.walk.eq_2	Whatwg.Svg.Geometry.Tube.Laws	theorem	generated	0	f511e37a58d0c3bb3d57019b1984fed07e05992e7eaca411f9d2c15406c4489f	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-

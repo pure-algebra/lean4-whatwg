@@ -135,9 +135,20 @@ def reel : Tube.Reel String :=
 /-- Reader: at the joint, the run is the step's end. -/
 example : reel.at 1000 = (reel.picture 1).map (fun m => m.under (reel.step 0) 1000) := Reel.at_joint reel 0
 
--- finite evaluation: and the step's end is the picture there, the stroke at its new width and tube
-#guard (reel.at 1000).map (·.width) = [10]
-#guard (reel.at 1000).map (·.tube) = [esse]
+/-- Reader: under the plan that follows each stroke, the run at its joint is the picture there. -/
+example : reel.at 1000 = reel.picture 1 :=
+  Reel.at_joint_follow { duration := 800 } [stroke] [[{ stroke with tube := esse, width := 10 }]] 0 (by decide)
+    ⟨rfl, rfl⟩ (fun j => by
+      cases j with
+      | zero => exact List.nodup_cons.mpr ⟨List.not_mem_nil, List.nodup_nil⟩
+      | succ j => cases j <;> exact List.nodup_cons.mpr ⟨List.not_mem_nil, List.nodup_nil⟩)
+    (fun o m ho hm _ => by
+      simp only [Whatwg.Svg.Scene.Reel.pictureOf, List.mem_cons, List.mem_nil_iff, or_false] at ho hm
+      subst ho
+      subst hm
+      exact ⟨by decide, rfl⟩)
+-- control: a stroke that leaves the run is not drawn at the joint
+#guard (({ reel with rest := [[]] } : Tube.Reel String).at 1000).length = 0
 
 /-! ## A film as stream rows -/
 

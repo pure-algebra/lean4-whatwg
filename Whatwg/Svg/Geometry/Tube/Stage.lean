@@ -32,14 +32,14 @@ moment, and at every joint it is the step's end: every stroke of the picture the
 tracks at their last moment, and none that left (`Reel.at_joint`). Under `Plan.follow`, with its transition
 over by the step's end and a proper easing, a kept stroke's own tracks leave it as the new picture has it,
 where its old tube has no more pieces than its new one (`Plan.follow_kept_end`, by `mix_one_of_le`), and a
-new stroke's leave it as the picture has it (`Plan.follow_enter_end`).
+new stroke's leave it as the picture has it (`Plan.follow_enter_end`). A stroke under tracks reads only
+the tracks of its key (`Mark.under_own`), and with every picture's keys distinct the tracks of a stroke's key
+in a step are its own pair's (`filter_flatMap_keyed`, with the scene's join laws), so **a run under
+`Plan.follow` is each picture at its joint** (`Reel.at_joint_follow`).
 
 What this module does not claim: an order between changes that a plan does not rank; that a stroke that
-leaves ends as nothing, which the plan's `leave` decides; that the tracks of a stroke's key in a step are
-its own pair's alone, which needs the keys of each picture distinct, as the scene's `Motion.posesOf_kept`
-does: so that a run under `Plan.follow` is each picture at its joint is evaluated in the battery, not
-proved; that a bend from a tube of more pieces ends on the new tube itself, since the mix pads it with
-pieces of no length.
+leaves ends as nothing, which the plan's `leave` decides; that a bend from a tube of more pieces ends on
+the new tube itself, since the mix pads it with pieces of no length; a run whose pictures repeat a key.
 -/
 
 namespace Whatwg.Svg.Value
@@ -296,6 +296,154 @@ theorem Reel.at_joint [BEq κ] (r : Reel κ) (k : Nat) :
   have hk : (1000 * (k + 1) - 1) / 1000 = k := by omega
   have ht : 1000 * (k + 1) - 1000 * k = 1000 := by omega
   simp only [Reel.at, if_neg hT, hk, ht, Nat.lt_irrefl, if_false, List.append_nil]
+
+/-! ## A run under the plan that follows each stroke -/
+
+/-- A guarded fold reads only the items that pass its guard. -/
+theorem foldl_filter_guard {α β : Type} (p : α → Bool) (f : β → α → β) : ∀ (l : List α) (b : β),
+    (l.filter p).foldl (fun acc x => if p x then f acc x else acc) b =
+      l.foldl (fun acc x => if p x then f acc x else acc) b
+  | [], _ => rfl
+  | x :: rest, b => by
+    by_cases h : p x = true
+    · simp only [List.filter_cons, h, if_true, List.foldl_cons]
+      exact foldl_filter_guard p f rest _
+    · simp only [List.filter_cons, h, if_false, Bool.false_eq_true, List.foldl_cons]
+      exact foldl_filter_guard p f rest _
+
+/-- **A stroke under tracks reads only the tracks of its key.** -/
+theorem Mark.under_own [BEq κ] (m : Mark κ) (trs : List (Track κ)) (t : Nat) :
+    m.under (trs.filter (·.key == m.key)) t = m.under trs t := by
+  unfold Mark.under Tube.under
+  exact foldl_filter_guard (fun tr : Track κ => tr.key == m.key) (fun x tr => x.apply (tr.at t)) trs m
+
+/-- The tracks of one stroke's changes all have its key. -/
+theorem key_mem_tracksOf {k : κ} {cs : List (Change × Transition)} {tr : Track κ} (h : tr ∈ tracksOf k cs) :
+    tr.key = k := by
+  obtain ⟨c, _, rfl⟩ := List.mem_map.mp h
+  rfl
+
+/-- **The tracks of one key among the tracks of several strokes, each keyed by its own stroke**: the
+tracks of the one stroke with the key, where the strokes' keys are distinct. -/
+theorem filter_flatMap_keyed [BEq κ] [LawfulBEq κ] {β : Type} (k : β → κ) (g : β → List (Track κ))
+    (hg : ∀ b tr, tr ∈ g b → tr.key = k b) : ∀ (l : List β), (l.map k).Nodup → ∀ m ∈ l,
+    (l.flatMap g).filter (·.key == k m) = g m
+  | [], _, _, hm => nomatch hm
+  | x :: rest, hd, m, hm => by
+    have hd' := List.nodup_cons.mp hd
+    rw [List.flatMap_cons, List.filter_append]
+    rcases List.mem_cons.mp hm with rfl | hr
+    · have h1 : (g m).filter (·.key == k m) = g m :=
+        List.filter_eq_self.mpr fun tr htr => by rw [hg m tr htr]; exact beq_self_eq_true _
+      have h2 : (rest.flatMap g).filter (·.key == k m) = [] := by
+        rw [List.filter_eq_nil_iff]
+        intro tr htr
+        obtain ⟨b, hb, htb⟩ := List.mem_flatMap.mp htr
+        rw [hg b tr htb]
+        intro he
+        exact hd'.1 (List.mem_map.mpr ⟨b, hb, beq_iff_eq.mp he⟩)
+      rw [h1, h2, List.append_nil]
+    · have hne : k x ≠ k m := fun he => hd'.1 (List.mem_map.mpr ⟨m, hr, he.symm⟩)
+      have h1 : (g x).filter (·.key == k m) = [] := by
+        rw [List.filter_eq_nil_iff]
+        intro tr htr
+        rw [hg x tr htr]
+        intro he
+        exact hne (beq_iff_eq.mp he)
+      rw [h1, List.nil_append]
+      exact filter_flatMap_keyed k g hg rest hd'.2 m hr
+
+/-- The tracks of several strokes with none of the key `k'`: none. -/
+theorem filter_flatMap_none [BEq κ] [LawfulBEq κ] {β : Type} (k : β → κ) (g : β → List (Track κ))
+    (hg : ∀ b tr, tr ∈ g b → tr.key = k b) (l : List β) (k' : κ) (h : ∀ b ∈ l, k b ≠ k') :
+    (l.flatMap g).filter (·.key == k') = [] := by
+  rw [List.filter_eq_nil_iff]
+  intro tr htr
+  obtain ⟨b, hb, htb⟩ := List.mem_flatMap.mp htr
+  rw [hg b tr htb]
+  intro he
+  exact h b hb (beq_iff_eq.mp he)
+
+/-- The kept pairs of a join keep the new list's distinct keys. -/
+theorem update_keys_nodup [BEq κ] (old new : List (Mark κ)) (hd : (new.map Mark.key).Nodup) :
+    ((join Mark.key old new).update.map fun ab => ab.2.key).Nodup := by
+  have hs : ((join Mark.key old new).update.map fun ab => ab.2) = new.filter fun n =>
+      (old.find? fun o => o.key == n.key).isSome := by
+    simp only [join]
+    induction new with
+    | nil => rfl
+    | cons n rest ih =>
+      simp only [List.filterMap_cons, List.filter_cons]
+      cases old.find? (fun o => o.key == n.key) with
+      | none => simp only [Option.map_none, Option.isSome_none, Bool.false_eq_true, if_false]; exact ih (List.nodup_cons.mp hd).2
+      | some o => simp only [Option.map_some, Option.isSome_some, if_true, List.map_cons]; rw [ih (List.nodup_cons.mp hd).2]
+  have e : ((join Mark.key old new).update.map fun ab => ab.2.key) =
+      ((join Mark.key old new).update.map fun ab => ab.2).map Mark.key := by
+    rw [List.map_map]
+    rfl
+  rw [e, hs]
+  exact List.Nodup.sublist (List.Sublist.map Mark.key List.filter_sublist) hd
+
+/-- **A run under the plan that follows each stroke is each picture at its joint**: where every picture's
+keys are distinct, the plan's transition is over by the step's end under a proper easing, and each kept
+stroke's old tube has no more pieces than its new one and both or neither have a window. -/
+theorem Reel.at_joint_follow [BEq κ] [LawfulBEq κ] (tm : Transition) (first : List (Mark κ))
+    (rest : List (List (Mark κ))) (k : Nat) (hend : tm.delay + tm.duration ≤ 1000) (hp : tm.ease.Proper)
+    (hd : ∀ j, ((Whatwg.Svg.Scene.Reel.pictureOf j first rest).map Mark.key).Nodup)
+    (hkept : ∀ o m, o ∈ Whatwg.Svg.Scene.Reel.pictureOf k first rest →
+      m ∈ Whatwg.Svg.Scene.Reel.pictureOf (k + 1) first rest → o.key = m.key →
+      o.tube.pieces.length ≤ m.tube.pieces.length ∧ o.window.isSome = m.window.isSome) :
+    ({ plan := Plan.follow tm, first, rest } : Reel κ).at (1000 * (k + 1)) =
+      Whatwg.Svg.Scene.Reel.pictureOf (k + 1) first rest := by
+  rw [Reel.at_joint]
+  conv => rhs; rw [← List.map_id (Whatwg.Svg.Scene.Reel.pictureOf (k + 1) first rest)]
+  apply List.map_congr_left
+  intro m hm
+  simp only [Reel.picture] at hm ⊢
+  generalize hold : Whatwg.Svg.Scene.Reel.pictureOf k first rest = old at hkept
+  generalize hnew : Whatwg.Svg.Scene.Reel.pictureOf (k + 1) first rest = new at hm hkept
+  have hdo : (old.map Mark.key).Nodup := hold ▸ hd k
+  have hdn : (new.map Mark.key).Nodup := hnew ▸ hd (k + 1)
+  have hstep : ({ plan := Plan.follow tm, first, rest } : Reel κ).step k = (Plan.follow tm).tracks old new := by
+    simp only [Reel.step, Reel.picture, hold, hnew]
+  rw [hstep, ← Mark.under_own]
+  have hU : ∀ (ab : Mark κ × Mark κ) tr, tr ∈ tracksOf ab.2.key ((Plan.follow tm).kept ab.1 ab.2) →
+      tr.key = ab.2.key := fun _ _ h => key_mem_tracksOf h
+  have hE : ∀ (b : Mark κ) tr, tr ∈ tracksOf b.key ((Plan.follow tm).enter b) → tr.key = b.key :=
+    fun _ _ h => key_mem_tracksOf h
+  have hX : ∀ (a : Mark κ) tr, tr ∈ tracksOf a.key ((Plan.follow tm).leave a) → tr.key = a.key :=
+    fun _ _ h => key_mem_tracksOf h
+  have hXn : ((join Mark.key old new).exit.flatMap fun a => tracksOf a.key ((Plan.follow tm).leave a)).filter
+      (·.key == m.key) = [] :=
+    filter_flatMap_none _ _ hX _ m.key fun a ha he =>
+      ((Whatwg.Svg.Scene.mem_exit Mark.key old new).mp ha).2 m hm he.symm
+  simp only [Plan.tracks, List.filter_append, hXn, List.append_nil]
+  rcases Whatwg.Svg.Scene.join_new Mark.key old new m hm with he | ⟨o, hu⟩
+  · -- a new stroke
+    have hUn : ((join Mark.key old new).update.flatMap fun ab => tracksOf ab.2.key ((Plan.follow tm).kept ab.1 ab.2)).filter
+        (·.key == m.key) = [] :=
+      filter_flatMap_none _ _ hU _ m.key fun ab hab hk => by
+        obtain ⟨ho, _, hko⟩ := Whatwg.Svg.Scene.mem_update Mark.key old new hab
+        exact ((Whatwg.Svg.Scene.mem_enter Mark.key old new).mp he).2 ab.1 ho (hko.trans hk)
+    have hEn := filter_flatMap_keyed Mark.key (fun b => tracksOf b.key ((Plan.follow tm).enter b)) hE
+      (join Mark.key old new).enter (Whatwg.Svg.Scene.distinct_enter Mark.key old new hdn) m he
+    rw [hUn, List.nil_append, hEn]
+    exact Plan.follow_enter_end tm m hend hp
+  · -- a kept stroke
+    obtain ⟨ho, _, hko⟩ := Whatwg.Svg.Scene.mem_update Mark.key old new hu
+    have hEn : ((join Mark.key old new).enter.flatMap fun b => tracksOf b.key ((Plan.follow tm).enter b)).filter
+        (·.key == m.key) = [] :=
+      filter_flatMap_none _ _ hE _ m.key fun b hb hk => by
+        have hb' := (Whatwg.Svg.Scene.mem_enter Mark.key old new).mp hb
+        have hbm : b = m := Whatwg.Svg.Scene.eq_of_distinct Mark.key new hdn b m hb'.1 hm hk
+        subst hbm
+        exact hb'.2 o ho hko
+    have hUn := filter_flatMap_keyed (fun ab : Mark κ × Mark κ => ab.2.key)
+      (fun ab => tracksOf ab.2.key ((Plan.follow tm).kept ab.1 ab.2)) hU (join Mark.key old new).update
+      (update_keys_nodup old new hdn) (o, m) hu
+    rw [hEn, List.append_nil, hUn]
+    have hk := hkept o m ho hm hko
+    exact Plan.follow_kept_end tm o m hend hp hk.1 hk.2
 
 end Tube
 
