@@ -584,6 +584,7 @@ seat's proposals of S1, changed where §3.1 changes them.
 | S15 | the laws of a step at every rational time, in exact numbers; the reader that says what a thing looks like at a moment; a step in stages, with lean4-effect4's choreography as a value; the crossings of lines, with the law that a step which keeps the order creates none; a sheet with exact times that can be opened at a moment | done: ruling R-S30 |
 | S16 | what lean4-effect4's port asks for first, by the Effect4 coordinator's guidance 4: the definitions that a consumer imports reach Lean alone; the ports on the kit's reader and staged step; the law of a whole step that the check of a look buys. And three modules in hand when the guidance came: a step that is interrupted and resumes where things are seen, what an edit does to a tree's placement, and lanes of states over a run | done: ruling R-S31 |
 | S17 | a polish pass on the owner's word (CSS usage, deep modules, animation math, ergonomics for a writer of pictures), and lean4-effect4's asks W1, W2, W4, W7 and W10: a step as one value; the CSS writer on data; springs as exact recurrences; literals, keywords and definitions with identifiers that are not typed; checked admission of a raw node, a refusal in words, a figure, and a check of a whole tree | SV-93 to SV-98 |
+| S23 | solid tubes, on the owner's word of 2026-10-13 and lean4-effect4's asks W30, W32 and W33: a path through anchors, with the law that smooth anchors make no kink; directions of length one exactly; the tube, its bend law and its intrinsic mix; a body's outline, its interior, a stretch, a parting and a dock; d3's centripetal Catmull-Rom spline; the changes of a stroke, a mark under its tracks, and writers of SMIL and of a cased union of bodies | section 5.16; ruling R-S50 |
 
 Each part lands as commits by explicit paths, with its narrow build, `lake build`, the axiom
 receipt and the gates it reaches. A part runs the default trust self-test when it changes a
@@ -1352,6 +1353,90 @@ new thing appears (debt D131). A proper easing is not enough for the first momen
 a transition with no delay and no duration is over at the moment 0. `omega` on a goal that is
 no arithmetic, closed from a false hypothesis, reaches `Classical.choice`; `exfalso` first does
 not.
+
+### 5.16 S23: solid tubes
+
+**Design note, written before the code (2026-10-13).** The owner's words of 2026-10-13, as the
+Effect4 coordinator's brief quotes them (lean4-effect4,
+`docs/research/2026-10-13-tube-language/seat-kit-brief.md`): "start with solid fills and think
+of joining... i kind of like when they dont join necessarily by solid trans forms but by
+airgaps for some semantics... and we need to ensure there are smooth no kinks"; "joins should
+be organic rounded docks like tree branch widening or joints smooth with appropriate curves";
+and "yes update the html / svg libs for that looking at d3 for the clean ways to do that its
+all there". lean4-effect4 draws tubes so in `tools/Tools/View/Tube/`, read at its commit
+`fb74420d0`, which the coordinator named mid-slice in place of `027157447`. Its asks are W30, W32
+and W33. This slice gives the kit the general forms, each with its laws, so that the consumer
+re-pins and deletes its copies.
+
+**What d3 has, and what it lacks.** d3-shape 3.2.0 (ISC licence, Copyright 2010-2022 Mike
+Bostock), read on this machine, gives the clean forms. A curve is a value that a line, a link
+and an area are handed (`src/line.js`, `src/link.js`, `src/area.js`); an area is two lines and a
+closepath. `src/curve/catmullRom.js` is the centripetal spline: its parameter `alpha` spaces the
+knots by a power of the distance, and at a half no segment has a cusp or crosses itself.
+`src/curve/bundle.js` straightens a basis spline by `beta`. `src/arc.js` rounds a corner by the
+circle that touches a line and a circle (`cornerTangents`). d3 has no tube, no parallel of a
+curve and no fillet between two curves of a path. For those the kit follows lean4-effect4's
+construction, and each module says so.
+
+**One idea: anchors.** A curve is drawn through anchors, as a drawing program has them: a point
+with a handle behind and a handle ahead. A segment leaves one anchor along its handle ahead and
+arrives at the next along its handle behind. Two segments meet with no kink exactly where the
+anchor between them is smooth: its two handles point one way. Every outline of this slice is a
+list of anchors, so its laws are the laws of anchors. A loop of anchors is closed. A loop of
+smooth anchors has no kink anywhere. Moved anchors give the moved outline.
+
+**Directions of length one, exactly.** A direction is the point of the unit circle whose half
+angle has the tangent `u`: the turn `Affine.turn u` of slice S11. Trigonometry computes `u` to a
+stated number of places by its series, and the direction is then of length one with no rounding.
+So an edge of a body stands exactly half its width from the centre line at every anchor, and a
+normal needs no square root. The turn of a piece is in radians, so the parallel of an arc of
+length `ℓ` that turns `θ` is `ℓ - dθ` long with no constant. `Angle.pi` is a rational below π by
+less than `10⁻²⁰`, and it is used for half a turn alone.
+
+**The modules, all new, all under `Whatwg/Svg/Geometry/` but the two writers.**
+
+| Module | Public declarations | Laws |
+| --- | --- | --- |
+| `Angle.lean` | `Angle.pi`, `Angle.reduce`, `Angle.dir`, `Angle.sinc`, `Angle.tanc` | a direction has length one (`dir_normSq`), so it is not zero; `tanc` is at least one |
+| `Anchor.lean` | `Anchor`, `Anchor.path`, `Anchor.loop`, `Anchor.flip`, `Anchor.Smooth`, `Anchor.through`, `Cubic.Meets`, `Cubic.Kinkless`, `Cubic.KinklessLoop` | a path is a chain and a loop is closed; moved anchors give the moved segments; flipped anchors in reverse give the segments reversed; smooth anchors give no kink |
+| `Tube.lean`, `Tube/Laws.lean` | `Tube.Piece`, `Piece.Bends`, `Piece.mix`, `Tube`, `Tube.Bends`, `Tube.mix`, `Tube.reverse`, `Tube.cut`, `Tube.frameAt`, `Tube.stations`, `Tube.cubics` | every moment of a mix keeps the bend law, since the law's pieces are a convex cone; a mix starts and ends at its two tubes; a reverse reversed has the pieces back; a cut and a reverse keep the law; a moved tube draws moved; a tube of pieces longer than nothing draws no kink |
+| `Tube/Body.lean` | `Piece.parallel`, `Tube.parallel`, `Tube.Station.anchor`, `Tube.Cap`, `Tube.outline` | the parallel of a piece keeps its turn, and keeps the bend law at the radius less the distance; an edge's anchor stands exactly the distance off its station; every outline is closed; a moved tube has the moved outline; a body thinner than its least bend, with round caps, has no kink anywhere |
+| `Tube/Stretch.lean` | `Tube.Stretch`, `Stretch.width`, `Stretch.stations`, `Tube.stretch` | closed; moved; its count of segments reads its length and rise alone; each side leaves and reaches the cut along the tube |
+| `Tube/Parting.lean` | `Tube.parting`, `Tube.rings` | closed; moved; ten segments at every size |
+| `Tube/Dock.lean` | `Tube.Dock`, `Tube.dock` | the web is closed and moves with its tubes; the fillet touches the body's edge and leaves it along the edge; the dock inset by `grow` keeps the fillet's centre |
+| `CatmullRom.lean` | `Curve.catmullRomSegment`, `Curve.Through.catmullRom` | the four laws of a `Curve.Through`; no kink at a point whose neighbours stand apart from it |
+| `Tube/Motion.lean` | `Tube.Change`, `Tube.Pose`, `Tube.Track`, `Tube.Mark`, `Mark.under` | a track that is over stands at its change's end (`Track.at_done`); every moment of a bend keeps the bend law; a mark with no track is itself |
+| `Whatwg/Html/Node/SvgSmil.lean` | `Smil.animate`, the values of a mark's tracks, a still for reduced motion | nothing is written where no value changes |
+| `Whatwg/Html/Node/SvgCasing.lean` | `Svg.casing`: closed interiors drawn as casing and then interior | every casing stands before every interior, and each pair draws one path |
+
+**The casing model.** The coordinator's word of the same day: the look of lean4-effect4's docs is
+a ground fill inside a line of ink. A body is drawn as its interior, the body a line narrower on
+each side, twice: first as a casing, filled and stroked two lines wide in ink, so that its edge
+stands where the body's edge does, and then filled in the ground. Every casing is drawn before
+every interior, so the union of bodies that overlap, a join, is outlined as one line. The kit
+gives the interior of each figure (a body, a stretch and a dock at a narrower width) and the
+writer that orders the two passes. That the union shows one line is a fact of painting, which
+no law here states.
+
+**Specification anchors.** The path chapter, sealed at
+`vendor/w3c-svgwg-47e645ef/master/paths.html`: every outline is written with its cubic Bézier
+commands (`PathDataCubicBezierCommands`) and a closepath (`PathDataClosePathCommand`). The
+painting chapter is not sealed: that a closed outline is filled, and how the nonzero rule fills
+one that does not cross itself, is from memory. The animation elements and their attributes are
+in the sealed `specs/animations/master/definitions.xml`; what `values`, `begin`, `dur`, `fill`
+and `calcMode` mean is from memory, since SVG Animations is not sealed.
+
+**Assurance route.** The geometry is passive data with laws: each new module under
+`Whatwg/Svg/Geometry/` is routed to the leaf `SVG-LF-GRAMMAR`, whose receipts gain the laws above.
+`Tube/Motion.lean` reads in time, so it joins the fence of `SVG-PG-MOTION`. The two writers stand
+under the unrouted prefix `Whatwg.Html` (debt D57). The batteries are a reader, a control or a
+finite evaluation each: lean4-effect4's own guards at its commit, d3's spline beside the kit's,
+and controls where a law stops (a body wider than its bend, a cut cap, a piece of no length). A
+probe draws the figures, and a browser renders them to be looked at.
+
+**Not claimed.** That a direction is within a stated angle of the exact one, which is a law of
+real numbers for `analysis/`; that an outline does not cross itself; that a drawn cubic is within
+a stated distance of its arc; that the union of casings shows one line.
 ## 6. Anticipated proof graph
 
 S2 is passive data and states no law. S3 is an admission, so it opens a proof graph,
