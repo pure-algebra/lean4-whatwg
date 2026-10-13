@@ -571,6 +571,13 @@ seat's proposals of S1, changed where §3.1 changes them.
 | SV-131 | smooth bulges | `Whatwg/Svg/Geometry/Tube/Bulge.lean`: a rise as data (the smoothstep, the smootherstep, the note's trapezoid and triangle splines); on a straight tube a side is the profile's exact cubics (the trapezoid spline meets the pipe with no curvature), elsewhere it is sampled as slice S23's stretch; the ramp three times the change of width; a swell drawn as a bulb (B4), a disc and the four notches where it crosses the pipe, each a band of twice its rise. The clamped C2 spline of the design note was not built: the note's exact cubics replace it on straight tubes. |
 | SV-132 | inspection | `Whatwg/Svg/Geometry/Comb.lean` and `Whatwg/Html/Node/SvgInspect.lean`: the curvature comb of any list of cubics with no root, its tip `p - s (v × a) v⊥ / |v|⁴`, its envelope, and a mark at every joint below one curvature; the area of a closed outline as drawn, exactly (`Cubic.loopArea`); `Svg.casedWebs` of `Whatwg/Html/Node/SvgCasing.lean` strokes a web only along its curve, so its chords leave no ink inside thin bodies. |
 | SV-133 | graph edges as tubes | `Whatwg/Svg/Geometry/Tube/Route.lean`: a route of a stub, an S of two arcs at the bend radius and a stub, arriving square (`route_finishHeading`) and keeping the bend law (`route_bends`); a split by da Vinci's rule or by sum (`splitWidth_square_le`), angled at Murray's 75° or tangential; an arrival docked on a frame's side, its flare a share of the rule's, and a taper; the bend guard of every width (`bendGuard_firm`). The note's three questions for the owner stand open behind these parameters. |
+| SV-134 | a stroke is its tube and its scalars | `Whatwg/Svg/Geometry/Tube/Share.lean`, lean4-effect4's ask W35: a bend's pose sets the tube alone, a width's and a swell's the width, a window's the window, so a stroke under its tracks is its tube under its bends and its scalars under the rest (`Mark.under_split`); a stroke shares a line where its tube is the line's and its bends are the line's in every step, keys aside (`Film.Shares`, decided by `Film.shares`), and then at every moment of every step it is the line's tube with its own scalars (`Film.shared_reading`). |
+| SV-135 | a film written once where it can be | `Whatwg/Html/Node/SvgFilm.lean`: the unshared film as lean4-effect4's pen writes it, and the shared film, each line's centreline a definition at its bend's greedy moments placed by `keyTimes`, each sharing stroke a `use` with its own animations of width, dash and offset, each kind sampled over its own tracks; a width or a window that one track changes under a cubic easing with heights in `[0, 1000]` is two values and `keySplines` (`spline_reading`, `spline_near`); a swell on a straight run written once and moved by `animateTransform`, its rise three outlines under two splines (`rise_up`, `rise_down`, `Swell.moved_reading`), or, for a swell that a law carries, its sampled places and tops each thinned within a tolerance and placed by `keyTimes` (`thinWithin`); S24's bulb on a straight run written once and moved, its radius sampled (`Bulb.moved_reading`). What SMIL's attributes mean is from memory. |
+| SV-136 | the moments of a bend | `Whatwg/Svg/Geometry/Tube/Moments.lean`, ask W38: G6's rule in rationals and with no root (`fewest`, `fewest_holds`, `fewest_least`), the uniform count; the moments a writer samples, greedy, each the farthest whole moment whose bound (the chord of the path in the share, and the lag of the eased share, the start's move and an outline's change of width counted) stays within `ε`, a pose's two mixes apart (`Bend.momentsOf`); the check of every whole moment between them against the exact mix (`chordGap`), a finite evaluation, within `ε` and the kit's rounding of the eased progress to a thousandth. The bound's facts of real numbers are not proved here. |
+| SV-137 | a swell carried along a straight run | `Whatwg/Svg/Geometry/Tube/Carry.lean`, ask W36: a straight bulge starting at a moved point is the bulge moved (`straightBulge_move`); S24's bulb against the part of the pipe that holds it, moved along the run, has its disc and notches moved (`Join.bulbOn_move`), and each moved notch its web, curve, band and radius (`Notch.webCurve_move` and its neighbours, from `Notch.inFrame_similar`). That it equals `Join.bulb` on the whole pipe is a finite evaluation. |
+| SV-138 | a film as stream rows | `Whatwg/Svg/Geometry/Tube/Rows.lean`, ask W37: an animation's values at their moments as rows, and the law that the straight reading of the rows at every moment is SMIL's linear reading of the values (`rows_at`, by `lerpAt_affine`); a stroke's rows in a film are its reading at the moments a writer samples (`Film.rows`), a stroke with no dash read apart from an empty dash; the rows hold an animation's first value before it begins, which is what is under it in a continuous film. |
+| SV-139 | staged changes of tubes | `Whatwg/Svg/Geometry/Tube/Stage.lean`, ask W34: a tube track's timing shadow carries the scene's order in time (`respects_iff`, `slotted_respects`); less motion stands at its end at every moment and keeps the order (`Change.reduced_at`, `reduced_respects`); a plan of tube changes at the scene's join, the plan that follows each stroke, and a run whose moment at a joint is the step's end (`Reel.at_joint`) and, under that plan with distinct keys, the picture there (`Reel.at_joint_follow`). The scene's `staged`, `andThen` and `fit` are not carried over. |
+| SV-140 | motion as a light board | `Whatwg/Html/Node/SvgBoard.lean`, on the Effect4 coordinator's message of 2026-10-13 (its decisions row 374 and note `pegs.md`, §5 and §6): an element's marking on ticks written as one discrete animation of its changes, with the law that SMIL's discrete reading of the changes, tick by tick, is the marking (`replay_changesOf`); one cadence shared by many elements, each with its phase as the delay of its beginning (`phased`, `phased_period`); a stepped dash chaser along one path, its dash pattern the runs of a lane's slots (`dashRuns`, `expand_runsOf`) and its offset one slot further back at each tick (`chaser_offsets`). Key times are rounded down, so a step lands at its tick. What `calcMode="discrete"`, `repeatCount` and a begin delay mean is from memory. |
 
 ## 5. Slices
 
@@ -604,7 +611,7 @@ seat's proposals of S1, changed where §3.1 changes them.
 | S17 | a polish pass on the owner's word (CSS usage, deep modules, animation math, ergonomics for a writer of pictures), and lean4-effect4's asks W1, W2, W4, W7 and W10: a step as one value; the CSS writer on data; springs as exact recurrences; literals, keywords and definitions with identifiers that are not typed; checked admission of a raw node, a refusal in words, a figure, and a check of a whole tree | SV-93 to SV-98 |
 | S23 | solid tubes, on the owner's word of 2026-10-13 and lean4-effect4's asks W30, W32 and W33: a path through anchors, with the law that smooth anchors make no kink; directions of length one exactly; the tube, its bend law and its intrinsic mix; a body's outline, its interior, a stretch, a parting and a dock; d3's centripetal Catmull-Rom spline; the changes of a stroke, a mark under its tracks, and writers of SMIL and of a cased union of bodies | section 5.16; ruling R-S50 |
 | S24 | one blend for every join, on the owner's words of 2026-10-13 and the Effect4 coordinator's brief: the closing of two bodies by a disc at every concave corner (a dock, a wye, a fork's three crotches, an arrival), computed in the figure's own frame; the coalescence of two discs; smooth bulges with C² sides; graph edges as tubes; an inspection writer of curvature combs and kinks | section 5.17; ruling R-S51 |
-| S25 | cheap films with exact moments, on the Effect4 coordinator's brief and its asks W34 to W38: a tube's centreline written once and every stroke on it a `use` with scalar animations; a scalar change under a cubic easing as two values and a spline; the fewest moments of a bend within a stated distance; a swell on a straight piece moved by a translation; staged changes of tubes; a film's values as stream rows | section 5.18; ruling R-S52 |
+| S25 | cheap films with exact moments, on the Effect4 coordinator's brief and its asks W34 to W38: a tube's centreline written once and every stroke on it a `use` with scalar animations; a scalar change under a cubic easing as two values and a spline; the fewest moments of a bend within a stated distance; a swell on a straight piece moved by a translation; staged changes of tubes; a film's values as stream rows; and, on the coordinator's message of the same evening, motion as a light board | section 5.18; ruling R-S52 |
 
 Each part lands as commits by explicit paths, with its narrow build, `lake build`, the axiom
 receipt and the gates it reaches. A part runs the default trust self-test when it changes a
@@ -1782,6 +1789,90 @@ probe page shows each new SVG feature (a `use` that inherits an animated dash fr
 numbers behind the rule of fewest moments; that a stroke's chord between samples stays within `ε` beyond
 the moments evaluated; how WebKit and Firefox play the probe page, which the coordinator looks at.
 
+**As built (2026-10-13).** Rulings SV-134 to SV-139 and R-S52 of `COORDINATION.md` are the record. Each
+ask was built, W34 in part (below). The design changed in five ways, each forced by a measurement or by
+the review:
+
+- **The moments of a bend are chosen greedily, not by one count.** G6's uniform rule in rationals
+  (`Tube.fewest`, with `fewest_holds` and `fewest_least`) asked 139 moments for S23's bend into an S, and
+  it reads neither the corners of a stops easing nor the turn of a pose: on the Queue's sag under
+  lean4-effect4's `settle`, eight even moments cut 1.3 px off the bend, and the 21 even moments that the
+  pen writes today cut 0.85 px at the pose. `Bend.momentsOf` instead takes, from each sample, the farthest
+  whole moment whose bound stays within `ε`: the chord of the path in the share, `need (s₁ - s₀)² / 8`,
+  and the lag of the eased share behind a straight line, `velocity` times its greatest distance from
+  the line (`Bend.bound`, the share read at the exact eased progress; the velocity counts the start's own
+  move and an outline's change of width, which the review found missing); a pose's two mixes are sampled
+  apart, the whole moments on each side of its turn both samples; the writer places the moments by
+  `keyTimes` (`Smil.animateAt`). These are greedy moments, not the fewest. On the sag it keeps 16 moments
+  (loading) and 10 (unloading), within 0.03 px of the exact mix at every whole moment between them (a finite
+  evaluation in the battery). The written samples are the kit's reading, which rounds the eased progress
+  down to a thousandth: on the S-bend that reading itself stands up to 0.276 px off the exact mix, so there
+  the bound holds of exact samples and the written film stands within `ε` and that rounding (77 moments:
+  0.283 px).
+- **Each kind of scalar is sampled over its own span.** The pen samples every attribute of a mark over the
+  span of all its tracks, so a window whose track starts late in a long span is sampled coarsely: in
+  headless Chrome the unshared fixture film's dash offsets stood up to 8.6 px off the kit's reading, the
+  shared film's 0.45 px. `Smil.kindAnims` writes the width and the window each as a spline where one track
+  of the kind under a cubic easing changes it, and samples it over that kind's tracks otherwise.
+- **A carried swell is sampled and thinned.** The review found that the Queue's swells are mostly carried
+  ones, whose place and rise lean4-effect4's law samples (`Event.track`), which the bump's three outlines
+  cannot write. `Smil.Swell` takes such a track; `Swell.moved` writes its places as a translation and its
+  tops as outlines at its first place, each thinned within a tolerance (`Smil.thinWithin`: `ε` for a place,
+  `2 ε` for a top, since a straight bulge's control points move at most half as far as its top) and placed by
+  `keyTimes`. S24's bulb is written the same way (`Smil.Bulb`), its radius at eleven moments.
+- **The swell's affinity in its top and the moved pairs are finite evaluations.** That a straight bulge's
+  control points are affine in its top (so three outlines under two splines read every top between) is
+  evaluated at three shares, and that `Join.pairs` of a moved bulb is the moved pairs at one place; the
+  translation laws are theorems. The design table's `Tube.bulgeOn`, `bulge_move` and `straightBulge_top`
+  were not built (`straightBulge` is that form, `straightBulge_move` its law, the affinity an evaluation),
+  nor `Easing.slope` (the greedy reads the eased share itself); its `Tube.Bend.chordGap`, `Smil.scalar`,
+  `Smil.line`, `Smil.moved`, `Film.svgAlone` and `Film.svgShared` are `Tube.chordGap`, `Smil.kindAnims`,
+  `Smil.lineDef`, `Smil.Swell.moved` with `Smil.Bulb.moved`, `Smil.filmAlone` and `Smil.filmShared`.
+- **W34 carries over the order, less motion, a plan and a run**, and proves the run's joint law for the plan
+  that follows each stroke (`Reel.at_joint_follow`, every picture's keys distinct and no kept tube losing
+  pieces). The scene's `Motion.staged`, `andThen` and `fit` are not carried over; each is a map of timings,
+  and would go through the timing shadow as `slotted` does.
+- **Motion as a light board**, added on the Effect4 coordinator's message of the evening: its decisions row
+  374 replaces blended joins with pegs and taut strings on a grid, and motion with a marking of the pegs on
+  the machine's ticks (lean4-effect4's `docs/research/2026-10-13-tube-language/pegs.md`). The same message
+  keeps the film machinery above and asks for no more work on joins, blends, bulbs or bulges: `Carry`,
+  `Smil.Swell` and `Smil.Bulb` stay as built, and the pen will stop calling S24's joins as its port lands.
+  `Whatwg/Html/Node/SvgBoard.lean` writes a peg's marking as one discrete animation of its changes, one
+  cadence shared by many pegs each with its phase as its delay, and a stepped dash chaser along a string,
+  with no sample of a path; the probe's light board, twelve pegs and one chaser over eight periods, is
+  3,385 bytes, and headless Chrome stepped it at every tick.
+
+The split of lean4-effect4's capacity-13 film in the design note (2,548,147 bytes of `d` values, 1,804,883 of
+them swells', 523,076 strokes', 220,188 bodies') is a scratch census of its `tools/view/out/docs/tubes.html`
+(Python's `html.parser`, each animation's `values` summed by its parent element), a finite probe.
+
+| Module | Public declarations | Laws (theorems) |
+| --- | --- | --- |
+| `Geometry/Tube/Share.lean` | `Change.moves`, `Change.isWidth`, `tubeAfter`, `widthAfter`, `windowAfter`, `bendsOf`, `Tube.Shares`, `Film`, `Film.base`, `Film.reading`, `Film.sharedReading`, `Film.Shares`, `Film.shares`, `Film.lineOf` | `Pose.isBend_at`, `Mark.under_eq`, `Mark.under_split`, `tubeAfter_eq_runBends`, `Shares.tube`, `Shares.reading`, `Film.base_shares`, `Film.shared_reading`, `Film.shares_iff` |
+| `Geometry/Tube/Moments.lean` | `fewest`, `Bend.turn`, `Bend.stretch`, `Bend.need`, `Bend.velocity`, `easingExact`, `transitionExact`, `Bend.shareAt`, `Bend.exactAt`, `Bend.bound`, `Bend.greedy`, `Bend.momentsOf`, `chordGap`, `controls` | `fewest_sq`, `fewest_holds`, `fewest_least`; the chords are finite evaluations |
+| `Geometry/Tube/Carry.lean` | `Join.bulbOn` | `straightBulge_move`, `similar_one`, `Join.bulbOn_move`, `Notch.web_move`, `Notch.webCurve_move`, `Notch.inFrame_move`, `Notch.band_move`, `Notch.radius_move` |
+| `Geometry/Tube/Stage.lean` | `Track.shadow`, `Respects`, `slotted`, `Change.reduced`, `Track.reduced`, `reduced`, `Plan`, `Plan.tracks`, `Plan.follow`, `Reel`, `Reel.picture`, `Reel.step`, `Reel.at` | `respects_iff`, `shadow_slotted`, `slotted_respects`, `mix_self`, `Change.reduced_at`, `Change.reduced_bend`, `reduced_keys`, `reduced_timings`, `reduced_respects`, `mix_one_of_le`, `Plan.follow_kept_end`, `Plan.follow_enter_end`, `Mark.under_own`, `filter_flatMap_keyed`, `Reel.at_joint`, `Reel.at_joint_follow` |
+| `Geometry/Tube/Rows.lean` | `lerpAt`, `linearAt`, `rowsOf`, `Rows.at`, `Mark.numbers`, `Film.rows` | `lerpAt_affine`, `rows_at` |
+| `Html/Node/SvgFilm.lean` | `Smil.Look`, `Smil.animateAt`, `Smil.bendMoments`, `Smil.splineHeights`, `Smil.spline`, `Smil.splineOf`, `Smil.kindAnims`, `Smil.scalarAnims`, `Smil.alone`, `Smil.lineDef`, `Smil.onLine`, `Smil.filmAlone`, `Smil.filmShared`, `Smil.Swell` with `outlineAt`, `at`, `alone`, `moved`, `Smil.Bulb` with `shapes`, `at`, `alone`, `moved`, `Smil.splineValue` | `Smil.shared_values`, `Smil.spline_reading`, `Smil.spline_near`, `Smil.Swell.moved_reading`, `Smil.Bulb.moved_reading`, `Smil.rise_up`, `Smil.rise_down` |
+| `Html/Node/SvgBoard.lean` | `Smil.changesOf`, `Smil.replay`, `Smil.discrete`, `Smil.marking`, `Smil.phased`, `Smil.runsOf`, `Smil.expand`, `Smil.dashRuns`, `Smil.dashSlots`, `Smil.ticked`, `Smil.chaserOffsets`, `Smil.chaser` | `Smil.replay_changesOf`, `Smil.phased_period`, `Smil.expand_runsOf`, `Smil.replayFrom_ticked`, `Smil.chaser_offsets`; that a dash pattern reads back as its slots is a finite evaluation |
+
+How it was checked. Every module was built alone as it landed, then the whole tree. Two batteries:
+`WhatwgTest/Svg/Share.lean` (readers of the split, of sharing and of the film law at real carriers;
+controls: a stroke whose bend has its move's timing, and a stroke on another tube, refused for sharing; the
+fewest steps at real numbers; the Queue's sag at its greedy moments within a tenth of a pixel of the exact
+bend at every whole moment, and the pen's 21 even moments beyond half a pixel, the red control; a tube
+moved without a bend, which the velocity before the review sampled at its two ends alone; the kit's own
+rounding of S23's S-bend; the straight bulge affine in its top; the moved bulb's webs and pairs) and
+`WhatwgTest/Html/SvgFilm.lean` (the spline's heights and a red control for the `back` easing; the kit's
+width under a spline; the two writers' elements, a refused stroke keeping a path, the texts the shared film
+writes; thinning, exact and within a tenth; a carried swell's thinned track; the moved swell and bulb; the
+order of a slotted motion, with the same motion unslotted as the red control; less motion; the run at its
+joint; stream rows, against the writer's own values; the light board's marking written as its changes, a
+peg that never changes writing nothing, a cadence's phases, a chaser's dash pattern and offsets). `workshop/FilmProbe.lean` writes
+`docs/research/2026-10-13-s25-probe/`: the probe page and a fixture of the Queue's shape written by both
+writers. Headless Chrome 155 played the page and both films, and its readings are those above; WebKit and
+Firefox are the coordinator's to look at.
+
 ## 6. Anticipated proof graph
 
 S2 is passive data and states no law. S3 is an admission, so it opens a proof graph,
@@ -1931,3 +2022,4 @@ builds its pictures as trees.
 | S17 | 2026-10-12 | `Whatwg/Svg/Scene/Step.lean` and `Step/Laws.lean`; `Whatwg/Svg/Geometry/Spring.lean` with `Spring/Laws.lean`, `Resume.lean` and `Follow.lean`; `Whatwg/Html/Node/Css.lean`, `SvgStep.lean`, `SvgLit.lean`, `SvgKeyword.lean`, `SvgDefs.lean` with its laws, `SvgKit.lean`, `Check.lean`, `SvgFigure.lean`, `SvgDocument.lean`; `Whatwg/Html/Content/Document.lean` with its laws; `SvgMotion.lean` on data and one record; `Explain.lean` with `Refusal.describe`; eight test modules and two probes; the full build (871 jobs), the trust gate and its self-test (77 s on a loaded machine), the declaration snapshot (20,814 declarations), the ledger (203 modules with one owner each) and the citations pass; the kernel replay and the schema gates were not run; rulings SV-93 to SV-98, and R-S33 |
 | S23 | 2026-10-13 | `Whatwg/Svg/Geometry/`: `Angle`, `Anchor`, `Tube` with `Tube/Laws`, `Tube/Body`, `Tube/Stretch`, `Tube/Parting`, `Tube/Dock`, `Tube/Motion`, and `CatmullRom`; `Whatwg/Html/Node/SvgSmil.lean` and `SvgCasing.lean`; three batteries and `workshop/TubeProbe.lean` with its three pictures; the leaf `SVG-LF-GRAMMAR` routes the geometry and the fence of `SVG-PG-MOTION` gains `Tube/Motion`; rulings SV-116 to SV-126; the record is ruling R-S50 |
 | S24 | 2026-10-13 | `Whatwg/Svg/Geometry/`: `Corner`, `Joint`, `Comb`, `Tube/Blend`, `Tube/Coalesce`, `Tube/Bulge`, `Tube/Route`; `Whatwg/Html/Node/SvgInspect.lean` and `Svg.casedWebs` in `SvgCasing.lean`; four batteries and `workshop/BlendProbe.lean` with its pictures; the leaf `SVG-LF-GRAMMAR` routes the geometry; the research note of lean4-effect4 adopted mid-slice; rulings SV-127 to SV-133; the record is ruling R-S51 |
+| S25 | 2026-10-13 | `Whatwg/Svg/Geometry/Tube/`: `Share`, `Moments`, `Carry`, `Stage`, `Rows`; `Whatwg/Html/Node/SvgFilm.lean` and `SvgBoard.lean`; two batteries and `workshop/FilmProbe.lean` with its probe page and a fixture of the Queue's shape (2,123,003 bytes unshared, 884,930 shared, its vessel's swells carried; 2,098,030 and 588,937 with every swell eased); the fence of `SVG-PG-MOTION` gains four modules and the leaf `SVG-LF-GRAMMAR` one; rulings SV-134 to SV-140; the record is ruling R-S52 |
