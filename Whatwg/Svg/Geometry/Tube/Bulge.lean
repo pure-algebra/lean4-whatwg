@@ -167,13 +167,15 @@ def bulge (t : Tube) (at_ : Rat) (s : Stretch) (p : Profile := .trapezoid) (plac
 
 /-- **A swell drawn as a bulb**: a disc of radius `R` round the point `at` along the pipe, and the four
 notches where its circle crosses the pipe's walls, two on each side, their junctions a half radius
-before and after the disc's centre along the pipe. -/
+before and after the disc's centre along the pipe, each a band of twice the bulb's rise over the pipe:
+the note's small fillets. -/
 def Join.bulb (pipe : Tube) (at_ R : Rat) (places : Nat := 12) : Tube × List Notch :=
   let f := pipe.frameAt at_ places
   let d := Angle.dir f.2 places
   let disc : Tube := ⟨f.1, f.2, 2 * R, []⟩
   (disc, [-1, 1].flatMap fun (σ : Rat) => [-1, 1].map fun (e : Rat) =>
-    { a := pipe, sideA := σ, b := disc, sideB := 1, junction := f.1 + Vec.scale (e * R / 2) d, caps := true })
+    { a := pipe, sideA := σ, b := disc, sideB := 1, junction := f.1 + Vec.scale (e * R / 2) d, caps := true
+      size := some (2 * (R - pipe.width / 2)) })
 
 /-! ## Laws -/
 

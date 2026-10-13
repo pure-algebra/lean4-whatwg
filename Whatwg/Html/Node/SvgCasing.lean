@@ -28,7 +28,8 @@ then the interior, so the two follow one motion.
 That the union shows one line is a fact of painting, of the painter's order and of the nonzero
 fill, which no law here states: the painting chapter is not sealed. What the writer does ensure,
 by its construction, is the order: the casings are the first half of its list and the interiors the
-second (`cased_order`).
+second (`cased_order`). `Svg.casedWebs` draws the webs of slice S24's joins with them, each stroked only
+along its curve.
 -/
 
 namespace Whatwg.Html
@@ -67,6 +68,19 @@ theorem cased_order (look : Casing) (interiors : List (List Cubic)) (places : Na
       List.take_of_length_le (by rw [List.length_map]; exact Nat.le_refl _)]
   · rw [List.drop_append_of_le_length (by rw [List.length_map]; exact Nat.le_refl _),
       List.drop_of_length_le (by rw [List.length_map]; exact Nat.le_refl _), List.nil_append]
+
+/-- **A cased union with the webs of its joins**: every interior's casing, then every web filled in ink
+with only its curve stroked `2 line` wide, then every interior and every web filled with the ground. A
+web's chords run through its bodies, which may be narrower than the casing's stroke; stroked only along
+its curve, the one part of it on the outline, it leaves no ink inside them. -/
+def casedWebs (look : Casing) (interiors : List (List Cubic)) (webs : List (List Cubic × List Cubic))
+    (places : Nat := 3) : List SvgNode :=
+  interiors.map (fun cs => Svg.loops [cs] (look.casingAttrs places) places) ++
+    webs.map (fun w => Svg.loops [w.1] [.fill look.ink, .stroke .none] places) ++
+    webs.map (fun w => Svg.cubics w.2 [.fill .none, .stroke look.ink, .strokeWidth (.ofRat (2 * look.line) places),
+      .strokeLinecap .round] places) ++
+    interiors.map (fun cs => Svg.loops [cs] [.fill look.ground, .stroke .none] places) ++
+    webs.map (fun w => Svg.loops [w.1] [.fill look.ground, .stroke .none] places)
 
 /-- **A cased union whose paths are defined once**: each path, with its animations, a definition
 drawn twice by `use`: every casing, then every interior. The program gives the marks; its runner,

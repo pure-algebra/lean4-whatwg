@@ -44,8 +44,10 @@ centre to the foot (`touch_normal`). `k` and `ρ` are rules of the widths (`Blen
 
 The smooth minimum's curvature peaks at its middle, where its radius is
 `k sin(φ/2) / (4 cos²(φ/2))` (from its parabola `s = k/6 + d²/(2k)` in the distance coordinates and the
-map to the plane): `0.354 k` at a right angle, `0.112 k` at 45°, so an acute notch has a tight tip, and
-a caller that wants a round one passes `g2 := false` for the ball, or a longer band.
+map to the plane): `0.354 k` at a right angle, `0.112 k` at 45°. So a notch more acute than about 73°
+(`acute`, its cosine above `2/7`, where that radius is a third of the ball's) is the ball's, round, and
+G1 where it meets the walls; a wider one is G2. A caller that wants every notch round passes
+`g2 := false`.
 
 **In the figure's own frame** (`Notch.blend`). The search runs with the junction as the origin and
 `k` as the unit (`Tube.inFrame`), and its result is carried back. So a figure moved and scaled has
@@ -54,7 +56,9 @@ exactly the moved and scaled blend, whatever is rounded inside (`Notch.blend_sim
 
 **The web** (`Blend.web`): the closed region that a cased union fills over the bodies: the blend's
 curve, from where it touches the second body to where it touches the first, then `deep` into the
-first body, to the junction, `deep` into the second, and back. Computed on the interiors, the bodies
+first body, to a point inside both bodies beside the corner (`inside`, for the G2 corners) or to the
+junction (for a ball, whose walls may cross nowhere), `deep` into the second, and back. Closed beside
+the corner, it covers both walls' casings round the corner, where neither body's interior does. Computed on the interiors, the bodies
 narrower by `grow`, a casing of a line of `grow` draws the outline.
 
 **The joins** (`Join`): each a list of notches, two bodies and the side of each whose walls meet. A
@@ -158,8 +162,7 @@ def Medial.lengthen (before after : Rat) : Medial → Medial
 last piece run on past the tube's end by its half width. A round cap is tangent to its straight
 wall's line there and lies inside it, so a corner found on the line beyond the end blends past the
 cap by less than the cap falls short of the line. -/
-def wallMedials (t : Tube) (places : Nat := 9) : List Medial :=
-  let ms := t.medials places
+def wallMedials (t : Tube) (places : Nat := 9) (ms : List Medial := t.medials places) : List Medial :=
   let h := t.width / 2
   let first := ms.map fun e => e
   let n := first.length
@@ -327,6 +330,10 @@ structure Blend where
   in₁ : Vec
   in₂ : Vec
   junction : Vec
+  /-- Points inside the first body's wall, from beside where the blend touches it to the junction. -/
+  via₁ : List Vec := []
+  /-- Points inside the second body's wall, from the junction to beside where the blend touches it. -/
+  via₂ : List Vec := []
   deriving DecidableEq, Repr, Inhabited
 
 namespace Blend
@@ -342,7 +349,9 @@ def map (l : Rat) (o : Vec) (b : Blend) : Blend :=
     touch₂ := fromFrame o l b.touch₂
     in₁ := fromFrame o l b.in₁
     in₂ := fromFrame o l b.in₂
-    junction := fromFrame o l b.junction }
+    junction := fromFrame o l b.junction
+    via₁ := b.via₁.map (fromFrame o l)
+    via₂ := b.via₂.map (fromFrame o l) }
 
 /-- Two similarities, one after the other, are one. -/
 theorem map_map (b : Blend) (k l : Rat) (o v : Vec) :
@@ -368,13 +377,14 @@ def curveAnchors (back ahead : Vec) : List Cubic → List Anchor
   | c :: rest => ⟨c.p0, back, c.p1 - c.p0⟩ :: endAnchors ahead c rest
 
 /-- **The web of a blend**: its curve, from where it touches the second body to where it touches the
-first; into the first body, to the junction, into the second body, and back to the curve's start, as
-one closed loop of anchors. -/
+first; into the first body, along it to the junction, along the second body, into it, and back to the
+curve's start, as one closed loop of anchors, the straight pieces each a line. -/
 def web (b : Blend) : List Cubic :=
-  Anchor.loop (curveAnchors (lineAhead b.in₂ b.touch₂) (lineAhead b.touch₁ b.in₁) b.curve ++
-    [⟨b.in₁, lineAhead b.touch₁ b.in₁, lineAhead b.in₁ b.junction⟩,
-      ⟨b.junction, lineAhead b.in₁ b.junction, lineAhead b.junction b.in₂⟩,
-      ⟨b.in₂, lineAhead b.junction b.in₂, lineAhead b.in₂ b.touch₂⟩])
+  let inner := b.in₁ :: b.via₁ ++ b.junction :: b.via₂ ++ [b.in₂]
+  let last := b.curve.getLast?.map (·.p3) |>.getD b.touch₁
+  Anchor.loop (curveAnchors (lineAhead b.in₂ b.touch₂) (lineAhead last b.in₁) b.curve ++
+    ((List.zip (last :: inner) (List.zip inner (inner.tail ++ [b.touch₂]))).map fun (p, q, r) =>
+      ⟨q, lineAhead p q, lineAhead q r⟩))
 
 /-- **The web of a blend is closed.** -/
 theorem closed_web (b : Blend) : Cubic.Closed b.web = true := by
@@ -406,6 +416,10 @@ structure Notch where
   others : List Tube := []
   junction : Vec
   caps : Bool := false
+  /-- A band of its own, where the rule of the widths does not fit, as for a bulb's small fillets. -/
+  size : Option Rat := none
+  /-- The place in its join of a notch whose blend, where it has one, closes this one too. -/
+  fallbackOf : Option Nat := none
   deriving Repr, Inhabited
 
 namespace Notch
@@ -420,11 +434,13 @@ def inFrame (l : Rat) (n : Notch) : Notch :=
   { n with a := n.a.inFrame n.junction l, b := n.b.inFrame n.junction l,
            others := n.others.map (Tube.inFrame n.junction l), junction := Vec.zero }
 
-/-- **The band of a notch**, by the rule of its two widths. -/
-def band (n : Notch) : Rat := Blend.band n.a.width n.b.width
+/-- **The band of a notch**, by the rule of its two widths, or its own. -/
+def band (n : Notch) : Rat := n.size.getD (Blend.band n.a.width n.b.width)
 
-/-- **The radius of a notch's ball**, by the rule of its two widths. -/
-def radius (n : Notch) : Rat := Blend.radius n.a.width n.b.width
+/-- **The radius of a notch's ball**, by the rule of its two widths, or seven tenths of its own band. -/
+def radius (n : Notch) : Rat := match n.size with
+  | some k => 7 / 10 * k
+  | none => Blend.radius n.a.width n.b.width
 
 /-- The largest band whose touching point `X + k e` stays on the run from `a` along `d`, `len`
 long, and no more than `k`. -/
@@ -435,12 +451,12 @@ def room (X a d : Vec) (len k : Rat) (e : Vec) : Rat :=
 
 /-- **The ball of a notch** of radius `ρ`, the bodies narrower and the ball wider by `grow`, in the
 notch's frame. -/
-def ballBlend (n : Notch) (ρ grow deep : Rat) (places : Nat) : Option Blend :=
-  let ma := n.a.medials places
-  let mb := n.b.medials places
+def ballBlend (n : Notch) (ρ grow deep : Rat) (places : Nat) (ma : List Medial := n.a.medials places)
+    (mb : List Medial := n.b.medials places) (mo : List (List Medial) := n.others.map (·.medials places)) :
+    Option Blend :=
   let Da := n.a.width / 2 + ρ
   let Db := n.b.width / 2 + ρ
-  let bodies := (ma, Da) :: (mb, Db) :: n.others.map fun t => (t.medials places, t.width / 2 + ρ)
+  let bodies := (ma, Da) :: (mb, Db) :: (n.others.zip mo).map fun (t, m) => (m, t.width / 2 + ρ)
   (nearestOf places n.caps ma mb n.sideA n.sideB Da Db bodies).map fun (C, e, f) =>
     let t₁ := (e.touch C n.sideA (n.a.width / 2 - grow) Da).1
     let t₂ := (f.touch C n.sideB (n.b.width / 2 - grow) Db).1
@@ -448,27 +464,44 @@ def ballBlend (n : Notch) (ρ grow deep : Rat) (places : Nat) : Option Blend :=
       touch₁ := t₁, touch₂ := t₂, in₁ := t₁ + Vec.scale (deep / (ρ + grow)) (t₁ - C)
       in₂ := t₂ + Vec.scale (deep / (ρ + grow)) (t₂ - C), junction := n.junction }
 
+/-- **A point beside a corner inside both of its bodies**: the corner `X` moved against the sum of the two
+walls' outward normals `nA` and `nB`, of length one, until it stands `deep` inside each wall:
+`X - deep (nA + nB) / (1 + nA · nB)`. A web closed through it covers both walls' casings round the
+corner, where neither body's interior does. -/
+def inside (X nA nB : Vec) (deep : Rat) : Vec :=
+  X - Vec.scale (deep / max (1 / 8) (1 + nA.dot nB)) (nA + nB)
+
+/-- **A notch too acute for a G2 corner**: the cosine of its angle above `2/7`, about 73°. There the
+smooth minimum's tip, of radius `k sin(φ/2) / (4 cos²(φ/2))`, is tighter than a third of the ball's,
+and reads as a beak; the ball rounds it instead. -/
+def acute : Rat := 2 / 7
+
 /-- **The smooth minimum of a notch** whose walls are straight where they cross at `X`: the runs
 from `a` along `da` and from `b` along `db`, its band `k` held to the room on both runs. None where
-the room is less than a quarter of the band. -/
+the room is less than a quarter of the band, or where the notch is more acute than `acute`: the cosine
+of its angle, `eA · eB / |eA|²` for the dual vectors of two normals of length one. -/
 def sminBlend (n : Notch) (X a da : Vec) (la : Rat) (b db : Vec) (lb k deep : Rat) : Option Blend :=
   let nA := Vec.scale n.sideA da.perp
   let nB := Vec.scale n.sideB db.perp
-  let kk := min (room X a da la k (Corner.dualB nA nB)) (room X b db lb k (Corner.dualA nA nB))
-  if kk < k / 4 then none
+  let eA := Corner.dualA nA nB
+  let kk := min (room X a da la k (Corner.dualB nA nB)) (room X b db lb k eA)
+  if kk < k / 4 ∨ acute < eA.dot (Corner.dualB nA nB) / eA.normSq then none
   else
     let c := Corner.smin X nA nB kk
     some { kind := .smin, corner := X, size := kk, curve := [c.1, c.2], touch₁ := c.2.p3,
            touch₂ := c.1.p0, in₁ := c.2.p3 - Vec.scale deep nA, in₂ := c.1.p0 - Vec.scale deep nB
-           junction := n.junction }
+           junction := inside X nA nB deep }
 
 /-- **The Hermite cubic of a notch** with legs of `L`, from a straight wall into a circular one that
 cross at `X`: the run from `a` along `d`, `len` long, its wall on the side `σS`; the circle round `c`
 whose outward normal at a point `p` is `q (p - c)`, of radius `1 / |q|`, the wall of the element `W`.
 The leg along the run is held to its room. The cubic runs from the straight wall to the circle; none
-where the circle's leg leaves `W` or the cubic's handles are not both positive. -/
+where the circle's leg leaves `W`, or passes the place where the circle turns back towards the straight
+wall (its tangent there no longer leaving the wall), or the circle turns against the cubic's own turn
+(the curvature would change its sign inside the cubic: a convex circle beyond a concave fillet), or the
+cubic's handles are not both positive. -/
 def hermiteLeg (X a d : Vec) (len σS : Rat) (c : Vec) (q : Rat) (W : Medial) (L deep : Rat) (places : Nat) :
-    Option (Cubic × Vec × Vec × Vec × Vec) :=
+    Option (Cubic × Vec × Vec × Vec × Vec × Vec × List Vec) :=
   let nS := Vec.scale σS d.perp
   let R := 1 / max q (-q)
   let v := if 0 < (Vec.scale q (X - c)).dot d then d else -d
@@ -476,40 +509,51 @@ def hermiteLeg (X a d : Vec) (len σS : Rat) (c : Vec) (q : Rat) (W : Medial) (L
   let T₁ := X + Vec.scale (room X a d len L v) v
   let T₂ := c + (Affine.turn (Angle.halfTan (s * L / R) places)).apply (X - c)
   let t₁ := Vec.scale (s / R) (T₂ - c).perp
-  if W.holds T₂ && Corner.hermiteFits T₁ (-v) T₂ t₁ (s / R) then
+  if W.holds T₂ && decide (0 < nS.dot t₁) && decide (0 < s / R * (-v).cross t₁) &&
+      Corner.hermiteFits T₁ (-v) T₂ t₁ (s / R) then
+    let back := fun (f : Rat) => c + (Affine.turn (Angle.halfTan (s * L * f / R) places)).apply (X - c)
+    let along := [2 / 3, 1 / 3].map fun f => back f - Vec.scale deep (Vec.scale q (back f - c))
     some (Corner.hermite T₁ (-v) T₂ t₁ (s / R), T₁, T₂, T₁ - Vec.scale deep nS,
-      T₂ - Vec.scale deep (Vec.scale q (T₂ - c)))
+      T₂ - Vec.scale deep (Vec.scale q (T₂ - c)), inside X nS (Vec.scale q (X - c)) deep, along)
   else none
 
 /-- **The Hermite cubic of a notch**: legs of `k / sin φ`, `φ` the notch's angle, at most twice
 `k`, or a half or a quarter of that where the circle's element or the handles ask for less: three
-closed forms at most. -/
+closed forms at most. None where the notch is more acute than `acute`. -/
 def hermiteBlend (X a d : Vec) (len σS : Rat) (c : Vec) (q : Rat) (W : Medial) (k deep : Rat) (places : Nat) :
-    Option (Cubic × Vec × Vec × Vec × Vec) :=
+    Option (Cubic × Vec × Vec × Vec × Vec × Vec × List Vec) :=
   let nS := Vec.scale σS d.perp
   let s : Rat := if 0 < nS.dot (X - c).perp then 1 else -1
   let τ := Vec.scale (s * max q (-q)) (X - c).perp
   let sinφ := max (d.cross τ) (-(d.cross τ))
+  let v := if 0 < (Vec.scale q (X - c)).dot d then d else -d
   let L := k / max sinφ (1 / 2)
-  [L, L / 2, L / 4].findSome? fun l => hermiteLeg X a d len σS c q W l deep places
+  if acute < v.dot τ then none
+  else [L, L / 2, L / 4].findSome? fun l => hermiteLeg X a d len σS c q W l deep places
 
 /-- **The blend of a notch in its own frame**: where its two walls cross nearest the junction, clear
 of every body, the walls of the pieces first and the round caps only where those cross nowhere: the
 smooth minimum of band `k` where both are straight there, the Hermite cubic where
 one is an arc; and where they cross nowhere clear, where they are arcs, or where those do not fit,
-the ball of radius `ρ`, which is also every blend where `g2` is false. The bodies narrower by
-`grow`. -/
-def blendIn (n : Notch) (k ρ grow deep : Rat) (places : Nat) (g2 : Bool := true) : Option Blend :=
-  let ma := n.a.wallMedials places
-  let mb := n.b.wallMedials places
+the ball of radius `ρ`, or a half or a quarter of it where that does not fit, which is also every
+blend where `g2` is false. The bodies narrower by `grow`; the web reaches `deep₀` into each body, or
+half of the narrower body's half width where that is less, so that it stays inside. -/
+def blendIn (n : Notch) (k ρ grow deep₀ : Rat) (places : Nat) (g2 : Bool := true) : Option Blend :=
+  let pa := n.a.medials places
+  let pb := n.b.medials places
+  let po := n.others.map (·.medials places)
+  let ma := n.a.wallMedials places pa
+  let mb := n.b.wallMedials places pb
   let ha := n.a.width / 2 - grow
   let hb := n.b.width / 2 - grow
-  let walls := (n.a.medials places, ha) :: (n.b.medials places, hb) ::
-    n.others.map fun t => (t.medials places, t.width / 2 - grow)
-  let ball := fun (_ : Unit) => n.ballBlend ρ grow deep places
+  let deep := [ha, hb].foldl (fun d h => if 0 < h then min d (h / 2) else d) deep₀
+  let walls := (pa, ha) :: (pb, hb) :: (n.others.zip po).map fun (t, m) => (m, t.width / 2 - grow)
+  let ball := fun (_ : Unit) => [ρ, ρ / 2, ρ / 4].findSome? fun r => n.ballBlend r grow deep places pa pb po
   if !g2 then ball () else
-  match (nearestOf places false ma mb n.sideA n.sideB ha hb walls).or
-      (nearestOf places n.caps ma mb n.sideA n.sideB ha hb walls) with
+  let crossing := match nearestOf places false ma mb n.sideA n.sideB ha hb walls with
+    | some x => some x
+    | none => if n.caps then nearestOf places true ma mb n.sideA n.sideB ha hb walls else none
+  match crossing with
   | none => ball ()
   | some (X, e, f) =>
     match e, f with
@@ -521,18 +565,18 @@ def blendIn (n : Notch) (k ρ grow deep : Rat) (places : Nat) (g2 : Bool := true
       match f.circle n.sideB hb with
       | some (c, q) =>
         match hermiteBlend X a da la n.sideA c q f k deep places with
-        | some (h, t₁, t₂, i₁, i₂) =>
+        | some (h, t₁, t₂, i₁, i₂, x', along) =>
           some { kind := .hermite, corner := X, size := k, curve := [h.reverse], touch₁ := t₁
-                 touch₂ := t₂, in₁ := i₁, in₂ := i₂, junction := n.junction }
+                 touch₂ := t₂, in₁ := i₁, in₂ := i₂, junction := x', via₂ := along.reverse }
         | none => ball ()
       | none => ball ()
     | _, .run b db lb =>
       match e.circle n.sideA ha with
       | some (c, q) =>
         match hermiteBlend X b db lb n.sideB c q e k deep places with
-        | some (h, t₂, t₁, i₂, i₁) =>
+        | some (h, t₂, t₁, i₂, i₁, x', along) =>
           some { kind := .hermite, corner := X, size := k, curve := [h], touch₁ := t₁, touch₂ := t₂
-                 in₁ := i₁, in₂ := i₂, junction := n.junction }
+                 in₁ := i₁, in₂ := i₂, junction := x', via₁ := along }
         | none => ball ()
       | none => ball ()
     | _, _ => ball ()
@@ -550,6 +594,13 @@ def web (n : Notch) (k ρ : Rat) (grow : Rat := 0) (deep : Rat := 2) (places : N
     Option (List Cubic) :=
   ((n.inFrame k).blendIn 1 (ρ / k) (grow / k) (deep / k) places g2).map
     fun b => b.web.map (Cubic.map (fromFrame n.junction k))
+
+/-- **The web of a notch and its curve**, each drawn in the notch's own frame and carried back: the web
+to fill, and the curve to stroke, the only part of the web on the outline. -/
+def webCurve (n : Notch) (k ρ : Rat) (grow : Rat := 0) (deep : Rat := 2) (places : Nat := 9) (g2 : Bool := true) :
+    Option (List Cubic × List Cubic) :=
+  ((n.inFrame k).blendIn 1 (ρ / k) (grow / k) (deep / k) places g2).map
+    fun b => (b.web.map (Cubic.map (fromFrame n.junction k)), b.curve.map (Cubic.map (fromFrame n.junction k)))
 
 /-- A notch moved and scaled is the same notch in its own frame. -/
 theorem inFrame_similar (n : Notch) (k l : Rat) (v : Vec) (hk : k ≠ 0) :
@@ -633,18 +684,39 @@ def fork (trunk b c : Tube) : List Notch :=
   [{ a := b, sideA := -σ, b := c, sideB := σ, others := [trunk], junction := b.start },
     { a := b, sideA := σ, b := trunk, sideB := σ, others := [c], junction := b.start, caps := true },
     { a := c, sideA := -σ, b := trunk, sideB := -σ, others := [b], junction := b.start, caps := true },
-    { a := b, sideA := -σ, b := trunk, sideB := σ, others := [c], junction := b.start, caps := true },
-    { a := c, sideA := σ, b := trunk, sideB := -σ, others := [b], junction := b.start, caps := true }]
+    { a := b, sideA := -σ, b := trunk, sideB := σ, others := [c], junction := b.start, caps := true,
+      fallbackOf := some 0 },
+    { a := c, sideA := σ, b := trunk, sideB := -σ, others := [b], junction := b.start, caps := true,
+      fallbackOf := some 0 }]
 
 /-- **An arrival**: an edge whose end is on the side of a frame, a straight body of no width, from
-the frame's side `side`. -/
-def arrival (frame edge : Tube) (side : Rat) (places : Nat := 12) : List Notch := wye frame edge side places
+the frame's side `side`: both of its walls against the side. The junction stands the edge's width
+inside the frame, so the webs' chords run through the frame's body, which the caller draws. -/
+def arrival (frame edge : Tube) (side : Rat) (places : Nat := 12) : List Notch :=
+  let into := Vec.scale (-side * edge.width) (Angle.dir frame.heading places).perp
+  [{ a := edge, sideA := 1, b := frame, sideB := side, junction := edge.finish places + into },
+    { a := edge, sideA := -1, b := frame, sideB := side, junction := edge.finish places + into }]
+
+/-- **The webs of a join's notches with their curves**, each at the band and radius of its widths'
+rule times `share`, inset by `grow`; a notch with no blend has none, and nor has a fallback whose notch
+has one. -/
+def pairs (ns : List Notch) (grow : Rat := 0) (deep : Rat := 2) (places : Nat := 9) (share : Rat := 1)
+    (g2 : Bool := true) : List (List Cubic × List Cubic) :=
+  let main := ns.map fun n => match n.fallbackOf with
+    | some _ => none
+    | none => n.webCurve (share * n.band) (share * n.radius) grow deep places g2
+  (ns.zip main).filterMap fun (n, w) =>
+    match n.fallbackOf with
+    | some j => if (main.getD j none).isSome then none
+        else n.webCurve (share * n.band) (share * n.radius) grow deep places g2
+    | none => w
 
 /-- **The webs of a join's notches**, each at the band and radius of its widths' rule times `share`,
-inset by `grow`; a notch with no blend has none. With `g2` false every notch is a ball's. -/
+inset by `grow`; a notch with no blend has none, and nor has a fallback whose notch has one. With `g2`
+false every notch is a ball's. -/
 def webs (ns : List Notch) (grow : Rat := 0) (deep : Rat := 2) (places : Nat := 9) (share : Rat := 1)
     (g2 : Bool := true) : List (List Cubic) :=
-  ns.filterMap fun n => n.web (share * n.band) (share * n.radius) grow deep places g2
+  (pairs ns grow deep places share g2).map (·.1)
 
 end Join
 

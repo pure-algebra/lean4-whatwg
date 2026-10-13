@@ -80,9 +80,11 @@ def armB : Tube := ⟨⟨62569 / 1000, 48⟩, pi, 14, [⟨24 * pi / 3, pi / 3⟩
 def armC : Tube := ⟨⟨62569 / 1000, 48⟩, pi, 14, [⟨24 * pi / 3, -(pi / 3)⟩, ⟨24 * pi / 3, pi / 3⟩, ⟨9, 0⟩]⟩
 
 -- lean4-effect4's `parallel`: the ball between the arms, which leave on arcs, and the Hermite cubic
--- from the trunk's straight wall into each arm's outer arc; the inner walls meet no trunk wall
+-- from the trunk's straight wall into each arm's outer arc; the trunk's cap pokes between the arms, and
+-- its corners with them have small balls, which the ball between the arms covers: three webs are drawn
 #guard (Join.fork trunk armB armC).map (fun n => (n.blend n.band n.radius).map (·.kind)) =
-  [some .ball, some .hermite, some .hermite, none, none]
+  [some .ball, some .hermite, some .hermite, some .ball, some .ball]
+#guard (Join.webs (Join.fork trunk armB armC)).length = 3
 
 /-- The angled wye of the note: arms that leave the trunk's end on straight runs at half of Murray's
 75°. -/
@@ -94,6 +96,7 @@ def stubC : Tube := ⟨⟨60, 48⟩, pi - m, 14, [⟨28, 0⟩, ⟨24 * m, m⟩, 
 -- every notch of it is the smooth minimum: its three crotches are G2
 #guard (Join.fork trunk2 stubB stubC).map (fun n => (n.blend n.band n.radius).map (·.kind)) =
   [some .smin, some .smin, some .smin, none, none]
+#guard (Join.webs (Join.fork trunk2 stubB stubC)).length = 3
 -- and the crotch between the arms stands on the trunk's axis
 #guard ((Join.fork trunk2 stubB stubC).head?.bind fun n => n.blend n.band n.radius).map (·.corner.y) = some 48
 
@@ -132,10 +135,11 @@ example (e : Medial) : ((e.touch ⟨137, 60⟩ 1 10 24).1 - ⟨137, 60⟩).cross
 def body : Tube := straight ⟨20, 60⟩ 0 20 110
 def branch : Tube := ⟨⟨70, 60⟩, -(pi / 4), 14, [⟨50, 0⟩]⟩
 
--- both of its corners are the smooth minimum, touching each edge `k / sin 45°` from its corner: the
--- square of that distance is `2 k²`, to within the rounding of the direction at 45° and of the corner
-#guard (Join.dock body branch (-1)).map (fun n => (n.blend n.band n.radius).map (·.kind)) = [some .smin, some .smin]
-#guard ((Join.dock body branch (-1)).head?.bind fun n => n.blend n.band n.radius).map
+-- its corner of 135° is the smooth minimum, touching each edge `k / sin 135°` from its corner: the
+-- square of that distance is `2 k²`, to within the rounding of the direction at 45° and of the corner;
+-- its corner of 45° is more acute than `acute` allows, and is the ball's
+#guard (Join.dock body branch (-1)).map (fun n => (n.blend n.band n.radius).map (·.kind)) = [some .ball, some .smin]
+#guard ((Join.dock body branch (-1)).getLast?.bind fun n => n.blend n.band n.radius).map
   (fun b => decide (((b.touch₂ - b.corner).normSq - 392) * 1000000 < 1 ∧ (392 - (b.touch₂ - b.corner).normSq) * 1000000 < 1 ∧
     ((b.touch₁ - b.corner).normSq - 392) * 1000000 < 1 ∧ (392 - (b.touch₁ - b.corner).normSq) * 1000000 < 1)) = some true
 
