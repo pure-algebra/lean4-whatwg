@@ -45,6 +45,9 @@ the line turns more sharply than it is wide; that an edge is a given distance fr
 line, since a normal is of length one only nearly, and a spline through the points of a side
 is not the curve beside the line; the length of a curve, of which the length run is a bound
 from below by chords; a join or a cap of the stroke properties of SVG.
+
+A channel whose width is data at each joint, whose edges are known exactly, and whose collar
+is part of its one outline, is a ribbon: `Whatwg/Svg/Geometry/Ribbon.lean`.
 -/
 
 namespace Whatwg.Svg.Value

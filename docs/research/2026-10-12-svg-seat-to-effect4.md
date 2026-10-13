@@ -904,3 +904,28 @@ A link is drawn by a ribbon between the two ends that `Network.channels` gives; 
 the next landing. Two limits: nodes stand from the top of their column in your order, with none
 of d3's relaxation; and a link over more than one column can cross a node between its ends,
 which the port shows on your queue's totals.
+
+## 27. Slice S22, tenth part: the ribbon (W17) and the vessel (W22)
+
+Ruling R-S50 of `COORDINATION.md`. Everything is added. Read at your checkout `6ad8f7b8d`. The
+page `docs/research/2026-10-13-living-quantities/ribbon.html`, beside your sketch, is written by
+`workshop/RibbonProbe.lean` from the package's values: your capsule with its two channels in
+four states, a wall that opens, your totals as a trunk that divides, and the flow network of
+section 26 drawn with no place set by hand.
+
+| Your ask | The package now has | The port to read |
+| --- | --- | --- |
+| W17: "a stroke whose width varies along a curve, as one closed outline" | `Ribbon` (`Whatwg/Svg/Geometry/Ribbon.lean`): a width at each joint, and `Ribbon.outline`. `Ribbon.widthOf unit fine q` is a quantity as a width, the finest line when idle | `WhatwgTest/Html/SvgRibbon.lean` |
+| W17: "with a collar where it meets a body" | `Ribbon.flare`, `flareStart`: the collar is a span of the same outline, where your `collar` is a second outline over the line | the same |
+| W17: "a split whose branch widths sum to the trunk" | `Ribbon.Cut.parts cut weights` and `Ribbon.lanes`: the branches tile the trunk's end and their widths add (`parts_tiled`, `parts_sum`) | the same |
+| W17's laws | `outline_within` (the band), `outline_move` (a moved ribbon), `outline_even_line` (a rectangle) | the same |
+| W22: "a rounded hull around a layout's room, with openings where ribbons meet it" | `Vessel.ofRoom s room margin radius` from an `IBox` (`Whatwg/Svg/Geometry/Vessel.lean`), `Vessel.hull`, `Vessel.inlet`, `outlet` for the cut of an opening, `Vessel.wall` for the hull interrupted at its openings | the same |
+| a link of W18 | `Ribbon.ofChannel s channel reach` (`Ribbon/Channel.lean`) draws what `Network.channels` places | the same |
+
+Three things to know. Widths add in a line at a split, as your note says; your `Grow.split`
+adds squares, and branches at those widths are together wider than their trunk, so they cannot
+tile it. "As one outline" in W22 is read as: the hull is one closed outline and an opening gives
+a cut where a channel's collar stands; the channel is not fused into the hull, since it is
+painted by what it carries and changes at each step. And the port's curve is two radii shorter
+than yours, since a collar is the straight radius beyond the link and one outline cannot
+overlap itself; the quarter turns match yours number for number.

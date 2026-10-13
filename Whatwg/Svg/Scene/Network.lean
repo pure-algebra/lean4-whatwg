@@ -61,7 +61,8 @@ What is taken from d3-sankey, and what is left.
 
 What this module does not claim: a least number of crossings; that a link between columns that
 are not neighbours passes no node, which needs a place kept for it in each column between (the
-laws say which nodes a link cannot meet); a ribbon, which is a curve of the exact geometry;
+laws say which nodes a link cannot meet); a ribbon, which is a curve of the exact geometry
+(`Ribbon.ofChannel` of `Whatwg/Svg/Geometry/Ribbon/Channel.lean` draws one from a `Channel`);
 that `depth` is fast.
 
 Every definition here reaches Lean alone, and every law depends on `propext` and `Quot.sound`

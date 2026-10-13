@@ -113,7 +113,10 @@ def svgGrammar : Leaf where
     `Whatwg.Svg.Value.Curve.Through.commutes, `Whatwg.Svg.Value.Stack.pile,
     `Whatwg.Svg.Value.Stack.heights_pile, `Whatwg.Svg.Value.Curve.natural,
     `Whatwg.Svg.Value.Curve.smooth_natural, `Whatwg.Svg.Value.Cubic.around,
-    `Whatwg.Svg.Value.Curve.monotoneX_falls]
+    `Whatwg.Svg.Value.Curve.monotoneX_falls, `Whatwg.Svg.Value.Ribbon,
+    `Whatwg.Svg.Value.Ribbon.Cut.parts_tiled, `Whatwg.Svg.Value.Ribbon.outline_within,
+    `Whatwg.Svg.Value.Ribbon.ofChannel, `Whatwg.Svg.Value.Vessel,
+    `Whatwg.Svg.Value.Vessel.hull_clear]
   parent := some ("SVG-PG-SEAM", .representation)
   receipts := [
     .theorems [`Whatwg.Svg.Value.Syn.read_print, `Whatwg.Svg.Value.Syn.check_print,
@@ -182,7 +185,16 @@ def svgGrammar : Leaf where
       `Whatwg.Svg.Value.Stack.over_level, `Whatwg.Svg.Value.Curve.chained_natural,
       `Whatwg.Svg.Value.Curve.smooth_natural, `Whatwg.Svg.Value.Curve.natural_move,
       `Whatwg.Svg.Value.Cubic.around_x_le, `Whatwg.Svg.Value.Cubic.around_touches,
-      `Whatwg.Svg.Value.Curve.monotoneX_falls, `Whatwg.Svg.Value.Curve.monotoneY_within],
+      `Whatwg.Svg.Value.Curve.monotoneX_falls, `Whatwg.Svg.Value.Curve.monotoneY_within,
+      `Whatwg.Svg.Value.Ribbon.Cut.parts_tiled, `Whatwg.Svg.Value.Ribbon.Cut.parts_sum,
+      `Whatwg.Svg.Value.Ribbon.widthOf_add, `Whatwg.Svg.Value.Ribbon.Span.eased_band,
+      `Whatwg.Svg.Value.Ribbon.closed_outline, `Whatwg.Svg.Value.Ribbon.outline_within,
+      `Whatwg.Svg.Value.Ribbon.outline_move, `Whatwg.Svg.Value.Ribbon.outline_even_line,
+      `Whatwg.Svg.Value.Ribbon.lane_rights, `Whatwg.Svg.Value.Ribbon.closed_ofChannel,
+      `Whatwg.Svg.Value.Ribbon.ofChannel_within, `Whatwg.Svg.Value.Vessel.closed_hull,
+      `Whatwg.Svg.Value.Vessel.hull_clear, `Whatwg.Svg.Value.Vessel.ofRoom_holds,
+      `Whatwg.Svg.Value.Vessel.outlet_span, `Whatwg.Svg.Value.Vessel.outlet_on_edge,
+      `Whatwg.Svg.Value.Vessel.wall_chained, `Whatwg.Svg.Value.Vessel.wall_move],
     .modules [`WhatwgTest.Svg.Grammar, `WhatwgTest.Svg.Number, `WhatwgTest.Svg.Path,
       `WhatwgTest.Svg.Points, `WhatwgTest.Svg.ViewBox, `WhatwgTest.Svg.Transform,
       `WhatwgTest.Svg.Length, `WhatwgTest.Svg.Extent, `WhatwgTest.Svg.Lists,

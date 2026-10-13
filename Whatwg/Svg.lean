@@ -54,6 +54,12 @@ import Whatwg.Svg.Geometry.Near
 import Whatwg.Svg.Geometry.Noise
 import Whatwg.Svg.Geometry.Stroke
 import Whatwg.Svg.Geometry.Stroke.Laws
+import Whatwg.Svg.Geometry.Ribbon
+import Whatwg.Svg.Geometry.Ribbon.Split
+import Whatwg.Svg.Geometry.Ribbon.Laws
+import Whatwg.Svg.Geometry.Ribbon.Channel
+import Whatwg.Svg.Geometry.Vessel
+import Whatwg.Svg.Geometry.Vessel.Laws
 import Whatwg.Svg.Scene.Moves
 import Whatwg.Svg.Scene.Join
 import Whatwg.Svg.Scene.Join.Laws

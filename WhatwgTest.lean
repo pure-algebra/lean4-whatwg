@@ -85,6 +85,7 @@ import WhatwgTest.Html.SvgPicture
 import WhatwgTest.Html.SvgXml
 import WhatwgTest.Html.SvgKit
 import WhatwgTest.Html.SvgStroke
+import WhatwgTest.Html.SvgRibbon
 import WhatwgTest.Html.SvgMotion
 import WhatwgTest.Html.SvgStep
 import WhatwgTest.Html.SvgSpring
