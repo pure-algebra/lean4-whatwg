@@ -148,6 +148,7 @@ import Whatwg.Svg.Geometry.Tube.Body
 import Whatwg.Svg.Geometry.Tube.Stretch
 import Whatwg.Svg.Geometry.Tube.Parting
 import Whatwg.Svg.Geometry.Tube.Dock
+import Whatwg.Svg.Geometry.CatmullRom
 
 /-!
 # Whatwg.Svg
