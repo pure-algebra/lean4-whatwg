@@ -155,6 +155,7 @@ import Whatwg.Svg.Geometry.Joint
 import Whatwg.Svg.Geometry.Tube.Blend
 import Whatwg.Svg.Geometry.Tube.Coalesce
 import Whatwg.Svg.Geometry.Tube.Bulge
+import Whatwg.Svg.Geometry.Comb
 
 /-!
 # Whatwg.Svg
@@ -274,7 +275,8 @@ The library has five layers:
   area in closed form, the neck growing as the square root of time and the centres closing to keep
   the area. `Tube.Bulge` changes a body's width by a profile given as data, its sides on a straight
   tube the profile's exact cubics (the trapezoid spline, G2 where it meets the pipe), and draws a
-  swell as a bulb, a disc round the unit joined to the pipe by the blend.
+  swell as a bulb, a disc round the unit joined to the pipe by the blend. `Comb` is the curvature
+  comb of any list of cubics, with no root, and the marks of its joints.
 
 The library imports no module of `Whatwg.Html` (ruling SV-6). The seam that admits `svg` in an
 HTML tree is in `Whatwg.Html`, and so is the judgment of the values of a tree.

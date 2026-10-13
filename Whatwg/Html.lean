@@ -55,6 +55,7 @@ import Whatwg.Html.Node.SvgDocument
 import Whatwg.Html.Node.SvgKit
 import Whatwg.Html.Node.SvgSmil
 import Whatwg.Html.Node.SvgCasing
+import Whatwg.Html.Node.SvgInspect
 import Whatwg.Html.Node.Erasure
 import Whatwg.Html.Node.Admit
 import Whatwg.Html.Node.Evidence
@@ -136,5 +137,7 @@ of `@keyframes` rules and a `style` attribute for each thing that moves.
 `Whatwg.Html.Node.SvgSmil` writes a motion as SVG `animate` elements, for a browser that animates
 no CSS `d`, with every segment of an outline a `C`; `Whatwg.Html.Node.SvgCasing` draws a union of
 bodies as casings and then interiors, so that it is outlined by one line.
+`Whatwg.Html.Node.SvgInspect` draws an inspection over a list of cubics: the curvature comb, its
+envelope, and a mark at every joint below one curvature.
 `Whatwg.Html.Audit` is still a docstring and nothing else.
 -/
