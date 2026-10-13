@@ -224,21 +224,25 @@ def Medial.holds (C : Vec) : Medial → Bool
 /-- The tolerance of a ball that touches a wall, in the frame's unit: a millionth. -/
 def slack : Rat := 1 / 1000000
 
-/-- **A ball whose centre is `C` keeps out of an element's body**: its centre is at least `reach`
-off the element, less the tolerance. -/
-def Medial.clear (C : Vec) (reach : Rat) : Medial → Bool
-  | .run a d len =>
-    let u := max 0 (min len ((C - a).dot d))
-    decide ((reach - slack) * (reach - slack) ≤ (C - (a + Vec.scale u d)).normSq)
-  | .arc c a b rc =>
-    let sg : Rat := if 0 < rc then 1 else -1
-    let v := C - c
-    let R := max rc (-rc)
+/-- **A ball whose centre is `C` keeps out of an element's body**: its centre is at least `reach` off
+the element, less the tolerance; every point does so for a reach no more than the tolerance, a body of
+no width. -/
+def Medial.clear (C : Vec) (reach : Rat) (e : Medial) : Bool :=
+  if reach ≤ slack then true
+  else
     let D := reach - slack
-    if decide (0 ≤ sg * (a - c).cross v) && decide (0 ≤ sg * v.cross (b - c)) then
-      decide ((R + D) * (R + D) ≤ v.normSq) || (decide (D ≤ R) && decide (v.normSq ≤ (R - D) * (R - D)))
-    else decide (D * D ≤ (C - a).normSq) && decide (D * D ≤ (C - b).normSq)
-  | .point p _ => decide ((reach - slack) * (reach - slack) ≤ (C - p).normSq)
+    match e with
+    | .run a d len =>
+      let u := max 0 (min len ((C - a).dot d))
+      decide (D * D ≤ (C - (a + Vec.scale u d)).normSq)
+    | .arc c a b rc =>
+      let sg : Rat := if 0 < rc then 1 else -1
+      let v := C - c
+      let R := max rc (-rc)
+      if decide (0 ≤ sg * (a - c).cross v) && decide (0 ≤ sg * v.cross (b - c)) then
+        decide ((R + D) * (R + D) ≤ v.normSq) || (decide (D ≤ R) && decide (v.normSq ≤ (R - D) * (R - D)))
+      else decide (D * D ≤ (C - a).normSq) && decide (D * D ≤ (C - b).normSq)
+    | .point p _ => decide (D * D ≤ (C - p).normSq)
 
 /-- An element is a wall of a piece, a run or an arc, and not an end. -/
 def Medial.isPiece : Medial → Bool

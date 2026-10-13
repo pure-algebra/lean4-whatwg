@@ -154,6 +154,7 @@ import WhatwgTest.Html.SvgTube
 import WhatwgTest.Svg.Blend
 import WhatwgTest.Svg.Bulge
 import WhatwgTest.Html.SvgInspect
+import WhatwgTest.Svg.Route
 import WhatwgTest.Css.Syntax
 import WhatwgTest.Css.Corpus
 import WhatwgTest.Css.Values
