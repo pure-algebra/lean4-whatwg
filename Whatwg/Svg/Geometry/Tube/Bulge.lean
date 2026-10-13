@@ -36,9 +36,11 @@ rises at most at a slope of a third, since the trapezoid's slope is at most two,
 curvature is `27/8` of the change, above the bend law's 24 for a change of 8 (from 20 to 28).
 
 **A swell as a bulb** (`Join.bulb`, the note's B4): a disc round the carried unit, `R` its radius, and
-the four notches where its circle crosses the pipe's walls, each blended as the joins of
-`Whatwg/Svg/Geometry/Tube/Blend.lean` blend a straight wall into a circle, by the Hermite cubic (G2)
-where it fits and the ball otherwise. The outline then follows the unit and has no flat flank.
+the four notches where its circle crosses the pipe's walls, each blended by
+`Whatwg/Svg/Geometry/Tube/Blend.lean`: by the ball, G1, since the disc is convex towards the notch and
+one Hermite cubic would change the sign of its curvature there (the note's own construction, its
+"line-and-circle fillet (G1), or later an A8 transition"). The outline then follows the unit and has no
+flat flank.
 
 What this module does not claim: a C2 side on a bent tube; that a side does not cross the other; that a
 bulb's notches fit.

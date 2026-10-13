@@ -15,12 +15,13 @@ namespace WhatwgTest.Html.SvgInspect
 open Whatwg.Html
 open Whatwg.Svg.Value
 
-/-- Reader: a straight segment's comb lies on it, at every parameter. -/
-example (s t : Rat) : ((Cubic.line ⟨0, 0⟩ ⟨10, 0⟩).tooth s t).1 = ((Cubic.line ⟨0, 0⟩ ⟨10, 0⟩).tooth s t).2 :=
-  Cubic.tooth_line _ _ s t
+/-- Reader: the comb of a frame's side, a straight segment of 120, at a third of it and the scale of the
+probe, lies on the side. -/
+example : ((Cubic.line ⟨0, 120⟩ ⟨120, 120⟩).tooth 40 (1 / 3)).1 = ((Cubic.line ⟨0, 120⟩ ⟨120, 120⟩).tooth 40 (1 / 3)).2 :=
+  Cubic.tooth_line _ _ _ _
 
--- the quarter circle of radius 6 round `(0, 6)`, from `(6, 6)` to `(0, 0)`... drawn by `Cubic.corner`:
--- its teeth at scale 6 stand about one long, the radius times its curvature, away from the centre
+-- the quarter circle of radius 6 round `(6, 6)`, from `(0, 6)` to `(6, 0)`, drawn by `Cubic.corner`: its
+-- teeth at scale 6 stand about one long, the scale times its curvature
 #guard ((Cubic.corner ⟨0, 6⟩ ⟨0, 0⟩ ⟨6, 0⟩).comb 4 6).all fun (b, t) =>
   let l := (t - b).normSq
   decide (81 / 100 < l ∧ l < 121 / 100)

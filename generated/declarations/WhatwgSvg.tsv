@@ -1,4 +1,4 @@
-#declarations format=1 generator=Gates.DeclSnapshot library=WhatwgSvg rows=10470 regenerate=lake exe whatwg_declsnapshot --write
+#declarations format=1 generator=Gates.DeclSnapshot library=WhatwgSvg rows=10479 regenerate=lake exe whatwg_declsnapshot --write
 #name	module	kind	origin	universes	type-sha256	axioms	frozen-by	mask	anchor	graph	counterexamples	record	route
 Whatwg.Svg.Content.Content	Whatwg.Svg.Content.Context	inductive	authored	0	50bdba2d5863881f005509db232fe17f42bf02f6331fd501f1607c7d6004b6f7	-	-	-	-	-	-	-	-
 Whatwg.Svg.Content.Content.casesOn	Whatwg.Svg.Content.Context	definition	authored	1	ec85af42764af02e42698ff8b5e58ba281a06be64cb8fdd8d6de91802cc8b6f0	-	-	-	-	-	-	-	-
@@ -6769,10 +6769,12 @@ Whatwg.Svg.Value.Cubic.fitRadius_move	Whatwg.Svg.Geometry.Outline.Laws	theorem	a
 Whatwg.Svg.Value.Cubic.fitRadius_nonneg	Whatwg.Svg.Geometry.Outline.Laws	theorem	authored	0	20abb2249cbac64065569a007bf2eb385f6a09e553bc44937aa00965d980de24	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Cubic.includes_between	Whatwg.Svg.Geometry.Box	theorem	authored	0	4d2e40c503dc3b05f2b96655f54c15a52217c7763a80211384383b3795289b38	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Cubic.includes_box	Whatwg.Svg.Geometry.Box	theorem	authored	0	bba06cf50a55f55f58d88739087c5461c79b263ad567e739e5348358502e310e	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
+Whatwg.Svg.Value.Cubic.isPoint	Whatwg.Svg.Geometry.Joint	definition	authored	0	5645a1aee27ef9623ba026c423cabb2b56e06eb7b2890fc9e73b86ab040ef948	-	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Cubic.isStraight	Whatwg.Svg.Geometry.Cubic	definition	authored	0	5645a1aee27ef9623ba026c423cabb2b56e06eb7b2890fc9e73b86ab040ef948	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Cubic.joint	Whatwg.Svg.Geometry.Joint	definition	authored	0	ba5743e4c377715a85d82421a873555a74adf72def45ddda90980f89fa38feb4	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
-Whatwg.Svg.Value.Cubic.joints	Whatwg.Svg.Geometry.Joint	definition	authored	0	f9058db33bb9e91aa842c500251183eb35d722465fc45f7051301b6c751ed396	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
-Whatwg.Svg.Value.Cubic.joints.match_1	Whatwg.Svg.Geometry.Joint	definition	generated	1	2f5a1d7ed2bb750a024acec774e1c7cc15919cf97bdd5692b7d622b0d9bab0d6	propext	-	-	-	-	-	-	-
+Whatwg.Svg.Value.Cubic.joints	Whatwg.Svg.Geometry.Joint	definition	authored	0	41c834db0c889b29ae28d0fbdf54a8fe85c54f5819d407f10d4f2c108df0ed03	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
+Whatwg.Svg.Value.Cubic.jointsOf	Whatwg.Svg.Geometry.Joint	definition	authored	0	f9058db33bb9e91aa842c500251183eb35d722465fc45f7051301b6c751ed396	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
+Whatwg.Svg.Value.Cubic.jointsOf.match_1	Whatwg.Svg.Geometry.Joint	definition	generated	1	dce8e42ea8dfa24dbe7311784f22c44af48557e37c2e48e4be553e22d42704ca	propext	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Cubic.kappa	Whatwg.Svg.Geometry.Cubic	definition	authored	0	94c6907c0d76459f5a826167b615510d804af38ba02c5966c8b43d24d39a0b2e	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Cubic.kappa.eq_1	Whatwg.Svg.Geometry.Tube.Body	theorem	generated	0	4b2dca6ac7fd4b95e21a7f4f7cb4374944ca9aeed48945fd9f6d17c450e79609	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Cubic.kappa.eq_1	Whatwg.Svg.Geometry.Tube.Coalesce	theorem	generated	0	4b2dca6ac7fd4b95e21a7f4f7cb4374944ca9aeed48945fd9f6d17c450e79609	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
@@ -6788,7 +6790,7 @@ Whatwg.Svg.Value.Cubic.line_reverse	Whatwg.Svg.Geometry.Cubic.Laws	theorem	autho
 Whatwg.Svg.Value.Cubic.line_within	Whatwg.Svg.Geometry.Outline.Laws	theorem	authored	0	2eb5e31a644993b135e7cf5d89451dd8a1d053d68702ac9c70dd0fd208d089fe	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Cubic.loopArea	Whatwg.Svg.Geometry.Comb	definition	authored	0	eb1454981d79a2b068c03d0def49318e4e7dde0678ac46b6b1e024f0793f5077	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Cubic.loopJoints	Whatwg.Svg.Geometry.Joint	definition	authored	0	41c834db0c889b29ae28d0fbdf54a8fe85c54f5819d407f10d4f2c108df0ed03	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
-Whatwg.Svg.Value.Cubic.loopJoints.match_1	Whatwg.Svg.Geometry.Joint	definition	generated	1	e5aca94535fcba53f82cc8d6fd1f4ca8be4d020585485561890747de5c436b10	propext	-	-	-	-	-	-	-
+Whatwg.Svg.Value.Cubic.loopJoints.match_1	Whatwg.Svg.Geometry.Joint	definition	generated	1	8f949eada814016062ea0a09a91b7c9654f78c98f1b52391814c196543196eca	propext	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Cubic.loopMarks	Whatwg.Svg.Geometry.Comb	definition	authored	0	41f680ec17f843a018c8d8d292716b799c67c53aaa6a5a96ea8cd1805d34b8bf	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Cubic.map	Whatwg.Svg.Geometry.Cubic	definition	authored	0	fc48ea4611715bc2a7ea01652a3da8ce43d49432d438140fcbea677023b79cf0	-	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Cubic.map.eq_1	Whatwg.Svg.Geometry.Cubic.Laws	theorem	generated	0	d3648f501a8c9428ef803d0df55409ef31cfe2cd4901b880025f067275a61b01	-	-	-	-	-	-	-	-
@@ -6798,7 +6800,7 @@ Whatwg.Svg.Value.Cubic.map_map	Whatwg.Svg.Geometry.Cubic.Laws	theorem	authored	0
 Whatwg.Svg.Value.Cubic.map_pointAt	Whatwg.Svg.Geometry.Cubic.Laws	theorem	authored	0	0e2135f468ef435f4317ea05b10635dc0aeba335b13fa851694f01eaaa289e44	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Cubic.map_reverse	Whatwg.Svg.Geometry.Cubic.Laws	theorem	authored	0	81aa8219af12bfd6683ed6b908cafe556e9e28167e7b58478340981f0e34c30d	-	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Cubic.marks	Whatwg.Svg.Geometry.Comb	definition	authored	0	41f680ec17f843a018c8d8d292716b799c67c53aaa6a5a96ea8cd1805d34b8bf	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
-Whatwg.Svg.Value.Cubic.marks.match_1	Whatwg.Svg.Geometry.Comb	definition	generated	1	2550ace21bac7204173e5483cdb4f2e996b4ab5f2814998cd5d1bf41c7ab89cd	-	-	-	-	-	-	-	-
+Whatwg.Svg.Value.Cubic.marks.match_1	Whatwg.Svg.Geometry.Comb	definition	generated	1	7701077555ff1fc808a408dde4a53c38d3dc6a11af1eaf351d7277771add5fcf	-	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Cubic.mk	Whatwg.Svg.Geometry.Cubic	constructor	authored	0	d382323b6a0ffdcad3a027c6566cfe946a340adce8fc6acccbf1cc8749afac16	-	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Cubic.mk.inj	Whatwg.Svg.Geometry.Cubic	theorem	generated	0	b1016486621770e51d5efce9e32cf59b32d6db3ef58960f40f83fd7702d0d961	-	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Cubic.mk.injEq	Whatwg.Svg.Geometry.Cubic	theorem	generated	0	b71296239e3a0ec9ebf071957cfc3ffbda3373377b6d4bfeea1d518d520c49c4	propext	-	-	-	-	-	-	-
@@ -9279,7 +9281,7 @@ Whatwg.Svg.Value.Tube.Notch.fallbackOf	Whatwg.Svg.Geometry.Tube.Blend	definition
 Whatwg.Svg.Value.Tube.Notch.hermiteBlend	Whatwg.Svg.Geometry.Tube.Blend	definition	authored	0	096569a23362067b5a134441823e3093bbd80fa85a590a81641144ad8c5a64a0	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.Notch.hermiteLeg	Whatwg.Svg.Geometry.Tube.Blend	definition	authored	0	8e55c4c5e9bb1a9d23fd0d1d1ca063054b9a78c22d099d992db7dd5216776ee3	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.Notch.inFrame	Whatwg.Svg.Geometry.Tube.Blend	definition	authored	0	6980d0518ca33098a445ecb399807e5f8da577fd473f3c941ef28de5675f4a22	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
-Whatwg.Svg.Value.Tube.Notch.inFrame.eq_1	Whatwg.Svg.Geometry.Tube.Blend	theorem	generated	0	dbb67a004e44f6760edfe8c7015062b091095dbe6fc83f34fc91021277175151	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
+Whatwg.Svg.Value.Tube.Notch.inFrame.eq_1	Whatwg.Svg.Geometry.Tube.Blend	theorem	generated	0	66c12cbe92679df47038d5f050f7456e22ca7fc68588eb54492c41cd46daa439	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.Notch.inFrame_similar	Whatwg.Svg.Geometry.Tube.Blend	theorem	authored	0	094e79aa49e27ec91caece9b26cc058cb58a1d21250137142381e6292adc1c1b	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.Notch.inside	Whatwg.Svg.Geometry.Tube.Blend	definition	authored	0	93edfafc9a942415ef9599d00a05a757b9ff0adb760d6704bbe6578aace84f68	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.Notch.junction	Whatwg.Svg.Geometry.Tube.Blend	definition	authored	0	d039f5216dc0c5ac7e206501513330d1bb7ac7b091dfe1be43b22ce46b4384f6	-	-	-	-	-	-	-	-
@@ -9299,7 +9301,7 @@ Whatwg.Svg.Value.Tube.Notch.room	Whatwg.Svg.Geometry.Tube.Blend	definition	autho
 Whatwg.Svg.Value.Tube.Notch.sideA	Whatwg.Svg.Geometry.Tube.Blend	definition	authored	0	35bbe1c6c9d4fc9ef59f964ffa05ecaf54fb9c6b0e38ccaeec88c03d4ed80223	-	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.Notch.sideB	Whatwg.Svg.Geometry.Tube.Blend	definition	authored	0	35bbe1c6c9d4fc9ef59f964ffa05ecaf54fb9c6b0e38ccaeec88c03d4ed80223	-	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.Notch.similar	Whatwg.Svg.Geometry.Tube.Blend	definition	authored	0	26265969952e1f4a03f1bd296062eb4287355fbe51b88a3c4ce28b4ab2faf46d	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
-Whatwg.Svg.Value.Tube.Notch.similar.eq_1	Whatwg.Svg.Geometry.Tube.Blend	theorem	generated	0	645de4a1493bf7c92f6346c21c50d19c21100615b9c5e943e8bdabf687992815	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
+Whatwg.Svg.Value.Tube.Notch.similar.eq_1	Whatwg.Svg.Geometry.Tube.Blend	theorem	generated	0	469a514965349f5169a608a83e38608677beef7d618fd09789029bdcaf6c3b51	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.Notch.size	Whatwg.Svg.Geometry.Tube.Blend	definition	authored	0	28aa5c34d7450d65caf6e6714997230370b15a73334ad9f6b91fe4759f882638	-	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.Notch.sminBlend	Whatwg.Svg.Geometry.Tube.Blend	definition	authored	0	e1249f052e390f30a2925d2f18fe69d67c0ac2df0b91b15864d80730e2657369	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.Notch.web	Whatwg.Svg.Geometry.Tube.Blend	definition	authored	0	4164a961215c59acc1cfa87749f65dfbaf9e56c571d0f6c8b6fdfb303bb3341e	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
@@ -9327,6 +9329,8 @@ Whatwg.Svg.Value.Tube.Piece.handle.eq_1	Whatwg.Svg.Geometry.Tube.Body	theorem	ge
 Whatwg.Svg.Value.Tube.Piece.handle_parallel	Whatwg.Svg.Geometry.Tube.Body	theorem	authored	0	a9648b745255bbb2dac1ab6a54e0ba01a134bbd809ea7014ba1c764ab4e7ff1b	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.Piece.handle_pos	Whatwg.Svg.Geometry.Tube.Laws	theorem	authored	0	887804a07b736f456b3102f0e41b78dcd3c4a519da3f25726c0a3c987bc4bacb	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.Piece.instDecidableBends	Whatwg.Svg.Geometry.Tube	definition	authored	0	1d04c66a4f03d30341254ceee62109e634c6e4342491e31b624fe87ce2dc1cf4	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
+Whatwg.Svg.Value.Tube.Piece.isNothing	Whatwg.Svg.Geometry.Tube.Route	definition	authored	0	272324023e25088e380cb521578948a09d29948b273f94627e777039f81e84b8	propext,Quot.sound	-	-	-	-	-	-	-
+Whatwg.Svg.Value.Tube.Piece.isNothing.eq_1	Whatwg.Svg.Geometry.Tube.Route	theorem	generated	0	8fd1bc19a6c054c9316f37312627a5351939b11700ee9562394489cd2bd333ec	propext,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.Piece.len	Whatwg.Svg.Geometry.Tube	definition	authored	0	d6541250325ca46d5bc5b49c352862574a8bbd94b8e38bedf390ca4467dfa8a5	-	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.Piece.middle	Whatwg.Svg.Geometry.Tube	definition	authored	0	eb1f0d67a7d7c0c0774da0ca5fc71a610e2aad82fd2da85613f6b5565329614b	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.Piece.middle.eq_1	Whatwg.Svg.Geometry.Tube.Laws	theorem	generated	0	aa8c3f50cb53d7b02e9e4c902509cb15b50bb037c1c23148f875732a6a0dd01e	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
@@ -9761,11 +9765,14 @@ Whatwg.Svg.Value.Tube.route	Whatwg.Svg.Geometry.Tube.Route	definition	authored	0
 Whatwg.Svg.Value.Tube.routeOf	Whatwg.Svg.Geometry.Tube.Route	definition	authored	0	f9a6f319b659f983fcbc69cbfc252ff1b85e9625d92a724218f4038e61840e5a	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.routeOf_bends	Whatwg.Svg.Geometry.Tube.Route	theorem	authored	0	d0f69da990cd1914e6b16caea2903453fe93fd8ee31406de7758d18e8c673bdf	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.routeOf_finishHeading	Whatwg.Svg.Geometry.Tube.Route	theorem	authored	0	9717ce8451b453853237350a78c0f268860404de3d96c3fc623db148486a441e	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
+Whatwg.Svg.Value.Tube.routeOf_pos	Whatwg.Svg.Geometry.Tube.Route	theorem	authored	0	1d5cbfcd6f067433b1983050615ec9f7cda910abc7f9015506079eff8b0bb62f	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.route_bends	Whatwg.Svg.Geometry.Tube.Route	theorem	authored	0	1f2fd8b8df981288fd653b6333459d5544ee639f018fc5f2781e3775210e8fa2	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.route_finishHeading	Whatwg.Svg.Geometry.Tube.Route	theorem	authored	0	632da8cb6063d0596fb91f53826cf2cf7c2c5b01f19739116b7ee33e47c41aef	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
+Whatwg.Svg.Value.Tube.route_pos	Whatwg.Svg.Geometry.Tube.Route	theorem	authored	0	5336dc92846dedbf6f9401636b1e3be9ed327618cacead01f35e551bd2d06ee3	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.sPieces	Whatwg.Svg.Geometry.Tube.Route	definition	authored	0	765c34824c208d8c397fa42c5c978922afb612bba29c41160c81252ee581c90f	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
-Whatwg.Svg.Value.Tube.sPieces.eq_1	Whatwg.Svg.Geometry.Tube.Route	theorem	generated	0	cbf42e468411304afcde391952ce4e7c3a5c558e326506d3ba11efe50a8f90fc	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
+Whatwg.Svg.Value.Tube.sPieces.eq_1	Whatwg.Svg.Geometry.Tube.Route	theorem	generated	0	40230cdc758b85eb16d97e788c8b4838ae5cdd76849a3d0bb3df44735bd84f42	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.sPieces_bends	Whatwg.Svg.Geometry.Tube.Route	theorem	authored	0	9b87f29b745f6f7a863479c5e335d211878c18c5c44e1cd81ecf9ff0793cb7db	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
+Whatwg.Svg.Value.Tube.sPieces_pos	Whatwg.Svg.Geometry.Tube.Route	theorem	authored	0	b666438957273cc49db026c0a2cd7e32253da007f3824c709a1be2c6dbf3a43b	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.sPieces_turns	Whatwg.Svg.Geometry.Tube.Route	theorem	authored	0	6e7107ee602e2420ae129567b3d17e515434c5ceb629a9bb784ce26bd98ecaf7	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.sTurn	Whatwg.Svg.Geometry.Tube.Route	definition	authored	0	d7ff0b611320bd3363410b53c47257389f6fdab8fb0350bdf20ef20e01b74a29	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.setAhead	Whatwg.Svg.Geometry.Tube.Body	definition	authored	0	4853eed36197389c72658a4c8808382c6f8b8a3fb42a4b5a6f0a1b6724892a4f	-	-	-	-	-	-	-	-
@@ -9808,6 +9815,8 @@ Whatwg.Svg.Value.Tube.stretchOf	Whatwg.Svg.Geometry.Tube.Stretch	definition	auth
 Whatwg.Svg.Value.Tube.stretchOf.match_1	Whatwg.Svg.Geometry.Tube.Stretch	definition	generated	1	e3bd80bf6d89c14003d6ea0f8e2604e8e2a70f78a4070f86d65fb0b271da6e8c	propext	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.stretchOf_move	Whatwg.Svg.Geometry.Tube.Stretch	theorem	authored	0	b678a9b1599e23d8495bd16c1d48cf153d57ecdf34d5f23f402b5805e4dfb86c	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.stretch_move	Whatwg.Svg.Geometry.Tube.Stretch	theorem	authored	0	2e666fef3386a946579c74c2a5ae382ea1289acc284b3cecdcff142697d63cef	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
+Whatwg.Svg.Value.Tube.sum_turns_filter	Whatwg.Svg.Geometry.Tube.Route	theorem	authored	0	939e03dfc79e4560a6cf1320a826077f27609be7583ab871c85ad65ed77d9c60	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
+Whatwg.Svg.Value.Tube.sum_turns_filter.match_1_1	Whatwg.Svg.Geometry.Tube.Route	definition	generated	0	593d0d65ed263f8c765c6c0b9b1248e1e0915b3b4be3294b809e5c1e47002e1e	-	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.taper	Whatwg.Svg.Geometry.Tube.Route	definition	authored	0	1493d9529e8a9235d7ec5112f0d64030a41e0c755efb270daa272f6833af2da4	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.tipFinish	Whatwg.Svg.Geometry.Tube.Body	definition	authored	0	47f79c7286874fa388061e16e868eb049e7c83d72bc744fc424d41b375a3468a	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.tipFinish.eq_1	Whatwg.Svg.Geometry.Tube.Body	theorem	generated	0	36c288ec36df142a4765f7cec9d31dcf230608c73aac3be0256682f9bffe3644	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-

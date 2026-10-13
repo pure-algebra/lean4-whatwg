@@ -20,9 +20,8 @@ tangent as a gap.
 
 **The marks** (`Cubic.marks`): every joint of a path or a loop with its class from
 `Whatwg/Svg/Geometry/Joint.lean`, at the point where it is: a gap or a corner is a place where two
-cubics meet with no common tangent; a tangent, one where the curvature jumps. A list with no kink
-(`Cubic.Kinkless`) has none of the first two classes at a joint whose legs have length, since its
-neighbours meet with one direction; that law is not stated here, and the battery reads it.
+cubics meet with no common tangent; a tangent, one where the curvature jumps. Segments of no length are
+passed over, as `Cubic.joints` passes over them.
 
 **The area as drawn** (`Cubic.loopArea`): the sum of each cubic's sweep from the origin, exactly, by
 Green's theorem over the Bernstein form; a straight segment sweeps the triangle of its ends
@@ -56,13 +55,15 @@ def comb (c : Cubic) (m : Nat) (s : Rat) : List (Vec × Vec) :=
 /-- **The combs of a list of cubics**, one for each. -/
 def combs (cs : List Cubic) (m : Nat) (s : Rat) : List (List (Vec × Vec)) := cs.map (·.comb m s)
 
-/-- **The marks of a path's joints**: where each joint is, and its class. -/
+/-- **The marks of a path's joints**: where each joint is, and its class, across segments of no length. -/
 def marks (cs : List Cubic) : List (Vec × Joint) :=
-  (cs.zip (joints cs)).map fun (c, j) => (c.p3, j)
+  let ds := cs.filter fun c => !c.isPoint
+  (ds.zip (joints cs)).map fun (c, j) => (c.p3, j)
 
 /-- **The marks of a closed outline's joints**, the joint where it closes last. -/
 def loopMarks (cs : List Cubic) : List (Vec × Joint) :=
-  (cs.zip (loopJoints cs)).map fun (c, j) => (c.p3, j)
+  let ds := cs.filter fun c => !c.isPoint
+  (ds.zip (loopJoints cs)).map fun (c, j) => (c.p3, j)
 
 /-- **The signed area a cubic sweeps from the origin**, exactly: half of `∫ B × B'`, by Green's theorem
 over the Bernstein form, `3/10 (P₀ × P₁) + 3/20 (P₀ × P₂) + 1/20 (P₀ × P₃) + 3/20 (P₁ × P₂) +

@@ -1560,8 +1560,7 @@ three cubic pieces, the integral of the quadratic B-spline. Two things made S23'
 flat capsule with straight ramps: short ramps, and sides through `Anchor.through`, which keeps the
 tangent at every station and lets the curvature jump. Here a side is the clamped C² cubic spline
 through its stations, parametrised by length along the tube, leaving and reaching the body's edge
-along the tube (`Curve.clamped`, the complete cubic spline interpolant of de Boor's "A Practical Guide to
-Splines", whose end tangents are given). On a straight tube with a profile of cubic pieces whose joints are
+along the tube (`Curve.clamped`, a cubic spline whose end tangents are given; not built, see as built). On a straight tube with a profile of cubic pieces whose joints are
 stations the spline is the side exactly, since it reproduces a cubic spline with its own knots; so
 the side's curvature is continuous along it and nothing at its ends, where the body's edge is
 straight. The ramp is a rule of the widths (`Stretch.rampFor`), of degree one.
@@ -1571,8 +1570,8 @@ sides: straights and two arcs at the bend law's radius with a straight between (
 for ports at a right angle. A split: a trunk that divides into arms whose widths keep Leonardo's
 rule, each crotch the blend (the fork's three). An arrival: the edge's end docked on the frame by
 the blend on both sides, the edge narrowing toward its target so the direction reads from the taper
-(Holten and van Wijk, "A user study on visualizing directed edges in graphs", CHI 2009, found
-tapered edges read faster and more accurately than arrows).
+(Holten and van Wijk, "A user study on visualizing directed edges in graphs", CHI 2009; the research
+note read it by name and its findings through summaries: the tapered edge "did best").
 
 **An inspection writer.** For any list of cubics: a curvature comb, a tooth at each sample along
 the normal, as long as the curvature times a scale, its tips joined, computed with no root (the tip
@@ -1606,8 +1605,9 @@ the widths, clamped to the straight run that holds it, in closed form. This need
 every joint: the note's first ranked change gives every branch, arm and graph edge a short straight
 stub where it leaves or arrives, and keeps centre lines to arcs and lines so that every outline is an
 exact parallel. Also adopted: the ramp of five exact cubics (the trapezoid spline of its B3, whose
-control points are tabulated in 1/24 and 1/72) in place of the smoothstep, and a natural spline where
-a ramp must be sampled; a swell drawn as a bulb, a circle round the unit joined to the pipe (B4); an
+control points are tabulated in 1/24 and 1/72) in place of the smoothstep (where a ramp must be
+sampled, on a bent tube, it is sampled as slice S23's stretch is: the note's natural spline was not
+built); a swell drawn as a bulb, a circle round the unit joined to the pipe (B4); an
 exact G0/G1/G2 joint check from control points, with red controls, beside the combs (F); the guard
 that no bend is tighter than half of any width (G2, G3); and for coalescence, the neck at equal
 steps of its half width at the moments `T (k/n)²`, so a film's `keyTimes` are squares and no root is
@@ -1615,17 +1615,20 @@ taken (E5). The note's three questions for the owner (how an edge shows its dire
 an angled or a tangential fork; widths by da Vinci's rule or by sum) stay open: each recommendation
 is built behind a parameter where that is cheap, and the receipt says which.
 
-**The modules**, new but for the stretch and the two roots:
+**The modules, as built** (the table written before the code named a clamped spline, `Coalesce.pair`,
+`Coalesce.at` and `Cubic.kinks`, which were not built, and laws that were not proved; the review of the
+slice asked for this table instead). Every law named is a theorem; what is only evaluated says so.
 
-| Module | Public declarations | Laws |
+| Module | Public declarations | Laws (theorems) |
 | --- | --- | --- |
-| `Geometry/Corner.lean` | `Corner.smin`, `Corner.one`, `Corner.hermite` | the smooth minimum's halves lie on their edges at their ends and meet with one velocity and one second difference; the one-cubic corner and the Hermite cubic start with no curvature; the Hermite cubic ends with the arc's |
-| `Geometry/Joint.lean` | `Joint`, `Cubic.joint`, `Cubic.joints` | the class of a joint read from control points, exactly |
-| `Geometry/Tube/Blend.lean` | `Tube.Medial`, `Tube.Blend`, `Tube.Notch`, `Notch.blend`, `Notch.web`, `Notch.webCurve`, `Join.dock`, `Join.crotch`, `Join.wye`, `Join.fork`, `Join.arrival`, `Join.webs`, `Join.pairs` | the web is closed; a moved and scaled figure has the moved and scaled blend; the arc leaves each wall along it |
-| `Geometry/Tube/Coalesce.lean` | `Coalesce.pair`, `Coalesce.outline`, `Coalesce.area`, `Coalesce.at` | the outline is closed and has no kink; it is moved and scaled with its discs; the bisection keeps the target between its ends |
-| `Geometry/Tube/Bulge.lean` | `Tube.Profile`, `Profile.at`, `Stretch.rampFor`, `Tube.bulge` | closed; moved; the sides leave and reach the edge along the tube |
-| `Geometry/Tube/Route.lean` | `Tube.Port`, `Tube.route`, `Tube.split`, `Tube.arrival` | a route leaves and arrives along its ports' normals and keeps the bend law; a split's widths keep Leonardo's rule |
-| `Geometry/Comb.lean`, `Html/Node/SvgInspect.lean`, `Svg.casedWebs` in `Html/Node/SvgCasing.lean` | `Cubic.comb`, `Cubic.marks`, `Cubic.loopArea`, `Svg.inspect`, `Svg.casedWebs` | a straight segment's comb lies on it; a tooth where the velocity is nothing has no length; a straight segment sweeps the triangle of its ends |
+| `Geometry/Corner.lean` | `Corner.smin`, `Corner.dualA`, `Corner.dualB`, `Corner.one`, `Corner.hermite`, `Corner.hermiteFits` | the smooth minimum's halves meet with one velocity and one second difference (`smin_velocity`, `smin_bend`); three control points of each half lie on its edge (`smin_start_flat`, `smin_end_flat`); the one-cubic corner and the Hermite cubic start with no curvature (`one_flat`, `hermite_flat`); the Hermite cubic ends with the bend `3 κ δ₁³ / 2` (`hermite_bend`) |
+| `Geometry/Joint.lean` | `Joint`, `Cubic.joint`, `Cubic.joints`, `Cubic.loopJoints`, `Cubic.least` | none: a decision from control points, which the batteries evaluate on the corners and on red controls |
+| `Geometry/Comb.lean` | `Cubic.comb`, `Cubic.tooth`, `Cubic.marks`, `Cubic.loopMarks`, `Cubic.sweep`, `Cubic.loopArea` | a straight segment's comb lies on it (`tooth_line`); a tooth where the velocity is nothing has no length (`tooth_still`); a straight segment sweeps the triangle of its ends (`sweep_line`) |
+| `Geometry/Tube/Blend.lean` | `Tube.Medial`, `Tube.Blend`, `Tube.Notch`, `Notch.blend`, `Notch.web`, `Notch.webCurve`, `Notch.band`, `Notch.radius`, `Join.dock`, `Join.crotch`, `Join.wye`, `Join.fork`, `Join.arrival`, `Join.webs`, `Join.pairs` | the web is closed (`Blend.closed_web`); a moved and scaled notch has the moved and scaled blend and web (`Notch.blend_similar`, `Notch.web_similar`, from `Tube.inFrame_similar`); where a ball touches a wall, the wall's normal points at its centre (`touch_normal`) |
+| `Geometry/Tube/Coalesce.lean` | `Coalesce.ball`, `Coalesce.atan`, `Coalesce.anchors`, `Coalesce.outline`, `Coalesce.area`, `Coalesce.distance`, `Coalesce.film` | the outline is closed (`closed_outline`), moved with its middle (`outline_move`), and has no kink for a neck between nothing and the radius (`kinklessLoop_outline`); the bisection keeps its bracket and halves it (`bisect_bracket`, `bisect_width`); the area is kept to `10⁻⁹` by evaluation |
+| `Geometry/Tube/Bulge.lean` | `Tube.Profile`, `Profile.cubics`, `Profile.at_`, `Stretch.rampFor`, `Tube.bulge`, `Join.bulb` | the outline of a stretch is closed (`closed_bulge`); that a straight vessel's joints are G2 is evaluated by the joint check |
+| `Geometry/Tube/Route.lean` | `Tube.Port`, `Tube.route`, `Tube.split`, `Tube.Fork`, `Tube.splitWidth`, `Tube.taper`, `Tube.arrival`, `Tube.bendGuard` | a route arrives on the heading it left with (`route_finishHeading`), keeps the bend law (`route_bends`) and has every piece longer than nothing (`route_pos`); a split's arms' squares add to no more than the trunk's (`splitWidth_square_le`); a body of a guarded width is firm on both edges (`bendGuard_firm`) |
+| `Html/Node/SvgInspect.lean`, `Svg.casedWebs` in `Html/Node/SvgCasing.lean` | `Svg.Inspect`, `Svg.inspect`, `Svg.casedWebs` | none |
 
 **Assurance route.** As in S23: each new geometry module is routed to the leaf `SVG-LF-GRAMMAR`,
 whose receipts gain the laws above; the writer stands under the unrouted prefix `Whatwg.Html`
@@ -1677,7 +1680,7 @@ on straight tubes; a bent tube's bulge is sampled as slice S23's stretch is. Une
 coalescence.
 
 How it was checked. Every module was built alone as it landed, then the whole tree (1063 jobs; the
-in-tree gate over 59,478 declarations). Four batteries: `WhatwgTest/Svg/Blend.lean` (the smooth
+in-tree gate over 59,510 declarations, after the review's repairs). Four batteries: `WhatwgTest/Svg/Blend.lean` (the smooth
 minimum at a right angle, the joint classes of the corners and of two red controls, the prototype's own
 crotch ball to a thousandth of a pixel, the kinds of every notch of lean4-effect4's glyph `parallel` and
 of Murray's fork, the coalescence's area kept to `10⁻⁹` at every moment of a film), `Bulge.lean` (the

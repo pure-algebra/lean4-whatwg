@@ -37,8 +37,8 @@ forty terms, its argument below one, and `π` is `Angle.pi`.
 Eggers, Lister and Stone, "Coalescence of liquid drops", J. Fluid Mech., 1999): at the moment `t` the
 neck is `r √t`. As the note's E5 asks, the neck is taken at equal steps `r k / m`, at the moments
 `(k / m)²`, so SMIL's `keyTimes` carry the square root and no root is taken. At each moment the centres
-close so that the area stays the two discs' area: the distance `d` is found by bisection on the area
-(`Coalesce.distance`), between the least distance at which the ball has a radius and `2 r`. The
+close so that the closed form's area, that of the exact circles, stays the two discs' area: the
+distance `d` is found by bisection on it (`Coalesce.distance`), between the least distance at which the ball has a radius and `2 r`. The
 bisection keeps the area at its two ends on either side of the target (`bisect_bracket`, proved); how
 near the area at its middle is to the target is a finite evaluation of the battery, since the area's
 continuity in `d` is a law of real numbers.

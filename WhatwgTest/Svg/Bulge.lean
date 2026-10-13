@@ -48,7 +48,9 @@ def vessel : Stretch := ⟨80, 20, 28, 20, Stretch.rampFor 20 28⟩
 example : Cubic.Closed ((⟨⟨0, 0⟩, 0, 20, [⟨40, 0⟩, ⟨60, 1⟩]⟩ : Tube).bulge 20 vessel) = true :=
   closed_bulge _ _ _ _ _ _
 
--- a bulb round a unit at 100 along the pipe: a disc of 14, and its four notches blended
-#guard ((Join.bulb pipe 100 14).2.filterMap fun n => n.blend n.band n.radius).length = 4
+-- a bulb round a unit at 100 along the pipe: a disc of 14, and its four notches blended, each by the
+-- ball, since the disc is convex towards the notch, which the Hermite cubic refuses
+#guard ((Join.bulb pipe 100 14).2.map fun n => (n.blend n.band n.radius).map (·.kind)) =
+  [some .ball, some .ball, some .ball, some .ball]
 
 end WhatwgTest.Svg.Bulge

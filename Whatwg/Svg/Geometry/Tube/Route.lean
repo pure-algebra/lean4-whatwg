@@ -18,8 +18,9 @@ recommendation stands here behind a parameter.
 stub, an arc of radius `R` that turns `θ` towards the second port, a straight run, an arc that turns
 back, and a straight stub into the second port: an S (`sPieces`). Its pieces are lines and arcs, so its outline is
 an exact parallel, and its turns cancel, so it arrives on the heading it left with
-(`route_finishHeading`), square to both sides; every arc keeps the bend law at `R`
-(`sPieces_bends`). `θ` is the least of `θmax`, a quarter turn and the turn whose two arcs alone make the offset,
+(`route_finishHeading`), square to both sides where the far port faces the same way, which it asks and
+does not read; every arc keeps the bend law at `R` (`route_bends`), and every piece is longer than
+nothing (`route_pos`): ports in line have neither arc nor run, and those pieces are left out. `θ` is the least of `θmax`, a quarter turn and the turn whose two arcs alone make the offset,
 `2 atan √(|δ| / (4R - |δ|))`, by the arctangent series of `Whatwg/Svg/Geometry/Tube/Coalesce.lean` and a
 root rounded down, so the second stub ends within the rounding of the far port.
 
@@ -33,7 +34,8 @@ turning away by a sixth of a turn and back, as lean4-effect4's glyph `parallel` 
 width, by the blend on both sides (`Join.arrival`), its band a share of the rule's: the note's
 recommendation (b) is a smaller flare at the target than at the source. A taper towards the target
 (`Tube.taper`), the note's (c) and Holten and van Wijk's tapered edge ("A user study on visualizing
-directed edges in graphs", CHI 2009), is a stretch whose width eases from the edge's to the tip's.
+directed edges in graphs", CHI 2009; the note read it by name, its findings through summaries), is a
+stretch whose width eases from the edge's to the tip's over its last half.
 
 **The bend guard** (`Tube.bendGuard`): every width of a pen less than twice its least bend, so that no
 inner parallel reverses (the note's G2 and G3); with it every body of a guarded width that keeps the bend
@@ -47,7 +49,8 @@ namespace Whatwg.Svg.Value
 
 namespace Tube
 
-/-- **A port**: a point on a box's side, and the heading that leaves the box there. -/
+/-- **A port**: a point on a box's side, and the heading of travel there, square to the side: leaving
+the box at a route's first port, arriving at its second. -/
 structure Port where
   at_ : Vec
   heading : Rat
@@ -60,10 +63,13 @@ def sTurn (R δ : Rat) (places : Nat := 12) : Rat :=
   if 2 * R ≤ e then Angle.pi / 2
   else 2 * Coalesce.atan (sqrtDown (e / (4 * R - e)) places) places
 
+/-- A piece of no length and no turn, which draws nothing. -/
+def Piece.isNothing (p : Piece) : Bool := decide (p.len = 0 ∧ p.turn = 0)
+
 /-- **The pieces of an S**: a stub, an arc of radius `R` turning `σ θ`, a run of `m`, the arc back, and a
-stub of `rest`. -/
+stub of `rest`, those of no length and no turn left out: ports in line have neither arc nor run. -/
 def sPieces (stub R θ σ m rest : Rat) : List Piece :=
-  [⟨stub, 0⟩, ⟨R * θ, σ * θ⟩, ⟨m, 0⟩, ⟨R * θ, -(σ * θ)⟩, ⟨rest, 0⟩]
+  [⟨stub, 0⟩, ⟨R * θ, σ * θ⟩, ⟨m, 0⟩, ⟨R * θ, -(σ * θ)⟩, ⟨rest, 0⟩].filter fun p => !p.isNothing
 
 /-- The route from the port `a` with the S's pieces, none where its last stub would be shorter than
 nothing. -/
@@ -120,12 +126,12 @@ def split (start : Vec) (heading w len : Rat) (s : Rat) (fork : Fork := .angled 
 /-! ## Arrival -/
 
 /-- **A taper towards the target**: the stretch of the last `len` of an edge, from its width `w` to the
-tip's `tip`, eased by the profile over the whole of it. -/
+tip's `tip`, held at `w` over its first half and eased by the profile over its last half. -/
 def taper (w tip len : Rat) : Stretch := ⟨len, w, w, tip, len / 2⟩
 
-/-- **The webs of an arrival**: the blend on both sides of the edge's end on the frame's side, a straight
-body of no width from `from` heading `h`, `len` long, on its side `side`; the band a `share` of the
-rule's, a smaller flare at the target than at the source for a share below one. -/
+/-- **The webs of an arrival**: the blend on both sides of the edge's end on the frame's side `frame`, a
+straight body of no width, which the edge reaches from its side `side`; the band a `share` of the
+rule's, a smaller flare at the target than at the source for a share below one; inset by `grow`. -/
 def arrival (frame edge : Tube) (side : Rat) (share : Rat := 1) (grow : Rat := 0) (places : Nat := 12) :
     List (List Cubic) :=
   Join.webs (Join.arrival frame edge side places) grow 2 9 share
@@ -151,9 +157,23 @@ theorem bendGuard_firm {bend : Rat} {widths : List Rat} {t : Tube} (hg : bendGua
   exact firm_of_bends (by grind) hlt hpos hb
 
 
+/-- Leaving out pieces of no length and no turn keeps the sum of the turns. -/
+theorem sum_turns_filter : ∀ (ps : List Piece),
+    ((ps.filter fun p => !p.isNothing).map (·.turn)).sum = (ps.map (·.turn)).sum
+  | [] => rfl
+  | p :: rest => by
+    have ih := sum_turns_filter rest
+    by_cases h : p.len = 0 ∧ p.turn = 0
+    · have hn : p.isNothing = true := decide_eq_true h
+      simp only [List.filter_cons, hn, Bool.not_true, Bool.false_eq_true, ↓reduceIte, ih, List.map_cons,
+        List.sum_cons, h.2, Rat.zero_add]
+    · have hn : p.isNothing = false := decide_eq_false h
+      simp only [List.filter_cons, hn, Bool.not_false, ↓reduceIte, List.map_cons, List.sum_cons, ih]
+
 /-- The turns of an S cancel. -/
 theorem sPieces_turns (stub R θ σ m rest : Rat) : ((sPieces stub R θ σ m rest).map (·.turn)).sum = 0 := by
-  simp only [sPieces, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
+  rw [sPieces, sum_turns_filter]
+  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
   grind
 
 /-- **Every piece of an S keeps the bend law at its radius**, where its turn is from nothing to half a
@@ -163,7 +183,8 @@ theorem sPieces_bends {stub R θ σ m rest : Rat} (hR : 0 ≤ R) (h0 : 0 ≤ θ)
     ∀ p ∈ sPieces stub R θ σ m rest, p.Bends R := by
   have hRθ : 0 ≤ R * θ := Rat.mul_nonneg hR h0
   intro p hp
-  simp only [sPieces, List.mem_cons, List.not_mem_nil, or_false] at hp
+  have hp := (List.mem_filter.mp hp).1
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
   have pi := pi_pos
   rcases hσ with rfl | rfl <;>
   rcases hp with rfl | rfl | rfl | rfl | rfl <;> simp only [Piece.Bends] <;> refine ⟨?_, ?_, ?_, ?_⟩ <;> grind
@@ -188,10 +209,57 @@ theorem routeOf_bends {a : Port} {w stub R θ σ m rest : Rat} {t : Tube} (hR : 
     cases h
     exact sPieces_bends hR h0 hπ hσ hs hm (by grind)
 
-/-- **A route arrives on the heading it left with**, square to the far port's side. -/
+/-- **Every piece of an S is longer than nothing**, where its radius and first stub are, its turn and run
+are no less than nothing and its last stub no shorter: a piece of no length has no turn, and is left out.
+So a route meets the premise of slice S23's no-kink law of a body. -/
+theorem sPieces_pos {stub R θ σ m rest : Rat} (hR : 0 < R) (h0 : 0 ≤ θ) (hs : 0 < stub) (hm : 0 ≤ m)
+    (hr : 0 ≤ rest) : ∀ p ∈ sPieces stub R θ σ m rest, 0 < p.len := by
+  intro p hp
+  obtain ⟨hp, hn⟩ := List.mem_filter.mp hp
+  have hn' : ¬(p.len = 0 ∧ p.turn = 0) := by
+    intro h
+    simp only [Piece.isNothing, decide_eq_true h, Bool.not_true, Bool.false_eq_true] at hn
+  have hRθ : 0 ≤ R * θ := Rat.mul_nonneg (Rat.le_of_lt hR) h0
+  simp only [List.mem_cons, List.not_mem_nil, or_false] at hp
+  rcases hp with rfl | rfl | rfl | rfl | rfl
+  · exact hs
+  · by_cases hθ : θ = 0
+    · subst hθ
+      exact absurd ⟨by grind, by grind⟩ hn'
+    · have := Rat.mul_pos hR (Rat.lt_of_le_of_ne h0 (Ne.symm hθ))
+      exact this
+  · by_cases hm0 : m = 0
+    · exact absurd ⟨hm0, rfl⟩ hn'
+    · exact Rat.lt_of_le_of_ne hm (Ne.symm hm0)
+  · by_cases hθ : θ = 0
+    · subst hθ
+      exact absurd ⟨by grind, by grind⟩ hn'
+    · exact Rat.mul_pos hR (Rat.lt_of_le_of_ne h0 (Ne.symm hθ))
+  · by_cases hr0 : rest = 0
+    · exact absurd ⟨hr0, rfl⟩ hn'
+    · exact Rat.lt_of_le_of_ne hr (Ne.symm hr0)
+
+/-- **A route arrives on the heading it left with**: square to the far side where the far port faces the
+way the first does, which `route` asks and does not read. -/
 theorem route_finishHeading {a b : Port} {w R θmax stub : Rat} {places : Nat} {t : Tube}
     (h : route a b w R θmax stub places = some t) : t.finishHeading = t.heading :=
   routeOf_finishHeading h
+
+/-- A route of an S has pieces longer than nothing where those of the S are. -/
+theorem routeOf_pos {a : Port} {w stub R θ σ m rest : Rat} {t : Tube} (hR : 0 < R) (h0 : 0 ≤ θ)
+    (hs : 0 < stub) (hm : 0 ≤ m) (h : routeOf a w stub R θ σ m rest = some t) : ∀ p ∈ t.pieces, 0 < p.len := by
+  unfold routeOf at h
+  split at h
+  · cases h
+  · next hr =>
+    cases h
+    exact sPieces_pos hR h0 hs hm (by grind)
+
+/-- **Every piece of a route is longer than nothing**, for a radius and a first stub above nothing. -/
+theorem route_pos {a b : Port} {w R θmax stub : Rat} {places : Nat} {t : Tube} (hR : 0 < R) (hs : 0 < stub)
+    (h : route a b w R θmax stub places = some t) : ∀ p ∈ t.pieces, 0 < p.len := by
+  have pi := pi_pos
+  exact routeOf_pos hR (by grind) hs (by split <;> grind) h
 
 /-- **A route keeps the bend law at its radius**, its first stub no shorter than nothing. -/
 theorem route_bends {a b : Port} {w R θmax stub : Rat} {places : Nat} {t : Tube} (hR : 0 ≤ R)

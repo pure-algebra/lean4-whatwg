@@ -49,8 +49,17 @@ def inspectJoin (ns : List Notch) (g2 : Bool := true) (share : Rat := 1) : List 
     match n.blend (share * n.band) (share * n.radius) line 2 9 g2 with
     | some b =>
       Svg.inspect lens b.curve (closed := false) ++
-        (if b.kind == .ball then [Svg.dot b.touch₁ (lens.mark / 2) [.fill lens.jump], Svg.dot b.touch₂ (lens.mark / 2) [.fill lens.jump]]
-         else [])
+        match b.kind, b.curve.head?, b.curve.getLast? with
+        | .ball, _, _ => [Svg.dot b.touch₁ (lens.mark / 2) [.fill lens.jump], Svg.dot b.touch₂ (lens.mark / 2) [.fill lens.jump]]
+        | k, some first, some last =>
+          -- the exact joint check where a curve meets a straight wall: the wall as a line along its tangent;
+          -- an arc wall is drawn by cubics whose curvature is not the circle's, and is not checked
+          let before := Cubic.line (first.p0 - (first.p1 - first.p0)) first.p0
+          let after := Cubic.line last.p3 (last.p3 + (last.p3 - last.p2))
+          let ends := (if k == .smin || (k == .hermite && first.p2 != first.p1) then [(first.p0, Cubic.joint before first)] else []) ++
+            (if k == .smin then [(last.p3, Cubic.joint last after)] else [])
+          ends.filterMap fun (p, j) => if j == .curvature then none else some (Svg.dot p lens.mark [.fill lens.kink])
+        | _, _, _ => []
     | none => []
 
 /-- A join's figure: its bodies' interiors and its webs, cased with the webs stroked only along their
@@ -153,7 +162,7 @@ def page : String :=
   "<!doctype html><meta charset=\"utf-8\"><title>S24 probe</title>\n" ++
   "<style>body{background:#f4efe6;color:#1b1b1b;font:15px/1.5 Georgia,serif;margin:24px}figure{margin:0 0 28px}figcaption{font:12px ui-monospace,Menlo,monospace;color:#555}img{max-width:880px;border:1px solid #ddd}</style>\n" ++
   "<h1>Slice S24: joins, merges, bulges and edges, eight times their size</h1>\n" ++
-  "<p>Every form of the slice in the casing look (a line of 2 round a ground), eight times its size. In blue, the curvature comb of what is seen: each blend's curve, a bulge's side between the pipe's edges, a merge's outline. A small amber mark where the curvature jumps (G1: a ball meeting a wall); a large red one where two cubics meet with no common tangent. A joint with no mark has one curvature (G2). The fork is lean4-effect4's parallel glyph (at width 10 its arms are as wide as its trunk, so their outer walls leave it tangentially and need no blend); fork-ball is the same with every notch a rolling ball; split is the angled wye at Murray's 75°, G2 at all three crotches; arrive-half has the arrival's flare at half the rule's. A notch more acute than about 73° is a round ball.</p>\n" ++
+  "<p>Every form of the slice in the casing look (a line of 2 round a ground), eight times its size. In blue, the curvature comb of what is seen: each blend's curve, a bulge's side between the pipe's edges, a merge's outline. A small amber mark where the curvature jumps (G1: a ball meeting a wall); a large red one where two cubics meet with no common tangent. A joint with no mark has one curvature (G2). The joint where a smooth minimum meets a straight wall is checked exactly (a red mark if it is not G2); a Hermite cubic is G2 against the circle of its arc wall, not against the cubic that draws it, and is checked at its straight end only. The fork is lean4-effect4's parallel glyph (at width 10 its arms are as wide as its trunk, so their outer walls leave it tangentially and need no blend); fork-ball is the same with every notch a rolling ball; split is the angled wye at Murray's 75°, G2 at its three crotches at the widths 20 and 28, with a ball where the room is short at 10 and 14; arrive-half has the arrival's flare at half the rule's. A notch more acute than about 73° is a round ball.</p>\n" ++
   "<h2>Coalescence: two units of 10 merge in six steps of the neck, at the moments (k/6)²</h2><figure><img src=\"merge.svg\" width=\"100%\"><figcaption>The area stays two discs' area at every moment. The pill's red marks are its two segments of no length, kept so that every moment has twelve commands.</figcaption></figure>\n" ++
   String.join (["10", "14", "20", "28"].map fun w => s!"<h2>Width {w}</h2>\n" ++ row w)
 

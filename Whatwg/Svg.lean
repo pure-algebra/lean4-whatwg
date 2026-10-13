@@ -273,8 +273,8 @@ The library has five layers:
   is the one join: every notch where two bodies meet, found in closed form where their walls cross
   and blended by those corners, or by a ball where the walls are arcs, in the figure's own frame.
   `Tube.Coalesce` merges two discs: closed by a ball on each side, twelve anchors with no kink, its
-  area in closed form, the neck growing as the square root of time and the centres closing to keep
-  the area. `Tube.Bulge` changes a body's width by a profile given as data, its sides on a straight
+  area in closed form, the neck growing as the square root of time and the centres closing so that the
+  closing of the exact circles keeps two discs' area (the outline as drawn, within `3·10⁻⁴` of it). `Tube.Bulge` changes a body's width by a profile given as data, its sides on a straight
   tube the profile's exact cubics (the trapezoid spline, G2 where it meets the pipe), and draws a
   swell as a bulb, a disc round the unit joined to the pipe by the blend. `Comb` is the curvature
   comb of any list of cubics, with no root, and the marks of its joints. `Tube.Route` draws graph

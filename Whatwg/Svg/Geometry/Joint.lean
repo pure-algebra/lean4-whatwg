@@ -20,7 +20,8 @@ Two segments `P` and `Q`, the second starting where the first ends, meet:
 
 A leg of no length has no direction: there the next leg is read for the tangent (`Cubic.lastLeg`,
 `Cubic.firstLeg`), and the joint is classed by its tangent alone, at most `tangent`, since the
-curvature formula needs the leg.
+curvature formula needs the leg. A segment of no length at all (`Cubic.isPoint`), which a film keeps
+so that every moment has as many commands, is passed over: the joint is read across it.
 
 `Cubic.joint` is the class of one joint; `Cubic.joints` of the joints of a path, and
 `Cubic.loopJoints` of a closed outline, the joint where it closes included. `Joint.atLeast` orders
@@ -87,15 +88,24 @@ def joint (p q : Cubic) : Joint :=
     let lq := (q.p1 - q.p0).normSq
     if x * x * (lq * lq * lq) = y * y * (lp * lp * lp) ∧ 0 ≤ x * y then .curvature else .tangent
 
-/-- **The classes of the joints of a path**, in order. -/
-def joints : List Cubic → List Joint
-  | p :: q :: rest => joint p q :: joints (q :: rest)
+/-- A segment of no length: its four points are one. -/
+def isPoint (c : Cubic) : Bool := c.p0 == c.p1 && c.p1 == c.p2 && c.p2 == c.p3
+
+/-- The joints of a path, its segments of no length already left out. -/
+def jointsOf : List Cubic → List Joint
+  | p :: q :: rest => joint p q :: jointsOf (q :: rest)
   | _ => []
 
-/-- **The classes of the joints of a closed outline**, the joint where it closes last. -/
+/-- **The classes of the joints of a path**, in order, across its segments of no length: a film keeps
+such segments so that every moment has as many commands, and they have no tangent to read. -/
+def joints (cs : List Cubic) : List Joint := jointsOf (cs.filter fun c => !c.isPoint)
+
+/-- **The classes of the joints of a closed outline**, the joint where it closes last, across its
+segments of no length. -/
 def loopJoints (cs : List Cubic) : List Joint :=
-  match cs.head?, cs.getLast? with
-  | some first, some last => joints cs ++ [joint last first]
+  let ds := cs.filter fun c => !c.isPoint
+  match ds.head?, ds.getLast? with
+  | some first, some last => jointsOf ds ++ [joint last first]
   | _, _ => []
 
 /-- **The least class** of a list of joints: a curvature where there is none. -/

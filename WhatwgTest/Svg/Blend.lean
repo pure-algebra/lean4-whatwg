@@ -50,7 +50,8 @@ example : corner.1.velocity 1 = corner.2.velocity 0 ∧ corner.1.bend1 = corner.
 -- the one-cubic corner between two lines, likewise
 #guard Cubic.joints [Cubic.line ⟨0, 20⟩ ⟨0, 6⟩, Corner.one ⟨0, 6⟩ ⟨0, 0⟩ ⟨6, 0⟩, Cubic.line ⟨6, 0⟩ ⟨20, 0⟩] =
   [.curvature, .curvature]
--- control: the quarter circle between the same lines keeps the tangent and jumps in curvature
+-- control: the quarter circle round `(6, 6)` from `(0, 6)` to `(6, 0)`, between the same lines, keeps the
+-- tangent and jumps in curvature
 #guard Cubic.joints [Cubic.line ⟨0, 20⟩ ⟨0, 6⟩, Cubic.corner ⟨0, 6⟩ ⟨0, 0⟩ ⟨6, 0⟩, Cubic.line ⟨6, 0⟩ ⟨20, 0⟩] =
   [.tangent, .tangent]
 -- control: so does slice S23's stretch eased by the smoothstep: no joint of its outline is G2, and
@@ -101,14 +102,17 @@ def stubC : Tube := ⟨⟨60, 48⟩, pi - m, 14, [⟨28, 0⟩, ⟨24 * m, m⟩, 
 -- and the crotch between the arms stands on the trunk's axis
 #guard ((Join.fork trunk2 stubB stubC).head?.bind fun n => n.blend n.band n.radius).map (·.corner.y) = some 48
 
-/-- Reader: a fork moved by `(5, -3)` and scaled by two has the moved and scaled blend. -/
-example (n : Notch) (k ρ grow deep : Rat) :
-    (n.similar 2 ⟨5, -3⟩).blend (2 * k) (2 * ρ) (2 * grow) (2 * deep) 9 true =
-      (n.blend k ρ grow deep 9 true).map (Blend.map 2 ⟨5, -3⟩) :=
-  Notch.blend_similar n 2 ⟨5, -3⟩ (by decide) k ρ grow deep 9 true
+/-- The notch between the arms of Murray's fork. -/
+def crotch : Notch := (Join.fork trunk2 stubB stubC).head?.getD default
 
-/-- Reader: the web of a blend is closed. -/
-example (b : Blend) : Cubic.Closed b.web = true := Blend.closed_web b
+/-- Reader: Murray's fork moved by `(5, -3)` and scaled by two has the moved and scaled crotch. -/
+example : (crotch.similar 2 ⟨5, -3⟩).blend (2 * crotch.band) (2 * crotch.radius) (2 * 2) (2 * 2) 9 true =
+    (crotch.blend crotch.band crotch.radius 2 2 9 true).map (Blend.map 2 ⟨5, -3⟩) :=
+  Notch.blend_similar crotch 2 ⟨5, -3⟩ (by decide) _ _ _ _ 9 true
+
+/-- Reader: the web of that crotch's blend is closed. -/
+example : Cubic.Closed ((crotch.blend crotch.band crotch.radius).getD default).web = true :=
+  Blend.closed_web _
 
 /-- The prototype's wye: inlet `A` falls onto `B`'s centre line by an S of 1.1 radians. -/
 def protoA : Tube := ⟨⟨20, 30⟩, 0, 20, [⟨100, 0⟩, ⟨55, 11 / 10⟩, ⟨55, -(11 / 10)⟩]⟩
@@ -122,9 +126,13 @@ def protoB : Tube := ⟨⟨20, 84640388 / 1000000⟩, 0, 20, [⟨609120736 / 100
 -- the wye's other wall merges into the trunk's: no notch
 #guard ((Join.wye protoB protoA (-1)).getLast?.bind fun n => n.blend 20 14).isNone
 
-/-- Reader: a ball touches a wall along it, at the centre of the prototype's crotch. -/
-example (e : Medial) : ((e.touch ⟨137, 60⟩ 1 10 24).1 - ⟨137, 60⟩).cross (e.touch ⟨137, 60⟩ 1 10 24).2 = 0 :=
-  touch_normal _ _ _ _ e
+/-- The ball of the prototype's crotch, and the arc of inlet `A` whose wall it touches. -/
+def protoBall : Vec := (((Join.wye protoB protoA (-1)).head?.bind fun n => n.blend 20 14 (g2 := false)).map (·.corner)).getD default
+def protoArc : Medial := (protoA.medials 9).getD 2 default
+
+/-- Reader: where that ball touches the arc's wall, the wall's normal points at its centre. -/
+example : ((protoArc.touch protoBall 1 10 24).1 - protoBall).cross (protoArc.touch protoBall 1 10 24).2 = 0 :=
+  touch_normal _ _ _ _ _
 
 -- control: a ball that may touch the round caps finds one at the wye's junction, where the branch's
 -- end is flush with the trunk's wall, and touches both bodies at one place: a notch of no size
@@ -147,7 +155,8 @@ def branch : Tube := ⟨⟨70, 60⟩, -(pi / 4), 14, [⟨50, 0⟩]⟩
 /-! ## Coalescence -/
 
 -- two discs of radius 5 merge in six steps of the neck, at the moments `(k/6)²`: the centres close
--- from 10, touching, to `5π/2`, the pill, and the area stays two discs' area to `10⁻⁹` at every moment
+-- from 10, touching, to `5π/2`, the pill, and the closed form's area, the exact circles', stays two
+-- discs' area to `10⁻⁹` at every moment
 #guard (Coalesce.film 5 6).all fun (_, n, d) =>
   let e := Coalesce.area 5 d n / (2 * Angle.pi * 25) - 1
   decide (e * 1000000000 < 1 ∧ -e * 1000000000 < 1)
@@ -160,8 +169,9 @@ def branch : Tube := ⟨⟨70, 60⟩, -(pi / 4), 14, [⟨50, 0⟩]⟩
   decide (f * 10000 < 3 ∧ -f * 10000 < 3)
 -- at every moment of the film the outline is twelve cubics, so a browser carries its path
 #guard (Coalesce.film 5 6).all fun (_, n, d) => (Coalesce.outline ⟨0, 0⟩ ⟨1, 0⟩ 5 d n).length == 12
--- where the disc meets the ball the curvature jumps, as a circle meeting a circle must; at the neck and
--- across each disc it does not
+-- where the disc meets the ball the curvature jumps, as a circle meeting a circle must, and so it does,
+-- a little, where a quarter arc of a disc meets the next arc of the same disc, the cubics of the two
+-- sweeps bending differently at their ends; at the neck and at each disc's far point it does not
 #guard Cubic.loopJoints (Coalesce.outline ⟨0, 0⟩ ⟨1, 0⟩ 5 (Coalesce.distance 5 2) 2) =
   [.tangent, .tangent, .curvature, .tangent, .tangent, .curvature,
     .tangent, .tangent, .curvature, .tangent, .tangent, .curvature]

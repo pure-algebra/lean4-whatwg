@@ -22,9 +22,10 @@ coordinates `(a, b)` the half that meets edge `A` has the control points `(k/6, 
 the control points stay rational. Its laws: each half's three outer control points lie on its edge,
 so it leaves the edge with no curvature (`smin_start_flat`, `smin_end_flat`); the two halves meet
 with one velocity and one second difference (`smin_velocity`, `smin_bend`), so they meet with one
-curvature. It touches each edge `k / sin φ` from the corner and passes `(k/6) / sin(φ/2)` from it, `φ`
-the angle of the notch: one `k` gives an acute crotch a deep fill and an obtuse corner a long,
-shallow one.
+curvature. For normals of length one it touches each edge `k / sin φ` from the corner and passes
+`(k/6) / sin(φ/2)` from it, `φ` the angle of the notch (the note's figures, which the battery evaluates
+at a right angle and does not prove): one `k` gives an acute crotch a deep fill and an obtuse corner a
+long, shallow one.
 
 **The one-cubic corner** (`Corner.one`, the note's A6): `(T₁, X, X, T₂)`, both handles at the
 corner. Each end has its two neighbours on its edge, so it starts and ends with no curvature
@@ -37,11 +38,13 @@ to `T₂` along `t₁` with the curvature `κ`. Its handles in closed form,
 starts with no curvature (`hermite_flat`) and ends with the bend of the arc
 (`hermite_bend`: `2 ((P₂ - P₁) × (P₃ - P₂)) = 3 κ δ₁³`, the curvature `κ` where `t₁` has length one and
 `δ₁` is above nothing). It is a curve with those ends only where both handles are positive
-(`hermiteFits`): the note found it so for 12 of 15 offsets at turns up to 45°, and seldom past 60°.
+(`hermiteFits`). The note's scan asked more, that the curvature rise monotonically, and found it so
+for 12 of 15 offsets at turns up to 45° and seldom past 60°; `hermiteFits` does not test it.
 
 What this module does not claim: that a curve's curvature rises and falls once; that the smooth
-minimum stays in the notch, which it does by its formula and is not stated here; a G2 corner
-between two arcs.
+minimum stays in the notch, which it does by its formula and is not stated here; its distances from the
+corner, `k / sin φ` and `(k/6) / sin(φ/2)`, which hold for normals of length one; a G2 corner between
+two arcs.
 -/
 
 namespace Whatwg.Svg.Value
@@ -60,7 +63,8 @@ def dualB (nA nB : Vec) : Vec := Vec.scale (1 / nB.dot nA.perp) nA.perp
 
 /-- **The cubic smooth minimum of two straight edges** that meet at `X`, their normals `nA` and `nB`
 pointing out of their bodies into the notch, `k` the width of its band: two cubics, from where it
-touches edge `B`, `k / sin φ` from the corner, to where it touches edge `A`. -/
+touches edge `B` to where it touches edge `A`, each `k / sin φ` from the corner for normals of length
+one. -/
 def smin (X nA nB : Vec) (k : Rat) : Cubic × Cubic :=
   let eA := dualA nA nB
   let eB := dualB nA nB

@@ -11,8 +11,10 @@ namespace Tube
 Owner: the one join of the kit (slice S24 of `docs/SVG-PACKAGE-PLAN.md`; ruling SV-127). The owner's
 words of 2026-10-13: "still sharp bits on forks / joins... aesthetic joining and merging of streams
 that scales, conserves, and has known nice aesthetic detailing". Every concave corner where two
-bodies meet, a notch, is blended in closed form, with no sampled search and no search of radii: by
-the G2 corners of `Whatwg/Svg/Geometry/Corner.lean` where its walls are straight or one is an arc,
+bodies meet, a notch, is blended in closed form, with no sampled search: at most three radii of a ball
+and three legs of a Hermite cubic, each in closed form. By the G2 corners of
+`Whatwg/Svg/Geometry/Corner.lean` where its walls are straight, or where one is an arc that turns away
+from the notch (the inside of a turn),
 as lean4-effect4's research note recommends (`docs/research/2026-10-13-tube-language/algorithms.md`
 at its commit `d826610a9`, A3, A6, A8 and A11), and otherwise by the rolling ball of its prototype
 (`crotchWeb` of `tools/view/out/proto/physics.html`), the G1 fallback. S23's dock
@@ -35,9 +37,11 @@ walls of the pieces are tried before the round caps, and a straight first or las
 the tube's end by its half width (`wallMedials`): a cap is tangent to that line and inside it.
 
 **The blend** (`Notch.blendIn`). Where both walls are straight at `X`, the cubic smooth minimum of
-band `k` (`Corner.smin`), `k` held to the room on both runs; where one is an arc or a cap, the Hermite
-cubic from the straight wall into the circle (`Corner.hermite`), legs of `k / sin φ`, halved at most
-twice to fit; otherwise, or where those do not fit, the ball of radius `ρ` that touches both walls
+band `k` (`Corner.smin`), `k` held to the room on both runs; where one is an arc that turns away from
+the notch, the Hermite cubic from the straight wall into the circle (`Corner.hermite`), legs of
+`k / sin φ`, halved at most twice to fit. A circle convex towards the notch (a disc, a round cap, the
+outside of a turn) would make one cubic change the sign of its curvature, and is refused: there, and
+otherwise, or where those do not fit, the ball of radius `ρ` that touches both walls
 from outside, found the same way at `h + ρ` (`ballBlend`): it touches each wall on the line from its
 centre to the foot (`touch_normal`). `k` and `ρ` are rules of the widths (`Blend.band`,
 `Blend.radius`).
@@ -71,7 +75,11 @@ frame's side, a straight body of no width.
 
 What this module does not claim: that a web lies inside the union of its bodies and the notch; that a
 notch has a blend of the given size; that a ball touches a wall whose guide is a circle closer than the
-rounding of the root; the curvature of a Hermite cubic between its ends.
+rounding of the root; the curvature of a Hermite cubic between its ends; G2 against the cubic that
+draws an arc wall, whose curvature at its ends is not the circle's (a quarter turn's runs from `0.979/R`
+to `1.008/R`): the Hermite cubic is G2 against the circle, and only a straight wall is drawn exactly;
+that a figure has the same kinds of corner at every width (the angled split at the widths 10 and 14
+has a ball where its room is short).
 -/
 
 /-- **A tube under the similarity `p ↦ k p + v`**: its start mapped, its width and every length
@@ -290,9 +298,9 @@ def Medial.touch (C : Vec) (σ half reach : Rat) : Medial → Vec × Vec
   | .arc c _ _ rc => (c + Vec.scale ((rc - σ * half) / (rc - σ * reach)) (C - c), C - c)
   | .point p _ => (p + Vec.scale (half / reach) (C - p), C - p)
 
-/-- **A ball touches a wall along it**: from the ball's centre the touching point lies along the
-wall's normal there, so the ball's arc, whose handle is a quarter turn from its radius, leaves the
-wall along the wall. -/
+/-- **Where a ball touches, the wall's normal points at its centre**: from the ball's centre the touching
+point lies along the wall's normal there. With `arcAround_tangent`, whose handles are a quarter turn
+from the radii, the ball's arc then leaves the wall along it; this law states the first half. -/
 theorem touch_normal (C : Vec) (σ half reach : Rat) (e : Medial) :
     ((e.touch C σ half reach).1 - C).cross (e.touch C σ half reach).2 = 0 := by
   cases e <;> simp only [Medial.touch, Vec.cross, Vec.sub_def, Vec.add_def, Vec.scale, Vec.perp] <;> grind
@@ -446,12 +454,13 @@ namespace Notch
 /-- The notch under the similarity `p ↦ k p + v`. -/
 def similar (k : Rat) (v : Vec) (n : Notch) : Notch :=
   { n with a := n.a.similar k v, b := n.b.similar k v, others := n.others.map (Tube.similar k v)
-           junction := Vec.scale k n.junction + v }
+           junction := Vec.scale k n.junction + v, size := n.size.map (k * ·) }
 
 /-- The notch in the frame whose origin is its junction and whose unit is `l`. -/
 def inFrame (l : Rat) (n : Notch) : Notch :=
   { n with a := n.a.inFrame n.junction l, b := n.b.inFrame n.junction l,
-           others := n.others.map (Tube.inFrame n.junction l), junction := Vec.zero }
+           others := n.others.map (Tube.inFrame n.junction l), junction := Vec.zero,
+           size := n.size.map (· / l) }
 
 /-- **The band of a notch**, by the rule of its two widths, or its own. -/
 def band (n : Notch) : Rat := n.size.getD (Blend.band n.a.width n.b.width)
@@ -485,8 +494,9 @@ def ballBlend (n : Notch) (ρ grow deep : Rat) (places : Nat) (ma : List Medial 
 
 /-- **A point beside a corner inside both of its bodies**: the corner `X` moved against the sum of the two
 walls' outward normals `nA` and `nB`, of length one, until it stands `deep` inside each wall:
-`X - deep (nA + nB) / (1 + nA · nB)`. A web closed through it covers both walls' casings round the
-corner, where neither body's interior does. -/
+`X - deep (nA + nB) / (1 + nA · nB)`, the divisor held to at least `1/8`, so that a notch nearly straight
+across puts the point no further than `8 deep` along the sum. A web closed through it covers both walls'
+casings round the corner, where neither body's interior does. -/
 def inside (X nA nB : Vec) (deep : Rat) : Vec :=
   X - Vec.scale (deep / max (1 / 8) (1 + nA.dot nB)) (nA + nB)
 
@@ -626,13 +636,16 @@ def webCurve (n : Notch) (k ρ : Rat) (grow : Rat := 0) (deep : Rat := 2) (place
 /-- A notch moved and scaled is the same notch in its own frame. -/
 theorem inFrame_similar (n : Notch) (k l : Rat) (v : Vec) (hk : k ≠ 0) :
     (n.similar k v).inFrame (k * l) = n.inFrame l := by
-  simp only [inFrame, similar, List.map_map]
+  simp only [inFrame, similar, List.map_map, Option.map_map]
   congr 1
   · exact Tube.inFrame_similar n.a k l n.junction v hk
   · exact Tube.inFrame_similar n.b k l n.junction v hk
   · apply List.map_congr_left
     intro t _
     exact Tube.inFrame_similar t k l n.junction v hk
+  · congr 1
+    funext x
+    exact div_scale k l x hk
 
 /-- **A notch moved and scaled has the moved and scaled blend**, whatever is rounded inside, its band,
 radius, inset and depth scaled with it. -/
