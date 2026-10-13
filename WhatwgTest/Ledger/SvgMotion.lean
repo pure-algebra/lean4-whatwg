@@ -17,7 +17,10 @@ time. The writer of CSS is `Whatwg/Html/Node/SvgMotion.lean`, under the unrouted
 `Whatwg.Html` (debt D57): this entry cites its declarations and does not fence it.
 
 No edge is closed. Rulings R-S29, R-S30 and R-S31 of `COORDINATION.md` name this graph and
-change no edge's status, so the entry acknowledges the three.
+change no edge's status, so the entry acknowledges the three, and so for the rulings after them. Since
+slice S25 (ruling R-S54) the fence holds four more modules of tubes that read in time: what a film of
+strokes on lines can write once, the moments of a bend, the order in time of tube motions with their
+plan and run, and a film's stream rows.
 -/
 
 namespace WhatwgTest.Ledger
@@ -35,8 +38,10 @@ def svgMotion : Graph where
     `Whatwg.Svg.Geometry.Spring.Resume, `Whatwg.Svg.Geometry.Spring.Follow,
     `Whatwg.Svg.Scene.Vector, `Whatwg.Svg.Scene.Machine, `Whatwg.Svg.Scene.Ease,
     `Whatwg.Svg.Scene.Timeline, `Whatwg.Svg.Geometry.Ease, `Whatwg.Svg.Scene.Nearest,
-    `Whatwg.Svg.Geometry.Nearest, `Whatwg.Svg.Scene.Reel, `Whatwg.Svg.Geometry.Ease.Turn]
-  acknowledged := ["R-S29", "R-S30", "R-S31", "R-S33", "R-S34", "R-S37", "R-S41", "R-S48"]
+    `Whatwg.Svg.Geometry.Nearest, `Whatwg.Svg.Scene.Reel, `Whatwg.Svg.Geometry.Ease.Turn,
+    `Whatwg.Svg.Geometry.Tube.Motion, `Whatwg.Svg.Geometry.Tube.Share, `Whatwg.Svg.Geometry.Tube.Moments,
+    `Whatwg.Svg.Geometry.Tube.Stage, `Whatwg.Svg.Geometry.Tube.Rows]
+  acknowledged := ["R-S29", "R-S30", "R-S31", "R-S33", "R-S34", "R-S37", "R-S41", "R-S48", "R-S52", "R-S54"]
   edges := {
     identity := {
       status := .requiredOpen
@@ -194,7 +199,7 @@ def svgMotion : Graph where
         `Whatwg.Svg.Geometry.Nearest, `Whatwg.Svg.Scene.Reel, `Whatwg.Svg.Geometry.Ease.Turn,
         `WhatwgTest.Svg.Nearest, `WhatwgTest.Svg.Reel],
         .gate .build]
-      note := "The seventeen modules under `Whatwg.Svg.Scene` are under the strict ceiling, `propext` and `Quot.sound` only, with no exact exception (ruling R-S27). The nine under `Whatwg.Svg.Geometry` and the writer are under the ceiling of ruling R-11." }
+      note := "The seventeen modules under `Whatwg.Svg.Scene` are under the strict ceiling, `propext` and `Quot.sound` only, with no exact exception (ruling R-S27). The fourteen under `Whatwg.Svg.Geometry` and the writers are under the ceiling of ruling R-11." }
     coverage := {
       status := .requiredOpen
       remaining := [

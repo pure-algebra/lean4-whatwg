@@ -73,8 +73,11 @@ value, a cubic segment, a box, an affine map, outlines, a root, the curves of d3
 segments, and the writer of segments. Since slice S12 it holds the seam between whole units and
 exact numbers, and a stroke of varying width. From slice S12 to slice S13 it also held the layer
 with no rational number, `Whatwg.Svg.Scene`: since slice S14 the passive data of that layer is
-the leaf `SVG-LF-SCENE` and motion is the graph `SVG-PG-MOTION` (ruling SV-79). It contributes
-to the representation edge of `SVG-PG-SEAM`. -/
+the leaf `SVG-LF-SCENE` and motion is the graph `SVG-PG-MOTION` (ruling SV-79). Since slice S23 it
+holds the tube and its bodies, since slice S24 the joins of bodies, their corners, the check of a
+joint and the comb, a coalescence, bulges and routes, and since slice S25 a stretch and a bulb moved
+along a straight run. It contributes to the representation edge of
+`SVG-PG-SEAM`. -/
 def svgGrammar : Leaf where
   id := "SVG-LF-GRAMMAR"
   document := "docs/SVG-PACKAGE-PLAN.md"
@@ -113,10 +116,16 @@ def svgGrammar : Leaf where
     `Whatwg.Svg.Value.Curve.Through.commutes, `Whatwg.Svg.Value.Stack.pile,
     `Whatwg.Svg.Value.Stack.heights_pile, `Whatwg.Svg.Value.Curve.natural,
     `Whatwg.Svg.Value.Curve.smooth_natural, `Whatwg.Svg.Value.Cubic.around,
-    `Whatwg.Svg.Value.Curve.monotoneX_falls, `Whatwg.Svg.Value.Ribbon,
+    `Whatwg.Svg.Value.Ribbon,
     `Whatwg.Svg.Value.Ribbon.Cut.parts_tiled, `Whatwg.Svg.Value.Ribbon.outline_within,
     `Whatwg.Svg.Value.Ribbon.ofChannel, `Whatwg.Svg.Value.Vessel,
-    `Whatwg.Svg.Value.Vessel.hull_clear]
+    `Whatwg.Svg.Value.Vessel.hull_clear,
+    `Whatwg.Svg.Value.Curve.monotoneX_falls, `Whatwg.Svg.Value.Angle.dir, `Whatwg.Svg.Value.Anchor,
+    `Whatwg.Svg.Value.Tube, `Whatwg.Svg.Value.Tube.mix_bends, `Whatwg.Svg.Value.Tube.outline,
+    `Whatwg.Svg.Value.Tube.stretch, `Whatwg.Svg.Value.Tube.parting, `Whatwg.Svg.Value.Tube.fillet,
+    `Whatwg.Svg.Value.Curve.catmullRomCubics, `Whatwg.Svg.Value.Corner.smin, `Whatwg.Svg.Value.Cubic.joint,
+    `Whatwg.Svg.Value.Cubic.comb, `Whatwg.Svg.Value.Tube.Notch.blend, `Whatwg.Svg.Value.Coalesce.outline,
+    `Whatwg.Svg.Value.Tube.bulge, `Whatwg.Svg.Value.Tube.route, `Whatwg.Svg.Value.Tube.Join.bulbOn]
   parent := some ("SVG-PG-SEAM", .representation)
   receipts := [
     .theorems [`Whatwg.Svg.Value.Syn.read_print, `Whatwg.Svg.Value.Syn.check_print,
@@ -194,7 +203,33 @@ def svgGrammar : Leaf where
       `Whatwg.Svg.Value.Ribbon.ofChannel_within, `Whatwg.Svg.Value.Vessel.closed_hull,
       `Whatwg.Svg.Value.Vessel.hull_clear, `Whatwg.Svg.Value.Vessel.ofRoom_holds,
       `Whatwg.Svg.Value.Vessel.outlet_span, `Whatwg.Svg.Value.Vessel.outlet_on_edge,
-      `Whatwg.Svg.Value.Vessel.wall_chained, `Whatwg.Svg.Value.Vessel.wall_move],
+      `Whatwg.Svg.Value.Vessel.wall_chained, `Whatwg.Svg.Value.Vessel.wall_move,
+      `Whatwg.Svg.Value.Angle.dir_normSq, `Whatwg.Svg.Value.Anchor.closed_loop,
+      `Whatwg.Svg.Value.Anchor.path_move, `Whatwg.Svg.Value.Anchor.kinklessLoop_loop,
+      `Whatwg.Svg.Value.Tube.Piece.mix_bends, `Whatwg.Svg.Value.Tube.mix_bends,
+      `Whatwg.Svg.Value.Tube.cubics_move, `Whatwg.Svg.Value.Tube.kinkless_cubics,
+      `Whatwg.Svg.Value.Tube.Piece.parallel_bends, `Whatwg.Svg.Value.Tube.closed_outline,
+      `Whatwg.Svg.Value.Tube.outline_move, `Whatwg.Svg.Value.Tube.kinklessLoop_outline,
+      `Whatwg.Svg.Value.Tube.anchor_dist, `Whatwg.Svg.Value.Tube.closed_stretch,
+      `Whatwg.Svg.Value.Tube.stretch_move, `Whatwg.Svg.Value.Tube.closed_parting,
+      `Whatwg.Svg.Value.Tube.parting_move, `Whatwg.Svg.Value.Tube.closed_web,
+      `Whatwg.Svg.Value.Tube.fillet_centre_line, `Whatwg.Svg.Value.Curve.catmullRom_move,
+      `Whatwg.Svg.Value.Curve.catmullRomSegment_meets, `Whatwg.Svg.Value.Corner.smin_velocity,
+      `Whatwg.Svg.Value.Corner.smin_bend, `Whatwg.Svg.Value.Corner.smin_start_flat,
+      `Whatwg.Svg.Value.Corner.smin_end_flat, `Whatwg.Svg.Value.Corner.one_flat,
+      `Whatwg.Svg.Value.Corner.hermite_flat, `Whatwg.Svg.Value.Corner.hermite_bend,
+      `Whatwg.Svg.Value.Tube.inFrame_similar, `Whatwg.Svg.Value.Tube.Notch.blend_similar,
+      `Whatwg.Svg.Value.Tube.Notch.web_similar, `Whatwg.Svg.Value.Tube.Blend.closed_web,
+      `Whatwg.Svg.Value.Tube.touch_normal, `Whatwg.Svg.Value.Coalesce.closed_outline,
+      `Whatwg.Svg.Value.Coalesce.outline_move, `Whatwg.Svg.Value.Coalesce.kinklessLoop_outline,
+      `Whatwg.Svg.Value.Coalesce.bisect_bracket, `Whatwg.Svg.Value.Coalesce.bisect_width,
+      `Whatwg.Svg.Value.Tube.closed_bulge, `Whatwg.Svg.Value.Cubic.tooth_line,
+      `Whatwg.Svg.Value.Cubic.tooth_still, `Whatwg.Svg.Value.Cubic.sweep_line,
+      `Whatwg.Svg.Value.Tube.route_finishHeading, `Whatwg.Svg.Value.Tube.route_bends,
+      `Whatwg.Svg.Value.Tube.route_pos,
+      `Whatwg.Svg.Value.Tube.splitWidth_square_le, `Whatwg.Svg.Value.Tube.bendGuard_firm,
+      `Whatwg.Svg.Value.Tube.straightBulge_move, `Whatwg.Svg.Value.Tube.Join.bulbOn_move,
+      `Whatwg.Svg.Value.Tube.Notch.web_move, `Whatwg.Svg.Value.Tube.Notch.webCurve_move],
     .modules [`WhatwgTest.Svg.Grammar, `WhatwgTest.Svg.Number, `WhatwgTest.Svg.Path,
       `WhatwgTest.Svg.Points, `WhatwgTest.Svg.ViewBox, `WhatwgTest.Svg.Transform,
       `WhatwgTest.Svg.Length, `WhatwgTest.Svg.Extent, `WhatwgTest.Svg.Lists,
@@ -202,7 +237,9 @@ def svgGrammar : Leaf where
       `WhatwgTest.Svg.Deterministic,
       `WhatwgTest.Svg.Refusal, `WhatwgTest.Svg.D3Shape, `WhatwgTest.Svg.D3Monotone,
       `WhatwgTest.Svg.Monotone, `WhatwgTest.Svg.D3Through, `WhatwgTest.Svg.StackLayers,
-      `WhatwgTest.Svg.D3Natural, `WhatwgTest.Svg.Around]]
+      `WhatwgTest.Svg.D3Natural, `WhatwgTest.Svg.Around, `WhatwgTest.Svg.Tube,
+      `WhatwgTest.Svg.D3CatmullRom, `WhatwgTest.Svg.Blend, `WhatwgTest.Svg.Bulge, `WhatwgTest.Svg.Route,
+      `WhatwgTest.Svg.Share]]
 
 /-- The leaf-receipt record `SVG-LF-SCENE`: the passive data of the layer with no rational
 number, `Whatwg.Svg.Scene`, under the strict axiom ceiling (ruling SV-79 of
