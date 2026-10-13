@@ -596,6 +596,7 @@ seat's proposals of S1, changed where §3.1 changes them.
 | S16 | what lean4-effect4's port asks for first, by the Effect4 coordinator's guidance 4: the definitions that a consumer imports reach Lean alone; the ports on the kit's reader and staged step; the law of a whole step that the check of a look buys. And three modules in hand when the guidance came: a step that is interrupted and resumes where things are seen, what an edit does to a tree's placement, and lanes of states over a run | done: ruling R-S31 |
 | S17 | a polish pass on the owner's word (CSS usage, deep modules, animation math, ergonomics for a writer of pictures), and lean4-effect4's asks W1, W2, W4, W7 and W10: a step as one value; the CSS writer on data; springs as exact recurrences; literals, keywords and definitions with identifiers that are not typed; checked admission of a raw node, a refusal in words, a figure, and a check of a whole tree | SV-93 to SV-98 |
 | S23 | solid tubes, on the owner's word of 2026-10-13 and lean4-effect4's asks W30, W32 and W33: a path through anchors, with the law that smooth anchors make no kink; directions of length one exactly; the tube, its bend law and its intrinsic mix; a body's outline, its interior, a stretch, a parting and a dock; d3's centripetal Catmull-Rom spline; the changes of a stroke, a mark under its tracks, and writers of SMIL and of a cased union of bodies | section 5.16; ruling R-S50 |
+| S24 | one blend for every join, on the owner's words of 2026-10-13 and the Effect4 coordinator's brief: the closing of two bodies by a disc at every concave corner (a dock, a wye, a fork's three crotches, an arrival), computed in the figure's own frame; the coalescence of two discs; smooth bulges with C² sides; graph edges as tubes; an inspection writer of curvature combs and kinks | section 5.17; ruling R-S51 |
 
 Each part lands as commits by explicit paths, with its narrow build, `lake build`, the axiom
 receipt and the gates it reaches. A part runs the default trust self-test when it changes a
@@ -1487,6 +1488,113 @@ did not read the code they named, and the interiors of a cased union, which now 
 Not delivered from the design table above, and open: a law that a stretch's side leaves and reaches
 its cut along the tube; a move law of a dock's web; a still picture for reduced motion, so
 lean4-effect4 keeps its own rule for it.
+
+### 5.17 S24: one blend for every join, coalescence, smooth bulges, edges as tubes
+
+**Design note, written before the code (2026-10-13).** The owner's words of 2026-10-13, as the
+Effect4 coordinator's brief quotes them (lean4-effect4,
+`docs/research/2026-10-13-tube-language/seat-kit-s24-brief.md`): "the organic trunks have
+defects... it looks like a straight edge on the bulge with the pipes... making large versions so
+you can see overall shape close up is important"; and "still sharp bits on forks / joins...
+needs much cleaner merging of circles... aesthetic joining and merging of streams that scales,
+conserves, and has known nice aesthetic detailing". The coordinator's construction is in
+lean4-effect4's `tools/view/out/proto/physics.html` (`closedPair`, `coalesce`, `crotchWeb`), and
+its proportion since `b3a9d503c`: a line of 2, a margin of 3, bodies of 10, 14, 20 and 28, a step
+of √2, so that two bodies of one step hold one of the next (Leonardo's rule, `w² = w₁² + w₂²`).
+A defect the coordinator reported mid-design: a fork has three crotches, between its arms and
+between each arm's outer wall and the trunk's, and lean4-effect4 blends only the first.
+
+**One blend.** Every join is drawn by one rule: the closing of the union of two bodies by a disc
+of radius `ρ` (a morphological closing, the rolling ball of CAD's fillets). Where two walls meet
+in a concave corner, the ball that touches both from outside fills the corner with its arc. S23's
+dock is one case of it. A body near a join is its **medial elements** (`Tube.Medial`): the runs and
+arcs of its centre line and its two ends, each with the body's half width; a disc is one point. The
+ball's centre stands `h₁ + ρ` from one body's element and `h₂ + ρ` from the other's: the offset of
+a run is a line, of an arc a circle round the arc's centre, of a point a circle round it. Two such
+curves meet in at most two points: two lines in one, a line and a circle by one square root, two
+circles by their radical line and then one square root. Every pair of elements is tried, so the
+search is bounded by the product of their counts and needs no step size. A candidate is kept where
+its foot lies on each element and the ball enters neither body, and the one nearest the junction is
+taken. The ball touches each wall on the line from its centre to the foot, so its arc leaves each
+wall exactly along it. **Computed in the figure's own frame**: the junction is the origin and the
+radius the unit, so a figure moved and scaled has exactly the moved and scaled blend whatever the
+roundings inside; the law is one of the frame, proved once. **The radius is a rule of the widths**
+(`Blend.radius`), of degree one, so a scaled figure has the scaled blend; where the full radius does
+not fit, smaller shares of it are tried. **The web**, which a cased union fills over the bodies, is
+S23's: the arc, and chords `deep` into each body to the junction. Inset by `grow` (bodies narrower,
+the ball wider, by the same) it has the same centre, since every test reads `h + ρ` alone. **The
+cases**, each a list of corners with the walls that meet there: a dock (a branch that leaves a body
+at any angle, its tangent included: both of its walls against the body's wall it leaves through); a
+wye (a branch that arrives on a trunk's centre line); a fork (three crotches: between the two arms,
+and each arm's outer wall against the trunk's on its side); an arrival (both walls of a branch's end
+against the line of a frame). S23's `Tube.dock`, `Tube.crotch` and `Tube.fillet` stay until
+lean4-effect4 has moved.
+
+**Coalescence.** Two discs of radius `r`, their centres `d` apart, closed by two balls, one on
+each side of the line of centres, as `closedPair` does. The construction is parametrised by the
+neck's half width `n`: the ball's radius is `ρ = (n² + d²/4 - r²) / (2 (r - n))` and its centre
+stands `n + ρ` from the line of centres, so every point is rational and no root is taken. The
+outline is twelve anchors, each disc's far arc in four (its two touching points, and the points
+across, beyond and below) and each ball's arc in two (at the neck), every anchor's handles along one
+direction exactly, so it has no kink. At `n = r` the balls are lines and the outline is the convex
+hull, a pill. **The area** is in closed form from sectors and a rhombus,
+`d (n + ρ) - ρ² (π - 2β) + 2 r² (π - β)` with `β` the angle at a disc between the line of centres
+and the ball, taken by an arctangent series to stated places. **The merge** is a path in one
+parameter `t`: `n = r √t`, the inertial law of coalescence (Eggers, Lister and Stone, "Coalescence
+of liquid drops", J. Fluid Mech., 1999), and the centres' distance found by bisection so that
+the area stays the two discs' area. The bisection keeps the area at its two ends on either side of
+the target, which is proved; how near the area at the middle is to the target is a finite
+evaluation, since the area's continuity is a law of real numbers. Equal discs; unequal ones only if
+the slice has room.
+
+**Smooth bulges.** A stretch whose width follows a profile given as data (`Tube.Profile`): the
+smoothstep `u² (3 - 2 u)` (C¹), the smootherstep `6u⁵ - 15u⁴ + 10u³` (C²) and a C² profile of
+three cubic pieces, the integral of the quadratic B-spline. Two things made S23's vessel read as a
+flat capsule with straight ramps: short ramps, and sides through `Anchor.through`, which keeps the
+tangent at every station and lets the curvature jump. Here a side is the clamped C² cubic spline
+through its stations, parametrised by length along the tube, leaving and reaching the body's edge
+along the tube (`Curve.clamped`, the complete cubic spline interpolant of de Boor's "A Practical Guide to
+Splines", whose end tangents are given). On a straight tube with a profile of cubic pieces whose joints are
+stations the spline is the side exactly, since it reproduces a cubic spline with its own knots; so
+the side's curvature is continuous along it and nothing at its ends, where the body's edge is
+straight. The ramp is a rule of the widths (`Stretch.rampFor`), of degree one.
+
+**Graph edges as tubes.** A route between two ports that leaves and arrives square to the boxes'
+sides: straights and two arcs at the bend law's radius with a straight between (an S), or one arc
+for ports at a right angle. A split: a trunk that divides into arms whose widths keep Leonardo's
+rule, each crotch the blend (the fork's three). An arrival: the edge's end docked on the frame by
+the blend on both sides, the edge narrowing toward its target so the direction reads from the taper
+(Holten and van Wijk, "A user study on visualizing directed edges in graphs", CHI 2009, found
+tapered edges read faster and more accurately than arrows).
+
+**An inspection writer.** For any list of cubics: a curvature comb, a tooth at each sample along
+the normal, as long as the curvature times a scale, its tips joined, computed with no root (the tip
+is `p + s (v × a) v⊥ / |v|⁴`); and a mark at every joint where two cubics meet with no common
+tangent. As data in `Whatwg/Svg/Geometry/Comb.lean` and as an SVG overlay in
+`Whatwg/Html/Node/SvgInspect.lean`. A probe page draws every form of this slice eight times larger
+with its combs, at the widths 10, 14, 20 and 28.
+
+**The modules**, new but for the stretch and the two roots:
+
+| Module | Public declarations | Laws |
+| --- | --- | --- |
+| `Geometry/Tube/Blend.lean` | `Tube.Medial`, `Tube.Body`, `Tube.Blend`, `Tube.blend`, `Blend.radius`, `Blend.web`, `Tube.Corner`, `Join.dock`, `Join.wye`, `Join.fork`, `Join.arrival`, `Join.webs` | the web is closed; a moved and scaled figure has the moved and scaled blend; the arc leaves each wall along it; the inset has the same centre |
+| `Geometry/Tube/Coalesce.lean` | `Coalesce.pair`, `Coalesce.outline`, `Coalesce.area`, `Coalesce.at` | the outline is closed and has no kink; it is moved and scaled with its discs; the bisection keeps the target between its ends |
+| `Geometry/Clamped.lean` | `Curve.clamped` | the curve passes through its points with its end tangents; C² at every inner point; reproduces a cubic on its knots |
+| `Geometry/Tube/Bulge.lean` | `Tube.Profile`, `Profile.at`, `Stretch.rampFor`, `Tube.bulge` | closed; moved; the sides leave and reach the edge along the tube |
+| `Geometry/Tube/Route.lean` | `Tube.Port`, `Tube.route`, `Tube.split`, `Tube.arrival` | a route leaves and arrives along its ports' normals and keeps the bend law; a split's widths keep Leonardo's rule |
+| `Geometry/Comb.lean`, `Html/Node/SvgInspect.lean` | `Cubic.comb`, `Cubic.kinks`, `Svg.inspect` | a kinkless list has no mark |
+
+**Assurance route.** As in S23: each new geometry module is routed to the leaf `SVG-LF-GRAMMAR`,
+whose receipts gain the laws above; the writer stands under the unrouted prefix `Whatwg.Html`
+(debt D57). The batteries are readers, controls and finite evaluations, among them the
+prototype's own numbers where the kit computes the same thing. A probe draws every form, and a
+browser renders it to be looked at at eight times its size.
+
+**Not claimed.** That a web lies inside the union of its bodies and the corner; that a blend exists
+for every pair of walls; the conservation of a coalescence's area as a theorem; that the cubic of
+an arc is within a stated distance of the arc; that a route avoids other boxes.
+
 ## 6. Anticipated proof graph
 
 S2 is passive data and states no law. S3 is an admission, so it opens a proof graph,
