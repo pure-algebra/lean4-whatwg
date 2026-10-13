@@ -105,23 +105,27 @@ def along (p d : Vec) (behind ahead : Rat) : Anchor := ⟨p, Vec.scale behind d,
 
 /-! ## A curve through points -/
 
-/-- The direction at the point `i` of a list: the given `first` and `last` at the two ends, and
-the chord from the point before to the point after anywhere else, each scaled to length one at
-`places` places (`Vec.unit`). -/
-def tangentAt (points : List Vec) (first last : Vec) (places : Nat) (i : Nat) : Vec :=
-  if i = 0 then first.unit places
-  else if i + 1 ≥ points.length then last.unit places
-  else (points.getD (i + 1) Vec.zero - points.getD (i - 1) Vec.zero).unit places
+/-- The anchors of a curve through points after the point `prev`: each point's direction is the
+chord from the point before it to the point after it, scaled to length one at `places` places,
+and the last point's is `last`; each handle is a third of its own segment's length, rounded down at
+`places` places. -/
+def throughFrom (places : Nat) (last : Vec) : Vec → List Vec → List Anchor
+  | _, [] => []
+  | prev, [q] => [along q (last.unit places) (prev.dist q places / 3) 0]
+  | prev, q :: r :: rest =>
+    along q ((r - prev).unit places) (prev.dist q places / 3) (q.dist r places / 3) ::
+      throughFrom places last q (r :: rest)
 
 /-- **The anchors of a curve through points**: each point an anchor whose handles lie along its
-direction (`tangentAt`), the one behind a third of the distance to the point before and the one
-ahead a third of the distance to the point after, each distance rounded down at `places` places.
-The first point has no handle behind and the last none ahead. -/
+direction, the one behind a third of the distance to the point before and the one ahead a third
+of the distance to the point after. The direction of a point between two others is the chord of
+those two; the first point's is `first` and the last's is `last`, each scaled to length one at
+`places` places. The first point has no handle behind and the last none ahead. -/
 def through (points : List Vec) (first last : Vec) (places : Nat := 9) : List Anchor :=
-  (points.zipIdx).map fun (p, i) =>
-    let d := tangentAt points first last places i
-    along p d (if i = 0 then 0 else (points.getD (i - 1) p).dist p places / 3)
-      (if i + 1 ≥ points.length then 0 else p.dist (points.getD (i + 1) p) places / 3)
+  match points with
+  | [] => []
+  | [p] => [along p (first.unit places) 0 0]
+  | p :: q :: rest => along p (first.unit places) 0 (p.dist q places / 3) :: throughFrom places last p (q :: rest)
 
 /-! ## Laws -/
 
@@ -330,6 +334,55 @@ theorem smooth_along {p d : Vec} {behind ahead : Rat} (hd : d ≠ Vec.zero) (h0 
     · show d.y = 0
       grind
   · apply Vec.ext <;> simp only [along, Vec.scale] <;> grind
+
+/-- An anchor along a direction at a moved point is the anchor, moved. -/
+theorem along_move (p d v : Vec) (behind ahead : Rat) :
+    along (p + v) d behind ahead = (along p d behind ahead).move v := rfl
+
+/-- The anchors through moved points after a moved point are the anchors, moved. -/
+theorem throughFrom_move (places : Nat) (last v : Vec) : ∀ (prev : Vec) (ps : List Vec),
+    throughFrom places last (prev + v) (ps.map (· + v)) = (throughFrom places last prev ps).map (move v)
+  | _, [] => rfl
+  | prev, [q] => by
+    show [along (q + v) _ ((prev + v).dist (q + v) places / 3) 0] = [(along q _ _ 0).move v]
+    rw [Vec.dist_move]
+    rfl
+  | prev, q :: r :: rest => by
+    show along (q + v) (((r + v) - (prev + v)).unit places) ((prev + v).dist (q + v) places / 3)
+        ((q + v).dist (r + v) places / 3) :: throughFrom places last (q + v) ((r :: rest).map (· + v)) =
+      (along q ((r - prev).unit places) _ _).move v :: (throughFrom places last q (r :: rest)).map (move v)
+    have e : (r + v) - (prev + v) = r - prev := by
+      apply Vec.ext <;> simp only [Vec.add_def, Vec.sub_def] <;> grind
+    rw [e, Vec.dist_move, Vec.dist_move, throughFrom_move places last v q (r :: rest)]
+    rfl
+
+/-- **The curve through moved points is the curve, moved.** -/
+theorem through_move (first last v : Vec) (places : Nat) (ps : List Vec) :
+    through (ps.map (· + v)) first last places = (through ps first last places).map (move v) := by
+  match ps with
+  | [] => rfl
+  | [_] => rfl
+  | p :: q :: rest =>
+    show along (p + v) _ 0 ((p + v).dist (q + v) places / 3) :: throughFrom places last (p + v) ((q :: rest).map (· + v)) =
+      (along p _ 0 _).move v :: (throughFrom places last p (q :: rest)).map (move v)
+    rw [Vec.dist_move, throughFrom_move]
+    rfl
+
+/-- The curve through points has an anchor for each point. -/
+theorem length_through (first last : Vec) (places : Nat) (ps : List Vec) :
+    (through ps first last places).length = ps.length := by
+  have h : ∀ (prev : Vec) (l : List Vec), (throughFrom places last prev l).length = l.length := by
+    intro prev l
+    induction l generalizing prev with
+    | nil => rfl
+    | cons q rest ih =>
+      cases rest with
+      | nil => rfl
+      | cons r rest => exact congrArg Nat.succ (ih q)
+  match ps with
+  | [] => rfl
+  | [_] => rfl
+  | p :: q :: rest => exact congrArg Nat.succ (h p (q :: rest))
 
 end Anchor
 

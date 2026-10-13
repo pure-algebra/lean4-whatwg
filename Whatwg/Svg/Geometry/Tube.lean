@@ -222,17 +222,20 @@ def Station.anchor (s : Station) (d : Rat) (places : Nat := 12) : Anchor :=
     (s.ahead.handle d places)
 
 /-- The stations of pieces drawn from `at` heading `h`, the length `run` reached, arriving along
-the half piece `behind`: for each piece its start and its middle, and the end of the last. -/
-def walk (places : Nat) : Vec → Rat → Rat → Piece → List Piece → List Station
-  | at_, h, run, behind, [] => [⟨at_, Angle.dir h places, run, behind, Piece.zero⟩]
+the half piece `behind`: for each piece its start and its middle, and the end of the last, which
+leaves along `last`. A tube's centre line has the piece of no length at both ends; a body's edge
+with round caps has there the straight piece whose handle is the cap's
+(`Whatwg/Svg/Geometry/Tube/Body.lean`). -/
+def walk (places : Nat) (last : Piece) : Vec → Rat → Rat → Piece → List Piece → List Station
+  | at_, h, run, behind, [] => [⟨at_, Angle.dir h places, run, behind, last⟩]
   | at_, h, run, behind, q :: rest =>
     ⟨at_, Angle.dir h places, run, behind, q.half⟩ ::
       ⟨q.middle at_ h places, Angle.dir (h + q.turn / 2) places, run + q.len / 2, q.half, q.half⟩ ::
-        walk places (q.finish at_ h places) (h + q.turn) (run + q.len) q.half rest
+        walk places last (q.finish at_ h places) (h + q.turn) (run + q.len) q.half rest
 
 /-- **The stations of a tube**: two for each piece and one where it ends. -/
 def stations (t : Tube) (places : Nat := 12) : List Station :=
-  walk places t.start t.heading 0 Piece.zero t.pieces
+  walk places Piece.zero t.start t.heading 0 Piece.zero t.pieces
 
 /-- **The centre line of a tube as cubics**, two for each piece. -/
 def cubics (t : Tube) (places : Nat := 12) : List Cubic :=

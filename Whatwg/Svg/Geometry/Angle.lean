@@ -1,4 +1,5 @@
 import Whatwg.Svg.Geometry.Affine.Map
+import Whatwg.Svg.Geometry.Root.Laws
 
 /-!
 # Whatwg.Svg.Geometry.Angle
@@ -33,12 +34,6 @@ What this module does not claim: an arctangent or an angle between two direction
 -/
 
 namespace Whatwg.Svg.Value
-
-/-- A quarter turn of a vector keeps its square length. A step of the laws of the tube's edges;
-its place is beside `Vec.perp_perp` of `Whatwg/Svg/Geometry/Vec.lean`. -/
-theorem Vec.normSq_perp (v : Vec) : v.perp.normSq = v.normSq := by
-  simp only [Vec.normSq, Vec.dot, Vec.perp]
-  grind
 
 /-- The opposite of a vector has its square length. -/
 theorem Vec.normSq_neg (v : Vec) : (-v).normSq = v.normSq := by

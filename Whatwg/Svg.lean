@@ -144,6 +144,10 @@ import Whatwg.Svg.Geometry.Angle
 import Whatwg.Svg.Geometry.Anchor
 import Whatwg.Svg.Geometry.Tube
 import Whatwg.Svg.Geometry.Tube.Laws
+import Whatwg.Svg.Geometry.Tube.Body
+import Whatwg.Svg.Geometry.Tube.Stretch
+import Whatwg.Svg.Geometry.Tube.Parting
+import Whatwg.Svg.Geometry.Tube.Dock
 
 /-!
 # Whatwg.Svg

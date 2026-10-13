@@ -246,17 +246,18 @@ theorem Piece.finish_move (q : Piece) (at_ v : Vec) (h : Rat) (places : Nat) :
   exact Vec.add_right_comm _ _ _
 
 /-- The stations of pieces drawn from a moved point are the stations, moved. -/
-theorem walk_move (places : Nat) (v : Vec) : ∀ (at_ : Vec) (h run : Rat) (b : Piece) (ps : List Piece),
-    walk places (at_ + v) h run b ps = (walk places at_ h run b ps).map (Station.move v)
+theorem walk_move (places : Nat) (last : Piece) (v : Vec) :
+    ∀ (at_ : Vec) (h run : Rat) (b : Piece) (ps : List Piece),
+      walk places last (at_ + v) h run b ps = (walk places last at_ h run b ps).map (Station.move v)
   | _, _, _, _, [] => rfl
   | at_, h, run, b, q :: rest => by
     simp only [walk, List.map_cons, Station.move]
-    rw [Piece.middle_move, Piece.finish_move, walk_move places v _ _ _ _ rest]
+    rw [Piece.middle_move, Piece.finish_move, walk_move places last v _ _ _ _ rest]
 
 /-- **A tube that starts at a moved point has the stations, moved.** -/
 theorem stations_move (t : Tube) (v : Vec) (places : Nat) :
     ({ t with start := t.start + v } : Tube).stations places = (t.stations places).map (Station.move v) :=
-  walk_move places v _ _ _ _ _
+  walk_move places _ v _ _ _ _ _
 
 /-- The anchor of a moved station is the anchor, moved. -/
 theorem Station.anchor_move (v : Vec) (s : Station) (d : Rat) (places : Nat) :
@@ -304,13 +305,14 @@ theorem Piece.half_firm {q : Piece} {d : Rat} (h : 0 < q.len - d * q.turn) :
   grind
 
 /-- The stations of pieces drawn on are never none. -/
-theorem walk_ne_nil (places : Nat) (at_ : Vec) (h run : Rat) (b : Piece) (ps : List Piece) :
-    walk places at_ h run b ps ≠ [] := by
+theorem walk_ne_nil (places : Nat) (last : Piece) (at_ : Vec) (h run : Rat) (b : Piece)
+    (ps : List Piece) : walk places last at_ h run b ps ≠ [] := by
   cases ps <;> simp only [walk, ne_eq, reduceCtorEq, not_false_eq_true]
 
 /-- Every station of pieces drawn on has a direction of length one. -/
-theorem walk_dir (places : Nat) : ∀ (at_ : Vec) (h run : Rat) (b : Piece) (ps : List Piece),
-    ∀ s ∈ walk places at_ h run b ps, s.dir ≠ Vec.zero
+theorem walk_dir (places : Nat) (last : Piece) :
+    ∀ (at_ : Vec) (h run : Rat) (b : Piece) (ps : List Piece),
+      ∀ s ∈ walk places last at_ h run b ps, s.dir ≠ Vec.zero
   | _, h, _, _, [], s, hs => by
     rw [List.mem_singleton.mp hs]
     exact Angle.dir_ne_zero h places
@@ -319,26 +321,45 @@ theorem walk_dir (places : Nat) : ∀ (at_ : Vec) (h run : Rat) (b : Piece) (ps 
     · exact Angle.dir_ne_zero h places
     rcases List.mem_cons.mp hs with rfl | hs
     · exact Angle.dir_ne_zero _ places
-    · exact walk_dir places _ _ _ _ rest s hs
+    · exact walk_dir places last _ _ _ _ rest s hs
 
 /-- Every station of pieces drawn on but the last is firm, where the half piece that arrives at
 the first and every piece is. -/
-theorem walk_firm (places : Nat) (d : Rat) : ∀ (at_ : Vec) (h run : Rat) (b : Piece) (ps : List Piece),
-    0 < b.len - d * b.turn → (∀ q ∈ ps, 0 < q.len - d * q.turn) →
-      ∀ s ∈ (walk places at_ h run b ps).dropLast, s.Firm d
+theorem walk_firm (places : Nat) (last : Piece) (d : Rat) :
+    ∀ (at_ : Vec) (h run : Rat) (b : Piece) (ps : List Piece),
+      0 < b.len - d * b.turn → (∀ q ∈ ps, 0 < q.len - d * q.turn) →
+        ∀ s ∈ (walk places last at_ h run b ps).dropLast, s.Firm d
   | _, _, _, _, [], _, _, s, hs => by
     simp only [walk, List.dropLast_singleton, List.not_mem_nil] at hs
   | at_, h, run, b, q :: rest, hb, hq, s, hs => by
     have hq0 := Piece.half_firm (hq q List.mem_cons_self)
     obtain ⟨w, ws, hw⟩ := List.exists_cons_of_ne_nil
-      (walk_ne_nil places (q.finish at_ h places) (h + q.turn) (run + q.len) q.half rest)
+      (walk_ne_nil places last (q.finish at_ h places) (h + q.turn) (run + q.len) q.half rest)
     simp only [walk] at hs
     rw [hw, List.dropLast_cons_cons, List.dropLast_cons_cons, ← hw] at hs
     rcases List.mem_cons.mp hs with rfl | hs
     · exact ⟨hb, hq0⟩
     rcases List.mem_cons.mp hs with rfl | hs
     · exact ⟨hq0, hq0⟩
-    · exact walk_firm places d _ _ _ _ rest hq0 (fun x hx => hq x (List.mem_cons_of_mem _ hx)) s hs
+    · exact walk_firm places last d _ _ _ _ rest hq0 (fun x hx => hq x (List.mem_cons_of_mem _ hx)) s hs
+
+/-- **Every station of pieces drawn on is firm**, where the half piece that arrives at the first,
+every piece and the piece that leaves the last are. -/
+theorem walk_firm_all (places : Nat) (last : Piece) (d : Rat) (hl : 0 < last.len - d * last.turn) :
+    ∀ (at_ : Vec) (h run : Rat) (b : Piece) (ps : List Piece),
+      0 < b.len - d * b.turn → (∀ q ∈ ps, 0 < q.len - d * q.turn) →
+        ∀ s ∈ walk places last at_ h run b ps, s.Firm d
+  | _, _, _, _, [], hb, _, s, hs => by
+    rw [List.mem_singleton.mp hs]
+    exact ⟨hb, hl⟩
+  | at_, h, run, b, q :: rest, hb, hq, s, hs => by
+    have hq0 := Piece.half_firm (hq q List.mem_cons_self)
+    rcases List.mem_cons.mp hs with rfl | hs
+    · exact ⟨hb, hq0⟩
+    rcases List.mem_cons.mp hs with rfl | hs
+    · exact ⟨hq0, hq0⟩
+    · exact walk_firm_all places last d hl _ _ _ _ rest hq0
+        (fun x hx => hq x (List.mem_cons_of_mem _ hx)) s hs
 
 /-- **Every station of a firm tube between its first and its last is firm.** -/
 theorem stations_firm {d : Rat} {t : Tube} (places : Nat) (h : t.Firm d) :
@@ -353,12 +374,13 @@ theorem stations_firm {d : Rat} {t : Tube} (places : Nat) (h : t.Firm d) :
     rw [hp] at hs
     have hq0 := Piece.half_firm (h q (by rw [hp]; exact List.mem_cons_self))
     obtain ⟨w, ws, hw⟩ := List.exists_cons_of_ne_nil
-      (walk_ne_nil places (q.finish t.start t.heading places) (t.heading + q.turn) (0 + q.len) q.half rest)
+      (walk_ne_nil places Piece.zero (q.finish t.start t.heading places) (t.heading + q.turn) (0 + q.len)
+        q.half rest)
     simp only [walk, List.tail_cons] at hs
     rw [hw, List.dropLast_cons_cons, ← hw] at hs
     rcases List.mem_cons.mp hs with rfl | hs
     · exact ⟨hq0, hq0⟩
-    · exact walk_firm places d _ _ _ _ rest hq0
+    · exact walk_firm places Piece.zero d _ _ _ _ rest hq0
         (fun x hx => h x (by rw [hp]; exact List.mem_cons_of_mem _ hx)) s hs
 
 /-- **The anchors of a firm tube's parallel between its first and its last are smooth.** -/
@@ -368,7 +390,7 @@ theorem smooth_anchors {d : Rat} {t : Tube} (places : Nat) (h : t.Firm d) :
   rw [← List.map_tail, ← List.map_dropLast] at ha
   obtain ⟨s, hs, rfl⟩ := List.mem_map.mp ha
   have hd : s.dir ≠ Vec.zero :=
-    walk_dir places _ _ _ _ _ s (List.mem_of_mem_tail (List.dropLast_subset _ hs))
+    walk_dir places _ _ _ _ _ _ s (List.mem_of_mem_tail (List.dropLast_subset _ hs))
   exact Station.smooth_anchor places hd (stations_firm places h s hs)
 
 /-- **A tube whose pieces are longer than nothing draws its centre line with no kink.** -/
