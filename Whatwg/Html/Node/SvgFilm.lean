@@ -47,6 +47,13 @@ its samples otherwise. Moved by the distance it has come, its first outline is i
 (`Swell.moved_reading`, from `straightBulge_move`); that its outline's control points are affine in its top,
 so that the three outlines read each top between, is a finite evaluation in the battery.
 
+**A bulb on a straight run** (`Bulb`), lean4-effect4's ask W36 in the brief's words: S24's bulb, a disc round
+the carried unit joined to the pipe by four blended notches (`Join.bulbOn`). `Bulb.alone` writes its five
+interiors where they stand at eleven moments; `Bulb.moved` writes each once at its first place, its `d`
+through the radius alone at eleven moments (a blend is not affine in its radius), and its place by one
+translation. Moved by the distance it has come, each interior at its first place is the interior where it
+stands (`Bulb.moved_reading`, from `Join.bulbOn_move`, `Notch.web_move` and `outline_move`).
+
 The attributes `keyTimes`, `keySplines` and `calcMode` are in the sealed definitions
 (`vendor/w3c-svgwg-47e645ef/specs/animations/master/definitions.xml`). What they mean, that a spline's
 control points must lie in `[0, 1]`, and that a `use` shows the animated value of the path it refers to,
@@ -335,6 +342,86 @@ def Swell.moved (look : Look) (play : Play) (sw : Swell) (n : Nat := 20) : Svg.D
           .attr .fill "freeze", .attr .calcMode "linear"] []]
   ⟨.path, [.attr .d (.path (curves (sw.outlineAt sw.from_ sw.stretch.top) look.places))], rise ++ move⟩
 
+/-! ## A bulb carried along a straight run -/
+
+/-- **A bulb along a straight run** in the step `step`: S24's bulb on a run from `o` that heads `heading`,
+of width `width`, built against the part `reach` on each side of it (`Join.bulbOn`), its place moving from
+`from_` to `to` along the run at the eased progress of `timing`, its radius rising from `radius` by `peak`
+at the middle of the linear progress and falling back. Its interiors are inset by `line`, the casing's. -/
+structure Bulb where
+  o : Vec
+  heading : Rat
+  width : Rat
+  reach : Rat
+  radius : Rat
+  peak : Rat
+  from_ : Rat
+  to : Rat
+  step : Nat
+  timing : Transition := {}
+  line : Rat := 1
+  places : Nat := 12
+
+/-- The direction of a bulb's run. -/
+def Bulb.dir (b : Bulb) : Vec := Angle.dir b.heading b.places
+
+/-- **The interiors of a bulb** at a place along its run and a radius: its disc, and the web of each of
+its four notches, where it has one, each inset by the casing's line. -/
+def Bulb.shapes (b : Bulb) (place R : Rat) : List (Option (List Cubic)) :=
+  let jb := Join.bulbOn (b.o + Vec.scale place b.dir) b.heading b.width b.reach R b.places
+  some (jb.1.outline (R - b.line)) :: jb.2.map fun n => n.web n.band n.radius b.line
+
+/-- **The place and the radius of a bulb** at the moment `t` of its step. -/
+def Bulb.at (b : Bulb) (t : Nat) : Rat × Rat :=
+  let l := Piece.clampShare (share (({ b.timing with ease := Easing.linear } : Transition).at t))
+  (lerp b.from_ b.to (share (b.timing.at t)), b.radius + 4 * b.peak * l * (1 - l))
+
+/-- The span of a bulb's transition. -/
+def Bulb.span (b : Bulb) : Nat × Nat := (b.timing.delay, b.timing.delay + b.timing.duration)
+
+/-- The text of a shape, or of nothing. -/
+def shapeText (look : Look) : Option (List Cubic) → String
+  | some cs => curvesText cs look.places
+  | none => "M0,0"
+
+/-- **A bulb written at each moment**: each of its interiors where it stands, at `n + 1` moments of its
+span. -/
+def Bulb.alone (look : Look) (play : Play) (b : Bulb) (n : Nat := 10) : List Svg.Def :=
+  let states := values (fun t => b.shapes (b.at t).1 (b.at t).2) b.span n
+  (b.shapes b.from_ b.radius).zipIdx.map fun (first, j) =>
+    ⟨.path, [.attr .d (.path (match first with | some cs => curves cs look.places | none => .empty))],
+      animate play (b.step * play.beat) b.span "d" (states.map fun st => shapeText look (st.getD j none))⟩
+
+/-- **A bulb carried by a translation**: each of its interiors written at its first place, its `d` through
+its radius at `n + 1` moments of its span (the blend is not affine in the radius), and its place by
+`animateTransform type="translate"`, two values and a spline where its easing is a cubic SMIL can write,
+its samples otherwise. -/
+def Bulb.moved (look : Look) (play : Play) (b : Bulb) (n : Nat := 10) : List Svg.Def :=
+  let at_ := b.step * play.beat
+  let b0 := play.lead + at_ + play.ms b.timing.delay
+  let dur := s!"{max 1 (play.ms b.timing.duration)}ms"
+  let states := values (fun t => b.shapes b.from_ (b.at t).2) b.span n
+  let shift (place : Rat) : String :=
+    let v := Vec.scale (place - b.from_) b.dir
+    numText look v.x ++ "," ++ numText look v.y
+  let move : List SvgNode := if b.from_ == b.to then [] else
+    match splineHeights b.timing.ease with
+    | some y =>
+      [.element .animateTransform
+        [.attr .attributeName "transform", .attr .«type» "translate",
+          .attr .values (shift b.from_ ++ ";" ++ shift b.to), .attr .begin (beginsAt play b0), .attr .dur dur,
+          .attr .fill "freeze", .attr .calcMode "spline", .attr .keyTimes "0;1",
+          .attr .keySplines s!"0.333333 {heightText y.1} 0.666667 {heightText y.2}"] []]
+    | none =>
+      let vs := values (fun t => shift (b.at t).1) b.span n
+      [.element .animateTransform
+        [.attr .attributeName "transform", .attr .«type» "translate", .attr .values (";".intercalate vs),
+          .attr .begin (beginsAt play b0), .attr .dur dur, .attr .fill "freeze", .attr .calcMode "linear"] []]
+  (b.shapes b.from_ b.radius).zipIdx.map fun (first, j) =>
+    ⟨.path, [.attr .d (.path (match first with | some cs => curves cs look.places | none => .empty))],
+      (if b.peak == 0 then [] else
+        animate play at_ b.span "d" (states.map fun st => shapeText look (st.getD j none))) ++ move⟩
+
 /-! ## Laws -/
 
 /-- **What a browser reads of a spline** of two values at the progress `p`: the spline's abscissa is
@@ -392,6 +479,23 @@ theorem rise_down (u : Rat) :
     1 - (3 * 0 * u * (1 - u) * (1 - u) + 3 * (1 / 3) * u * u * (1 - u) + u * u * u) =
       4 * ((1 + u) / 2) * (1 - (1 + u) / 2) := by
   grind
+
+/-- **A bulb carried by a translation is the bulb drawn where it stands**: each of its interiors at its
+first place, moved along the run by the distance it has come, is the interior at its place, its disc's
+and each notch's web. -/
+theorem Bulb.moved_reading (b : Bulb) (place R : Rat) :
+    (b.shapes b.from_ R).map (Option.map (List.map (Cubic.move (Vec.scale (place - b.from_) b.dir)))) =
+      b.shapes place R := by
+  have hp : b.o + Vec.scale place b.dir = (b.o + Vec.scale b.from_ b.dir) + Vec.scale (place - b.from_) b.dir := by
+    apply Vec.ext <;> simp only [Vec.add_def, Vec.scale] <;> grind
+  simp only [Bulb.shapes]
+  rw [hp, Join.bulbOn_move (b.o + Vec.scale b.from_ b.dir) (Vec.scale (place - b.from_) b.dir)]
+  simp only [List.map_cons, Option.map_some, List.map_map]
+  congr 1
+  · rw [similar_one, outline_move]
+  · apply List.map_congr_left
+    intro n _
+    simp only [Function.comp, Notch.band_move, Notch.radius_move, Notch.web_move]
 
 end Smil
 

@@ -99,6 +99,24 @@ example : (swell.outlineAt swell.from_ 22).map (Cubic.move (Vec.scale (140 - swe
 #guard (swell.moved look {}).children.length = 2
 #guard (swell.alone look {}).children.length = 1
 
+/-- S24's bulb round a unit carried along a straight pipe of 20, its radius rising from 13 by 3. -/
+def bulb : Smil.Bulb :=
+  { o := ⟨20, 60⟩, heading := 0, width := 20, reach := 60, radius := 13, peak := 3, from_ := 40, to := 280,
+    step := 0, timing := eased }
+
+/-- Reader: the bulb's interiors at its first place, moved by the distance it has come, are its interiors
+where it stands. -/
+example : (bulb.shapes bulb.from_ 15).map (Option.map (List.map (Cubic.move (Vec.scale (160 - bulb.from_) bulb.dir)))) =
+    bulb.shapes 160 15 :=
+  Smil.Bulb.moved_reading bulb 160 15
+
+-- finite evaluation: at the radii of its rise, the bulb's disc and all four webs are drawn, so every
+-- moment of its film writes five shapes with the same commands
+#guard [13, 14, 15, 16].all fun (R : Rat) => (bulb.shapes bulb.from_ R).all Option.isSome
+#guard (bulb.moved look {}).length = 5 ∧ (bulb.alone look {}).length = 5
+-- the moved bulb's shapes each take one animation of their radius and one translation
+#guard (bulb.moved look {}).all fun d => d.children.length = 2
+
 /-! ## Staged changes of tubes -/
 
 /-- Two strokes and an order: the stroke `a` before the stroke `b`. -/
@@ -156,6 +174,17 @@ example : reel.at 1000 = reel.picture 1 :=
 example (T : Rat) :
     Rows.at (rowsOf 500 800 [0, 1 / 4, 1] [[0], [10], [30]]) T = linearAt 500 800 [0, 1 / 4, 1] [[0], [10], [30]] T :=
   rows_at 500 800 (by decide) _ _ T
+
+/-- The rows of the battery film's sharing stroke at the moments the writer samples its tracks. -/
+def strokeRows : List (Rat × List Rat) := film.rows stroke 1000 fun trs => Smil.moments (Smil.spanOf trs) 20
+
+-- finite evaluation: a row at each of the 21 moments of the step, in increasing moments, each the
+-- stroke's reading there: its width, its window's two numbers, and the 80 of its centreline's ten
+-- cubics, since the mix has five pieces
+#guard strokeRows.length = 21
+#guard (strokeRows.zip strokeRows.tail).all fun ab => ab.1.1 < ab.2.1
+#guard strokeRows.all fun r => r.2.length = 83
+#guard (strokeRows.head?.map (·.1)) = some 0 ∧ (strokeRows.getLast?.map (·.1)) = some 1000
 
 -- finite evaluation: half way between the first two rows, the reading is half way between their values
 #guard Rows.at (rowsOf 500 800 [0, 1 / 4, 1] [[0], [10], [30]]) 600 = [5]

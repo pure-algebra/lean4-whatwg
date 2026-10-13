@@ -1,4 +1,4 @@
-#declarations format=1 generator=Gates.DeclSnapshot library=WhatwgHtml rows=9437 regenerate=lake exe whatwg_declsnapshot --write
+#declarations format=1 generator=Gates.DeclSnapshot library=WhatwgHtml rows=9472 regenerate=lake exe whatwg_declsnapshot --write
 #name	module	kind	origin	universes	type-sha256	axioms	frozen-by	mask	anchor	graph	counterexamples	record	route
 Lean.Parser.Category.htmlAttr	Whatwg.Html.Syntax.Elaborator	definition	authored	0	5f6347cce89be52c68443da16122aa64f8658af294659be40d9cec0b01a646d3	-	-	-	-	-	-	-	-
 Lean.Parser.Category.htmlName	Whatwg.Html.Syntax.Elaborator	definition	authored	0	5f6347cce89be52c68443da16122aa64f8658af294659be40d9cec0b01a646d3	-	-	-	-	-	-	-	-
@@ -7686,6 +7686,39 @@ Whatwg.Html.Schema.labelledChild	Whatwg.Html.Schema.Families	definition	authored
 Whatwg.Html.Schema.labelledChild.match_1	Whatwg.Html.Schema.Families	definition	generated	1	c014b73ffafd7d588647df2378cea26faab8ca5d6de58feec5e2e5636e44395b	propext	-	-	-	-	-	-	-
 Whatwg.Html.Schema.stdAttributes	Whatwg.Html.Schema.Standard	definition	authored	0	cc580162391c5a8e4accbce0e4024f0fc4836919b7d16b5139f55f1648553eff	-	-	-	-	-	-	-	-
 Whatwg.Html.Schema.stdElements	Whatwg.Html.Schema.Standard	definition	authored	0	859f7ac926892d8fd6c2c68825de0ef471c0af4f7b1fe098f9fd471cbbc4fb9d	-	-	-	-	-	-	-	-
+Whatwg.Html.Smil.Bulb	Whatwg.Html.Node.SvgFilm	inductive	authored	0	50bdba2d5863881f005509db232fe17f42bf02f6331fd501f1607c7d6004b6f7	-	-	-	-	-	-	-	-
+Whatwg.Html.Smil.Bulb.alone	Whatwg.Html.Node.SvgFilm	definition	authored	0	aa494914abbb57f8ffa6ee5646b9ab40e25722a41f82cbdfce32d5af300b89ec	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
+Whatwg.Html.Smil.Bulb.alone.match_1	Whatwg.Html.Node.SvgFilm	definition	generated	1	ee734a8c643b614f3fa33050c5d0d617bdb323f05e6360e53cf06cb22735722e	-	-	-	-	-	-	-	-
+Whatwg.Html.Smil.Bulb.at	Whatwg.Html.Node.SvgFilm	definition	authored	0	256691ada49309f8a5d788a070c8d8fd9cfc8555aac2c10ee39dc19f3475f1e2	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
+Whatwg.Html.Smil.Bulb.casesOn	Whatwg.Html.Node.SvgFilm	definition	authored	1	68ad94ea5be984b3d0138ef7d67d769cc78040e6dc06e891390be2ec52b3dcf0	-	-	-	-	-	-	-	-
+Whatwg.Html.Smil.Bulb.ctorIdx	Whatwg.Html.Node.SvgFilm	definition	generated	0	31853a49d7e8b9db4f888f42564a1d3cfe7e1a0eae717ea8b432c9694368ab3f	-	-	-	-	-	-	-	-
+Whatwg.Html.Smil.Bulb.dir	Whatwg.Html.Node.SvgFilm	definition	authored	0	facaf94fd95261e2aa91b78bfe48bec62e137a66559d0b77bcbc98c9a6adef54	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
+Whatwg.Html.Smil.Bulb.from_	Whatwg.Html.Node.SvgFilm	definition	authored	0	cea3219c5d4866694ca0deef4319300473e3cc90c5162d61b00297a6f5dabb1a	-	-	-	-	-	-	-	-
+Whatwg.Html.Smil.Bulb.heading	Whatwg.Html.Node.SvgFilm	definition	authored	0	cea3219c5d4866694ca0deef4319300473e3cc90c5162d61b00297a6f5dabb1a	-	-	-	-	-	-	-	-
+Whatwg.Html.Smil.Bulb.line	Whatwg.Html.Node.SvgFilm	definition	authored	0	cea3219c5d4866694ca0deef4319300473e3cc90c5162d61b00297a6f5dabb1a	-	-	-	-	-	-	-	-
+Whatwg.Html.Smil.Bulb.mk	Whatwg.Html.Node.SvgFilm	constructor	authored	0	91e0925afb8e4d1d9b354ed0f73ea028a6700f9485bc176dabad9f25404e96e6	-	-	-	-	-	-	-	-
+Whatwg.Html.Smil.Bulb.mk.inj	Whatwg.Html.Node.SvgFilm	theorem	generated	0	bc5928eee6c6764898feff88af00afaa7325e39cfff8c9724aca2673ffbe3a0a	-	-	-	-	-	-	-	-
+Whatwg.Html.Smil.Bulb.mk.injEq	Whatwg.Html.Node.SvgFilm	theorem	generated	0	0f1213e75cf9e604de4238e86f6698f1e375cc4c97260e3746ff85fbeb2337a6	propext	-	-	-	-	-	-	-
+Whatwg.Html.Smil.Bulb.mk.noConfusion	Whatwg.Html.Node.SvgFilm	definition	authored	1	d0e43960b1bb0dc63ba14ab7178965b95ed874e6098d20707e55e213ea79b401	-	-	-	-	-	-	-	-
+Whatwg.Html.Smil.Bulb.mk.sizeOf_spec	Whatwg.Html.Node.SvgFilm	theorem	generated	0	94a7eaa9ab809b8aacecc0a1536a0df333b8adb37326f88ca7ce4ac07e755dac	-	-	-	-	-	-	-	-
+Whatwg.Html.Smil.Bulb.moved	Whatwg.Html.Node.SvgFilm	definition	authored	0	aa494914abbb57f8ffa6ee5646b9ab40e25722a41f82cbdfce32d5af300b89ec	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
+Whatwg.Html.Smil.Bulb.moved_reading	Whatwg.Html.Node.SvgFilm	theorem	authored	0	1e5e0e8589eebd0326925f575bde6f1469b06ddcede95d710140d9b7843e9a9a	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
+Whatwg.Html.Smil.Bulb.noConfusion	Whatwg.Html.Node.SvgFilm	definition	authored	1	c47bc496f828d2ffd97d3969ef3a3e14537c8b8721012a4ff1d2a733f358b2aa	-	-	-	-	-	-	-	-
+Whatwg.Html.Smil.Bulb.noConfusionType	Whatwg.Html.Node.SvgFilm	definition	generated	1	7754bd91c5e1cff439e945908925a30b037c6abd77c5f676074f06decce828b7	-	-	-	-	-	-	-	-
+Whatwg.Html.Smil.Bulb.o	Whatwg.Html.Node.SvgFilm	definition	authored	0	153c59a3648fd7af359b5e4e208e88f345da3d7da48e5deedfa02ced2abe39f6	-	-	-	-	-	-	-	-
+Whatwg.Html.Smil.Bulb.peak	Whatwg.Html.Node.SvgFilm	definition	authored	0	cea3219c5d4866694ca0deef4319300473e3cc90c5162d61b00297a6f5dabb1a	-	-	-	-	-	-	-	-
+Whatwg.Html.Smil.Bulb.places	Whatwg.Html.Node.SvgFilm	definition	authored	0	91e1b198bd13b57a6e09cfd80a42ecd4de3ad5ffd54f2798903f444338e128bf	-	-	-	-	-	-	-	-
+Whatwg.Html.Smil.Bulb.radius	Whatwg.Html.Node.SvgFilm	definition	authored	0	cea3219c5d4866694ca0deef4319300473e3cc90c5162d61b00297a6f5dabb1a	-	-	-	-	-	-	-	-
+Whatwg.Html.Smil.Bulb.reach	Whatwg.Html.Node.SvgFilm	definition	authored	0	cea3219c5d4866694ca0deef4319300473e3cc90c5162d61b00297a6f5dabb1a	-	-	-	-	-	-	-	-
+Whatwg.Html.Smil.Bulb.rec	Whatwg.Html.Node.SvgFilm	recursor	authored	1	a5a9a131b3d4b01119e371cfa132225106a3976b37617f622eab6029201bbc1b	-	-	-	-	-	-	-	-
+Whatwg.Html.Smil.Bulb.recOn	Whatwg.Html.Node.SvgFilm	definition	authored	1	68ad94ea5be984b3d0138ef7d67d769cc78040e6dc06e891390be2ec52b3dcf0	-	-	-	-	-	-	-	-
+Whatwg.Html.Smil.Bulb.shapes	Whatwg.Html.Node.SvgFilm	definition	authored	0	7d27a566aab3379757dfd4ce4086621cb89a8f40e2417f217d1ebae26656e6c3	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
+Whatwg.Html.Smil.Bulb.shapes.eq_1	Whatwg.Html.Node.SvgFilm	theorem	generated	0	7ffc40ce79cc9ec10921796bfbbcb1f13dad2e7d38e7799745d9ae1f12dd460e	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
+Whatwg.Html.Smil.Bulb.span	Whatwg.Html.Node.SvgFilm	definition	authored	0	ef7ff19d6afb037b77b78f5a09e2a5b434b8bf8dd94fc4621d5d46f8738cc032	-	-	-	-	-	-	-	-
+Whatwg.Html.Smil.Bulb.step	Whatwg.Html.Node.SvgFilm	definition	authored	0	91e1b198bd13b57a6e09cfd80a42ecd4de3ad5ffd54f2798903f444338e128bf	-	-	-	-	-	-	-	-
+Whatwg.Html.Smil.Bulb.timing	Whatwg.Html.Node.SvgFilm	definition	authored	0	33e6d04d7ee1ce055939133ce27214cb67c46ffa8797dd822f0107f69a4e1745	-	-	-	-	-	-	-	-
+Whatwg.Html.Smil.Bulb.to	Whatwg.Html.Node.SvgFilm	definition	authored	0	cea3219c5d4866694ca0deef4319300473e3cc90c5162d61b00297a6f5dabb1a	-	-	-	-	-	-	-	-
+Whatwg.Html.Smil.Bulb.width	Whatwg.Html.Node.SvgFilm	definition	authored	0	cea3219c5d4866694ca0deef4319300473e3cc90c5162d61b00297a6f5dabb1a	-	-	-	-	-	-	-	-
 Whatwg.Html.Smil.Look	Whatwg.Html.Node.SvgFilm	inductive	authored	0	50bdba2d5863881f005509db232fe17f42bf02f6331fd501f1607c7d6004b6f7	-	-	-	-	-	-	-	-
 Whatwg.Html.Smil.Look.casesOn	Whatwg.Html.Node.SvgFilm	definition	authored	1	a1553f924313f3c654f3689f0a255680b0eb062f506e99461a1af9c1b0a78d22	-	-	-	-	-	-	-	-
 Whatwg.Html.Smil.Look.ctorIdx	Whatwg.Html.Node.SvgFilm	definition	generated	0	8b100829c6515b2fa8c16599876c9e617f886d118b9fcf0c864c7394d8539862	-	-	-	-	-	-	-	-
@@ -7790,6 +7823,8 @@ Whatwg.Html.Smil.rise_up	Whatwg.Html.Node.SvgFilm	theorem	authored	0	c067937c6ed
 Whatwg.Html.Smil.scalarAnims	Whatwg.Html.Node.SvgFilm	definition	authored	0	a23185e9df1046d6c10bba180affea65e44e1f84d9eb74239c6132b32a944a24	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Html.Smil.scalarAttrs	Whatwg.Html.Node.SvgFilm	definition	authored	0	7e0b5e93114afeb4cfebd768cc5a3e1e87d5b69050cf5aa923a90cf890442778	-	-	-	-	-	-	-	-
 Whatwg.Html.Smil.scalarTexts	Whatwg.Html.Node.SvgFilm	definition	authored	0	5b2f6981bbd53d92393669791e91840e36064c25ca3e6a3f7514407e6665dd92	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
+Whatwg.Html.Smil.shapeText	Whatwg.Html.Node.SvgFilm	definition	authored	0	d1ebf5470010568ffcd73d9a45e64dbc3ba5d96dda73b98db0940a3a6128b649	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
+Whatwg.Html.Smil.shapeText.match_1	Whatwg.Html.Node.SvgFilm	definition	generated	1	5568b632b4dac594922a49f97d4792a682dde2c45ef2204c91939e4809f43020	-	-	-	-	-	-	-	-
 Whatwg.Html.Smil.spanOf	Whatwg.Html.Node.SvgFilm	definition	authored	0	352e42262ef47b6fe8d8fed4df863b16f4f143a35b2dc0c50df7e8d171ccaa57	-	-	-	-	-	-	-	-
 Whatwg.Html.Smil.spline	Whatwg.Html.Node.SvgFilm	definition	authored	0	4fc4cdc72c057ba1c67ee4cb93b627d8cd89d576701b4c75a1f5036cf6333891	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Html.Smil.splineHeights	Whatwg.Html.Node.SvgFilm	definition	authored	0	b8da7ed53b7ee16bad639441c8a0de458183f67f589de25b16399c6a1e38460c	-	-	-	-	-	-	-	-

@@ -1,4 +1,4 @@
-#declarations format=1 generator=Gates.DeclSnapshot library=WhatwgSvg rows=10714 regenerate=lake exe whatwg_declsnapshot --write
+#declarations format=1 generator=Gates.DeclSnapshot library=WhatwgSvg rows=10715 regenerate=lake exe whatwg_declsnapshot --write
 #name	module	kind	origin	universes	type-sha256	axioms	frozen-by	mask	anchor	graph	counterexamples	record	route
 Whatwg.Svg.Content.Content	Whatwg.Svg.Content.Context	inductive	authored	0	50bdba2d5863881f005509db232fe17f42bf02f6331fd501f1607c7d6004b6f7	-	-	-	-	-	-	-	-
 Whatwg.Svg.Content.Content.casesOn	Whatwg.Svg.Content.Context	definition	authored	1	ec85af42764af02e42698ff8b5e58ba281a06be64cb8fdd8d6de91802cc8b6f0	-	-	-	-	-	-	-	-
@@ -9997,6 +9997,7 @@ Whatwg.Svg.Value.Tube.sidePoint_move	Whatwg.Svg.Geometry.Tube.Carry	theorem	auth
 Whatwg.Svg.Value.Tube.side_move	Whatwg.Svg.Geometry.Tube.Carry	theorem	authored	0	407693badf97a2b12b6ec25f33cfc5214f2e18f7f75f2cedb475dc50dad3de10	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.similar	Whatwg.Svg.Geometry.Tube.Blend	definition	authored	0	4fbfc6d5da6c8c08beb0878618e46d62c9a96c935949f9ee038cb86338a843f9	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.similar.eq_1	Whatwg.Svg.Geometry.Tube.Blend	theorem	generated	0	4162b8e58f56940e6c8f07778dc89d92da336444fd79ae2258017ecc1047825e	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
+Whatwg.Svg.Value.Tube.similar_one	Whatwg.Svg.Geometry.Tube.Carry	theorem	authored	0	3a70059255fe6cc2f4391857143191c852956c15590322f31fe80deeba50e630	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.size	Whatwg.Svg.Geometry.Tube.Moments	definition	authored	0	0f73d7a6806e58ee367aedbed1ee8d0bc77a25fdf91247761831d1bfe17c811c	-	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.slack	Whatwg.Svg.Geometry.Tube.Blend	definition	authored	0	94c6907c0d76459f5a826167b615510d804af38ba02c5966c8b43d24d39a0b2e	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.slotted	Whatwg.Svg.Geometry.Tube.Stage	definition	authored	0	04961c71c81bc3044b6c2dcce4eab34d70f5cdd55740efb3549ddee7d529fbfb	-	-	-	-	-	-	-	-

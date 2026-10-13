@@ -109,6 +109,15 @@ theorem Join.bulbOn_move (o v : Vec) (h w reach R : Rat) (places : Nat) :
   refine Prod.ext rfl ?_
   simp only [Vec.add_right_comm]
 
+/-- **A tube under the similarity of one that moves by `v` is the tube moved.** -/
+theorem similar_one (t : Tube) (v : Vec) : t.similar 1 v = { t with start := t.start + v } := by
+  simp only [Tube.similar, scale_one, Rat.one_mul]
+  congr 1
+  conv => rhs; rw [← List.map_id t.pieces]
+  apply List.map_congr_left
+  intro p _
+  rfl
+
 /-- A similarity of one that moves by `v` is the move by `v`. -/
 theorem map_scale_one (v : Vec) : Cubic.map (fun p => Vec.scale 1 p + v) = Cubic.move v := by
   funext c

@@ -212,14 +212,14 @@ def queueShared : SvgNode :=
 #eval do
   IO.FS.createDirAll dir
   let t0 ← IO.monoMsNow
-  let a := queueAlone.renderXmlUnchecked
-  let t1 ← IO.monoMsNow
+  let a ← IO.lazyPure fun _ => queueAlone.renderXmlUnchecked
   IO.FS.writeFile s!"{dir}/queue-alone.svg" a
-  let b := queueShared.renderXmlUnchecked
-  let t2 ← IO.monoMsNow
+  let t1 ← IO.monoMsNow
+  let b ← IO.lazyPure fun _ => queueShared.renderXmlUnchecked
   IO.FS.writeFile s!"{dir}/queue-shared.svg" b
-  IO.println s!"the unshared film: {a.utf8ByteSize} bytes, written in {t1 - t0} ms"
-  IO.println s!"the shared film: {b.utf8ByteSize} bytes, written in {t2 - t1} ms"
+  let t2 ← IO.monoMsNow
+  IO.println s!"the unshared film: {a.utf8ByteSize} bytes, computed and written in {t1 - t0} ms"
+  IO.println s!"the shared film: {b.utf8ByteSize} bytes, computed and written in {t2 - t1} ms"
   IO.println s!"pictures {run.length}, steps {film.steps.length}, strokes {strokes.length}, swells {allSwells.length}"
   IO.println s!"strokes that share their line: {(strokes.filter fun s => match film.lineOf s with | some l => film.shares l s | none => false).length}"
   let counts (extra : Rat) : List Nat := ((List.range film.steps.length).map fun i => (bendMoments extra i).length).filter (· != 21)
@@ -236,8 +236,8 @@ def pi : Rat := Angle.pi
 /-- A stroke on a line that bends from a straight run into an S, its window carried along it under a
 cubic easing and its width under another: the line's `d` animated, the stroke a `use` of it with its
 own spline animations of its dash, offset and width. -/
-def straightRun : Tube := ⟨⟨40, 70⟩, 0, 0, [⟨240, 0⟩]⟩
-def esse : Tube := ⟨⟨40, 70⟩, 0, 0, [⟨60, 0⟩, ⟨24 * pi / 2, -(pi / 2)⟩, ⟨40, 0⟩, ⟨24 * pi / 2, pi / 2⟩, ⟨60, 0⟩]⟩
+def straightRun : Tube := ⟨⟨40, 124⟩, 0, 0, [⟨240, 0⟩]⟩
+def esse : Tube := ⟨⟨40, 124⟩, 0, 0, [⟨60, 0⟩, ⟨24 * pi / 2, -(pi / 2)⟩, ⟨40, 0⟩, ⟨24 * pi / 2, pi / 2⟩, ⟨60, 0⟩]⟩
 def demoA : Film String :=
   { lines := [{ key := "L", tube := straightRun, width := 0 }]
     strokes := [{ key := "s", tube := straightRun, width := 6, window := some (0, 40) }]
@@ -268,6 +268,19 @@ def pageB : SvgNode :=
       pure [Svg.use alone ⟨0, 0⟩ [.fill (.rgb (.ofNat 0xd02020)), .attr .fill_opacity "0.5"],
             Svg.use moved ⟨0, 0⟩ [.fill (.rgb (.ofNat 0x2f6fd0)), .attr .fill_opacity "0.5"]])
 
+/-- S24's bulb round a unit carried along a straight pipe, its radius rising and falling as it goes. -/
+def demoBulb : Smil.Bulb :=
+  { o := ⟨20, 60⟩, heading := 0, width := 20, reach := 60, radius := 13, peak := 3, from_ := 40, to := 280,
+    step := 0, timing := { duration := 1000, ease := .cubic 420 1000 } }
+
+def pageC : SvgNode :=
+  svgOf "c" 360 120 ([Svg.path (Smil.curves (demoPipe.outline 9) 3) [.fill (.rgb ground), .stroke (.rgb ink)]] ++
+    Svg.withDefs "c-bulb" do
+      let alone ← (demoBulb.alone red still).mapM (Svg.Defs.add .shape)
+      let moved ← (demoBulb.moved blue still).mapM (Svg.Defs.add .shape)
+      pure (alone.map (fun r => Svg.use r ⟨0, 0⟩ [.fill (.rgb (.ofNat 0xd02020)), .attr .fill_opacity "0.5"]) ++
+        moved.map (fun r => Svg.use r ⟨0, 0⟩ [.fill (.rgb (.ofNat 0x2f6fd0)), .attr .fill_opacity "0.5"])))
+
 def page : String :=
   "<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width\">" ++
   "<title>S25 probe: cheap films</title><style>body{font:15px/1.45 system-ui,sans-serif;background:#f4efe6;color:#1b1b1b;" ++
@@ -292,31 +305,44 @@ def page : String :=
   "Red: its outline where it stands at eleven moments. The two fills should cover each other.</p>" ++
   pageB.renderXmlUnchecked ++
   "<input type=\"range\" min=\"0\" max=\"1000\" value=\"0\" oninput=\"stopAt('b', this.value)\"><button onclick=\"replay('b')\">play</button>" ++
-  "<h2>3. A fixture of the Queue's shape</h2><p>Two films of one run of a Queue of thirteen slots, 26 steps: " ++
+  "<h2>3. S24's bulb moved by a translation, its radius sampled</h2>" ++
+  "<p>Blue: the bulb's disc and the webs of its four notches are each written once, where it starts; one " ++
+  "<code>animateTransform type=\"translate\"</code> with <code>keySplines</code> on each carries them along the pipe, " ++
+  "and each <code>d</code> follows the radius at eleven moments (a blend is not affine in its radius). Red: the five " ++
+  "shapes where they stand at eleven moments. The two fills should cover each other.</p>" ++
+  pageC.renderXmlUnchecked ++
+  "<input type=\"range\" min=\"0\" max=\"1000\" value=\"0\" oninput=\"stopAt('c', this.value)\"><button onclick=\"replay('c')\">play</button>" ++
+  "<h2>4. A fixture of the Queue's shape</h2><p>Two films of one run of a Queue of thirteen slots, 26 steps: " ++
   "<a href=\"queue-alone.svg\">queue-alone.svg</a>, every stroke a path of its own and every swell written at each " ++
   "moment, as lean4-effect4's pen writes them today, and <a href=\"queue-shared.svg\">queue-shared.svg</a>, as slice " ++
   "S25 writes them. Each plays half a second after it opens, and again on a click. The two should play alike.</p>" ++
-  "<h2>4. The two writings, measured</h2><p>The button stops both figures at every 50 ms and reads what the browser " ++
-  "shows: for figure 1 the greatest distance between the red path and the blue line at 21 points along them, and " ++
-  "the dash offset, dash and width of each (<code>getComputedStyle</code>); for figure 2 each swell's box, the blue " ++
-  "one moved by its translation. Headless Chrome 155 read the two paths of figure 1 at a distance of 0 at every moment, " ++
-  "the dashes and widths within 0.2 px, and the swells' boxes within 0.13 px at the red film's eleven moments and " ++
-  "within 1.1 px between them, where the red film's straight lines cut the eased move.</p>" ++
+  "<h2>5. The two writings, measured</h2><p>The button stops the three figures at every 50 ms and reads what the " ++
+  "browser shows: for figure 1 the greatest distance between the red path and the blue line at 21 points along them, " ++
+  "and the dash offset, dash and width of each (<code>getComputedStyle</code>); for figures 2 and 3 each swell's and " ++
+  "each disc's box, the blue one moved by its translation. Headless Chrome 155 read the two paths of figure 1 within 0.19 px of each other at " ++
+  "every 50 ms (the blue line takes the bend at the 77 moments that keep it within 0.1 px of the mix, the red at 21), " ++
+  "the dashes and widths within 0.2 px, the swells' boxes within 0.13 px at the red film's eleven moments and " ++
+  "within 1.1 px between them, where the red film's straight lines cut the eased move, and the bulbs' boxes within " ++
+  "1.02 px in the same way.</p>" ++
   "<button onclick=\"measure()\">measure</button><pre id=\"out\"></pre>" ++
   "<script>function stopAt(id,v){const s=document.getElementById(id);s.pauseAnimations();s.setCurrentTime(v/1000);}" ++
   "function replay(id){const s=document.getElementById(id);s.setCurrentTime(0);s.unpauseAnimations();}" ++
-  "async function measure(){const a=document.getElementById('a'),b=document.getElementById('b');" ++
+  "async function measure(){const a=document.getElementById('a'),b=document.getElementById('b'),c=document.getElementById('c');" ++
   "const red=a.querySelector('path[stroke=\"#d02020\"]'),use=a.querySelector('use');" ++
   "const line=document.getElementById(use.getAttribute('href').slice(1));const sw=b.querySelectorAll('defs path');" ++
   "const rows=[];for(let t=0;t<=1000;t+=50){a.pauseAnimations();a.setCurrentTime(t/1000);b.pauseAnimations();" ++
-  "b.setCurrentTime(t/1000);await new Promise(r=>setTimeout(r,30));const L1=red.getTotalLength(),L2=line.getTotalLength();" ++
+  "b.setCurrentTime(t/1000);c.pauseAnimations();c.setCurrentTime(t/1000);await new Promise(r=>setTimeout(r,30));" ++
+  "const L1=red.getTotalLength(),L2=line.getTotalLength();" ++
   "let g=0;for(let k=0;k<=20;k++){const p=red.getPointAtLength(L1*k/20),q=line.getPointAtLength(L2*k/20);" ++
   "g=Math.max(g,Math.hypot(p.x-q.x,p.y-q.y));}const cr=getComputedStyle(red),cu=getComputedStyle(use);" ++
   "const tl=sw[1].transform.animVal;let dx=0,dy=0;for(let i=0;i<tl.numberOfItems;i++){dx+=tl.getItem(i).matrix.e;" ++
   "dy+=tl.getItem(i).matrix.f;}const r=sw[0].getBBox(),q=sw[1].getBBox();" ++
+  "const cd=c.querySelectorAll('defs path'),bt=cd[5].transform.animVal;let bx=0;for(let i=0;i<bt.numberOfItems;i++)" ++
+  "{bx+=bt.getItem(i).matrix.e;}const br=cd[0].getBBox(),bb=cd[5].getBBox();" ++
   "rows.push(t+' ms  path gap '+g.toFixed(3)+'  offset '+cr.strokeDashoffset+' | '+cu.strokeDashoffset+'  dash '+" ++
   "cr.strokeDasharray+' | '+cu.strokeDasharray+'  width '+cr.strokeWidth+' | '+cu.strokeWidth+'  swell x '+" ++
-  "r.x.toFixed(2)+' | '+(q.x+dx).toFixed(2)+'  height '+r.height.toFixed(2)+' | '+q.height.toFixed(2));}" ++
+  "r.x.toFixed(2)+' | '+(q.x+dx).toFixed(2)+'  height '+r.height.toFixed(2)+' | '+q.height.toFixed(2)+" ++
+  "'  bulb x '+br.x.toFixed(2)+' | '+(bb.x+bx).toFixed(2)+'  width '+br.width.toFixed(2)+' | '+bb.width.toFixed(2));}" ++
   "document.getElementById('out').textContent=rows.join('\\n');}</script>" ++
   "</body></html>\n"
 
