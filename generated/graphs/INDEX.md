@@ -2,7 +2,7 @@
 
 # Graph ledger index
 
-Totals: 15 graph(s), 150 edges (97 required-open, 39 required-closed, 14 not-applicable), 3 leaf record(s), 17 unrouted prefix(es).
+Totals: 16 graph(s), 160 edges (105 required-open, 39 required-closed, 16 not-applicable), 3 leaf record(s), 17 unrouted prefix(es).
 
 ## Graphs
 
@@ -22,6 +22,7 @@ Totals: 15 graph(s), 150 edges (97 required-open, 39 required-closed, 14 not-app
 | [`PROMISE-PG-AGENT`](PROMISE-PG-AGENT.md) | `docs/PROMISE-AGENT-DAG.md` | 10 | 0 | 0 |
 | [`SVG-PG-SEAM`](SVG-PG-SEAM.md) | `docs/SVG-SEAM-DAG.md` | 9 | 0 | 1 |
 | [`SVG-PG-MOTION`](SVG-PG-MOTION.md) | `docs/SVG-MOTION-DAG.md` | 10 | 0 | 0 |
+| [`SVG-PG-PEG`](SVG-PG-PEG.md) | `docs/SVG-PEG-DAG.md` | 8 | 0 | 2 |
 | [`CSS-PG-SYNTAX`](CSS-PG-SYNTAX.md) | `docs/CSS-SYNTAX-DAG.md` | 10 | 0 | 0 |
 
 ## Leaf records

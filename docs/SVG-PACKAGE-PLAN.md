@@ -2024,3 +2024,24 @@ builds its pictures as trees.
 | S23 | 2026-10-13 | `Whatwg/Svg/Geometry/`: `Angle`, `Anchor`, `Tube` with `Tube/Laws`, `Tube/Body`, `Tube/Stretch`, `Tube/Parting`, `Tube/Dock`, `Tube/Motion`, and `CatmullRom`; `Whatwg/Html/Node/SvgSmil.lean` and `SvgCasing.lean`; three batteries and `workshop/TubeProbe.lean` with its three pictures; the leaf `SVG-LF-GRAMMAR` routes the geometry and the fence of `SVG-PG-MOTION` gains `Tube/Motion`; rulings SV-116 to SV-126; the record is ruling R-S52 |
 | S24 | 2026-10-13 | `Whatwg/Svg/Geometry/`: `Corner`, `Joint`, `Comb`, `Tube/Blend`, `Tube/Coalesce`, `Tube/Bulge`, `Tube/Route`; `Whatwg/Html/Node/SvgInspect.lean` and `Svg.casedWebs` in `SvgCasing.lean`; four batteries and `workshop/BlendProbe.lean` with its pictures; the leaf `SVG-LF-GRAMMAR` routes the geometry; the research note of lean4-effect4 adopted mid-slice; rulings SV-127 to SV-133; the record is ruling R-S53 |
 | S25 | 2026-10-13 | `Whatwg/Svg/Geometry/Tube/`: `Share`, `Moments`, `Carry`, `Stage`, `Rows`; `Whatwg/Html/Node/SvgFilm.lean` and `SvgBoard.lean`; two batteries and `workshop/FilmProbe.lean` with its probe page and a fixture of the Queue's shape (2,123,003 bytes unshared, 884,930 shared, its vessel's swells carried; 2,098,030 and 588,937 with every swell eased); the fence of `SVG-PG-MOTION` gains four modules and the leaf `SVG-LF-GRAMMAR` one; rulings SV-134 to SV-140; the record is ruling R-S54 |
+
+## Native peg extension
+
+Ruling R-S57 of `COORDINATION.md` adopts the coordinator's peg language as an integer scene calculus.
+No SVG standard algorithm owns these types. Their assurance route is `SVG-PG-PEG`, `docs/SVG-PEG-DAG.md`.
+The source design is `docs/research/2026-10-13-codex-kit-pegs.md`.
+
+| Existing carrier | Role | Owner and disposition | Assurance |
+| --- | --- | --- | --- |
+| Effect4 `Tube.Peg` | integer centre and signed radius | Transfer to `Whatwg.Svg.Scene.Peg`; reuse `IVec` | `SVG-PG-PEG` |
+| Effect4 `Tube.GridPeg` | grid point and signed pixel radius | Transfer to `Whatwg.Svg.Scene.GridPeg`; reuse `IVec` | `SVG-PG-PEG` |
+| Effect4 `Tube.Skeleton` | rooted contour syntax | Transfer to `Whatwg.Svg.Scene.Skeleton`; preserve child order | `SVG-PG-PEG` |
+| Effect4 `Tube.PegBody` | skeleton with depth and solid marking | Transfer passive record to `Whatwg.Svg.Scene.PegBody` | `SVG-PG-PEG` |
+| Effect4 `Tube.PegUnit` | grid peg with depth and hollow marking | Transfer passive record to `Whatwg.Svg.Scene.PegUnit`; consumer owns meaning | `SVG-PG-PEG` |
+| Effect4 `Tube.PegFigure` | body and unit lists | Transfer passive record to `Whatwg.Svg.Scene.PegFigure` | `SVG-PG-PEG` |
+
+Every module's public declarations belong to the graph fence.
+`IVec` and `ICubic` remain the only point and segment carriers.
+The exact integer normal and contour laws transfer; the remaining geometry properties stay open.
+Rounded tangent, chaining and casing checks remain finite evaluations.
+Effect4 keeps authored glyphs, animation policy, SVG colours, and serialization.

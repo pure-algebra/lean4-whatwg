@@ -61,6 +61,9 @@ import Whatwg.Svg.Geometry.Ribbon.Channel
 import Whatwg.Svg.Geometry.Vessel
 import Whatwg.Svg.Geometry.Vessel.Laws
 import Whatwg.Svg.Scene.Moves
+import Whatwg.Svg.Scene.Belt
+import Whatwg.Svg.Scene.Skeleton
+import Whatwg.Svg.Scene.PegFigure
 import Whatwg.Svg.Scene.Join
 import Whatwg.Svg.Scene.Join.Laws
 import Whatwg.Svg.Scene.Motion

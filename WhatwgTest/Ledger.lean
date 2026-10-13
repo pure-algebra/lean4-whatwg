@@ -12,6 +12,7 @@ import WhatwgTest.Ledger.UrlCensus
 import WhatwgTest.Ledger.PromiseAgent
 import WhatwgTest.Ledger.SvgSeam
 import WhatwgTest.Ledger.SvgMotion
+import WhatwgTest.Ledger.SvgPeg
 import WhatwgTest.Ledger.CssSyntax
 
 /-!
@@ -351,7 +352,7 @@ graph routes, so no prefix names them. -/
 def ledger : Ledger where
   graphs := [dataQueue, promiseFirst, configurationOrdering, readableDefault, writableDefault,
     transformBackpressure, pipingForwardShutdown, infraUtf8, infraScalar, urlPercent, urlCensus,
-    promiseAgent, svgSeam, svgMotion, cssSyntax]
+    promiseAgent, svgSeam, svgMotion, svgPeg, cssSyntax]
   leaves := [infraInteger, svgGrammar, svgScene]
   unrouted := [⟨`Whatwg.Html, "D57"⟩, ⟨`Whatwg.Css.Values.Definition, "D141"⟩, ⟨`Whatwg.Css.Values.Admits, "D141"⟩,
     ⟨`Whatwg.Css.Data.Pairs, "D141"⟩, ⟨`Whatwg.Infra.Namespaces, "D57"⟩,
