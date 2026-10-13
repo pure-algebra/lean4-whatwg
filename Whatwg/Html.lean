@@ -53,6 +53,8 @@ import Whatwg.Html.Node.SvgStep
 import Whatwg.Html.Node.SvgFigure
 import Whatwg.Html.Node.SvgDocument
 import Whatwg.Html.Node.SvgKit
+import Whatwg.Html.Node.SvgSmil
+import Whatwg.Html.Node.SvgCasing
 import Whatwg.Html.Node.Erasure
 import Whatwg.Html.Node.Admit
 import Whatwg.Html.Node.Evidence
