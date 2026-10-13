@@ -1,6 +1,7 @@
 import Whatwg.Svg.Geometry.Tube.Blend
 import Whatwg.Svg.Geometry.Joint
 import Whatwg.Svg.Geometry.Stroke
+import Whatwg.Svg.Geometry.Tube.Coalesce
 
 /-!
 # WhatwgTest.Svg.Blend
@@ -137,5 +138,29 @@ def branch : Tube := ⟨⟨70, 60⟩, -(pi / 4), 14, [⟨50, 0⟩]⟩
 #guard ((Join.dock body branch (-1)).head?.bind fun n => n.blend n.band n.radius).map
   (fun b => decide (((b.touch₂ - b.corner).normSq - 392) * 1000000 < 1 ∧ (392 - (b.touch₂ - b.corner).normSq) * 1000000 < 1 ∧
     ((b.touch₁ - b.corner).normSq - 392) * 1000000 < 1 ∧ (392 - (b.touch₁ - b.corner).normSq) * 1000000 < 1)) = some true
+
+/-! ## Coalescence -/
+
+-- two discs of radius 5 merge in six steps of the neck, at the moments `(k/6)²`: the centres close
+-- from 10, touching, to `5π/2`, the pill, and the area stays two discs' area to `10⁻⁹` at every moment
+#guard (Coalesce.film 5 6).all fun (_, n, d) =>
+  let e := Coalesce.area 5 d n / (2 * Angle.pi * 25) - 1
+  decide (e * 1000000000 < 1 ∧ -e * 1000000000 < 1)
+#guard (Coalesce.film 5 6).head?.map (·.2.2) = some 10 ∧ (Coalesce.film 5 6).getLast?.map (·.2.2) = some (Angle.pi * 5 / 2)
+-- at every moment of the film the outline is twelve cubics, so a browser carries its path
+#guard (Coalesce.film 5 6).all fun (_, n, d) => (Coalesce.outline ⟨0, 0⟩ ⟨1, 0⟩ 5 d n).length == 12
+-- where the disc meets the ball the curvature jumps, as a circle meeting a circle must; at the neck and
+-- across each disc it does not
+#guard Cubic.loopJoints (Coalesce.outline ⟨0, 0⟩ ⟨1, 0⟩ 5 (Coalesce.distance 5 2) 2) =
+  [.tangent, .tangent, .curvature, .tangent, .tangent, .curvature,
+    .tangent, .tangent, .curvature, .tangent, .tangent, .curvature]
+
+/-- Reader: a pair with a neck of 2 between discs of 5 whose centres stand 9.6 apart has no kink. -/
+example : Cubic.KinklessLoop (Coalesce.outline ⟨0, 0⟩ ⟨1, 0⟩ 5 (48 / 5) 2 9) :=
+  Coalesce.kinklessLoop_outline _ _ _ _ _ _ (by decide) (by grind) (by grind) (by grind)
+    (by simp only [Coalesce.ball]; grind)
+
+-- control: where the discs only touch, the ball has no radius and the neck is a corner
+#guard (Cubic.loopJoints (Coalesce.outline ⟨0, 0⟩ ⟨1, 0⟩ 5 10 0)).contains .corner
 
 end WhatwgTest.Svg.Blend
