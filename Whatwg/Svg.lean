@@ -140,6 +140,10 @@ import Whatwg.Svg.Geometry.Spring
 import Whatwg.Svg.Geometry.Spring.Laws
 import Whatwg.Svg.Geometry.Spring.Resume
 import Whatwg.Svg.Geometry.Spring.Follow
+import Whatwg.Svg.Geometry.Angle
+import Whatwg.Svg.Geometry.Anchor
+import Whatwg.Svg.Geometry.Tube
+import Whatwg.Svg.Geometry.Tube.Laws
 
 /-!
 # Whatwg.Svg
