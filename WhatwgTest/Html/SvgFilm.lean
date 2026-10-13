@@ -82,6 +82,17 @@ def tags (ns : List SvgNode) : List String := ns.filterMap fun n => match n.toRa
 #guard tags (Smil.filmShared look {} film "f") = ["defs", "use", "path"]
 #guard film.shares line stroke ∧ !film.shares line other
 
+/-- Reader: for the stroke that shares the line, the line's definition writes the stroke's own `d` text at
+every moment, and its `use` the stroke's own width, dash and offset texts. -/
+example (t : Nat) :
+    Smil.lineText look ((film.base line 0).under (film.steps.getD 0 []) t).tube =
+        Smil.lineText look (film.reading stroke 0 t).tube ∧
+      Smil.scalarTexts look (film.sharedReading line stroke 0 t) = Smil.scalarTexts look (film.reading stroke 0 t) :=
+  Smil.shared_values look film (line := line) (s := stroke) ⟨rfl, fun trs h => by
+    simp only [film, List.mem_cons, List.mem_nil_iff, or_false] at h
+    rw [h]
+    rfl⟩ 0 t
+
 /-! ## A swell moved by a translation -/
 
 def swell : Smil.Swell :=

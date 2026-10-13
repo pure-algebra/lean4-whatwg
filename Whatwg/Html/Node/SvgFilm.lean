@@ -25,7 +25,8 @@ values.
   (`animateAt`); each stroke that shares its line (`Film.shares`) a `use` of that definition with
   animations of its width, dash and offset alone (`onLine`), which the clone inherits since the definition
   sets none of them; a stroke that does not share keeps its own path, as in the unshared film. The law
-  that every moment's values are the unshared film's is `Film.shared_reading`.
+  that every moment's values are the unshared film's is `Film.shared_reading`, and, said of the texts the
+  two writers write, `shared_values`.
 
 **Two values and a spline** (`spline`, `splineOf`, `kindAnims`). A stroke's width, and its window, each
 changed in a step by one track, linearly in its eased progress, under the cubic easing `cubic y1 y2` with
@@ -423,6 +424,18 @@ def Bulb.moved (look : Look) (play : Play) (b : Bulb) (n : Nat := 10) : List Svg
         animate play at_ b.span "d" (states.map fun st => shapeText look (st.getD j none))) ++ move⟩
 
 /-! ## Laws -/
+
+/-- **The shared film writes the unshared film's values**: where a stroke shares its line, at every moment
+of every step the text that the line's definition writes for its `d` (`lineDef`) is the text that the
+stroke alone writes for its `d` (`alone`), and the texts of the stroke's width, dash and offset that its
+`use` writes (`onLine`) are the stroke alone's. Each writer samples its own moments, so the two films agree
+at every moment that both sample. -/
+theorem shared_values {κ : Type} [BEq κ] (look : Look) (f : Film κ) {line s : Mark κ} (h : f.Shares line s)
+    (i t : Nat) :
+    lineText look ((f.base line i).under (f.steps.getD i []) t).tube = lineText look (f.reading s i t).tube ∧
+      scalarTexts look (f.sharedReading line s i t) = scalarTexts look (f.reading s i t) := by
+  rw [← Film.shared_reading f h i t]
+  exact ⟨rfl, rfl⟩
 
 /-- **What a browser reads of a spline** of two values at the progress `p`: the spline's abscissa is
 its parameter (`Easing.segment_pointAt`), so its height at `p` is the easing's exact polynomial. -/

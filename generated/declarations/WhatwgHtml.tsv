@@ -1,4 +1,4 @@
-#declarations format=1 generator=Gates.DeclSnapshot library=WhatwgHtml rows=9472 regenerate=lake exe whatwg_declsnapshot --write
+#declarations format=1 generator=Gates.DeclSnapshot library=WhatwgHtml rows=9473 regenerate=lake exe whatwg_declsnapshot --write
 #name	module	kind	origin	universes	type-sha256	axioms	frozen-by	mask	anchor	graph	counterexamples	record	route
 Lean.Parser.Category.htmlAttr	Whatwg.Html.Syntax.Elaborator	definition	authored	0	5f6347cce89be52c68443da16122aa64f8658af294659be40d9cec0b01a646d3	-	-	-	-	-	-	-	-
 Lean.Parser.Category.htmlName	Whatwg.Html.Syntax.Elaborator	definition	authored	0	5f6347cce89be52c68443da16122aa64f8658af294659be40d9cec0b01a646d3	-	-	-	-	-	-	-	-
@@ -7825,6 +7825,7 @@ Whatwg.Html.Smil.scalarAttrs	Whatwg.Html.Node.SvgFilm	definition	authored	0	7e0b
 Whatwg.Html.Smil.scalarTexts	Whatwg.Html.Node.SvgFilm	definition	authored	0	5b2f6981bbd53d92393669791e91840e36064c25ca3e6a3f7514407e6665dd92	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Html.Smil.shapeText	Whatwg.Html.Node.SvgFilm	definition	authored	0	d1ebf5470010568ffcd73d9a45e64dbc3ba5d96dda73b98db0940a3a6128b649	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Html.Smil.shapeText.match_1	Whatwg.Html.Node.SvgFilm	definition	generated	1	5568b632b4dac594922a49f97d4792a682dde2c45ef2204c91939e4809f43020	-	-	-	-	-	-	-	-
+Whatwg.Html.Smil.shared_values	Whatwg.Html.Node.SvgFilm	theorem	authored	0	4adfe115b7a0e790e7203a27f5abd951ab0f3c623b222eba954150dbd7c0e45b	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Html.Smil.spanOf	Whatwg.Html.Node.SvgFilm	definition	authored	0	352e42262ef47b6fe8d8fed4df863b16f4f143a35b2dc0c50df7e8d171ccaa57	-	-	-	-	-	-	-	-
 Whatwg.Html.Smil.spline	Whatwg.Html.Node.SvgFilm	definition	authored	0	4fc4cdc72c057ba1c67ee4cb93b627d8cd89d576701b4c75a1f5036cf6333891	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Html.Smil.splineHeights	Whatwg.Html.Node.SvgFilm	definition	authored	0	b8da7ed53b7ee16bad639441c8a0de458183f67f589de25b16399c6a1e38460c	-	-	-	-	-	-	-	-
