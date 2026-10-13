@@ -604,6 +604,7 @@ seat's proposals of S1, changed where §3.1 changes them.
 | S17 | a polish pass on the owner's word (CSS usage, deep modules, animation math, ergonomics for a writer of pictures), and lean4-effect4's asks W1, W2, W4, W7 and W10: a step as one value; the CSS writer on data; springs as exact recurrences; literals, keywords and definitions with identifiers that are not typed; checked admission of a raw node, a refusal in words, a figure, and a check of a whole tree | SV-93 to SV-98 |
 | S23 | solid tubes, on the owner's word of 2026-10-13 and lean4-effect4's asks W30, W32 and W33: a path through anchors, with the law that smooth anchors make no kink; directions of length one exactly; the tube, its bend law and its intrinsic mix; a body's outline, its interior, a stretch, a parting and a dock; d3's centripetal Catmull-Rom spline; the changes of a stroke, a mark under its tracks, and writers of SMIL and of a cased union of bodies | section 5.16; ruling R-S50 |
 | S24 | one blend for every join, on the owner's words of 2026-10-13 and the Effect4 coordinator's brief: the closing of two bodies by a disc at every concave corner (a dock, a wye, a fork's three crotches, an arrival), computed in the figure's own frame; the coalescence of two discs; smooth bulges with C² sides; graph edges as tubes; an inspection writer of curvature combs and kinks | section 5.17; ruling R-S51 |
+| S25 | cheap films with exact moments, on the Effect4 coordinator's brief and its asks W34 to W38: a tube's centreline written once and every stroke on it a `use` with scalar animations; a scalar change under a cubic easing as two values and a spline; the fewest moments of a bend within a stated distance; a swell on a straight piece moved by a translation; staged changes of tubes; a film's values as stream rows | section 5.18; ruling R-S52 |
 
 Each part lands as commits by explicit paths, with its narrow build, `lake build`, the axiom
 receipt and the gates it reaches. A part runs the default trust self-test when it changes a
@@ -1692,6 +1693,94 @@ with `index.html`; Chrome 155 rendered them, and the seat looked at each. The tr
 arms of 10, the proportion's least body: arms of 7 left ink where they overlap the trunk's round end at
 a shallow angle, covered by both casings and neither interior, a limit of the casing look below the
 proportion.
+
+### 5.18 S25: cheap films with exact moments
+
+**Design note, written before the code (2026-10-13).** The Effect4 coordinator's brief (lean4-effect4,
+`docs/research/2026-10-13-tube-language/seat-kit-s25-brief.md`) and its motion plan
+(`docs/research/2026-10-13-motion-everywhere/README.md`: the costs and the sampling rules of its §6.2 to
+§6.4, and the asks W34 to W38 at the end of its §7). Its slice M1 (`tools/Tools/View/Tube/Measure.lean`
+at its commit `9cc3ae42d`) measured the capacity-13 Queue film at 3,125,636 bytes. A script of this seat
+split its 1,450 animations by attribute: 2,548,147 bytes are the values of 361 animations of `d`; of
+them 194 swells hold 1,804,883 (eleven outlines each), 140 strokes on the sagging inlet 523,076 (one
+centreline at each of 21 moments) and the bodies 220,188. A path value costs 25 to 70 times a scalar.
+This slice writes a film so that what does not change is written once, and what changes is written at
+the fewest moments. Each saving keeps each moment's value, and a theorem or a finite evaluation says so.
+
+**Sharing (W35).** A stroke under its tracks is its tube under its bends, and its width and window under
+its other tracks (`Mark.under_split`): a bend's pose sets the tube alone, a width's and a swell's the
+width alone, a window's the window alone. So a tube's centreline is written once, a path definition
+with its own animation of `d`, and each stroke on it is a `use` of that path with animations of its
+width, its dash and its offset, which the clone inherits. A stroke shares a line where its tube is the
+line's and its bends are the line's in every step, keys aside (`Shares`, decided). A stroke that does
+not keeps a path of its own, as the motion plan's red control asks. **Law**: at every moment of every
+step, a shared stroke's values (the line's centreline, the stroke's scalars) are the values of the
+unshared film, which writes the stroke alone (`Film.shared_reading`). Both writers write their readings
+at their own moments, so the law holds of the written values where both sample.
+
+**Two values and a spline (W35).** A scalar change that is linear in its eased progress (a width, a
+window with no pose between) under the cubic easing `cubic y1 y2`, with both heights in `[0, 1000]`, is
+written as its two ends with `calcMode="spline"`, `keyTimes="0;1"` and
+`keySplines="0.333333 y1 0.666667 y2"`, the writing of the CSS writer. Such a spline is read at the
+progress `p` as `cubicExact y1 y2 p`, since its abscissa is its parameter (`Easing.segment_pointAt`,
+slice S12). The unshared film's samples hold that value with the eased progress rounded down to a
+thousandth (`Transition.at_cubic`). So the spline holds at every moment the exact value whose floor the
+samples hold (`Smil.spline_reading`). The other changes keep their samples: a swell, a window through a
+pose, a key with two tracks of one kind (SMIL's priority is not the kit's order), a stops easing, and a
+cubic easing with a height outside `[0, 1000]`, such as the `back` easings, whose spline SMIL refuses
+(from memory: SVG Animations is not sealed).
+
+**Fewest moments (W38).** Between two samples a browser moves each number of a path on a straight line,
+so a moving point cuts a chord off its path. The research note's G6 (lean4-effect4,
+`docs/research/2026-10-13-tube-language/algorithms.md`) asks `n ≥ θ / (2 arccos(1 − ε/r))` steps for a
+point that turns through `θ` at the radius `r`, with `ε` a tenth of a pixel. Since `arccos(1 − δ) ≥
+√(2δ)`, the least `n` with `θ² r ≤ 8 ε n²` keeps that bound, in rationals and with no root
+(`Tube.fewest`: it holds, and `n − 1` does not). For a bend between two tubes, `θ` is the greatest change
+of heading at a station and `r` the longest reach from the start, plus a half width for an outline
+(`Tube.Bend.bound`); a bend whose share an easing gives multiplies `θ` by the easing's steepest slope.
+**Finite evaluation**: at three moments inside every interval, every control point of the browser's
+straight reading stands within `ε` of the mix's, and a cubic's points stand no farther than its control
+points; the red control is a bend written at one step. The law of real numbers behind the bound is not
+proved here. Arc-length `keyTimes` are not built.
+
+**A swell moved by a translation (W36).** On a straight piece a stretch's outline depends only on its
+place and its top. Moved along the piece, it is the outline moved (`Tube.bulge_move`), and its control
+points are affine in its top (`Tube.straightBulge_top`). So a swell is written once at its first place,
+its `d` animated over its rise alone, and moved by `animateTransform type="translate"`, two values and a
+spline where its place is linear in an eased progress. A rise that goes up and back linearly in time,
+`4 peak l (1 − l)`, is three values and two splines, exact by the affinity. S24's bulb on a straight run,
+built against the part of the pipe that holds it, moves the same way (`Join.bulbOn_move`, by
+`Notch.web_similar`). That it equals `Join.bulb` on the whole pipe is a finite evaluation.
+
+**Staged changes of tubes (W34)**, if the slice has room. `Plan`, `Stage`, `Score` and `Reel` of the
+scene read only a track's key and its timing for order in time, and a tube's track has the scene's
+`Transition`. So a tube motion's order in time is the order of its timing shadow, a scene track at rest
+with its key and its timing: `Motion.Respects`, `Motion.staged` and `Motion.reduced` carry over by one
+map, and a run of tube pictures stands at each picture at every joint (`Reel.at_joint`).
+
+**A film as stream rows (W37)**, if the slice has room: a film's sampled values as rows of a moment and a
+value for each animated attribute, with the law that a straight reading between rows is SMIL's linear
+reading of the values.
+
+**The modules.**
+
+| Module | Public declarations | Laws |
+| --- | --- | --- |
+| `Geometry/Tube/Share.lean` | `Change.moves`, `Tube.bendsOf`, `Tube.scalarsOf`, `Tube.Shares`, `Tube.Film`, `Film.reading` | `Mark.under_split`; `Film.shared_reading` |
+| `Geometry/Tube/Moments.lean` | `Tube.fewest`, `Tube.Bend.bound`, `Easing.slope`, `Tube.Bend.chordGap` | `fewest_holds`, `fewest_least` |
+| `Geometry/Tube/Carry.lean` | `Tube.bulgeOn`, `Join.bulbOn` | `straightBulge_move`, `bulge_move`, `straightBulge_top`, `Join.bulbOn_move` |
+| `Html/Node/SvgFilm.lean` | `Smil.spline`, `Smil.scalar`, `Smil.line`, `Smil.onLine`, `Smil.alone`, `Smil.moved`, `Film.svgAlone`, `Film.svgShared` | `Smil.spline_reading` |
+
+**Assurance route.** As in S23 and S24: each new geometry module that holds passive data and laws is
+routed to the leaf `SVG-LF-GRAMMAR`, and one that reads in time joins the fence of `SVG-PG-MOTION`; the
+writer stands under the unrouted prefix `Whatwg.Html` (debt D57). The batteries are readers, controls and
+finite evaluations, among them a fixture of the Queue's shape whose two films' bytes are measured. A
+probe page shows each new SVG feature (a `use` that inherits an animated dash from its own animations, a
+`keySplines` timing, a moved swell) for WebKit and Firefox; this seat renders it in headless Chrome.
+
+**Not claimed.** That a browser draws the moments between samples as the exact change; the law of real
+numbers behind the rule of fewest moments; that a stroke's chord between samples stays within `ε` beyond
+the moments evaluated; how WebKit and Firefox play the probe page, which the coordinator looks at.
 
 ## 6. Anticipated proof graph
 
