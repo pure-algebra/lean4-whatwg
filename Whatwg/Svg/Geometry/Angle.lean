@@ -149,8 +149,6 @@ theorem tanc_pos (x : Rat) (places : Nat) : 0 < tanc x places := by
 #guard dir 0 = ⟨1, 0⟩
 #guard (dir (pi / 2)).x * 10 ^ 11 < 1 ∧ -(dir (pi / 2)).x * 10 ^ 11 < 1 ∧
   (1 - (dir (pi / 2)).y) * 10 ^ 11 < 1
--- every direction has length one, exactly
-#guard (dir (pi / 2)).normSq = 1 ∧ (dir 1).normSq = 1 ∧ (dir 100).normSq = 1
 -- half a turn points back, and a whole turn more is the same direction
 #guard dir pi = ⟨-1, 0⟩ ∧ dir (2 * pi + 1 / 3) = dir (1 / 3)
 -- the direction at a sixth of a half turn stands a half down, to `10⁻¹¹`

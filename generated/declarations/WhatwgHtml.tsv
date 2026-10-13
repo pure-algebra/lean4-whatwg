@@ -7979,8 +7979,8 @@ Whatwg.Html.Svg.box	Whatwg.Html.Node.SvgDraw	definition	authored	0	b741c5d380753
 Whatwg.Html.Svg.caption	Whatwg.Html.Node.SvgFigure	definition	authored	0	f30613457cbcc27ec3963a25ef356aa610f752205f7e9ebf704975fef3812269	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Html.Svg.cased	Whatwg.Html.Node.SvgCasing	definition	authored	0	34351bef202dc2049978cd05c6ade7f926ccf841edcfcd7327bc880633c53541	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Html.Svg.casedByUse	Whatwg.Html.Node.SvgCasing	definition	authored	0	b5c3993edbd5c43d0bfd73f7c5178d909110e4636387695239e6abc23ac496b7	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
-Whatwg.Html.Svg.casedByUse.match_1	Whatwg.Html.Node.SvgCasing	definition	generated	1	05508a54bfc0367c25f56c7d9c9553335afe1e1152ea6998f059e3912b125b29	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
-Whatwg.Html.Svg.cased_order	Whatwg.Html.Node.SvgCasing	theorem	authored	0	b4e254006a49c2c8d668305d9019ff25eff6780a9b340a20800f68af14f06b9e	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
+Whatwg.Html.Svg.casedByUse.match_1	Whatwg.Html.Node.SvgCasing	definition	generated	1	99110b9cda401f85f6c0a8ded02320e3cb43ce1acb045dd2670718f17bca090e	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
+Whatwg.Html.Svg.cased_order	Whatwg.Html.Node.SvgCasing	theorem	authored	0	baf03a4e25d3053d1c2248ec1ee889561f0d759ec3fd26b27735c5c43723638a	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Html.Svg.circle	Whatwg.Html.Node.SvgBuild	definition	authored	0	641b2d16fd54942a3cd61f2e27e01bb0e7344a11e695f568bd30e127e2b52b41	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Html.Svg.clipPath	Whatwg.Html.Node.SvgBuild	definition	authored	0	6b9909244f1f494408b41cb69e8d303819dd041a218e70ae9be220c22cc8ff48	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Html.Svg.clipPath.eq_1	Whatwg.Html.Node.SvgDocument	theorem	generated	0	a387162e3de9312a35e1d6c2e73336611f9889ae0210bd9cb1a5f6162f0755c2	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-

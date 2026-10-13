@@ -16,8 +16,10 @@ tube needs four more, which lean4-effect4 wrote for itself (`Stroke`, `Pose` and
   tubes that keep the bend law keeps it (`Change.at_bends`), whatever the easing, one that passes its
   end included.
 - **`width`**: the stroke's width, by a straight line; **`swell`**: a width that rises from `base`
-  by `peak` at the middle of the change and falls back, `base + 4 peak l (1 - l)` at the linear
-  progress `l`.
+  by `peak` at the middle of the change and falls back, `base + 4 peak l (1 - l)` at the progress
+  `l` that the track's transition gives, which is eased. lean4-effect4's `Event.at` reads its bump at
+  the linear progress of the event's timing while the swell moves at the eased one: a caller that
+  wants that gives the swell's track a linear easing.
 - **`window`**: one dash, its start and its length along the stroke, through a pose where one is
   given: a unit carried along a pipe, a valve that opens to let it in and closes behind it.
 

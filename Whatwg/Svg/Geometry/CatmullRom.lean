@@ -31,8 +31,9 @@ Copyright 2010-2022 Mike Bostock), read on this machine:
 here the square is the weight times itself. So the two control points are always the point plus a
 sum of differences with weights that add to one, whatever the rounding of the roots: a curve
 through moved points is the curve, moved, exactly (`catmullRom_move`), and at every inner point
-whose two chords have a weight the segment before arrives along the direction the next leaves
-(`catmullRomSegment_meets`).
+whose two chords have a weight, and where the curve does not turn straight back (its common handle
+`V` is not nothing), the segment before arrives along the direction the next leaves
+(`catmullRomSegment_meets`). Where the curve turns straight back it has a cusp there.
 
 The four laws of a `Curve.Through` (a chain; it starts at the first point and ends at the last; a
 curve through moved points is the curve, moved) make `Curve.Through.catmullRom` a generator: a

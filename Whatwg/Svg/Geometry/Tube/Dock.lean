@@ -25,19 +25,25 @@ circle at two, of which the one whose touching point lies on the piece is taken
 holds the touching point gives the fillet (`Tube.fillet`). Where the branch leaves no room for the
 radius, a smaller one of the caller's list is tried (`Tube.dock`).
 
-lean4-effect4's `crotch` (`tools/Tools/View/Tube/Outline.lean` at `fb74420d0`) finds the fillet by
-sampling the branch every pixel and halving a step; this is the same circle found from the
-pieces, with one square root where an arc is met.
+lean4-effect4's `crotch` (`tools/Tools/View/Tube/Outline.lean` at `fb74420d0`) finds a fillet by
+sampling the branch every pixel up to a reach and halving a step. The kit finds its circle from the
+pieces, with one square root where an arc is met, and need not find the same one: on lean4-effect4's
+own guard the kit's crotch has the radius 8, in the notch, where a model of the sampled search
+takes a circle of 10 near the end of its reach (the review of slice S23).
 
 **The web** (`Tube.Fillet.web`): the closed region that fills the notch: from where the fillet
-touches the body, a little into the body, to the root of the branch, a little into the branch near
-where the fillet touches it, to that place, and round the fillet back. It overlaps both bodies, so
-in the look of lean4-effect4's docs, every casing drawn before every interior, the inner line of
-each body is covered there and the joined bodies are outlined as one line.
+touches the body, `deep` into the body, by a straight chord to the root of the branch, by another to
+`deep` into the branch beside where the fillet touches it, to that place, and round the fillet back.
+lean4-effect4's web follows the branch's edge through thirteen points instead; the chords here
+overlap both bodies where the branch does not turn sharply between its root and the fillet, so in
+the look of lean4-effect4's docs, every casing drawn before every interior, the inner line of each
+body is covered there and the joined bodies are outlined as one line.
 
 **The inset** for that look: a dock whose bodies are narrower by `grow` on each side and whose
 radius is wider by `grow` has its centre on the same line, `bodyHalf + R` off the body's centre line
-(`fillet_centre_line`), so the inset web is the interior of the web, a line of `grow` inside it.
+(`fillet_centre_line`, which holds by construction). Its web is meant as the interior of the web, a
+line of `grow` inside it; no law says that it is, since the inset can change which piece holds the
+touching point. The battery evaluates the two centres equal on lean4-effect4's crotch.
 
 The laws: the web is closed (`closed_web`); the fillet stands exactly `R` off the body's edge, and
 it leaves the body's edge along the edge (`fillet_touches`, `web_tangent`); the centre of a dock

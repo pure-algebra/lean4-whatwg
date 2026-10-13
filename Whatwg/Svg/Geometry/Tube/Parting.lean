@@ -26,7 +26,7 @@ The two parted bodies themselves are `t.cut` of `Whatwg/Svg/Geometry/Tube.lean` 
 the gap, which `Whatwg/Svg/Geometry/Tube/Body.lean` draws: the way to draw a gap that never closes.
 
 The laws: a parting and each ring are closed, and a tube that starts at a moved point has them
-moved.
+moved (`parting_move`, `rings_move`).
 
 What this module does not claim: that the band of a parting covers the body on a tube that bends
 across the gap: it is straight, along the tube's direction at the middle of the gap.
@@ -142,6 +142,29 @@ theorem parting_move (t : Tube) (v : Vec) (at_ len width gap margin : Rat) (plac
       (t.parting at_ len width gap margin places).map (Cubic.move v) := by
   simp only [parting, frameAt_move]
   rw [partingAnchors_move, Anchor.loop_move]
+
+/-- The anchors of a half ring round a moved centre are the anchors, moved. -/
+theorem ringAnchors_move (o d n v : Vec) (sg r ri : Rat) :
+    ringAnchors (o + v) d n sg r ri = (ringAnchors o d n sg r ri).map (Anchor.move v) := by
+  have e1 : ∀ (p : Vec) (k : Rat) (w : Vec), p + v - Vec.scale k w = p - Vec.scale k w + v := fun p k w => by
+    apply Vec.ext <;> simp only [Vec.add_def, Vec.sub_def, Vec.scale] <;> grind
+  have e2 : ∀ (p : Vec) (k : Rat) (w : Vec), p + v + Vec.scale k w = p + Vec.scale k w + v := fun p k w =>
+    Vec.add_right_comm _ _ _
+  have e3 : ∀ (a b : Vec), lineAhead (a + v) (b + v) = lineAhead a b := fun a b => by
+    simp only [lineAhead]
+    congr 1
+    apply Vec.ext <;> simp only [Vec.add_def, Vec.sub_def] <;> grind
+  simp only [ringAnchors, e1, e2, e3, List.map_cons, List.map_nil, Anchor.move]
+
+/-- **A tube that starts at a moved point has the rings of its parting, moved.** -/
+theorem rings_move (t : Tube) (v : Vec) (at_ len width gap line : Rat) (places : Nat) :
+    ({ t with start := t.start + v } : Tube).rings at_ len width gap line places =
+      (t.rings at_ len width gap line places).map (List.map (Cubic.move v)) := by
+  have e1 : ∀ (p : Vec) (k : Rat) (w : Vec), p + v - Vec.scale k w = p - Vec.scale k w + v := fun p k w => by
+    apply Vec.ext <;> simp only [Vec.add_def, Vec.sub_def, Vec.scale] <;> grind
+  have e2 : ∀ (p : Vec) (k : Rat) (w : Vec), p + v + Vec.scale k w = p + Vec.scale k w + v := fun p k w =>
+    Vec.add_right_comm _ _ _
+  simp only [rings, frameAt_move, e1, e2, ringAnchors_move, List.map_cons, List.map_nil, Anchor.loop_move]
 
 end Tube
 

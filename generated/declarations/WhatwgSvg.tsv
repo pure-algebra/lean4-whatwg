@@ -1,4 +1,4 @@
-#declarations format=1 generator=Gates.DeclSnapshot library=WhatwgSvg rows=9993 regenerate=lake exe whatwg_declsnapshot --write
+#declarations format=1 generator=Gates.DeclSnapshot library=WhatwgSvg rows=9996 regenerate=lake exe whatwg_declsnapshot --write
 #name	module	kind	origin	universes	type-sha256	axioms	frozen-by	mask	anchor	graph	counterexamples	record	route
 Whatwg.Svg.Content.Content	Whatwg.Svg.Content.Context	inductive	authored	0	50bdba2d5863881f005509db232fe17f42bf02f6331fd501f1607c7d6004b6f7	-	-	-	-	-	-	-	-
 Whatwg.Svg.Content.Content.casesOn	Whatwg.Svg.Content.Context	definition	authored	1	ec85af42764af02e42698ff8b5e58ba281a06be64cb8fdd8d6de91802cc8b6f0	-	-	-	-	-	-	-	-
@@ -9314,8 +9314,11 @@ Whatwg.Svg.Value.Tube.rightsOf	Whatwg.Svg.Geometry.Tube.Stretch	definition	autho
 Whatwg.Svg.Value.Tube.rightsOf.eq_1	Whatwg.Svg.Geometry.Tube.Stretch	theorem	generated	0	6163c50c48abe57a55bd5e26cd223668b7694ff4b20070dccf162d49d8fc26d7	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.rightsOf_move	Whatwg.Svg.Geometry.Tube.Stretch	theorem	authored	0	04bb67368a7d707f3e4e1684ea72823cdb697551a53a99406fcb6dd9e8a97f8e	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.ringAnchors	Whatwg.Svg.Geometry.Tube.Parting	definition	authored	0	80aec818ba28effe42ef502bb7309b9cf22cfad140bca829d4279344f3f69d45	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
+Whatwg.Svg.Value.Tube.ringAnchors.eq_1	Whatwg.Svg.Geometry.Tube.Parting	theorem	generated	0	1347a5ffbb8fda64ff2bfef484c692d2257566eaa9675b00bc0ab62959e4c6b1	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
+Whatwg.Svg.Value.Tube.ringAnchors_move	Whatwg.Svg.Geometry.Tube.Parting	theorem	authored	0	24e785d4a6f73bcb3d61b57e4e479d0574a130d0c2bdb9e56c9aca413ada00df	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.rings	Whatwg.Svg.Geometry.Tube.Parting	definition	authored	0	ae7ac5b87ebe459b83d0dcff6d4ba0df9d3916ce255494f7a3c9ae69a19b5a51	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.rings.eq_1	Whatwg.Svg.Geometry.Tube.Parting	theorem	generated	0	9b70aadcf96442d949cffc98a003440349dddd84cd03720c54b52a8e085c6759	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
+Whatwg.Svg.Value.Tube.rings_move	Whatwg.Svg.Geometry.Tube.Parting	theorem	authored	0	d88c69fe1a05935847ba971ca2ecde1fd3062ed29db27056dba316f4246dbe1e	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.root	Whatwg.Svg.Geometry.Tube	definition	authored	0	491702dee46b2da3ba1602f482ac1465c7ad0fba5b7599d68c7815a945d78fe7	propext,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.root_bends	Whatwg.Svg.Geometry.Tube.Laws	theorem	authored	0	8d723a94b5c58c26a1477fa37dcb384fc4a95f800afe8119874d32ff3c7e60aa	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Tube.round_piece_firm	Whatwg.Svg.Geometry.Tube.Body	theorem	authored	0	35385bf8af4a191f5a38a899285dc9d76483ab13d367706ce0cff33a884223a5	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-

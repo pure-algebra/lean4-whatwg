@@ -26,8 +26,11 @@ a round cap is two more anchors and the closing piece of the walk, and the edge 
 kink. A cut is a corner, on purpose: the end of a tube that opens to the world.
 
 The laws: every outline is closed (`closed_outline`); a tube that starts at a moved point has the
-moved outline (`outline_move`); and a body thinner than its least bend, with round caps, has no
-kink anywhere (`kinklessLoop_outline`, with `firm_of_bends` for its premise). The outline of a
+moved outline (`outline_move`); and a body thinner than its least bend, every piece of it longer
+than nothing, with round caps, has no kink at any joint (`kinklessLoop_outline`, with
+`firm_of_bends` for its premise). A piece of no length draws segments of no length, at whose
+joints the law says nothing: a padded tube, a tube's root and the outside of a cut have such
+pieces, and so has the first moment of a bend between tubes of different counts of pieces. The outline of a
 body of `n` pieces with round caps is `4 n + 4` cubics at every moment of a change that keeps `n`
 (`length_outline`), so a browser can carry its path from one moment to the next.
 

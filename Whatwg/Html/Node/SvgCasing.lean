@@ -16,7 +16,8 @@ a body is drawn from its **interior**, its outline a line narrower on each side 
 
 - its **casing**: the interior filled and stroked `2 line` wide in ink, so that the casing's edge
   stands where the body's edge does;
-- its **interior**: the interior filled with the ground.
+- its **interior**: the interior filled with the ground and stroked with nothing, so that no
+  stroke a caller sets on an ancestor paints it.
 
 `Svg.cased` writes every casing before every interior, so where bodies overlap, a join, each
 interior covers the inner half of the other's casing, and the union is outlined by one line. A
@@ -51,7 +52,7 @@ def Casing.casingAttrs {t : Whatwg.Svg.Schema.Tag} (look : Casing) (places : Nat
 every interior filled with the ground. -/
 def cased (look : Casing) (interiors : List (List Cubic)) (places : Nat := 3) : List SvgNode :=
   interiors.map (fun cs => Svg.loops [cs] (look.casingAttrs places) places) ++
-    interiors.map (fun cs => Svg.loops [cs] [.fill look.ground] places)
+    interiors.map (fun cs => Svg.loops [cs] [.fill look.ground, .stroke .none] places)
 
 /-- **The casings stand first**: the first half of a cased union is every casing, the second every
 interior, each in the order of the interiors. -/
@@ -59,7 +60,7 @@ theorem cased_order (look : Casing) (interiors : List (List Cubic)) (places : Na
     (cased look interiors places).take interiors.length =
         interiors.map (fun cs => Svg.loops [cs] (look.casingAttrs places) places) ∧
       (cased look interiors places).drop interiors.length =
-        interiors.map (fun cs => Svg.loops [cs] [.fill look.ground] places) := by
+        interiors.map (fun cs => Svg.loops [cs] [.fill look.ground, .stroke .none] places) := by
   unfold cased
   constructor
   · rw [List.take_append_of_le_length (by rw [List.length_map]; exact Nat.le_refl _),
@@ -74,7 +75,7 @@ def casedByUse (look : Casing) (paths : List (Path × List SvgNode)) (places : N
     Defs (List SvgNode) := do
   let refs ← paths.mapM fun (d, anims) => Defs.group [.element .path [.attr .d (.path d)] anims]
   pure (refs.map (fun r => Svg.use r ⟨0, 0⟩ (look.casingAttrs places)) ++
-    refs.map (fun r => Svg.use r ⟨0, 0⟩ [.fill look.ground]))
+    refs.map (fun r => Svg.use r ⟨0, 0⟩ [.fill look.ground, .stroke .none]))
 
 end Svg
 

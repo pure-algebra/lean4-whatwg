@@ -256,7 +256,7 @@ The library has five layers:
   anchors make no kink. `Tube` is the one body of lean4-effect4's marks: a centre line of pieces,
   each a length and a turn, its bend law and its intrinsic mix, every moment of which keeps the law.
   `Tube.Body` is a tube's parallels and its outline, with the law that a body thinner than its least
-  bend has no kink; `Tube.Stretch` a width that changes along a tube; `Tube.Parting` an air gap
+  bend, every piece of it longer than nothing, has no kink at a joint; `Tube.Stretch` a width that changes along a tube; `Tube.Parting` an air gap
   between two round ends; `Tube.Dock` the fillet where a branch leaves a body; `Tube.Motion` the
   changes of a stroke and a mark under its tracks. `CatmullRom` is d3's spline with `alpha`.
 

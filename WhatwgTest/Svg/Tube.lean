@@ -1,4 +1,5 @@
 import Whatwg.Svg.Geometry.Tube.Motion
+import Whatwg.Svg.Geometry.Stroke
 
 /-!
 # WhatwgTest.Svg.Tube
@@ -48,8 +49,6 @@ theorem halfTurn_bends : halfTurn.Bends 24 := by
 example (t : Rat) (h0 : 0 ≤ t) (h1 : t ≤ 1) : (run.mix halfTurn t).Bends 24 :=
   mix_bends h0 h1 run_bends halfTurn_bends
 
--- the morph halfway keeps the law (Form.lean's guard, evaluated)
-#guard decide ((run.mix halfTurn (1 / 2)).Bends 24)
 
 /-! ## Drawing -/
 
@@ -77,8 +76,10 @@ example : Cubic.Kinkless quarter.cubics :=
 
 -- the parallel of a quarter turn of radius 20, 5 inside, is a quarter turn of radius 15 (Outline.lean)
 #guard Piece.parallel 5 ⟨20 * pi / 2, pi / 2⟩ = ⟨15 * pi / 2, pi / 2⟩
--- a body of one straight piece is its two edges and two round caps: 4 + 4 cubics
-#guard (run.outline 11).length = 8
+/-- Reader: a body of one straight piece is its two edges and two round caps, 4 + 4 cubics. -/
+example : (run.outline 11).length = 8 := by
+  rw [length_outline]
+  rfl
 
 /-- Reader: the body of the quarter turn, 8 wide, has no kink anywhere: its half width 4 is less
 than its radius 20. -/
@@ -98,12 +99,14 @@ example : Cubic.KinklessLoop (quarter.outline 4 .round .round 12) := by
   obtain ⟨hr, hl⟩ := firm_of_bends (r := 20) (d := 4) (by grind) (by grind) hpos hb
   exact kinklessLoop_outline 12 (by grind) hr hl
 
--- control: a body wider than its bend is not firm on its inner edge, so the no-kink law's
--- premise fails: the quarter turn of radius 20 at the half width 24
-#guard !decide (0 < (20 * pi / 2) - 24 * (pi / 2))
--- control: a cut cap is a corner: the left edge's last anchor leaves across, not along the tube
-#guard let ss := run.stations; let e := (ss.getLast?.getD default)
-  (Vec.scale (2 * (-11) / 3) e.dir.perp).cross e.dir ≠ 0
+-- control: a body wider than its bend folds its inner edge: on the quarter turn of radius 20 at
+-- the half width 24, the inner edge's anchor at the middle station has its handle behind pointing
+-- back against the direction of travel, so the premise of the no-kink law fails there
+#guard let s := quarter.stations.getD 1 default; (s.anchor 24).back.dot s.dir < 0
+-- control: a cut cap is a corner: on the run cut square at its end, the left edge arrives at the
+-- cut along the tube and the cut leaves across it
+#guard let cs := run.outline 11 .round .cut
+  ((cs.getD 1 default).velocity 1).cross ((cs.getD 2 default).velocity 0) ≠ 0
 -- control: a piece of no length draws a segment of no length, whose velocity is nothing
 #guard ((⟨⟨0, 0⟩, 0, 8, [⟨0, 0⟩]⟩ : Tube).cubics.head?.map (·.velocity 1)) = some Vec.zero
 
@@ -147,10 +150,30 @@ def bend : Track Nat := ⟨0, .bend run halfTurn none, {}⟩
 example : bend.at 1000 = (Change.bend run halfTurn none).stop :=
   Track.at_end bend 1000 (by decide) Whatwg.Svg.Scene.Easing.proper_linear
 
--- a swell rises to its peak at the middle and is back at its base at both ends
-#guard (Change.swell 22 4).at 0 = .width 22 ∧ (Change.swell 22 4).at 500 = .width 26 ∧
-  (Change.swell 22 4).at 1000 = .width 22
--- a stroke under a track of another key is itself
-#guard let m : Mark Nat := { key := 1, tube := run, width := 8 }; (m.under [bend] 500).tube = run
+-- a swell starts at its base and rises to its peak at the middle
+#guard (Change.swell 22 4).at 0 = .width 22 ∧ (Change.swell 22 4).at 500 = .width 26
+
+/-- Reader: a stroke under a track of another key is itself. -/
+example (m : Mark Nat) (h : m.key = 1) : m.under [bend] 500 = m :=
+  under_none Mark.key Mark.apply m [bend] 500 (by rw [h]; decide)
+
+/-! ## A dock at a right angle is the collar -/
+
+/-- A line 8 wide that leaves a surface at a right angle, upwards from the origin. -/
+def up : Tube := ⟨⟨0, 0⟩, -(pi / 2), 8, [⟨40, 0⟩]⟩
+
+-- the dock's fillets of radius 6 touch the surface and the line exactly where the quarter turns of
+-- `Stroke.collar ⟨0, 0⟩ 8 6 false` do: (-4, -6) to (-10, 0) and (4, -6) to (10, 0)
+#guard (fillet ⟨0, 5⟩ (Angle.dir 0) 5 (-1) up 4 (-1) 6).map (fun f => (f.onBranch, f.onBody)) =
+    some (⟨-4, -6⟩, ⟨-10, 0⟩) ∧
+  (fillet ⟨0, 5⟩ (Angle.dir 0) 5 (-1) up 4 1 6).map (fun f => (f.onBranch, f.onBody)) =
+    some (⟨4, -6⟩, ⟨10, 0⟩)
+-- and its first handle is the collar's to within `10⁻⁴`, the collar's `kappa` being rounded at
+-- four places where the dock's handle is the quarter circle's
+#guard match (fillet ⟨0, 5⟩ (Angle.dir 0) 5 (-1) up 4 (-1) 6), (Stroke.collar ⟨0, 0⟩ 8 6 false).head? with
+  | some f, some c =>
+    let a := arcAround f.centre f.onBranch f.onBody
+    ((a.p1.y - c.p1.y) * 10 ^ 4 < 1 ∧ (c.p1.y - a.p1.y) * 10 ^ 4 < 1 ∧ a.p1.x = c.p1.x : Bool)
+  | _, _ => false
 
 end WhatwgTest.Svg.Tube

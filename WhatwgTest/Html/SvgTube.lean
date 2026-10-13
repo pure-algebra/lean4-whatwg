@@ -28,9 +28,11 @@ def letters (d : String) : String := String.ofList (d.toList.filter Char.isAlpha
 def frames : List String := Smil.under m [bend] (0, 1000) (fun x => Smil.curvesText (x.tube.outline 10)) 20
 
 -- every moment is written with the same commands, a moveto, 24 curvetos and a closepath, so a
--- browser goes from one to the next point by point; the kit's shortest writer would not
+-- browser goes from one to the next point by point; the kit's shortest writer, given the same 24
+-- segments of the first moment, writes other commands
 #guard (frames.map letters).all (· == "M" ++ String.ofList (List.replicate 24 'C') ++ "Z")
-#guard letters (String.ofList (Path.grammar.print (Path.ofLoop (a.outline 10)))) ≠ letters (frames.headD "")
+#guard letters (String.ofList (Path.grammar.print (Path.ofLoop ((a.mix b 0).outline 10)))) ≠
+  letters (frames.headD "")
 -- the morph is one `animate` of `d`, begun half a second in and again on a click
 #guard (Smil.animate { replay := some "f" } 0 (0, 1000) "d" frames).length = 1
 
