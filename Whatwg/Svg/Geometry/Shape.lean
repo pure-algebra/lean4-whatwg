@@ -60,7 +60,9 @@ point to the last; a cardinal spline passes through every point; a closed form e
 starts; a curve through moved points is the curve, moved.
 
 What this module does not claim: d3's `curveCatmullRom` with a positive `alpha`, which takes
-a root of a distance; `curveMonotoneX` and `curveNatural`; and the dot that d3 writes for an
+a root of a distance; `curveMonotoneX` and `curveNatural`, which are no forms of `Curve` and are
+generators of `Whatwg/Svg/Geometry/Through.lean` (`Whatwg/Svg/Geometry/Monotone.lean`,
+`Whatwg/Svg/Geometry/Natural.lean`); and the dot that d3 writes for an
 open curve of one point, or of three for its open splines, a closed subpath of no length,
 where this module writes nothing. A closed curve of one point is such a dot here as in d3.
 -/

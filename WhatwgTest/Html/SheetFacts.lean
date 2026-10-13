@@ -13,7 +13,8 @@ entry W14 of `docs/research/2026-10-12-whatwg-requests.md`). The consumer is rea
 - `tools/Tools/Document/page.css`, lines 37 to 170: each rule has a comment that names the fact
   it draws. `rules` below is that sheet's selectors, each beside the fact it names. The selector
   is kept as text, for a reader and for the seat that will print a selector from a fact; nothing
-  here reads it. Four facts are wider or narrower than the selector beside them, and the
+  here reads it. `WhatwgTest/Html/PageSheet.lean` is the whole sheet as a typed value, printed
+  and compared with the file. Four facts are wider or narrower than the selector beside them, and the
   difference is the point of naming the fact: `Fact.region` is the element with `role` and
   `tabindex` where the sheet writes the class `.scroll`; `Fact.rowHead` is the first cell of a
   row, a `th` too; `Fact.caption` and `Fact.summary` ask for their parent.

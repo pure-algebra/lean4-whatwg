@@ -8,6 +8,8 @@ name of what it draws. The join of the old list and the new one by key says what
 each thing: a new key *enters*, a kept key *updates* from its old thing to its new one, and an
 old key *exits*. This is the data join of d3's selections, as lean4-effect4's
 `tools/Tools/View/Motion.lean` has it, for a key of any type with a lawful equality test.
+Where a list has a key twice it is not d3's: `WhatwgTest/Svg/UseJoin.lean` has the two side
+by side.
 
 The laws are in `Whatwg/Svg/Scene/Join/Laws.lean`. This layer is under the strict ceiling and
 has no number in it.

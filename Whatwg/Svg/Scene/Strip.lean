@@ -83,8 +83,8 @@ steps, where the lanes are to be read against each other.
 How this differs from the design note, whose signatures no Lean had checked:
 
 - `runs` gives the counts and `boxes` places them. The note has one function for both.
-- A box is a state, a left edge and a width. The note has an `IBox`, which this layer does not
-  have yet, and a height, which no law here needs.
+- A box is a state, a left edge and a width. The note has an `IBox` and a height, which no law
+  here needs; `Whatwg/Svg/Scene/Strip/Room.lean` reads such a box as an `IBox`.
 - `lanes` gives each key its list of boxes, and takes the width of a column. The note gives one
   list of a key, a state and a box, and takes a cell.
 - The note's `runs_tile` and `runs_width` are `boxes_tile`, with `boxes_start` and `boxes_end`,

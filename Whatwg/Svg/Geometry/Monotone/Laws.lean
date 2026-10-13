@@ -43,10 +43,12 @@ piece that sum is shared among four products of numbers that are not negative (`
 `Fits c` is what the two laws ask of a piece, and every piece of the curve fits
 (`monotoneX_fits`).
 
-What this module does not claim: that a piece whose end is lower than its start never rises,
-which holds by the mirror image and is not stated; that the curve is smooth at a joint in the
-sense of `Whatwg/Svg/Geometry/Smooth.lean`, since two pieces of different widths meet with one
-slope and two speeds; laws of `monotoneY` beyond its definition, which exchanges the axes; the
+That a piece whose end is lower than its start never rises, and the laws of `monotoneY`, are in
+`Whatwg/Svg/Geometry/Monotone/Mirror.lean`.
+
+What this module does not claim: that the curve is smooth at a joint in the sense of
+`Whatwg/Svg/Geometry/Smooth.lean`, since two pieces of different widths meet with one slope and
+two speeds; the
 same at every real parameter, which is a statement about real numbers and belongs in
 `analysis/`.
 -/

@@ -28,7 +28,9 @@ What the laws say of a picture drawn from the spans, top down:
 - `spans_values`: the nodes of the picture are the nodes of the tree, each once, in order.
 
 What this module does not claim: a narrower placement, where a small subtree slides under a
-neighbour's overhang (Reingold and Tilford); a placement of a graph that is no tree.
+neighbour's overhang (Reingold and Tilford); a placement of a graph that is no tree. The
+placement is that of a dendrogram, and `Whatwg/Svg/Scene/Tree/Fold.lean` says in which
+three ways it differs from d3's `cluster`.
 -/
 
 namespace Whatwg.Svg.Scene

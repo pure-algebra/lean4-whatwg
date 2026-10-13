@@ -48,7 +48,9 @@ links:
 - `serves_iff`: the test is exact. `serves_range`: links that go from a lesser number to a
   greater one below `n` are served by the numbers below `n` in their order.
 
-What a caller must supply: an order. This module makes none. A program takes one from its own
+What a caller must supply: an order. This module makes none; `Layers.sorted` of
+`Whatwg/Svg/Scene/Layers/Sorted.lean` makes one, and serves whenever some order does. A program
+takes one from its own
 structure, as the numbers of things that were made in order, or computes one and lets `serves`
 judge it, as lean4-effect4 does with Kahn's algorithm.
 
@@ -56,7 +58,8 @@ What this module does not claim: an order for every graph with no cycle; anythin
 with a cycle, which no order serves; that an order which does not serve leaves a link unmet,
 since a source that is placed late may stand at the start where it would have stood; a law of
 `Reading.turned`, such as that the order turned round serves the links turned round; places
-across a layer; that `table` is fast, since it reads a list for each link; that two things
+across a layer (`Whatwg/Svg/Scene/Network.lean` places the nodes of a flow network down a
+column); that `table` is fast, since it reads a list for each link; that two things
 stand in different layers, which is so only for things joined by a way of positive distance.
 
 Every law here depends on `propext` and `Quot.sound` at most. The fact that the numbers below
@@ -506,8 +509,9 @@ theorem Serves.mono {r : Reading ε ν} {links fewer : List ε} {order : List ν
     (h : Serves r links order) (hs : ∀ e ∈ fewer, e ∈ links) : Serves r fewer order :=
   ⟨h.1, fun e he => h.2 e (hs e he)⟩
 
-/-- The numbers below `n` in their order have no number twice. -/
-private theorem nodup_range : ∀ n : Nat, (List.range n).Nodup
+/-- The numbers below `n` in their order have no number twice. The lemma of Lean's core
+library for it reaches `Classical.choice`. -/
+theorem nodup_range : ∀ n : Nat, (List.range n).Nodup
   | 0 => List.nodup_nil
   | n + 1 => by
     rw [List.range_succ]

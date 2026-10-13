@@ -33,9 +33,11 @@ module says what the two mean for the readings, in the exact numbers of
   is no higher. A kept thing that moves so travels toward its new place at every moment, on
   each axis.
 
-What this module does not claim: the turn of stops at an exact progress between two stops,
-which is the same line read from the other end and is not proved here (at the stops it is the
-definition); that an easing which fails `Rises` goes back; anything for `inOut` in exact
+The turn of stops between two stops, and so the turn and the backward play of every easing, are
+in `Whatwg/Svg/Geometry/Ease/Turn.lean` (`Easing.exact_out`, `Easing.backward`).
+
+What this module does not claim: that an easing which fails `Rises` goes back; anything for
+`inOut` in exact
 numbers, where halving a value rounds it.
 
 Every law here depends on `propext`, `Quot.sound` and `Classical.choice` at most.

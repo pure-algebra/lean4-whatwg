@@ -89,8 +89,9 @@ def cubicIn : Easing := .cubic 0 0
 /-- Slow at last: one less the cube of what remains. -/
 def cubicOut : Easing := .cubic 1000 1000
 
-/-- Slow at last, after going a tenth past the end: the usual `back` easing, with the
-overshoot `1.70158`. -/
+/-- Slow at last, after going a tenth past the end: the usual `back` easing. Its heights are
+whole per mille, so its overshoot is `1.701` where d3's is `1.70158`, and the two read within
+a ten-thousandth of each other (`WhatwgTest/Svg/Ease.lean`). -/
 def backOut : Easing := .cubic 1567 1000
 
 /-- A function of the progress as stops: its values at `pieces + 1` evenly spaced moments. Any

@@ -87,6 +87,12 @@ legend; that a `root` scale's powers are in proportion exactly, since a root is 
 `log2` scale; that each length stands once among the `groups`, which holds and which no law
 here states; a lookup of a channel in a table.
 
+Beside this module, under `Whatwg/Svg/Scene/Scale/`: `Invert.lean` has the value under a
+mark, for every kind of scale; `Linear.lean` has where zero stands on a straight line and
+how far its inverse is from undoing it; `Chain.lean` has one scale after another;
+`Band.lean` has equal bands at equal steps. The round numbers of an axis are in
+`Whatwg/Svg/Geometry/Ticks.lean`, in the exact layer.
+
 Every law here depends on `propext` and `Quot.sound` at most.
 -/
 

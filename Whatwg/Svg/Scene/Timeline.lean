@@ -53,7 +53,8 @@ module has the laws of the composite. No definition of another module changes.
 What this module does not claim: anything for `Motion.andThen` with an overlap, where the
 second motion starts before the first has ended; that `Motion.within` commutes with a later
 start, since the cut at the step's end does not; that a row of motions fits in a step, which
-`Motion.fit` and `Motion.endBy` are for; a run of several steps as one value.
+`Motion.fit` and `Motion.endBy` are for. A run of several steps as one value is `Reel` of
+`Whatwg/Svg/Scene/Reel.lean`.
 
 Every law here depends on `propext` and `Quot.sound` at most.
 -/

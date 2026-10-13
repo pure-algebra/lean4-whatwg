@@ -56,8 +56,13 @@ What the laws say:
 - **The things may be replaced** (`map_beside`, `map_above`, `map_over`): a function that
   commutes with moves goes through the operations.
 
+Beside this module, under `Whatwg/Svg/Scene/Layout/`: `Laws.lean` says where each part of a
+composite stands, `Frame.lean` draws a frame around a composite and a rule at each joint, and
+`Order.lean` says what order a layout shows.
+
 What this module does not claim: places for the links between things, which have no room of
-their own here; a layout that is the narrowest, since `beside` holds the whole rooms apart
+their own here (`Network.channels` of `Whatwg/Svg/Scene/Network.lean` places the links of
+a flow network); a layout that is the narrowest, since `beside` holds the whole rooms apart
 and not the things; anything of `over` beyond its room; a baseline. A room is counted in whole
 units that are not negative, so a part cannot have a negative size, and a gap cannot pull two
 parts over each other.

@@ -45,8 +45,9 @@ What the laws say:
 
 What this module does not claim. The laws here are of the data. That a turned cubic reads
 `1 - e (1 - s)` at every exact progress is `Easing.exact_out_cubic` of
-`Whatwg/Svg/Geometry/Ease.lean`; for stops it is the definition at each stop, and between two
-stops it is not proved. In whole numbers the two sides differ by the rounding, one per mille at
+`Whatwg/Svg/Geometry/Ease.lean`; for stops, and so for every easing, it is `Easing.exact_out`
+of `Whatwg/Svg/Geometry/Ease/Turn.lean`. In whole numbers the two sides differ by the rounding,
+one per mille at
 most, since one rounds down what the other rounds up. `inOut` halves each value with a
 division that rounds down, so a value of the first half is at most half a per mille under the
 exact half, and a value of the second half as much over it: the choice makes the easing its own
