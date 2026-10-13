@@ -1,4 +1,4 @@
-import Whatwg.Css.Syntax.Write
+import Whatwg.Css.Syntax.Tokenize
 
 /-!
 # Whatwg.Css.Syntax.Parse

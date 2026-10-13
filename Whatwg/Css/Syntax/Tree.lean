@@ -102,6 +102,22 @@ inductive Bracket where
   | curly
   deriving DecidableEq, Repr, Inhabited
 
+namespace Bracket
+
+/-- The token that opens a simple block. -/
+def opening : Bracket → Token
+  | .square => .openSquare
+  | .paren => .openParen
+  | .curly => .openCurly
+
+/-- The token that closes a simple block: the mirror of the one that opens it. -/
+def closing : Bracket → Token
+  | .square => .closeSquare
+  | .paren => .closeParen
+  | .curly => .closeCurly
+
+end Bracket
+
 /-- A component value: a preserved token, a function with its value, or a simple block with its
 value. -/
 inductive Component where

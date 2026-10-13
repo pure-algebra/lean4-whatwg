@@ -1,32 +1,8 @@
-#declarations format=1 generator=Gates.DeclSnapshot library=WhatwgHtml rows=9541 regenerate=lake exe whatwg_declsnapshot --write
+#declarations format=1 generator=Gates.DeclSnapshot library=WhatwgHtml rows=9517 regenerate=lake exe whatwg_declsnapshot --write
 #name	module	kind	origin	universes	type-sha256	axioms	frozen-by	mask	anchor	graph	counterexamples	record	route
 Lean.Parser.Category.htmlAttr	Whatwg.Html.Syntax.Elaborator	definition	authored	0	5f6347cce89be52c68443da16122aa64f8658af294659be40d9cec0b01a646d3	-	-	-	-	-	-	-	-
 Lean.Parser.Category.htmlName	Whatwg.Html.Syntax.Elaborator	definition	authored	0	5f6347cce89be52c68443da16122aa64f8658af294659be40d9cec0b01a646d3	-	-	-	-	-	-	-	-
 Lean.Parser.Category.htmlNode	Whatwg.Html.Syntax.Elaborator	definition	authored	0	5f6347cce89be52c68443da16122aa64f8658af294659be40d9cec0b01a646d3	-	-	-	-	-	-	-	-
-Whatwg.Css.Syntax.Component.tokens.eq_1	Whatwg.Html.Content.Structure.Selector.Laws	theorem	generated	0	74e0a34cc72e2f5b98c1a14d3c1a428bbb6883feb7d9cc7178db0afc5afe72a3	-	-	-	-	-	-	-	-
-Whatwg.Css.Syntax.Component.tokens.eq_2	Whatwg.Html.Content.Structure.Selector.Laws	theorem	generated	0	6babc5aa08b994d835b13f8e6153365e0535185aa77c59bb1aa2a3e4e0da46cb	-	-	-	-	-	-	-	-
-Whatwg.Css.Syntax.Component.tokens.eq_3	Whatwg.Html.Content.Structure.Selector.Laws	theorem	generated	0	b8a4dc171b6b8d7d6248f05194689c90dabe01913e5185575595141ffc579772	-	-	-	-	-	-	-	-
-Whatwg.Css.Syntax.Component.tokens.eq_def	Whatwg.Html.Content.Structure.Selector.Laws	theorem	generated	0	e676ec4805a9cb4e22d05254cf1f747e9e94daf4665bb2eaeeec0e55e38617a4	-	-	-	-	-	-	-	-
-Whatwg.Css.Syntax.Follows	Whatwg.Html.Content.Structure.Selector.Laws	definition	authored	0	3ba87080f5ce0b6068b1e25edf11d48d0eb726a9714a16c205ed695f668993d0	propext	-	-	-	-	-	-	-
-Whatwg.Css.Syntax.Value.quiet_append_comma	Whatwg.Html.Content.Structure.Selector.Laws	theorem	authored	0	30db18be93de54edeb45db1cb50243d99c74a318538cf9489d95eb2f1cf899b5	propext	-	-	-	-	-	-	-
-Whatwg.Css.Syntax.Value.quiet_append_of_follows	Whatwg.Html.Content.Structure.Selector.Laws	theorem	authored	0	67db521fecf600d37e9e9c2c99cc014f4d926ed90f1492899fc94edff20c406d	propext	-	-	-	-	-	-	-
-Whatwg.Css.Syntax.Value.quiet_append_space	Whatwg.Html.Content.Structure.Selector.Laws	theorem	authored	0	6b7a5b464d273463fb9971d100f4ee29663655e8bd70d934df77847f1873d515	propext	-	-	-	-	-	-	-
-Whatwg.Css.Syntax.Value.quiet_colon_cons	Whatwg.Html.Content.Structure.Selector.Laws	theorem	authored	0	89cf02486d6f2cc3e89d4f6e8624d61d01ee32df21681441b02a162d384eeb7d	propext	-	-	-	-	-	-	-
-Whatwg.Css.Syntax.Value.quiet_pseudo_call	Whatwg.Html.Content.Structure.Selector.Laws	theorem	authored	0	290a1cb810d6aec245e0232f7249576934170ef513b0bc67232b917b7c5ddbba	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
-Whatwg.Css.Syntax.Value.writable_append_comma	Whatwg.Html.Content.Structure.Selector.Laws	theorem	authored	0	0cc74694ff57d7a418bd619f0ec6cbe6597eee1c73f06a3cdc95bae3206c1d11	propext	-	-	-	-	-	-	-
-Whatwg.Css.Syntax.Value.writable_pseudo_call	Whatwg.Html.Content.Structure.Selector.Laws	theorem	authored	0	6f2f92b8cad4593d10441ab442884a98b92f4d47c13a3630fe843412fda18472	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
-Whatwg.Css.Syntax.calm_colon	Whatwg.Html.Content.Structure.Selector.Laws	theorem	authored	0	8456b38dd8d6672259641f7b86381943d7bd00d98fa25fedbb603695a54a2562	propext	-	-	-	-	-	-	-
-Whatwg.Css.Syntax.calm_colon.match_1_1	Whatwg.Html.Content.Structure.Selector.Laws	definition	generated	0	46bdbb502a06d07c6787d2038c82f3f824bbf925d40257e08924b9a04d20ff43	-	-	-	-	-	-	-	-
-Whatwg.Css.Syntax.calm_colon.match_1_3	Whatwg.Html.Content.Structure.Selector.Laws	definition	generated	0	a6754f6dd3b724e37e6a3ad50411e0d9c57871324168638aa83b96c20a24c237	-	-	-	-	-	-	-	-
-Whatwg.Css.Syntax.calm_fullStop	Whatwg.Html.Content.Structure.Selector.Laws	theorem	authored	0	ddf928a21c229b86e3377c21f820913a4bfad7ee50781cfb679351de4cc41de3	propext	-	-	-	-	-	-	-
-Whatwg.Css.Syntax.calm_openSquare	Whatwg.Html.Content.Structure.Selector.Laws	theorem	authored	0	beacf6395c6f643ee0d42a2df3f69088d14c356c0372f35fc42ccdba31ce23ec	propext	-	-	-	-	-	-	-
-Whatwg.Css.Syntax.calm_openSquare.match_1_1	Whatwg.Html.Content.Structure.Selector.Laws	definition	generated	0	2bbebb088987cfe5115cb1c094deea6c6fe0171f3404ee95dd95321b6bc25c3a	-	-	-	-	-	-	-	-
-Whatwg.Css.Syntax.calm_openSquare.match_1_3	Whatwg.Html.Content.Structure.Selector.Laws	definition	generated	0	009861b99ab3a1a8ce51c751bc74da1706a3e7a442259e63a7f314a815b68dcc	-	-	-	-	-	-	-	-
-Whatwg.Css.Syntax.follows_append	Whatwg.Html.Content.Structure.Selector.Laws	theorem	authored	0	80d79f58c6c0d86c27327a11e0627258708fbd5ccaf9a35ae56407a0de79780a	propext	-	-	-	-	-	-	-
-Whatwg.Css.Syntax.follows_cons_brackets	Whatwg.Html.Content.Structure.Selector.Laws	theorem	authored	0	035c3354efe9996e42841f168e32d1d1cf2364771010676ff251d19beb5a0404	propext	-	-	-	-	-	-	-
-Whatwg.Css.Syntax.follows_cons_token	Whatwg.Html.Content.Structure.Selector.Laws	theorem	authored	0	db284672c444df7365b256ba48c60bf5a160beb933e8bbac0c9b7e79cfddc004	propext	-	-	-	-	-	-	-
-Whatwg.Css.Syntax.follows_nil	Whatwg.Html.Content.Structure.Selector.Laws	theorem	authored	0	6bb5ce8000342ff4849c4200b79fdda1027010831eac3e317a19cc68c0adacd4	propext	-	-	-	-	-	-	-
-Whatwg.Css.Syntax.quiet_append_calm	Whatwg.Html.Content.Structure.Selector.Laws	theorem	authored	0	bfeef78d25455ea830bfff50ea7f965b1ea2be72b99f0e2278a94d22fe4e334f	propext	-	-	-	-	-	-	-
 Whatwg.Html.A.a_abbr	Whatwg.Html.Node.Combinators	definition	authored	0	b7e305955c8b2779841808640c78dd9ca4702415980856e1ca2a69504086b872	-	-	-	-	-	-	-	-
 Whatwg.Html.A.a_accept	Whatwg.Html.Node.Combinators	definition	authored	0	b7e305955c8b2779841808640c78dd9ca4702415980856e1ca2a69504086b872	-	-	-	-	-	-	-	-
 Whatwg.Html.A.a_accept_charset	Whatwg.Html.Node.Combinators	definition	authored	0	b7e305955c8b2779841808640c78dd9ca4702415980856e1ca2a69504086b872	-	-	-	-	-	-	-	-

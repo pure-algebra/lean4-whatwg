@@ -36,4 +36,8 @@ def join {α κ : Type} [BEq κ] (key : α → κ) (old new : List α) : Join α
 /-- The keys of a list are distinct: no two of its things have one key. -/
 def Distinct {α κ : Type} (key : α → κ) (l : List α) : Prop := (l.map key).Nodup
 
+/-- Whether the keys of a list are distinct: a program can test its pictures. -/
+instance {α κ : Type} [DecidableEq κ] (key : α → κ) (l : List α) : Decidable (Distinct key l) :=
+  inferInstanceAs (Decidable (l.map key).Nodup)
+
 end Whatwg.Svg.Scene

@@ -42,22 +42,6 @@ no semicolon at the top of a value, and so on).
 
 namespace Whatwg.Css.Syntax
 
-namespace Bracket
-
-/-- The token that opens a simple block. -/
-def opening : Bracket → Token
-  | .square => .openSquare
-  | .paren => .openParen
-  | .curly => .openCurly
-
-/-- The token that closes a simple block: the mirror of the one that opens it. -/
-def closing : Bracket → Token
-  | .square => .closeSquare
-  | .paren => .closeParen
-  | .curly => .closeCurly
-
-end Bracket
-
 /-! ## The tokens of a tree -/
 
 mutual

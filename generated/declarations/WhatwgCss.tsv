@@ -1,4 +1,4 @@
-#declarations format=1 generator=Gates.DeclSnapshot library=WhatwgCss rows=2746 regenerate=lake exe whatwg_declsnapshot --write
+#declarations format=1 generator=Gates.DeclSnapshot library=WhatwgCss rows=2769 regenerate=lake exe whatwg_declsnapshot --write
 #name	module	kind	origin	universes	type-sha256	axioms	frozen-by	mask	anchor	graph	counterexamples	record	route
 GetElem.getElem.hcongr_8	Whatwg.Css.Syntax.Tokenize	theorem	generated	3	3fdcc20dc1ead04eec133322e564d7802c0dd4831bb98d18f5c045a3234c697c	-	-	-	-	-	-	-	-
 Whatwg.Css.Data.Pairs.columns	Whatwg.Css.Data.Pairs	definition	authored	0	7e0b5e93114afeb4cfebd768cc5a3e1e87d5b69050cf5aa923a90cf890442778	-	-	-	-	-	-	-	-
@@ -8,7 +8,7 @@ Whatwg.Css.Data.Pairs.rows	Whatwg.Css.Data.Pairs	definition	authored	0	7e0b5e931
 Whatwg.Css.Data.Pairs.span	Whatwg.Css.Data.Pairs	definition	authored	0	b74b83b8e5804a000fd700627442efdf113819468782878fd05d23b2293a6139	-	-	-	-	-	-	-	-
 Whatwg.Css.Syntax.Bracket	Whatwg.Css.Syntax.Tree	inductive	authored	0	50bdba2d5863881f005509db232fe17f42bf02f6331fd501f1607c7d6004b6f7	-	-	-	-	-	-	-	-
 Whatwg.Css.Syntax.Bracket.casesOn	Whatwg.Css.Syntax.Tree	definition	authored	1	9a2f341518ac0f90ae9dfedd019767c2295fbc3f81e673fa0e7498bf7430dfab	-	-	-	-	-	-	-	-
-Whatwg.Css.Syntax.Bracket.closing	Whatwg.Css.Syntax.Write	definition	authored	0	1b2db6756e5a32658d64e558f050f7a222e431717e07d185d49e013d94a2e423	-	-	-	-	-	-	-	-
+Whatwg.Css.Syntax.Bracket.closing	Whatwg.Css.Syntax.Tree	definition	authored	0	1b2db6756e5a32658d64e558f050f7a222e431717e07d185d49e013d94a2e423	-	-	-	-	-	-	-	-
 Whatwg.Css.Syntax.Bracket.ctorElim	Whatwg.Css.Syntax.Tree	definition	authored	1	950dad61a0be1d0561ae0831e775f0d3a315e0baf00778961471f35b13b13675	-	-	-	-	-	-	-	-
 Whatwg.Css.Syntax.Bracket.ctorElimType	Whatwg.Css.Syntax.Tree	definition	generated	1	7ba1069c16a1bf586943fd8cd1157dbe07ca92e58e50938fc905303b3723c227	-	-	-	-	-	-	-	-
 Whatwg.Css.Syntax.Bracket.ctorIdx	Whatwg.Css.Syntax.Tree	definition	generated	0	a986573a717d84cfcb1ed5453658036973b802704910423734c99f474b383a34	-	-	-	-	-	-	-	-
@@ -19,8 +19,7 @@ Whatwg.Css.Syntax.Bracket.noConfusion	Whatwg.Css.Syntax.Tree	definition	authored
 Whatwg.Css.Syntax.Bracket.noConfusionType	Whatwg.Css.Syntax.Tree	definition	generated	1	ff6b1cf70f0ee59873d1287404880aa2bd7e40fb282080162e0ad7626a8ff5fb	-	-	-	-	-	-	-	-
 Whatwg.Css.Syntax.Bracket.ofNat	Whatwg.Css.Syntax.Tree	definition	generated	0	9d6a5c06ae00a57cbd10368c525fcaa21cf681b89b849c4667ea9c4d2c8b6426	-	-	-	-	-	-	-	-
 Whatwg.Css.Syntax.Bracket.ofNat_ctorIdx	Whatwg.Css.Syntax.Tree	theorem	generated	0	225308362901188efff6ed4978a29679bd981d6bf4637371defb4feaab3aab40	-	-	-	-	-	-	-	-
-Whatwg.Css.Syntax.Bracket.opening	Whatwg.Css.Syntax.Write	definition	authored	0	1b2db6756e5a32658d64e558f050f7a222e431717e07d185d49e013d94a2e423	-	-	-	-	-	-	-	-
-Whatwg.Css.Syntax.Bracket.opening.match_1	Whatwg.Css.Syntax.Write	definition	generated	1	8c8abf1dfd785ace4d508cecbb3c37d5974d0bba1e5a440ca0a5edef564e3505	-	-	-	-	-	-	-	-
+Whatwg.Css.Syntax.Bracket.opening	Whatwg.Css.Syntax.Tree	definition	authored	0	1b2db6756e5a32658d64e558f050f7a222e431717e07d185d49e013d94a2e423	-	-	-	-	-	-	-	-
 Whatwg.Css.Syntax.Bracket.paren	Whatwg.Css.Syntax.Tree	constructor	authored	0	79999719323a6660789a2994e9e0ce385c73be533273fd46f1e28ceafba9448d	-	-	-	-	-	-	-	-
 Whatwg.Css.Syntax.Bracket.paren.elim	Whatwg.Css.Syntax.Tree	definition	authored	1	e87c15deacf8a0afd674ca9eae6cce994622b5a59d862e83815c7cb0a30e8c4b	-	-	-	-	-	-	-	-
 Whatwg.Css.Syntax.Bracket.paren.sizeOf_spec	Whatwg.Css.Syntax.Tree	theorem	generated	0	4449f79101a0ec312a0cd0ee4a1a11c6143047c0dd2c7be5d697505c6e7ca577	-	-	-	-	-	-	-	-
@@ -234,9 +233,13 @@ Whatwg.Css.Syntax.Component.token.injEq	Whatwg.Css.Syntax.Tree	theorem	generated
 Whatwg.Css.Syntax.Component.token.noConfusion	Whatwg.Css.Syntax.Tree	definition	authored	1	4525838451cc0bb370d089020e4070602716aecb8470ac4c175988d38834d289	-	-	-	-	-	-	-	-
 Whatwg.Css.Syntax.Component.token.sizeOf_spec	Whatwg.Css.Syntax.Tree	theorem	generated	0	045bf860d28f3fe66b65deef2cc3cd159fbadc6742c85c65f31efd0de7d7693c	-	-	-	-	-	-	-	-
 Whatwg.Css.Syntax.Component.tokens	Whatwg.Css.Syntax.Write	definition	authored	0	2e4796d7421585177c7677acf089aced29b8d63e9f3b4b12fceea6bcfa55c073	-	-	-	-	-	-	-	-
+Whatwg.Css.Syntax.Component.tokens.eq_1	Whatwg.Css.Syntax.Build.Laws	theorem	generated	0	74e0a34cc72e2f5b98c1a14d3c1a428bbb6883feb7d9cc7178db0afc5afe72a3	-	-	-	-	-	-	-	-
 Whatwg.Css.Syntax.Component.tokens.eq_1	Whatwg.Css.Syntax.Parse.Component	theorem	generated	0	74e0a34cc72e2f5b98c1a14d3c1a428bbb6883feb7d9cc7178db0afc5afe72a3	-	-	-	-	-	-	-	-
+Whatwg.Css.Syntax.Component.tokens.eq_2	Whatwg.Css.Syntax.Build.Laws	theorem	generated	0	6babc5aa08b994d835b13f8e6153365e0535185aa77c59bb1aa2a3e4e0da46cb	-	-	-	-	-	-	-	-
 Whatwg.Css.Syntax.Component.tokens.eq_2	Whatwg.Css.Syntax.Parse.Component	theorem	generated	0	6babc5aa08b994d835b13f8e6153365e0535185aa77c59bb1aa2a3e4e0da46cb	-	-	-	-	-	-	-	-
+Whatwg.Css.Syntax.Component.tokens.eq_3	Whatwg.Css.Syntax.Build.Laws	theorem	generated	0	b8a4dc171b6b8d7d6248f05194689c90dabe01913e5185575595141ffc579772	-	-	-	-	-	-	-	-
 Whatwg.Css.Syntax.Component.tokens.eq_3	Whatwg.Css.Syntax.Parse.Component	theorem	generated	0	b8a4dc171b6b8d7d6248f05194689c90dabe01913e5185575595141ffc579772	-	-	-	-	-	-	-	-
+Whatwg.Css.Syntax.Component.tokens.eq_def	Whatwg.Css.Syntax.Build.Laws	theorem	generated	0	e676ec4805a9cb4e22d05254cf1f747e9e94daf4665bb2eaeeec0e55e38617a4	-	-	-	-	-	-	-	-
 Whatwg.Css.Syntax.Component.tokens.eq_def	Whatwg.Css.Syntax.Parse.Component	theorem	generated	0	e676ec4805a9cb4e22d05254cf1f747e9e94daf4665bb2eaeeec0e55e38617a4	-	-	-	-	-	-	-	-
 Whatwg.Css.Syntax.Component.tokens.match_1	Whatwg.Css.Syntax.Write	definition	generated	1	055d86152a34db090fb35cc7060b0b3cc8fa4da3d06d53762c29ecf7d1e871d9	-	-	-	-	-	-	-	-
 Whatwg.Css.Syntax.Component.tokensAll	Whatwg.Css.Syntax.Write	definition	authored	0	abfcf4abc28a7e0d4e6eff04f49f473878883ebf352248b31b3172869ae8f4b5	-	-	-	-	-	-	-	-
@@ -309,6 +312,7 @@ Whatwg.Css.Syntax.Declaration.tokensAll.match_1	Whatwg.Css.Syntax.Write	definiti
 Whatwg.Css.Syntax.Declaration.tokensAll_isEmpty	Whatwg.Css.Syntax.Parse.Rule	theorem	authored	0	05d5e66a9147000770a5ed0092b622b8ce07c93f24d2508eef11968bfb68c7db	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Css.Syntax.Declaration.tokens_append	Whatwg.Css.Syntax.Parse.Declaration	theorem	authored	0	e23ff8403c0326ce93160dcd91c17faacfd65f46548e74160f7d7070a93c5197	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Css.Syntax.Declaration.value	Whatwg.Css.Syntax.Tree	definition	authored	0	b7a441078f0bd7292dbc0074d0cb198775ce8e036c99aa3552fdfd2958bad7a3	-	-	-	-	-	-	-	-
+Whatwg.Css.Syntax.Follows	Whatwg.Css.Syntax.Build.Laws	definition	authored	0	3ba87080f5ce0b6068b1e25edf11d48d0eb726a9714a16c205ed695f668993d0	propext	-	-	-	-	-	-	-
 Whatwg.Css.Syntax.HashFlag	Whatwg.Css.Syntax.Tree	inductive	authored	0	50bdba2d5863881f005509db232fe17f42bf02f6331fd501f1607c7d6004b6f7	-	-	-	-	-	-	-	-
 Whatwg.Css.Syntax.HashFlag.casesOn	Whatwg.Css.Syntax.Tree	definition	authored	1	c1e60df1106d2baa5a3c7a9ba4dff1b53fc4cd753ea8ca90176b663c71ade542	-	-	-	-	-	-	-	-
 Whatwg.Css.Syntax.HashFlag.ctorElim	Whatwg.Css.Syntax.Tree	definition	authored	1	f1538818a4a6f9a785d72715eb38b6abf59393b558cbe07c5c6da71637ecda09	-	-	-	-	-	-	-	-
@@ -946,12 +950,17 @@ Whatwg.Css.Syntax.Value.list.match_1	Whatwg.Css.Syntax.Build	definition	generate
 Whatwg.Css.Syntax.Value.ofText	Whatwg.Css.Syntax.Build	definition	authored	0	7f5c4d84ad08f7223df589ad0b3c9060f2a24ef7c44ee14258dd9231a8340a5c	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Css.Syntax.Value.quiet	Whatwg.Css.Syntax.Build	definition	authored	0	ee6f28700376d0c03960d1861322e070703ab3b1433fe299ff132bfa53f69370	propext	-	-	-	-	-	-	-
 Whatwg.Css.Syntax.Value.quiet.eq_1	Whatwg.Css.Syntax.Build.Laws	theorem	generated	0	12a56e02d0ea5f882c367516b9eca1cda7b5f7ba14d61ab7b8051657bda5a794	propext	-	-	-	-	-	-	-
+Whatwg.Css.Syntax.Value.quiet_append_comma	Whatwg.Css.Syntax.Build.Laws	theorem	authored	0	30db18be93de54edeb45db1cb50243d99c74a318538cf9489d95eb2f1cf899b5	propext	-	-	-	-	-	-	-
+Whatwg.Css.Syntax.Value.quiet_append_of_follows	Whatwg.Css.Syntax.Build.Laws	theorem	authored	0	67db521fecf600d37e9e9c2c99cc014f4d926ed90f1492899fc94edff20c406d	propext	-	-	-	-	-	-	-
+Whatwg.Css.Syntax.Value.quiet_append_space	Whatwg.Css.Syntax.Build.Laws	theorem	authored	0	6b7a5b464d273463fb9971d100f4ee29663655e8bd70d934df77847f1873d515	propext	-	-	-	-	-	-	-
+Whatwg.Css.Syntax.Value.quiet_colon_cons	Whatwg.Css.Syntax.Build.Laws	theorem	authored	0	89cf02486d6f2cc3e89d4f6e8624d61d01ee32df21681441b02a162d384eeb7d	propext	-	-	-	-	-	-	-
 Whatwg.Css.Syntax.Value.quiet_commas	Whatwg.Css.Syntax.Build.Laws	theorem	authored	0	19c08d61bf538ce293ab161f37bc793f7dc3151f9fac792f48471bf4e5ebdb1c	propext	-	-	-	-	-	-	-
 Whatwg.Css.Syntax.Value.quiet_commas.match_1_1	Whatwg.Css.Syntax.Build.Laws	definition	generated	0	8d8f92e132ad4c560b0c04c8c47a662364041ee6cf4d0e627d419fd21516d265	-	-	-	-	-	-	-	-
 Whatwg.Css.Syntax.Value.quiet_cons_comma	Whatwg.Css.Syntax.Build.Laws	theorem	authored	0	38966ca65277f6c199ed7117917f1d1433169c85839a23807680b4350d6383db	propext	-	-	-	-	-	-	-
 Whatwg.Css.Syntax.Value.quiet_cons_space	Whatwg.Css.Syntax.Build.Laws	theorem	authored	0	d238a247bd101c3dbdabbcf14b4a514aaacfc4052787168d489c67147691239d	propext	-	-	-	-	-	-	-
 Whatwg.Css.Syntax.Value.quiet_list	Whatwg.Css.Syntax.Build.Laws	theorem	authored	0	b59b8d9d19ee1e61d5f5faf7dbb0179d624b06652ba931f526469b0e23f8e8a4	propext	-	-	-	-	-	-	-
 Whatwg.Css.Syntax.Value.quiet_list.match_1_1	Whatwg.Css.Syntax.Build.Laws	definition	generated	0	ce32e4669ca7a2f525652698bdab2481aa55e5b5a4a36fbc4e1ea97bb5957621	-	-	-	-	-	-	-	-
+Whatwg.Css.Syntax.Value.quiet_pseudo_call	Whatwg.Css.Syntax.Build.Laws	theorem	authored	0	290a1cb810d6aec245e0232f7249576934170ef513b0bc67232b917b7c5ddbba	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Css.Syntax.Value.quiet_singleton	Whatwg.Css.Syntax.Build.Laws	theorem	authored	0	fb95830d92606ff6ee51b991bf23537202ac23a67f31b7e5d845e3a4400a075f	propext	-	-	-	-	-	-	-
 Whatwg.Css.Syntax.Value.quiet_space_cons	Whatwg.Css.Syntax.Build.Laws	theorem	authored	0	0ec2e0a4c8273b31d7f31f23fef0f1392cdab6818ca04c30fc46c37c1108acfa	propext	-	-	-	-	-	-	-
 Whatwg.Css.Syntax.Value.quiet_spaced	Whatwg.Css.Syntax.Build.Laws	theorem	authored	0	0b268eed063945e99a26dac15f72b2deb7253a7eb9fce8315f2e91e8264c149c	propext	-	-	-	-	-	-	-
@@ -967,11 +976,13 @@ Whatwg.Css.Syntax.Value.trim	Whatwg.Css.Syntax.Build	definition	authored	0	7ba3f
 Whatwg.Css.Syntax.Value.writable	Whatwg.Css.Syntax.Build	definition	authored	0	ee6f28700376d0c03960d1861322e070703ab3b1433fe299ff132bfa53f69370	propext	-	-	-	-	-	-	-
 Whatwg.Css.Syntax.Value.writable.eq_1	Whatwg.Css.Syntax.Build.Laws	theorem	generated	0	c1d61c8be03a05bd9ac13af424fac9d20358bf00a68973435c4c316828f6a75f	propext	-	-	-	-	-	-	-
 Whatwg.Css.Syntax.Value.writable_append	Whatwg.Css.Syntax.Build.Laws	theorem	authored	0	b75ad9f4212706fb5f27fb535a86f70d87f3f56d090096bea1652b4c3c85d249	propext	-	-	-	-	-	-	-
+Whatwg.Css.Syntax.Value.writable_append_comma	Whatwg.Css.Syntax.Build.Laws	theorem	authored	0	0cc74694ff57d7a418bd619f0ec6cbe6597eee1c73f06a3cdc95bae3206c1d11	propext	-	-	-	-	-	-	-
 Whatwg.Css.Syntax.Value.writable_commas	Whatwg.Css.Syntax.Build.Laws	theorem	authored	0	e55ac3147b3637b108d6609e3f84ad2df98dbc533dc6521e4cc6e36c933a5720	propext	-	-	-	-	-	-	-
 Whatwg.Css.Syntax.Value.writable_commas.match_1_1	Whatwg.Css.Syntax.Build.Laws	definition	generated	0	8af700337cce957137491ec761e443d1243e3f90712434ec915a8e70f6207975	propext	-	-	-	-	-	-	-
 Whatwg.Css.Syntax.Value.writable_cons	Whatwg.Css.Syntax.Build.Laws	theorem	authored	0	82617f047bab496b17c57e20426286d5fd182485cb33370d59e7f172ca564887	propext	-	-	-	-	-	-	-
 Whatwg.Css.Syntax.Value.writable_list	Whatwg.Css.Syntax.Build.Laws	theorem	authored	0	9aba918723d2e69525b01d8c44a073285f2cf3984cb63f1ff08a1c56aec4cebf	propext	-	-	-	-	-	-	-
 Whatwg.Css.Syntax.Value.writable_list.match_1_1	Whatwg.Css.Syntax.Build.Laws	definition	generated	0	142df4cacbaa86bb7598c3f8e559ff24b7c6c9b325a214ea44a656d8f03d8771	propext	-	-	-	-	-	-	-
+Whatwg.Css.Syntax.Value.writable_pseudo_call	Whatwg.Css.Syntax.Build.Laws	theorem	authored	0	6f2f92b8cad4593d10441ab442884a98b92f4d47c13a3630fe843412fda18472	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Css.Syntax.Value.writable_singleton	Whatwg.Css.Syntax.Build.Laws	theorem	authored	0	9aca90c38997802a1e0845e06033e442df6a551d6f0a2c64f5351760286eaaf8	propext	-	-	-	-	-	-	-
 Whatwg.Css.Syntax.Value.writable_spaced	Whatwg.Css.Syntax.Build.Laws	theorem	authored	0	f6cd7b6c9dfff5e8355fdf62368b18658301bc9fd4b35e35070774f5d527900e	propext	-	-	-	-	-	-	-
 Whatwg.Css.Syntax.Value.writable_spaced.match_1_1	Whatwg.Css.Syntax.Build.Laws	definition	generated	0	2de0b543ae3d9a5569a8278edc56b7ebcfe1a4a5dc7f1833b8947e3f85356ed6	propext	-	-	-	-	-	-	-
@@ -985,6 +996,13 @@ Whatwg.Css.Syntax.blockAmongOthers_of_block	Whatwg.Css.Syntax.Parse.Rule	theorem
 Whatwg.Css.Syntax.blockShape	Whatwg.Css.Syntax.Parse.Lines	theorem	authored	0	3c959fc41e9a132357e4c0058f2081584cede093db97d28a75914fc69a5f0cb0	propext	-	-	-	-	-	-	-
 Whatwg.Css.Syntax.blockTokens	Whatwg.Css.Syntax.Write	definition	authored	0	6ca89c57bd3de44ed4853424ba561cdcfcad6e82b2ef47c9064b7afc70f842b3	-	-	-	-	-	-	-	-
 Whatwg.Css.Syntax.blockTokens_shape	Whatwg.Css.Syntax.Parse.Lines	theorem	authored	0	3c29ddfbb0e5490801cd000ab586b84425ebda7cf0b27de85eadb4f905f552e1	propext	-	-	-	-	-	-	-
+Whatwg.Css.Syntax.calm_colon	Whatwg.Css.Syntax.Build.Laws	theorem	authored	0	8456b38dd8d6672259641f7b86381943d7bd00d98fa25fedbb603695a54a2562	propext	-	-	-	-	-	-	-
+Whatwg.Css.Syntax.calm_colon.match_1_1	Whatwg.Css.Syntax.Build.Laws	definition	generated	0	f8651d552eb2d8745ea06c2149a3dceb73ac7986479b70ec7bcfa286a43d7236	-	-	-	-	-	-	-	-
+Whatwg.Css.Syntax.calm_colon.match_1_3	Whatwg.Css.Syntax.Build.Laws	definition	generated	0	619a4272102038723bc21521c73626adab0aac09f9a87faa5edc5eb2d27e658e	-	-	-	-	-	-	-	-
+Whatwg.Css.Syntax.calm_fullStop	Whatwg.Css.Syntax.Build.Laws	theorem	authored	0	ddf928a21c229b86e3377c21f820913a4bfad7ee50781cfb679351de4cc41de3	propext	-	-	-	-	-	-	-
+Whatwg.Css.Syntax.calm_openSquare	Whatwg.Css.Syntax.Build.Laws	theorem	authored	0	beacf6395c6f643ee0d42a2df3f69088d14c356c0372f35fc42ccdba31ce23ec	propext	-	-	-	-	-	-	-
+Whatwg.Css.Syntax.calm_openSquare.match_1_1	Whatwg.Css.Syntax.Build.Laws	definition	generated	0	5feaa0b8dff6ef6e1daf1f5f270bef75de8157dc5f0662d96c3b8d0213eca06f	-	-	-	-	-	-	-	-
+Whatwg.Css.Syntax.calm_openSquare.match_1_3	Whatwg.Css.Syntax.Build.Laws	definition	generated	0	1a0f31d23899c22f0116c711dbebabb445f2fa879cbe647a85753e9e847bd14a	-	-	-	-	-	-	-	-
 Whatwg.Css.Syntax.codePointOfHex	Whatwg.Css.Syntax.Tokenize	definition	authored	0	3fca13e764be81340090561eeb3043f973598f0c383421c8b1dd734c9999ee72	-	-	-	-	-	-	-	-
 Whatwg.Css.Syntax.codePointOfHex.eq_1	Whatwg.Css.Syntax.Laws.String	theorem	generated	0	0d6f92b7676cb13a60c4b2ee43a758cf9ac0241c9e909b4a2f9f5a8c89bd9001	-	-	-	-	-	-	-	-
 Whatwg.Css.Syntax.collapse	Whatwg.Css.Syntax.Serialize	definition	authored	0	5e48a024882ff406b611d75ff61ffaaab14883d9137e71203e9a9a8543de7f7e	-	-	-	-	-	-	-	-
@@ -1336,6 +1354,10 @@ Whatwg.Css.Syntax.filter_not_dropWhile	Whatwg.Css.Syntax.Parse.Rule	theorem	auth
 Whatwg.Css.Syntax.fixedDigits	Whatwg.Css.Syntax.Serialize	definition	authored	0	ff04665778680a8f6cb52c027c479b477ea51a0a6fb6d515bfcb898751679455	-	-	-	-	-	-	-	-
 Whatwg.Css.Syntax.fixedDigits.eq_1	Whatwg.Css.Syntax.Laws.Number	theorem	generated	0	2276fb0e5134886e13314ed31d1d467270d05cde81276a10249bc9ed69a5e4b6	-	-	-	-	-	-	-	-
 Whatwg.Css.Syntax.foldr_consDeclaration	Whatwg.Css.Syntax.Parse.Rule	theorem	authored	0	b9bb3eacc3a30b99ded89313b7e5e54be35c96e211bd9a3176e418acdc17719f	propext	-	-	-	-	-	-	-
+Whatwg.Css.Syntax.follows_append	Whatwg.Css.Syntax.Build.Laws	theorem	authored	0	80d79f58c6c0d86c27327a11e0627258708fbd5ccaf9a35ae56407a0de79780a	propext	-	-	-	-	-	-	-
+Whatwg.Css.Syntax.follows_cons_brackets	Whatwg.Css.Syntax.Build.Laws	theorem	authored	0	035c3354efe9996e42841f168e32d1d1cf2364771010676ff251d19beb5a0404	propext	-	-	-	-	-	-	-
+Whatwg.Css.Syntax.follows_cons_token	Whatwg.Css.Syntax.Build.Laws	theorem	authored	0	db284672c444df7365b256ba48c60bf5a160beb933e8bbac0c9b7e79cfddc004	propext	-	-	-	-	-	-	-
+Whatwg.Css.Syntax.follows_nil	Whatwg.Css.Syntax.Build.Laws	theorem	authored	0	6bb5ce8000342ff4849c4200b79fdda1027010831eac3e317a19cc68c0adacd4	propext	-	-	-	-	-	-	-
 Whatwg.Css.Syntax.fractionDigits	Whatwg.Css.Syntax.Serialize	definition	authored	0	d59fdb9d6b66a30f3ba02ffe83e515be80108b37baef75ac329573eb3db37e9d	-	-	-	-	-	-	-	-
 Whatwg.Css.Syntax.fractionDigits.go	Whatwg.Css.Syntax.Serialize	definition	authored	0	44843df88303bc271241d34459cf77d6906c333d95448268376d6ea560c4e414	-	-	-	-	-	-	-	-
 Whatwg.Css.Syntax.fractionDigits.go.match_1	Whatwg.Css.Syntax.Serialize	definition	generated	1	b7f58f441e4946c918d5a3248933e2b14467037aa3043b9e530f06a20cd65fdf	-	-	-	-	-	-	-	-
@@ -1552,6 +1574,7 @@ Whatwg.Css.Syntax.preludeOpens.eq_2	Whatwg.Css.Syntax.Parse.Rule	theorem	generat
 Whatwg.Css.Syntax.prelude_length_lt	Whatwg.Css.Syntax.Parse	theorem	authored	0	a9c7713f0a22a25a366681ff4ecc0910f057a41da99c343376ec16020321e2aa	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Css.Syntax.qualified_head_nested	Whatwg.Css.Syntax.Parse.Rule	theorem	authored	0	21535b39b3056f7e7f8a35395d35c921351c1b50cf2697925c552342668d85fe	propext,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Css.Syntax.qualified_head_top	Whatwg.Css.Syntax.Parse.Rule	theorem	authored	0	f778cf3d073327b48d59c40077e4f110a63dfbd2b9d3be02e7f1cdedb7d319a8	propext,Quot.sound	-	-	-	-	-	-	-
+Whatwg.Css.Syntax.quiet_append_calm	Whatwg.Css.Syntax.Build.Laws	theorem	authored	0	bfeef78d25455ea830bfff50ea7f965b1ea2be72b99f0e2278a94d22fe4e334f	propext	-	-	-	-	-	-	-
 Whatwg.Css.Syntax.quiet_append_comma	Whatwg.Css.Syntax.Build.Laws	theorem	authored	0	6a7c6f125db3aa39c9305c946d6ce798d359425ac4eb1d7a659abb9d838976d9	propext	-	-	-	-	-	-	-
 Whatwg.Css.Syntax.quiet_append_sep	Whatwg.Css.Syntax.Build.Laws	theorem	authored	0	b669cfb2babf2070b0b837521004e2b45131c5474e3b90634fa76e4a63d47d62	propext	-	-	-	-	-	-	-
 Whatwg.Css.Syntax.quiet_append_whitespace	Whatwg.Css.Syntax.Build.Laws	theorem	authored	0	a8ecef2afd03c00258f8fc2aded07095f50a8e5235717a01c3cb7df9e7bde6cf	propext	-	-	-	-	-	-	-

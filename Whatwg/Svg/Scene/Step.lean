@@ -55,8 +55,7 @@ plan says, and a caller that puts it in stages keeps the last picture and not th
 holds two lists and a plan and no proof: that the keys of a picture are distinct is a premise of
 the laws that need it, and a program decides it of its own pictures.
 
-The instance at the head of this module, which decides whether the keys of a list are distinct,
-belongs in `Whatwg/Svg/Scene/Join.lean`, beside `Distinct`.
+The instance deciding whether keys are distinct lives beside `Distinct` in `Whatwg/Svg/Scene/Join.lean`.
 
 Every law here depends on `propext` and `Quot.sound` at most.
 -/
@@ -64,10 +63,6 @@ Every law here depends on `propext` and `Quot.sound` at most.
 namespace Whatwg.Svg.Scene
 
 variable {α κ : Type}
-
-/-- Whether the keys of a list are distinct: a program can test its pictures. -/
-instance [DecidableEq κ] (key : α → κ) (l : List α) : Decidable (Distinct key l) :=
-  inferInstanceAs (Decidable (l.map key).Nodup)
 
 /-- **The stages of a step**: the kept things and the things that leave come first, and then the
 new things enter level by level (`Motion.staged`). -/

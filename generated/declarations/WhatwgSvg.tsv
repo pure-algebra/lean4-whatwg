@@ -4353,7 +4353,7 @@ Whatwg.Svg.Scene.instBoxedIBox	Whatwg.Svg.Scene.Extent	definition	authored	0	ef4
 Whatwg.Svg.Scene.instBoxedICubic	Whatwg.Svg.Scene.Extent	definition	authored	0	c85fe0c4be9541859eeb26855e6cead05eb96b7086d2f3f9c7f5ccdd273b11b5	propext,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Svg.Scene.instBoxedIVec	Whatwg.Svg.Scene.Extent	definition	authored	0	5ba9577ede728151068319dc1697e77a0bf64f30f219b470311ed5c57dd8dd9d	propext	-	-	-	-	-	-	-
 Whatwg.Svg.Scene.instDecidableAtRest	Whatwg.Svg.Scene.Motion	definition	authored	0	a47ee03434977a56c8016b4e94be7533787a6bce711d637528a5816ceec5ef9d	-	-	-	-	-	-	-	-
-Whatwg.Svg.Scene.instDecidableDistinctOfDecidableEq	Whatwg.Svg.Scene.Step	definition	authored	0	5f92081932db716e7e6d974642acda3ecb7dee0743249cd5e7c26d25d7cfa026	-	-	-	-	-	-	-	-
+Whatwg.Svg.Scene.instDecidableDistinctOfDecidableEq	Whatwg.Svg.Scene.Join	definition	authored	0	90b7982a35c7807a488f7378e558039df4983ee01cc2c4f98123d2e1139c44cb	-	-	-	-	-	-	-	-
 Whatwg.Svg.Scene.instDecidableEqBand	Whatwg.Svg.Scene.Scale.Band	definition	authored	0	9eea41d382b78a17190b05c8227fc703b4bb8d5499f18d4b1a9259e558664824	-	-	-	-	-	-	-	-
 Whatwg.Svg.Scene.instDecidableEqBand.decEq	Whatwg.Svg.Scene.Scale.Band	definition	authored	0	612291adcd139f7d74a374cd9568b63e623e678fdc5e88b1ca4a25ee3ce2ba1b	-	-	-	-	-	-	-	-
 Whatwg.Svg.Scene.instDecidableEqBand.decEq.match_1	Whatwg.Svg.Scene.Scale.Band	definition	generated	1	454c35c770b49bcc343310486c1716b7b854ea1e1b3e55ba4182796b8f5893c4	-	-	-	-	-	-	-	-
