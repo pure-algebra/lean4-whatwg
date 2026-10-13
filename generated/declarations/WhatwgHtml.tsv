@@ -1,4 +1,4 @@
-#declarations format=1 generator=Gates.DeclSnapshot library=WhatwgHtml rows=9328 regenerate=lake exe whatwg_declsnapshot --write
+#declarations format=1 generator=Gates.DeclSnapshot library=WhatwgHtml rows=9352 regenerate=lake exe whatwg_declsnapshot --write
 #name	module	kind	origin	universes	type-sha256	axioms	frozen-by	mask	anchor	graph	counterexamples	record	route
 Lean.Parser.Category.htmlAttr	Whatwg.Html.Syntax.Elaborator	definition	authored	0	5f6347cce89be52c68443da16122aa64f8658af294659be40d9cec0b01a646d3	-	-	-	-	-	-	-	-
 Lean.Parser.Category.htmlName	Whatwg.Html.Syntax.Elaborator	definition	authored	0	5f6347cce89be52c68443da16122aa64f8658af294659be40d9cec0b01a646d3	-	-	-	-	-	-	-	-
@@ -7909,6 +7909,25 @@ Whatwg.Html.Svg.Frame.userWidth	Whatwg.Html.Node.SvgBuild	definition	authored	0	
 Whatwg.Html.Svg.Frame.userWidth.eq_1	Whatwg.Html.Node.SvgBuild	theorem	generated	0	1ae723a4b195b8437ace5e3df221e6bc45acec9a6e4f594641bcb5d22ec7b5bc	-	-	-	-	-	-	-	-
 Whatwg.Html.Svg.Frame.viewBox	Whatwg.Html.Node.SvgBuild	definition	authored	0	332f95a07a5db0b32531d48b77e1f3005c66b254a82ff152df02b870a54b48da	-	-	-	-	-	-	-	-
 Whatwg.Html.Svg.Frame.width	Whatwg.Html.Node.SvgBuild	definition	authored	0	4e74b9e886227a7d6cad066be7022749103175ad90ca8246789f65e1cc4c53ca	-	-	-	-	-	-	-	-
+Whatwg.Html.Svg.Inspect	Whatwg.Html.Node.SvgInspect	inductive	authored	0	50bdba2d5863881f005509db232fe17f42bf02f6331fd501f1607c7d6004b6f7	-	-	-	-	-	-	-	-
+Whatwg.Html.Svg.Inspect.casesOn	Whatwg.Html.Node.SvgInspect	definition	authored	1	e7e0564c319656b8daf7fada5c73a885559ddc004c2aecdc7efc4163bc03327d	-	-	-	-	-	-	-	-
+Whatwg.Html.Svg.Inspect.comb	Whatwg.Html.Node.SvgInspect	definition	authored	0	cb5edf799a6e376276f0dd0c50b95e75f6bcb007ae67d4a8bf3128f94d71c178	-	-	-	-	-	-	-	-
+Whatwg.Html.Svg.Inspect.ctorIdx	Whatwg.Html.Node.SvgInspect	definition	generated	0	cc945ab4edc27ff33d7201f17e41241db50fcb7a3a82f8709a88db5a5c0acae5	-	-	-	-	-	-	-	-
+Whatwg.Html.Svg.Inspect.jump	Whatwg.Html.Node.SvgInspect	definition	authored	0	cb5edf799a6e376276f0dd0c50b95e75f6bcb007ae67d4a8bf3128f94d71c178	-	-	-	-	-	-	-	-
+Whatwg.Html.Svg.Inspect.kink	Whatwg.Html.Node.SvgInspect	definition	authored	0	cb5edf799a6e376276f0dd0c50b95e75f6bcb007ae67d4a8bf3128f94d71c178	-	-	-	-	-	-	-	-
+Whatwg.Html.Svg.Inspect.mark	Whatwg.Html.Node.SvgInspect	definition	authored	0	cd525430c0654edb32c0ae3e98c3c4651db1c62301b1c9c37e92d5bc2050f0bc	-	-	-	-	-	-	-	-
+Whatwg.Html.Svg.Inspect.mk	Whatwg.Html.Node.SvgInspect	constructor	authored	0	0a99a2dd469b33da350457890743f107ba794138008ebd3ac4107bb609c9fa2d	-	-	-	-	-	-	-	-
+Whatwg.Html.Svg.Inspect.mk.inj	Whatwg.Html.Node.SvgInspect	theorem	generated	0	f49eb771e75997aac88af359749a63721b93cfe53124ad6932074fd0c50593d2	-	-	-	-	-	-	-	-
+Whatwg.Html.Svg.Inspect.mk.injEq	Whatwg.Html.Node.SvgInspect	theorem	generated	0	9dd9fbdee5554d92588d1107992460abbc26e00d0d446dc6abebd742f673e32a	propext	-	-	-	-	-	-	-
+Whatwg.Html.Svg.Inspect.mk.noConfusion	Whatwg.Html.Node.SvgInspect	definition	authored	1	4c605673c07a4a11c84c5eb4c54e565d76c54c85b5edf917ecf84e03ad394c15	-	-	-	-	-	-	-	-
+Whatwg.Html.Svg.Inspect.mk.sizeOf_spec	Whatwg.Html.Node.SvgInspect	theorem	generated	0	cec4338ca66c74e88f9996441bcc10b54a29247f0b52e7e7ec73683f7adccdc2	-	-	-	-	-	-	-	-
+Whatwg.Html.Svg.Inspect.noConfusion	Whatwg.Html.Node.SvgInspect	definition	authored	1	1da67e09b7a76a0f050d9d41fcce7ac7a729b5ab4917370a3a668f14fa2ca54c	-	-	-	-	-	-	-	-
+Whatwg.Html.Svg.Inspect.noConfusionType	Whatwg.Html.Node.SvgInspect	definition	generated	1	940de61afbfbef423deba76d137a318208eb153679327c35c210886c01a1c90d	-	-	-	-	-	-	-	-
+Whatwg.Html.Svg.Inspect.rec	Whatwg.Html.Node.SvgInspect	recursor	authored	1	fc01ad58513f98779f4010fd5349e4e4d396e889b04a86eed96b3385bf9e105a	-	-	-	-	-	-	-	-
+Whatwg.Html.Svg.Inspect.recOn	Whatwg.Html.Node.SvgInspect	definition	authored	1	e7e0564c319656b8daf7fada5c73a885559ddc004c2aecdc7efc4163bc03327d	-	-	-	-	-	-	-	-
+Whatwg.Html.Svg.Inspect.samples	Whatwg.Html.Node.SvgInspect	definition	authored	0	f57845e618840f96baed80bdd5fe3448ff5eea2333deaa2759fc9a044612306e	-	-	-	-	-	-	-	-
+Whatwg.Html.Svg.Inspect.scale	Whatwg.Html.Node.SvgInspect	definition	authored	0	cd525430c0654edb32c0ae3e98c3c4651db1c62301b1c9c37e92d5bc2050f0bc	-	-	-	-	-	-	-	-
+Whatwg.Html.Svg.Inspect.width	Whatwg.Html.Node.SvgInspect	definition	authored	0	cd525430c0654edb32c0ae3e98c3c4651db1c62301b1c9c37e92d5bc2050f0bc	-	-	-	-	-	-	-	-
 Whatwg.Html.Svg.Moving	Whatwg.Html.Node.SvgStep	definition	authored	0	50bdba2d5863881f005509db232fe17f42bf02f6331fd501f1607c7d6004b6f7	propext	-	-	-	-	-	-	-
 Whatwg.Html.Svg.Ref	Whatwg.Html.Node.SvgDefs	inductive	authored	0	1826119011715f1d2c649d851657f1b782f454fb3f2d1107b3ccef772e858248	-	-	-	-	-	-	-	-
 Whatwg.Html.Svg.Ref.casesOn	Whatwg.Html.Node.SvgDefs	definition	authored	1	2101784a081163e76dea42f37fd7308ea67d304c29b172c26625a7a66d033896	-	-	-	-	-	-	-	-
@@ -7980,6 +7999,7 @@ Whatwg.Html.Svg.caption	Whatwg.Html.Node.SvgFigure	definition	authored	0	f306134
 Whatwg.Html.Svg.cased	Whatwg.Html.Node.SvgCasing	definition	authored	0	34351bef202dc2049978cd05c6ade7f926ccf841edcfcd7327bc880633c53541	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Html.Svg.casedByUse	Whatwg.Html.Node.SvgCasing	definition	authored	0	b5c3993edbd5c43d0bfd73f7c5178d909110e4636387695239e6abc23ac496b7	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Html.Svg.casedByUse.match_1	Whatwg.Html.Node.SvgCasing	definition	generated	1	99110b9cda401f85f6c0a8ded02320e3cb43ce1acb045dd2670718f17bca090e	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
+Whatwg.Html.Svg.casedWebs	Whatwg.Html.Node.SvgCasing	definition	authored	0	0cab94ec13eaad87c942bc65a6de8021fc7ee199df964ea271843d8e924eac2e	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Html.Svg.cased_order	Whatwg.Html.Node.SvgCasing	theorem	authored	0	baf03a4e25d3053d1c2248ec1ee889561f0d759ec3fd26b27735c5c43723638a	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Html.Svg.circle	Whatwg.Html.Node.SvgBuild	definition	authored	0	641b2d16fd54942a3cd61f2e27e01bb0e7344a11e695f568bd30e127e2b52b41	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Html.Svg.clipPath	Whatwg.Html.Node.SvgBuild	definition	authored	0	6b9909244f1f494408b41cb69e8d303819dd041a218e70ae9be220c22cc8ff48	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
@@ -8007,6 +8027,10 @@ Whatwg.Html.Svg.g	Whatwg.Html.Node.SvgBuild	definition	authored	0	4d8894f8b525cc
 Whatwg.Html.Svg.g.eq_1	Whatwg.Html.Node.SvgBuild	theorem	generated	0	bec6b937c3d66ee863e8b1a9dad82e0bc4abaf371273dbe5ba0d4a823fd14ff7	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Html.Svg.ids_withDefs	Whatwg.Html.Node.SvgDefs.Laws	theorem	authored	0	7d3d429a6e3e34479f6179aee97144f78a3e72ea1c2f107d894754f50e27bb78	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Html.Svg.image	Whatwg.Html.Node.SvgBuild	definition	authored	0	516163ab88d2a380ee12f69381ff5b1a7916139ec722d3aaded4181ad77d2c47	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
+Whatwg.Html.Svg.inspect	Whatwg.Html.Node.SvgInspect	definition	authored	0	8a85c48651749c63fea20e238864aabbdde45123a1623426a46294eb7333d882	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
+Whatwg.Html.Svg.inspect.match_1	Whatwg.Html.Node.SvgInspect	definition	generated	1	77baa4a02e551cc7e983f3d56798554d96c67d9bff7bcf2a7a70f45f81fdb314	-	-	-	-	-	-	-	-
+Whatwg.Html.Svg.inspect.match_3	Whatwg.Html.Node.SvgInspect	definition	generated	1	9fc1a105f5b51c0a9dce1ea96825f7dfd3838b3c3d9e3a2f751ff48a0e77b727	-	-	-	-	-	-	-	-
+Whatwg.Html.Svg.inspect.match_5	Whatwg.Html.Node.SvgInspect	definition	generated	1	091a48781747d3f62cda43e8ea61b7346557c7ab93be5cb075ca5205cebb6c61	-	-	-	-	-	-	-	-
 Whatwg.Html.Svg.instCoeRefPaintPaint	Whatwg.Html.Node.SvgDefs	definition	authored	0	4f1219183ed9b2600906409aaafe2e346429de85cc6804ce0b4c2d2945d24b93	-	-	-	-	-	-	-	-
 Whatwg.Html.Svg.instDecidableEqFrame	Whatwg.Html.Node.SvgBuild	definition	authored	0	beb268b3f43e15094dd40535979a22caef06225cb15b948637ab4a4aa0ef163d	-	-	-	-	-	-	-	-
 Whatwg.Html.Svg.instDecidableEqFrame.decEq	Whatwg.Html.Node.SvgBuild	definition	authored	0	b7470cb1f527dd81890d29fa72a472755a7f8d127c33c34616492521531ee846	-	-	-	-	-	-	-	-

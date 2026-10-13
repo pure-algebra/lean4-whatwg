@@ -564,6 +564,13 @@ seat's proposals of S1, changed where §3.1 changes them.
 | SV-124 | the changes of a stroke | `Whatwg/Svg/Geometry/Tube/Motion.lean`, lean4-effect4's ask W33: a bend by the intrinsic mix, a width, a swell (at the eased progress, where lean4-effect4's event reads the linear one) and a window, the first and the last through a pose; a track timed by the scene's `Transition`; a thing under all its tracks at once, generic in the consumer's mark. A track that is over stands at its change's end (`Track.at_done`, `Track.at_end`); every moment of a bend keeps the bend law whatever the easing (`Change.at_bends`). |
 | SV-125 | SVG animation | `Whatwg/Html/Node/SvgSmil.lean`, lean4-effect4's ask W32: one attribute animated through its values at the moments of a span, nothing where none changes (`animate_still`); an outline written with every segment a `C`, so the moments of a morph share their commands. What the timing attributes mean is from memory: SVG Animations is not sealed. Not written: a still picture for reduced motion. |
 | SV-126 | a cased union of bodies | `Whatwg/Html/Node/SvgCasing.lean`: interiors drawn as casing (filled and stroked two lines in ink) and then interior (the ground), every casing first (`cased_order`), directly or each path defined once and drawn twice by `use`. That the union shows one line is a fact of painting that no law states. |
+| SV-127 | the one join | `Whatwg/Svg/Geometry/Tube/Blend.lean`, on the owner's words of 2026-10-13 and the Effect4 coordinator's brief: every notch where two bodies meet is blended in closed form, with no sampled search. A body near a join is its medial elements (runs, arcs and ends); the walls' crossing nearest the junction, clear of every body of the join, is found piece against piece (two lines, a line and a circle, two circles by their radical line, one root rounded down); the pieces' walls are tried before the round caps, and a straight end's wall runs on past the end by its half width. The corner is the cubic smooth minimum where both walls are straight, the Hermite cubic where one is an arc or a cap and it turns the arc's way, and otherwise the rolling ball of the prototype's `crotchWeb` (G1); a notch more acute than about 73° is the ball's, round. The band and the ball's radius are rules of the widths, or a notch's own; the ball may shrink to a half or a quarter. Computed in the notch's own frame (the junction the origin, the band the unit), so a moved and scaled figure has exactly the moved and scaled blend (`Notch.blend_similar`, `Notch.web_similar`). Joins: a dock, a crotch, a wye, a fork (the arms' notch, each arm's outer and inner walls against the trunk's, the cap corners as fallbacks) and an arrival. |
+| SV-128 | corners with no jump of curvature | `Whatwg/Svg/Geometry/Corner.lean`, the research note's A3, A6 and A8, adopted on the coordinator's direction in place of the circular fillet: the cubic smooth minimum of two straight edges (two cubics, three control points of each half on its edge, the halves meeting with one velocity and one second difference), the one-cubic corner `(T₁, X, X, T₂)`, and the Hermite cubic from a straight edge into an arc (no curvature at its start, the arc's at its end: `2 ((P₂ - P₁) × (P₃ - P₂)) = 3 κ δ₁³`). Exact in rationals where the normals and the corner are. |
+| SV-129 | the class of a joint | `Whatwg/Svg/Geometry/Joint.lean`: a gap, a corner (G0), one tangent (G1), one curvature (G2), read from control points exactly, the G2 test `x² |Q₁ - Q₀|⁶ = y² |P₃ - P₂|⁶` with equal signs; a leg of no length is classed by its tangent alone. The red controls of the note's section F stand in the batteries: a quarter circle between two lines, and slice S23's smoothstep stretch, are G1. |
+| SV-130 | coalescence | `Whatwg/Svg/Geometry/Tube/Coalesce.lean`: two equal discs closed by a ball on each side, parametrised by the neck's half width so that every point is rational; twelve anchors at every moment with no kink (`kinklessLoop_outline`); the area in closed form, its angle by Euler's arctangent series; the neck at equal steps at the moments `(k/m)²` (the note's E5); the centres' distance by a bisection whose bracket is proved, the area's conservation a finite evaluation to `10⁻⁹`. The neck stays circular, so that its area has a closed form. Unequal discs are not built. |
+| SV-131 | smooth bulges | `Whatwg/Svg/Geometry/Tube/Bulge.lean`: a rise as data (the smoothstep, the smootherstep, the note's trapezoid and triangle splines); on a straight tube a side is the profile's exact cubics (the trapezoid spline meets the pipe with no curvature), elsewhere it is sampled as slice S23's stretch; the ramp three times the change of width; a swell drawn as a bulb (B4), a disc and the four notches where it crosses the pipe, each a band of twice its rise. The clamped C2 spline of the design note was not built: the note's exact cubics replace it on straight tubes. |
+| SV-132 | inspection | `Whatwg/Svg/Geometry/Comb.lean` and `Whatwg/Html/Node/SvgInspect.lean`: the curvature comb of any list of cubics with no root, its tip `p - s (v × a) v⊥ / |v|⁴`, its envelope, and a mark at every joint below one curvature; the area of a closed outline as drawn, exactly (`Cubic.loopArea`); `Svg.casedWebs` of `Whatwg/Html/Node/SvgCasing.lean` strokes a web only along its curve, so its chords leave no ink inside thin bodies. |
+| SV-133 | graph edges as tubes | `Whatwg/Svg/Geometry/Tube/Route.lean`: a route of a stub, an S of two arcs at the bend radius and a stub, arriving square (`route_finishHeading`) and keeping the bend law (`route_bends`); a split by da Vinci's rule or by sum (`splitWidth_square_le`), angled at Murray's 75° or tangential; an arrival docked on a frame's side, its flare a share of the rule's, and a taper; the bend guard of every width (`bendGuard_firm`). The note's three questions for the owner stand open behind these parameters. |
 
 ## 5. Slices
 
@@ -1614,12 +1621,11 @@ is built behind a parameter where that is cheap, and the receipt says which.
 | --- | --- | --- |
 | `Geometry/Corner.lean` | `Corner.smin`, `Corner.one`, `Corner.hermite` | the smooth minimum's halves lie on their edges at their ends and meet with one velocity and one second difference; the one-cubic corner and the Hermite cubic start with no curvature; the Hermite cubic ends with the arc's |
 | `Geometry/Joint.lean` | `Joint`, `Cubic.joint`, `Cubic.joints` | the class of a joint read from control points, exactly |
-| `Geometry/Tube/Blend.lean` | `Tube.Medial`, `Tube.Blend`, `Tube.Notch`, `Notch.blend`, `Notch.web`, `Join.dock`, `Join.crotch`, `Join.wye`, `Join.fork`, `Join.arrival`, `Join.webs` | the web is closed; a moved and scaled figure has the moved and scaled blend; the arc leaves each wall along it |
+| `Geometry/Tube/Blend.lean` | `Tube.Medial`, `Tube.Blend`, `Tube.Notch`, `Notch.blend`, `Notch.web`, `Notch.webCurve`, `Join.dock`, `Join.crotch`, `Join.wye`, `Join.fork`, `Join.arrival`, `Join.webs`, `Join.pairs` | the web is closed; a moved and scaled figure has the moved and scaled blend; the arc leaves each wall along it |
 | `Geometry/Tube/Coalesce.lean` | `Coalesce.pair`, `Coalesce.outline`, `Coalesce.area`, `Coalesce.at` | the outline is closed and has no kink; it is moved and scaled with its discs; the bisection keeps the target between its ends |
-| `Geometry/Clamped.lean` | `Curve.clamped` | the curve passes through its points with its end tangents; C² at every inner point; reproduces a cubic on its knots |
 | `Geometry/Tube/Bulge.lean` | `Tube.Profile`, `Profile.at`, `Stretch.rampFor`, `Tube.bulge` | closed; moved; the sides leave and reach the edge along the tube |
 | `Geometry/Tube/Route.lean` | `Tube.Port`, `Tube.route`, `Tube.split`, `Tube.arrival` | a route leaves and arrives along its ports' normals and keeps the bend law; a split's widths keep Leonardo's rule |
-| `Geometry/Comb.lean`, `Html/Node/SvgInspect.lean` | `Cubic.comb`, `Cubic.kinks`, `Svg.inspect` | a kinkless list has no mark |
+| `Geometry/Comb.lean`, `Html/Node/SvgInspect.lean`, `Svg.casedWebs` in `Html/Node/SvgCasing.lean` | `Cubic.comb`, `Cubic.marks`, `Cubic.loopArea`, `Svg.inspect`, `Svg.casedWebs` | a straight segment's comb lies on it; a tooth where the velocity is nothing has no length; a straight segment sweeps the triangle of its ends |
 
 **Assurance route.** As in S23: each new geometry module is routed to the leaf `SVG-LF-GRAMMAR`,
 whose receipts gain the laws above; the writer stands under the unrouted prefix `Whatwg.Html`
@@ -1630,6 +1636,59 @@ browser renders it to be looked at at eight times its size.
 **Not claimed.** That a web lies inside the union of its bodies and the corner; that a blend exists
 for every pair of walls; the conservation of a coalescence's area as a theorem; that the cubic of
 an arc is within a stated distance of the arc; that a route avoids other boxes.
+
+**As built (2026-10-13).** Rulings SV-127 to SV-133 and R-S51 of `COORDINATION.md` are the record. The
+design changed in the ways the research note asked, and in the six below that the large renders forced,
+each found by looking at the probe at eight times its size; the seventh is an instrument added to check
+the coalescence:
+
+- **Acute notches are round.** The smooth minimum's tip has the radius `k sin(φ/2) / (4 cos²(φ/2))`
+  (from its parabola in the distance coordinates and the map to the plane): `0.354 k` at a right angle,
+  `0.112 k` at 45°. At the wye of the prototype (a notch of a few degrees) and the 45° dock it read as a
+  beak, so a notch whose angle's cosine exceeds `2/7` (about 73°, where that radius is a third of the
+  ball's) is the ball's (`Tube.acute`). Murray's fork (75°) stays G2.
+- **The Hermite cubic is refused** where the circle turns against the cubic's own turn (a convex disc
+  beyond a concave fillet, as at a bulb: one cubic would change the sign of its curvature, and the comb
+  spiked), and where its leg passes the circle's turn back towards the straight wall.
+- **A G2 web closes beside its corner**, inside both bodies (`Tube.inside`), and along an arc wall,
+  not at the far junction: near the corner both walls' casings lie within a line of the other's wall,
+  and no interior covered them (a tick of ink at a fork of 14). A web reaches no deeper than half of a
+  thin body's interior, and `Svg.casedWebs` strokes a web only along its curve, so its chords leave no
+  ink inside thin bodies.
+- **A fork has five notches**: the arms', each arm's outer wall against the trunk's, and each arm's
+  inner wall against the trunk's round end, the last two fallbacks drawn only where the arms' notch has
+  no blend (at a fork of 28 the arms' walls cross inside the trunk's cap). A straight end's wall runs on
+  past the end by its half width when crossings are looked for (Murray's fork with the trunk ending at
+  the fork point crosses the cap 0.12 px below the wall's line), and the pieces' walls are tried before
+  the caps. A notch may carry a band of its own (a bulb's fillets, twice its rise), and the ball may
+  shrink to a half or a quarter.
+- **An arrival's junction stands inside the frame**, and a body of no width keeps every point clear.
+- **Walls that only touch make no notch.** Where two walls cross within about a degree of tangency (a
+  trunk and arms of one width, lean4-effect4's `alternative`), the outline already keeps its tangent,
+  and which way leads away from the straight wall is decided by rounding alone: the two sides of a
+  mirrored fork were blended differently. Such a crossing now has no blend, and a foot at the end of a
+  piece counts to within the tolerance on both sides alike.
+- **The area as drawn** (`Cubic.loopArea`, exact by Green's theorem over the Bernstein form) checks the
+  coalescence's closed form independently of the bisection that solves it: the drawn outline holds it
+  to within `3·10⁻⁴` at every moment, the quarter arcs' handle bulging by `2.7·10⁻⁴` of the radius.
+
+Not built from the table: the clamped C² spline (`Curve.clamped`), which the note's exact cubics replace
+on straight tubes; a bent tube's bulge is sampled as slice S23's stretch is. Unequal discs in a
+coalescence.
+
+How it was checked. Every module was built alone as it landed, then the whole tree (1063 jobs; the
+in-tree gate over 59,478 declarations). Four batteries: `WhatwgTest/Svg/Blend.lean` (the smooth
+minimum at a right angle, the joint classes of the corners and of two red controls, the prototype's own
+crotch ball to a thousandth of a pixel, the kinds of every notch of lean4-effect4's glyph `parallel` and
+of Murray's fork, the coalescence's area kept to `10⁻⁹` at every moment of a film), `Bulge.lean` (the
+trapezoid spline at its knots from its cubics, every joint of a vessel G2 and of the smoothstep's G1),
+`Route.lean` (a route ends at its far port, the splits' notches, the arrival, the bend guard) and
+`WhatwgTest/Html/SvgInspect.lean`. `workshop/BlendProbe.lean` draws every form at the widths 10, 14,
+20 and 28, eight times larger, with combs and joint marks, into `docs/research/2026-10-13-s24-probe/`
+with `index.html`; Chrome 155 rendered them, and the seat looked at each. The trunk of 10 is paired with
+arms of 10, the proportion's least body: arms of 7 left ink where they overlap the trunk's round end at
+a shallow angle, covered by both casings and neither interior, a limit of the casing look below the
+proportion.
 
 ## 6. Anticipated proof graph
 
@@ -1779,3 +1838,4 @@ builds its pictures as trees.
 | S16 | 2026-10-12 | `Whatwg/Svg/Data/Mask/Laws.lean` and `Whatwg/Svg/Value/Bank.lean`, with the seventeen proofs of totality of the value grammars as terms; `Whatwg/Svg/Scene/Together.lean`, `Resume.lean`, `Tree/Edit.lean` and `Strip.lean`; `Plan.lean` on `Frame.lean`, with `Plan.Single`, `Plan.MovesBy` and the poses of a step, and the laws of `Stage.lean`, `Resume.lean` and `Together.lean` that belong to `Plan`, `Frame`, `Motion/Laws` and `Join/Laws` moved there; the ports `WhatwgTest/Html/SvgMotion.lean` and `SvgStroke.lean`; the fence of `SVG-PG-MOTION` at eleven modules and of `SVG-PG-SEAM` at twelve; `workshop/Closure.lean`, `workshop/ResumeProbe.lean` with its page, `workshop/TreeProbe.lean` on `Tree.replace`; rulings SV-87 to SV-92; the record is ruling R-S31 |
 | S17 | 2026-10-12 | `Whatwg/Svg/Scene/Step.lean` and `Step/Laws.lean`; `Whatwg/Svg/Geometry/Spring.lean` with `Spring/Laws.lean`, `Resume.lean` and `Follow.lean`; `Whatwg/Html/Node/Css.lean`, `SvgStep.lean`, `SvgLit.lean`, `SvgKeyword.lean`, `SvgDefs.lean` with its laws, `SvgKit.lean`, `Check.lean`, `SvgFigure.lean`, `SvgDocument.lean`; `Whatwg/Html/Content/Document.lean` with its laws; `SvgMotion.lean` on data and one record; `Explain.lean` with `Refusal.describe`; eight test modules and two probes; the full build (871 jobs), the trust gate and its self-test (77 s on a loaded machine), the declaration snapshot (20,814 declarations), the ledger (203 modules with one owner each) and the citations pass; the kernel replay and the schema gates were not run; rulings SV-93 to SV-98, and R-S33 |
 | S23 | 2026-10-13 | `Whatwg/Svg/Geometry/`: `Angle`, `Anchor`, `Tube` with `Tube/Laws`, `Tube/Body`, `Tube/Stretch`, `Tube/Parting`, `Tube/Dock`, `Tube/Motion`, and `CatmullRom`; `Whatwg/Html/Node/SvgSmil.lean` and `SvgCasing.lean`; three batteries and `workshop/TubeProbe.lean` with its three pictures; the leaf `SVG-LF-GRAMMAR` routes the geometry and the fence of `SVG-PG-MOTION` gains `Tube/Motion`; rulings SV-116 to SV-126; the record is ruling R-S50 |
+| S24 | 2026-10-13 | `Whatwg/Svg/Geometry/`: `Corner`, `Joint`, `Comb`, `Tube/Blend`, `Tube/Coalesce`, `Tube/Bulge`, `Tube/Route`; `Whatwg/Html/Node/SvgInspect.lean` and `Svg.casedWebs` in `SvgCasing.lean`; four batteries and `workshop/BlendProbe.lean` with its pictures; the leaf `SVG-LF-GRAMMAR` routes the geometry; the research note of lean4-effect4 adopted mid-slice; rulings SV-127 to SV-133; the record is ruling R-S51 |

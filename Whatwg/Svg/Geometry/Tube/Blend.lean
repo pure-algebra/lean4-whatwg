@@ -191,16 +191,32 @@ def Medial.guide (σ reach : Rat) : Medial → Option Guide
     else none
   | .point p _ => some (.circle p reach)
 
+/-- The tolerance of a ball that touches a wall, in the frame's unit: a millionth. -/
+def slack : Rat := 1 / 1000000
+
+/-- **The foot of a point lies on the element**: along a run, within the sweep of an arc, or on the
+side of a point that its cap faces, each to within the tolerance, so that a foot at the end of a piece,
+where a wall leaves another tangentially, counts on both sides of a mirrored figure alike. -/
+def Medial.holds (C : Vec) : Medial → Bool
+  | .run a d len => decide (-slack ≤ (C - a).dot d) && decide ((C - a).dot d ≤ len + slack)
+  | .arc c a b rc =>
+    let sg : Rat := if 0 < rc then 1 else -1
+    let e := slack * (a - c).normSq
+    decide (-e ≤ sg * (a - c).cross (C - c)) && decide (-e ≤ sg * (C - c).cross (b - c))
+  | .point p out => decide (-slack ≤ (C - p).dot out)
+
 /-- **The points of a line at a distance from a point**: `p + s d` with `|p + s d - c| = r`, the roots
-of a quadratic, its root rounded down at `places` places. -/
+of a quadratic, its root rounded down at `places` places. A discriminant less than nothing by no more
+than the tolerance is a tangency, so that a crossing of two walls that touch is found on both sides of
+a mirrored figure alike. -/
 def lineCircle (p d c : Vec) (r : Rat) (places : Nat) : List Vec :=
   let q := d.dot d
   let w := p - c
   let b := d.dot w
   let disc := b * b - q * (w.dot w - r * r)
-  if q = 0 ∨ disc < 0 then []
+  if q = 0 ∨ disc < -(slack * q) then []
   else
-    let root := sqrtDown disc places
+    let root := sqrtDown (max 0 disc) places
     [p + Vec.scale ((-b - root) / q) d, p + Vec.scale ((-b + root) / q) d]
 
 /-- **Where two guides meet**: two lines in one point; a line and a circle where a quadratic has its
@@ -215,17 +231,6 @@ def Guide.meet (places : Nat) : Guide → Guide → List Vec
     else lineCircle (c + Vec.scale ((r * r - r' * r' + (c' - c).dot (c' - c)) / (2 * (c' - c).dot (c' - c))) (c' - c))
       (c' - c).perp c r places
 
-/-- **The foot of a ball's centre lies on the element**: along a run, within the sweep of an arc,
-or on the side of a point that its cap faces. -/
-def Medial.holds (C : Vec) : Medial → Bool
-  | .run a d len => decide (0 ≤ (C - a).dot d) && decide ((C - a).dot d ≤ len)
-  | .arc c a b rc =>
-    let sg : Rat := if 0 < rc then 1 else -1
-    decide (0 ≤ sg * (a - c).cross (C - c)) && decide (0 ≤ sg * (C - c).cross (b - c))
-  | .point p out => decide (0 ≤ (C - p).dot out)
-
-/-- The tolerance of a ball that touches a wall, in the frame's unit: a millionth. -/
-def slack : Rat := 1 / 1000000
 
 /-- **A ball whose centre is `C` keeps out of an element's body**: its centre is at least `reach` off
 the element, less the tolerance; every point does so for a reach no more than the tolerance, a body of
@@ -298,6 +303,20 @@ def Medial.wallNormal (σ half : Rat) (X : Vec) : Medial → Vec
   | .run _ d _ => Vec.scale σ d.perp
   | .arc c _ _ rc => Vec.scale (-σ / (rc - σ * half)) (X - c)
   | .point p _ => Vec.scale (1 / half) (X - p)
+
+/-- **The direction of an element's wall** at its point `X`, either way along it: a run's, or a quarter
+turn of the radius of an arc or a point. -/
+def Medial.tangentAt (X : Vec) : Medial → Vec
+  | .run _ d _ => d
+  | .arc c _ _ _ => (X - c).perp
+  | .point p _ => (X - p).perp
+
+/-- **Two walls touch at `X`**, crossing within about a degree of each other (the sine of their angle
+below `1/50`): no notch, since the outline already keeps its tangent there. -/
+def Medial.touches (X : Vec) (e f : Medial) : Bool :=
+  let a := e.tangentAt X
+  let b := f.tangentAt X
+  decide (2500 * (a.cross b * a.cross b) < a.normSq * b.normSq)
 
 /-- The circle of an element's wall `half` off its centre line on the side `σ`, as its centre and the
 factor of its outward normal: an arc's, and a point's; none for a run. -/
@@ -536,7 +555,8 @@ of every body, the walls of the pieces first and the round caps only where those
 smooth minimum of band `k` where both are straight there, the Hermite cubic where
 one is an arc; and where they cross nowhere clear, where they are arcs, or where those do not fit,
 the ball of radius `ρ`, or a half or a quarter of it where that does not fit, which is also every
-blend where `g2` is false. The bodies narrower by `grow`; the web reaches `deep₀` into each body, or
+blend where `g2` is false. Where the walls only touch at their crossing, within about a degree, there is
+no notch, and no blend. The bodies narrower by `grow`; the web reaches `deep₀` into each body, or
 half of the narrower body's half width where that is less, so that it stays inside. -/
 def blendIn (n : Notch) (k ρ grow deep₀ : Rat) (places : Nat) (g2 : Bool := true) : Option Blend :=
   let pa := n.a.medials places
@@ -556,6 +576,7 @@ def blendIn (n : Notch) (k ρ grow deep₀ : Rat) (places : Nat) (g2 : Bool := t
   match crossing with
   | none => ball ()
   | some (X, e, f) =>
+    if e.touches X f then none else
     match e, f with
     | .run a da la, .run b db lb =>
       match n.sminBlend X a da la b db lb k deep with

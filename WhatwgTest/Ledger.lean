@@ -73,8 +73,10 @@ value, a cubic segment, a box, an affine map, outlines, a root, the curves of d3
 segments, and the writer of segments. Since slice S12 it holds the seam between whole units and
 exact numbers, and a stroke of varying width. From slice S12 to slice S13 it also held the layer
 with no rational number, `Whatwg.Svg.Scene`: since slice S14 the passive data of that layer is
-the leaf `SVG-LF-SCENE` and motion is the graph `SVG-PG-MOTION` (ruling SV-79). It contributes
-to the representation edge of `SVG-PG-SEAM`. -/
+the leaf `SVG-LF-SCENE` and motion is the graph `SVG-PG-MOTION` (ruling SV-79). Since slice S23 it
+holds the tube and its bodies, and since slice S24 the joins of bodies, their corners, the check of a
+joint and the comb, a coalescence, bulges and routes. It contributes to the representation edge of
+`SVG-PG-SEAM`. -/
 def svgGrammar : Leaf where
   id := "SVG-LF-GRAMMAR"
   document := "docs/SVG-PACKAGE-PLAN.md"
@@ -116,7 +118,9 @@ def svgGrammar : Leaf where
     `Whatwg.Svg.Value.Curve.monotoneX_falls, `Whatwg.Svg.Value.Angle.dir, `Whatwg.Svg.Value.Anchor,
     `Whatwg.Svg.Value.Tube, `Whatwg.Svg.Value.Tube.mix_bends, `Whatwg.Svg.Value.Tube.outline,
     `Whatwg.Svg.Value.Tube.stretch, `Whatwg.Svg.Value.Tube.parting, `Whatwg.Svg.Value.Tube.fillet,
-    `Whatwg.Svg.Value.Curve.catmullRomCubics]
+    `Whatwg.Svg.Value.Curve.catmullRomCubics, `Whatwg.Svg.Value.Corner.smin, `Whatwg.Svg.Value.Cubic.joint,
+    `Whatwg.Svg.Value.Cubic.comb, `Whatwg.Svg.Value.Tube.Notch.blend, `Whatwg.Svg.Value.Coalesce.outline,
+    `Whatwg.Svg.Value.Tube.bulge, `Whatwg.Svg.Value.Tube.route]
   parent := some ("SVG-PG-SEAM", .representation)
   receipts := [
     .theorems [`Whatwg.Svg.Value.Syn.read_print, `Whatwg.Svg.Value.Syn.check_print,
@@ -196,7 +200,19 @@ def svgGrammar : Leaf where
       `Whatwg.Svg.Value.Tube.stretch_move, `Whatwg.Svg.Value.Tube.closed_parting,
       `Whatwg.Svg.Value.Tube.parting_move, `Whatwg.Svg.Value.Tube.closed_web,
       `Whatwg.Svg.Value.Tube.fillet_centre_line, `Whatwg.Svg.Value.Curve.catmullRom_move,
-      `Whatwg.Svg.Value.Curve.catmullRomSegment_meets],
+      `Whatwg.Svg.Value.Curve.catmullRomSegment_meets, `Whatwg.Svg.Value.Corner.smin_velocity,
+      `Whatwg.Svg.Value.Corner.smin_bend, `Whatwg.Svg.Value.Corner.smin_start_flat,
+      `Whatwg.Svg.Value.Corner.smin_end_flat, `Whatwg.Svg.Value.Corner.one_flat,
+      `Whatwg.Svg.Value.Corner.hermite_flat, `Whatwg.Svg.Value.Corner.hermite_bend,
+      `Whatwg.Svg.Value.Tube.inFrame_similar, `Whatwg.Svg.Value.Tube.Notch.blend_similar,
+      `Whatwg.Svg.Value.Tube.Notch.web_similar, `Whatwg.Svg.Value.Tube.Blend.closed_web,
+      `Whatwg.Svg.Value.Tube.touch_normal, `Whatwg.Svg.Value.Coalesce.closed_outline,
+      `Whatwg.Svg.Value.Coalesce.outline_move, `Whatwg.Svg.Value.Coalesce.kinklessLoop_outline,
+      `Whatwg.Svg.Value.Coalesce.bisect_bracket, `Whatwg.Svg.Value.Coalesce.bisect_width,
+      `Whatwg.Svg.Value.Tube.closed_bulge, `Whatwg.Svg.Value.Cubic.tooth_line,
+      `Whatwg.Svg.Value.Cubic.sweep_line,
+      `Whatwg.Svg.Value.Tube.route_finishHeading, `Whatwg.Svg.Value.Tube.route_bends,
+      `Whatwg.Svg.Value.Tube.splitWidth_square_le, `Whatwg.Svg.Value.Tube.bendGuard_firm],
     .modules [`WhatwgTest.Svg.Grammar, `WhatwgTest.Svg.Number, `WhatwgTest.Svg.Path,
       `WhatwgTest.Svg.Points, `WhatwgTest.Svg.ViewBox, `WhatwgTest.Svg.Transform,
       `WhatwgTest.Svg.Length, `WhatwgTest.Svg.Extent, `WhatwgTest.Svg.Lists,
@@ -205,7 +221,7 @@ def svgGrammar : Leaf where
       `WhatwgTest.Svg.Refusal, `WhatwgTest.Svg.D3Shape, `WhatwgTest.Svg.D3Monotone,
       `WhatwgTest.Svg.Monotone, `WhatwgTest.Svg.D3Through, `WhatwgTest.Svg.StackLayers,
       `WhatwgTest.Svg.D3Natural, `WhatwgTest.Svg.Around, `WhatwgTest.Svg.Tube,
-      `WhatwgTest.Svg.D3CatmullRom]]
+      `WhatwgTest.Svg.D3CatmullRom, `WhatwgTest.Svg.Blend, `WhatwgTest.Svg.Bulge, `WhatwgTest.Svg.Route]]
 
 /-- The leaf-receipt record `SVG-LF-SCENE`: the passive data of the layer with no rational
 number, `Whatwg.Svg.Scene`, under the strict axiom ceiling (ruling SV-79 of

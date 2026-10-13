@@ -24,8 +24,13 @@ cubics meet with no common tangent; a tangent, one where the curvature jumps. A 
 (`Cubic.Kinkless`) has none of the first two classes at a joint whose legs have length, since its
 neighbours meet with one direction; that law is not stated here, and the battery reads it.
 
+**The area as drawn** (`Cubic.loopArea`): the sum of each cubic's sweep from the origin, exactly, by
+Green's theorem over the Bernstein form; a straight segment sweeps the triangle of its ends
+(`sweep_line`). Beside a closed form it measures what the cubics' approximation of an arc adds.
+
 What this module does not claim: that the envelope through the tips is the curvature's graph between
-them; that the parameters are evenly spaced along the curve.
+them; that the parameters are evenly spaced along the curve; that `loopArea` is the area of an outline
+that crosses itself.
 -/
 
 namespace Whatwg.Svg.Value
@@ -58,6 +63,23 @@ def marks (cs : List Cubic) : List (Vec × Joint) :=
 /-- **The marks of a closed outline's joints**, the joint where it closes last. -/
 def loopMarks (cs : List Cubic) : List (Vec × Joint) :=
   (cs.zip (loopJoints cs)).map fun (c, j) => (c.p3, j)
+
+/-- **The signed area a cubic sweeps from the origin**, exactly: half of `∫ B × B'`, by Green's theorem
+over the Bernstein form, `3/10 (P₀ × P₁) + 3/20 (P₀ × P₂) + 1/20 (P₀ × P₃) + 3/20 (P₁ × P₂) +
+3/20 (P₁ × P₃) + 3/10 (P₂ × P₃)`. -/
+def sweep (c : Cubic) : Rat :=
+  3 / 10 * c.p0.cross c.p1 + 3 / 20 * c.p0.cross c.p2 + 1 / 20 * c.p0.cross c.p3 +
+    3 / 20 * c.p1.cross c.p2 + 3 / 20 * c.p1.cross c.p3 + 3 / 10 * c.p2.cross c.p3
+
+/-- **The area of a closed outline as drawn**, exactly: the sum of its cubics' sweeps, signed by the way
+it runs. An instrument beside a closed form: what is drawn, not what is meant. -/
+def loopArea (cs : List Cubic) : Rat := (cs.map sweep).sum
+
+/-- **A straight segment sweeps the triangle of its ends** with the origin: half of their cross
+product. -/
+theorem sweep_line (a b : Vec) : (line a b).sweep = a.cross b / 2 := by
+  simp only [sweep, line, Vec.cross, Vec.lerp]
+  grind
 
 /-- The tooth at a parameter where the velocity is nothing has no length. -/
 theorem tooth_still (c : Cubic) (s t : Rat) (h : c.velocity t = Vec.zero) : (c.tooth s t).1 = (c.tooth s t).2 := by

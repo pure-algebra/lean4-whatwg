@@ -2,6 +2,7 @@ import Whatwg.Svg.Geometry.Tube.Blend
 import Whatwg.Svg.Geometry.Joint
 import Whatwg.Svg.Geometry.Stroke
 import Whatwg.Svg.Geometry.Tube.Coalesce
+import Whatwg.Svg.Geometry.Comb
 
 /-!
 # WhatwgTest.Svg.Blend
@@ -151,6 +152,12 @@ def branch : Tube := ⟨⟨70, 60⟩, -(pi / 4), 14, [⟨50, 0⟩]⟩
   let e := Coalesce.area 5 d n / (2 * Angle.pi * 25) - 1
   decide (e * 1000000000 < 1 ∧ -e * 1000000000 < 1)
 #guard (Coalesce.film 5 6).head?.map (·.2.2) = some 10 ∧ (Coalesce.film 5 6).getLast?.map (·.2.2) = some (Angle.pi * 5 / 2)
+-- the closed form is the area meant; the outline as drawn, its arcs as cubics, holds it to within
+-- `3·10⁻⁴` of itself at every moment (the quarter arcs' handle `κ` bulges by `2.7·10⁻⁴` of the radius)
+#guard (Coalesce.film 5 6).all fun (_, n, d) =>
+  let e := Cubic.loopArea (Coalesce.outline ⟨0, 0⟩ ⟨1, 0⟩ 5 d n) / Coalesce.area 5 d n
+  let f := max e (-e) - 1
+  decide (f * 10000 < 3 ∧ -f * 10000 < 3)
 -- at every moment of the film the outline is twelve cubics, so a browser carries its path
 #guard (Coalesce.film 5 6).all fun (_, n, d) => (Coalesce.outline ⟨0, 0⟩ ⟨1, 0⟩ 5 d n).length == 12
 -- where the disc meets the ball the curvature jumps, as a circle meeting a circle must; at the neck and
