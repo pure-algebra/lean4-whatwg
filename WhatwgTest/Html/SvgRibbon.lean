@@ -160,6 +160,25 @@ theorem width_add (o : Organic) {p q : Rat} (hf : 0 ≤ o.fine) (hp : o.fine ≤
 Each guard is a finite evaluation. A comment says what the consumer computes for the same
 input and how that number was found. -/
 
+/-- Asymmetric right-edge controls, in the connected-stroke consumer's milli grid. -/
+def pairedRight : Cubic := Cubic.ofGrid 1000
+  ⟨⟨0, 0⟩, ⟨2, 5⟩, ⟨9, 12⟩, ⟨10, 20⟩⟩
+
+/-- Asymmetric left-edge controls, whose midpoint need not lie on the milli grid. -/
+def pairedLeft : Cubic := Cubic.ofGrid 1000
+  ⟨⟨4, 0⟩, ⟨5, 8⟩, ⟨14, 13⟩, ⟨14, 20⟩⟩
+
+-- Readers: both complete supplied edges return through the existing span projections.
+example : (Span.ofEdges pairedRight pairedLeft).right = pairedRight :=
+  Span.ofEdges_right pairedRight pairedLeft
+example : (Span.ofEdges pairedRight pairedLeft).left = pairedLeft :=
+  Span.ofEdges_left pairedRight pairedLeft
+
+-- Control: rounding the centre first loses the half-milli control coordinate.
+#guard (Span.ofEdges pairedRight pairedLeft).centre.p1.x = 7 / 2000
+#guard Vec.snap 1000 (Span.ofEdges pairedRight pairedLeft).centre.p1 ≠
+  (Span.ofEdges pairedRight pairedLeft).centre.p1
+
 -- The widths of line 638. A whole share is the trunk, 2.4; a quarter is 0.6, below the finest
 -- line, so it is drawn at 0.8; and an idle edge is the finest line. By hand from the
 -- consumer's line: `max 800 (2400 * 250000 / 1000000)` is 800 thousandths.

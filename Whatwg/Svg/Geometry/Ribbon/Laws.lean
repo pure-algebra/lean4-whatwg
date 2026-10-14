@@ -149,6 +149,41 @@ theorem ext {s u : Span} (hc : s.centre = u.centre) (hh : s.half = u.half) : s =
 
 /-! ## Where an edge is -/
 
+/-- Scalar arithmetic for `ofEdges_right`, consumed by the connected-stroke adapter's
+recovery of its supplied right edge. -/
+private theorem halves_add (a b : Rat) : (a + b) / 2 + (1 / 2) * (a - b) = a := by
+  have sum : (a + b) + (a - b) = a + a := by
+    rw [Rat.sub_eq_add_neg, Rat.add_assoc, Rat.add_left_comm b a,
+      Rat.add_neg_cancel, Rat.add_zero]
+  have twice : a + a = a * 2 := by
+    have h := Rat.mul_add a 1 1
+    simp only [Rat.mul_one, show (1 : Rat) + 1 = 2 by decide +kernel] at h
+    exact h.symm
+  rw [Rat.div_def, Rat.div_def, Rat.one_mul, Rat.mul_comm (2 : Rat)⁻¹,
+    ← Rat.add_mul, sum, twice]
+  change a * 2 / 2 = a
+  exact Rat.mul_div_cancel (by decide)
+
+/-- Scalar arithmetic for `ofEdges_left`, consumed by the connected-stroke adapter's
+recovery of its supplied left edge. -/
+private theorem halves_sub (a b : Rat) : (a + b) / 2 - (1 / 2) * (a - b) = b := by
+  rw [Rat.sub_eq_add_neg, ← Rat.mul_neg, Rat.neg_sub, Rat.add_comm a b]
+  exact halves_add b a
+
+/-- `Span.ofEdges` recovers the complete supplied right cubic, for every pair of edges.
+This algebraic law serves the connected-stroke adapter's reconstruction of its open edges. -/
+theorem ofEdges_right (right left : Cubic) : (ofEdges right left).right = right := by
+  apply Cubic.ext <;> apply Vec.ext <;>
+    simp only [Span.right, ofEdges, Vec.add_def, Vec.mid, Vec.scale, Vec.sub_def] <;>
+    exact halves_add _ _
+
+/-- `Span.ofEdges` recovers the complete supplied left cubic, for every pair of edges.
+This algebraic law serves the connected-stroke adapter's reconstruction of its open edges. -/
+theorem ofEdges_left (right left : Cubic) : (ofEdges right left).left = left := by
+  apply Cubic.ext <;> apply Vec.ext <;>
+    simp only [Span.left, ofEdges, Vec.sub_def, Vec.mid, Vec.scale] <;>
+    exact halves_sub _ _
+
 /-- **The right edge at a parameter is the centre and the half at that parameter.** -/
 theorem right_pointAt (s : Span) (t : Rat) :
     s.right.pointAt t = s.centre.pointAt t + s.half.pointAt t := by

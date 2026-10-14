@@ -134,6 +134,13 @@ structure Ribbon.Span where
 
 namespace Ribbon.Span
 
+/-- The span between two cubic edges in their direction of travel: each centre control is
+their midpoint, and each half control is half their difference, from left to right. -/
+def ofEdges (right left : Cubic) : Span :=
+  ⟨⟨right.p0.mid left.p0, right.p1.mid left.p1, right.p2.mid left.p2, right.p3.mid left.p3⟩,
+    ⟨Vec.scale (1 / 2) (right.p0 - left.p0), Vec.scale (1 / 2) (right.p1 - left.p1),
+      Vec.scale (1 / 2) (right.p2 - left.p2), Vec.scale (1 / 2) (right.p3 - left.p3)⟩⟩
+
 /-- The right edge. -/
 def right (s : Span) : Cubic :=
   ⟨s.centre.p0 + s.half.p0, s.centre.p1 + s.half.p1, s.centre.p2 + s.half.p2,

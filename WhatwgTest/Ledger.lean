@@ -13,6 +13,7 @@ import WhatwgTest.Ledger.PromiseAgent
 import WhatwgTest.Ledger.SvgSeam
 import WhatwgTest.Ledger.SvgMotion
 import WhatwgTest.Ledger.SvgPeg
+import WhatwgTest.Ledger.SvgRibbon
 import WhatwgTest.Ledger.CssSyntax
 
 /-!
@@ -117,7 +118,7 @@ def svgGrammar : Leaf where
     `Whatwg.Svg.Value.Curve.Through.commutes, `Whatwg.Svg.Value.Stack.pile,
     `Whatwg.Svg.Value.Stack.heights_pile, `Whatwg.Svg.Value.Curve.natural,
     `Whatwg.Svg.Value.Curve.smooth_natural, `Whatwg.Svg.Value.Cubic.around,
-    `Whatwg.Svg.Value.Ribbon,
+    `Whatwg.Svg.Value.Ribbon, `Whatwg.Svg.Value.Ribbon.Span.ofEdges,
     `Whatwg.Svg.Value.Ribbon.Cut.parts_tiled, `Whatwg.Svg.Value.Ribbon.outline_within,
     `Whatwg.Svg.Value.Ribbon.ofChannel, `Whatwg.Svg.Value.Vessel,
     `Whatwg.Svg.Value.Vessel.hull_clear,
@@ -198,6 +199,7 @@ def svgGrammar : Leaf where
       `Whatwg.Svg.Value.Curve.monotoneX_falls, `Whatwg.Svg.Value.Curve.monotoneY_within,
       `Whatwg.Svg.Value.Ribbon.Cut.parts_tiled, `Whatwg.Svg.Value.Ribbon.Cut.parts_sum,
       `Whatwg.Svg.Value.Ribbon.widthOf_add, `Whatwg.Svg.Value.Ribbon.Span.eased_band,
+      `Whatwg.Svg.Value.Ribbon.Span.ofEdges_right, `Whatwg.Svg.Value.Ribbon.Span.ofEdges_left,
       `Whatwg.Svg.Value.Ribbon.closed_outline, `Whatwg.Svg.Value.Ribbon.outline_within,
       `Whatwg.Svg.Value.Ribbon.outline_move, `Whatwg.Svg.Value.Ribbon.outline_even_line,
       `Whatwg.Svg.Value.Ribbon.lane_rights, `Whatwg.Svg.Value.Ribbon.closed_ofChannel,
@@ -352,7 +354,7 @@ graph routes, so no prefix names them. -/
 def ledger : Ledger where
   graphs := [dataQueue, promiseFirst, configurationOrdering, readableDefault, writableDefault,
     transformBackpressure, pipingForwardShutdown, infraUtf8, infraScalar, urlPercent, urlCensus,
-    promiseAgent, svgSeam, svgMotion, svgPeg, cssSyntax]
+    promiseAgent, svgSeam, svgMotion, svgPeg, svgRibbon, cssSyntax]
   leaves := [infraInteger, svgGrammar, svgScene]
   unrouted := [⟨`Whatwg.Html, "D57"⟩, ⟨`Whatwg.Css.Values.Definition, "D141"⟩, ⟨`Whatwg.Css.Values.Admits, "D141"⟩,
     ⟨`Whatwg.Css.Data.Pairs, "D141"⟩, ⟨`Whatwg.Infra.Namespaces, "D57"⟩,
