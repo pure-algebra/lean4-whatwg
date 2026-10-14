@@ -38,10 +38,8 @@ def svgMotion : Graph where
     `Whatwg.Svg.Geometry.Spring.Resume, `Whatwg.Svg.Geometry.Spring.Follow,
     `Whatwg.Svg.Scene.Vector, `Whatwg.Svg.Scene.Machine, `Whatwg.Svg.Scene.Ease,
     `Whatwg.Svg.Scene.Timeline, `Whatwg.Svg.Geometry.Ease, `Whatwg.Svg.Scene.Nearest,
-    `Whatwg.Svg.Geometry.Nearest, `Whatwg.Svg.Scene.Reel, `Whatwg.Svg.Geometry.Ease.Turn,
-    `Whatwg.Svg.Geometry.Tube.Motion, `Whatwg.Svg.Geometry.Tube.Share, `Whatwg.Svg.Geometry.Tube.Moments,
-    `Whatwg.Svg.Geometry.Tube.Stage, `Whatwg.Svg.Geometry.Tube.Rows]
-  acknowledged := ["R-S29", "R-S30", "R-S31", "R-S33", "R-S34", "R-S37", "R-S41", "R-S48", "R-S52", "R-S54"]
+    `Whatwg.Svg.Geometry.Nearest, `Whatwg.Svg.Scene.Reel, `Whatwg.Svg.Geometry.Ease.Turn]
+  acknowledged := ["R-S29", "R-S30", "R-S31", "R-S33", "R-S34", "R-S37", "R-S41", "R-S48", "R-S52", "R-S54", "R-S59"]
   edges := {
     identity := {
       status := .requiredOpen

@@ -5,7 +5,7 @@ import Whatwg.Svg.Geometry.Root.Laws
 # Whatwg.Svg.Geometry.Angle
 
 Owner: an angle and its direction, in exact numbers (slice S23 of `docs/SVG-PACKAGE-PLAN.md`;
-ruling SV-116). A tube turns by angles (`Whatwg/Svg/Geometry/Tube.lean`), so drawing one needs the
+ruling SV-116). A tube of the old tube language (at the tag `archive/tube`) turned by angles, so drawing one needs the
 direction at an angle, and two ratios that stay finite where the angle vanishes: `sin x / x` and
 `tan x / x`. The kit had none of these: the sine of a rational angle is seldom rational.
 

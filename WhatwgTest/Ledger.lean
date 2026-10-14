@@ -12,7 +12,6 @@ import WhatwgTest.Ledger.UrlCensus
 import WhatwgTest.Ledger.PromiseAgent
 import WhatwgTest.Ledger.SvgSeam
 import WhatwgTest.Ledger.SvgMotion
-import WhatwgTest.Ledger.SvgPeg
 import WhatwgTest.Ledger.SvgRibbon
 import WhatwgTest.Ledger.CssSyntax
 
@@ -123,11 +122,8 @@ def svgGrammar : Leaf where
     `Whatwg.Svg.Value.Ribbon.ofChannel, `Whatwg.Svg.Value.Vessel,
     `Whatwg.Svg.Value.Vessel.hull_clear,
     `Whatwg.Svg.Value.Curve.monotoneX_falls, `Whatwg.Svg.Value.Angle.dir, `Whatwg.Svg.Value.Anchor,
-    `Whatwg.Svg.Value.Tube, `Whatwg.Svg.Value.Tube.mix_bends, `Whatwg.Svg.Value.Tube.outline,
-    `Whatwg.Svg.Value.Tube.stretch, `Whatwg.Svg.Value.Tube.parting, `Whatwg.Svg.Value.Tube.fillet,
     `Whatwg.Svg.Value.Curve.catmullRomCubics, `Whatwg.Svg.Value.Corner.smin, `Whatwg.Svg.Value.Cubic.joint,
-    `Whatwg.Svg.Value.Cubic.comb, `Whatwg.Svg.Value.Tube.Notch.blend, `Whatwg.Svg.Value.Coalesce.outline,
-    `Whatwg.Svg.Value.Tube.bulge, `Whatwg.Svg.Value.Tube.route, `Whatwg.Svg.Value.Tube.Join.bulbOn]
+    `Whatwg.Svg.Value.Cubic.comb]
   parent := some ("SVG-PG-SEAM", .representation)
   receipts := [
     .theorems [`Whatwg.Svg.Value.Syn.read_print, `Whatwg.Svg.Value.Syn.check_print,
@@ -209,30 +205,13 @@ def svgGrammar : Leaf where
       `Whatwg.Svg.Value.Vessel.wall_chained, `Whatwg.Svg.Value.Vessel.wall_move,
       `Whatwg.Svg.Value.Angle.dir_normSq, `Whatwg.Svg.Value.Anchor.closed_loop,
       `Whatwg.Svg.Value.Anchor.path_move, `Whatwg.Svg.Value.Anchor.kinklessLoop_loop,
-      `Whatwg.Svg.Value.Tube.Piece.mix_bends, `Whatwg.Svg.Value.Tube.mix_bends,
-      `Whatwg.Svg.Value.Tube.cubics_move, `Whatwg.Svg.Value.Tube.kinkless_cubics,
-      `Whatwg.Svg.Value.Tube.Piece.parallel_bends, `Whatwg.Svg.Value.Tube.closed_outline,
-      `Whatwg.Svg.Value.Tube.outline_move, `Whatwg.Svg.Value.Tube.kinklessLoop_outline,
-      `Whatwg.Svg.Value.Tube.anchor_dist, `Whatwg.Svg.Value.Tube.closed_stretch,
-      `Whatwg.Svg.Value.Tube.stretch_move, `Whatwg.Svg.Value.Tube.closed_parting,
-      `Whatwg.Svg.Value.Tube.parting_move, `Whatwg.Svg.Value.Tube.closed_web,
-      `Whatwg.Svg.Value.Tube.fillet_centre_line, `Whatwg.Svg.Value.Curve.catmullRom_move,
+      `Whatwg.Svg.Value.Curve.catmullRom_move,
       `Whatwg.Svg.Value.Curve.catmullRomSegment_meets, `Whatwg.Svg.Value.Corner.smin_velocity,
       `Whatwg.Svg.Value.Corner.smin_bend, `Whatwg.Svg.Value.Corner.smin_start_flat,
       `Whatwg.Svg.Value.Corner.smin_end_flat, `Whatwg.Svg.Value.Corner.one_flat,
       `Whatwg.Svg.Value.Corner.hermite_flat, `Whatwg.Svg.Value.Corner.hermite_bend,
-      `Whatwg.Svg.Value.Tube.inFrame_similar, `Whatwg.Svg.Value.Tube.Notch.blend_similar,
-      `Whatwg.Svg.Value.Tube.Notch.web_similar, `Whatwg.Svg.Value.Tube.Blend.closed_web,
-      `Whatwg.Svg.Value.Tube.touch_normal, `Whatwg.Svg.Value.Coalesce.closed_outline,
-      `Whatwg.Svg.Value.Coalesce.outline_move, `Whatwg.Svg.Value.Coalesce.kinklessLoop_outline,
-      `Whatwg.Svg.Value.Coalesce.bisect_bracket, `Whatwg.Svg.Value.Coalesce.bisect_width,
-      `Whatwg.Svg.Value.Tube.closed_bulge, `Whatwg.Svg.Value.Cubic.tooth_line,
-      `Whatwg.Svg.Value.Cubic.tooth_still, `Whatwg.Svg.Value.Cubic.sweep_line,
-      `Whatwg.Svg.Value.Tube.route_finishHeading, `Whatwg.Svg.Value.Tube.route_bends,
-      `Whatwg.Svg.Value.Tube.route_pos,
-      `Whatwg.Svg.Value.Tube.splitWidth_square_le, `Whatwg.Svg.Value.Tube.bendGuard_firm,
-      `Whatwg.Svg.Value.Tube.straightBulge_move, `Whatwg.Svg.Value.Tube.Join.bulbOn_move,
-      `Whatwg.Svg.Value.Tube.Notch.web_move, `Whatwg.Svg.Value.Tube.Notch.webCurve_move],
+      `Whatwg.Svg.Value.Cubic.tooth_line,
+      `Whatwg.Svg.Value.Cubic.tooth_still, `Whatwg.Svg.Value.Cubic.sweep_line],
     .modules [`WhatwgTest.Svg.Grammar, `WhatwgTest.Svg.Number, `WhatwgTest.Svg.Path,
       `WhatwgTest.Svg.Points, `WhatwgTest.Svg.ViewBox, `WhatwgTest.Svg.Transform,
       `WhatwgTest.Svg.Length, `WhatwgTest.Svg.Extent, `WhatwgTest.Svg.Lists,
@@ -240,9 +219,7 @@ def svgGrammar : Leaf where
       `WhatwgTest.Svg.Deterministic,
       `WhatwgTest.Svg.Refusal, `WhatwgTest.Svg.D3Shape, `WhatwgTest.Svg.D3Monotone,
       `WhatwgTest.Svg.Monotone, `WhatwgTest.Svg.D3Through, `WhatwgTest.Svg.StackLayers,
-      `WhatwgTest.Svg.D3Natural, `WhatwgTest.Svg.Around, `WhatwgTest.Svg.Tube,
-      `WhatwgTest.Svg.D3CatmullRom, `WhatwgTest.Svg.Blend, `WhatwgTest.Svg.Bulge, `WhatwgTest.Svg.Route,
-      `WhatwgTest.Svg.Share]]
+      `WhatwgTest.Svg.D3Natural, `WhatwgTest.Svg.Around, `WhatwgTest.Svg.D3CatmullRom]]
 
 /-- The leaf-receipt record `SVG-LF-SCENE`: the passive data of the layer with no rational
 number, `Whatwg.Svg.Scene`, under the strict axiom ceiling (ruling SV-79 of
@@ -354,7 +331,7 @@ graph routes, so no prefix names them. -/
 def ledger : Ledger where
   graphs := [dataQueue, promiseFirst, configurationOrdering, readableDefault, writableDefault,
     transformBackpressure, pipingForwardShutdown, infraUtf8, infraScalar, urlPercent, urlCensus,
-    promiseAgent, svgSeam, svgMotion, svgPeg, svgRibbon, cssSyntax]
+    promiseAgent, svgSeam, svgMotion, svgRibbon, cssSyntax]
   leaves := [infraInteger, svgGrammar, svgScene]
   unrouted := [⟨`Whatwg.Html, "D57"⟩, ⟨`Whatwg.Css.Values.Definition, "D141"⟩, ⟨`Whatwg.Css.Values.Admits, "D141"⟩,
     ⟨`Whatwg.Css.Data.Pairs, "D141"⟩, ⟨`Whatwg.Infra.Namespaces, "D57"⟩,

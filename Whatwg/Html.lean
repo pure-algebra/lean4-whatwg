@@ -53,11 +53,6 @@ import Whatwg.Html.Node.SvgStep
 import Whatwg.Html.Node.SvgFigure
 import Whatwg.Html.Node.SvgDocument
 import Whatwg.Html.Node.SvgKit
-import Whatwg.Html.Node.SvgSmil
-import Whatwg.Html.Node.SvgCasing
-import Whatwg.Html.Node.SvgInspect
-import Whatwg.Html.Node.SvgFilm
-import Whatwg.Html.Node.SvgBoard
 import Whatwg.Html.Node.Erasure
 import Whatwg.Html.Node.Admit
 import Whatwg.Html.Node.Evidence
@@ -136,16 +131,5 @@ from exact geometry: a path of cubic segments, of closed outlines or of a curve 
 points, a `rect` of a box, and a `circle`, a `line` and a `text` at points.
 `Whatwg.Html.Node.SvgMotion` writes the motion of a step as CSS animations: a `style` element
 of `@keyframes` rules and a `style` attribute for each thing that moves.
-`Whatwg.Html.Node.SvgSmil` writes a motion as SVG `animate` elements, for a browser that animates
-no CSS `d`, with every segment of an outline a `C`; `Whatwg.Html.Node.SvgCasing` draws a union of
-bodies as casings and then interiors, so that it is outlined by one line.
-`Whatwg.Html.Node.SvgInspect` draws an inspection over a list of cubics: the curvature comb, its
-envelope, and a mark at every joint below one curvature.
-`Whatwg.Html.Node.SvgFilm` writes a film of strokes on lines twice, each stroke alone or each line's
-centreline once with every stroke that shares it a `use`, a scalar change under a cubic easing as two
-values and a spline, a bend at the greedy moments of a bound, and a swell or a bulb on a straight run moved by a
-translation. `Whatwg.Html.Node.SvgBoard` writes motion as a light board: an element's marking on ticks as one
-discrete animation of its changes, one cadence shared by many elements each with its phase as its delay, and
-a stepped dash chaser along one path.
 `Whatwg.Html.Audit` is still a docstring and nothing else.
 -/

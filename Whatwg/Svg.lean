@@ -61,9 +61,6 @@ import Whatwg.Svg.Geometry.Ribbon.Channel
 import Whatwg.Svg.Geometry.Vessel
 import Whatwg.Svg.Geometry.Vessel.Laws
 import Whatwg.Svg.Scene.Moves
-import Whatwg.Svg.Scene.Belt
-import Whatwg.Svg.Scene.Skeleton
-import Whatwg.Svg.Scene.PegFigure
 import Whatwg.Svg.Scene.Ribbon
 import Whatwg.Svg.Scene.Join
 import Whatwg.Svg.Scene.Join.Laws
@@ -152,26 +149,10 @@ import Whatwg.Svg.Geometry.Spring.Resume
 import Whatwg.Svg.Geometry.Spring.Follow
 import Whatwg.Svg.Geometry.Angle
 import Whatwg.Svg.Geometry.Anchor
-import Whatwg.Svg.Geometry.Tube
-import Whatwg.Svg.Geometry.Tube.Laws
-import Whatwg.Svg.Geometry.Tube.Body
-import Whatwg.Svg.Geometry.Tube.Stretch
-import Whatwg.Svg.Geometry.Tube.Parting
-import Whatwg.Svg.Geometry.Tube.Dock
 import Whatwg.Svg.Geometry.CatmullRom
-import Whatwg.Svg.Geometry.Tube.Motion
 import Whatwg.Svg.Geometry.Corner
 import Whatwg.Svg.Geometry.Joint
-import Whatwg.Svg.Geometry.Tube.Blend
-import Whatwg.Svg.Geometry.Tube.Coalesce
-import Whatwg.Svg.Geometry.Tube.Bulge
 import Whatwg.Svg.Geometry.Comb
-import Whatwg.Svg.Geometry.Tube.Route
-import Whatwg.Svg.Geometry.Tube.Share
-import Whatwg.Svg.Geometry.Tube.Moments
-import Whatwg.Svg.Geometry.Tube.Carry
-import Whatwg.Svg.Geometry.Tube.Stage
-import Whatwg.Svg.Geometry.Tube.Rows
 
 /-!
 # Whatwg.Svg
@@ -275,35 +256,15 @@ The library has five layers:
 
   Since slice S23: `Angle` is a direction of length one exactly, as a point of the unit circle with
   a rational half-angle tangent, and `Anchor` a curve through anchors, with the law that smooth
-  anchors make no kink. `Tube` is the one body of lean4-effect4's marks: a centre line of pieces,
-  each a length and a turn, its bend law and its intrinsic mix, every moment of which keeps the law.
-  `Tube.Body` is a tube's parallels and its outline, with the law that a body thinner than its least
-  bend, every piece of it longer than nothing, has no kink at a joint; `Tube.Stretch` a width that changes along a tube; `Tube.Parting` an air gap
-  between two round ends; `Tube.Dock` the fillet where a branch leaves a body; `Tube.Motion` the
-  changes of a stroke and a mark under its tracks. `CatmullRom` is d3's spline with `alpha`.
+  anchors make no kink. `CatmullRom` is d3's spline with `alpha`.
 
   Since slice S24: `Corner` rounds a corner with no jump of curvature, exactly: the cubic smooth
   minimum of two straight edges, the one-cubic corner, and the Hermite cubic from a straight edge
-  into an arc. `Joint` reads the class of every joint of an outline from its control points. `Tube.Blend`
-  is the one join: every notch where two bodies meet, found in closed form where their walls cross
-  and blended by those corners, or by a ball where the walls are arcs, in the figure's own frame.
-  `Tube.Coalesce` merges two discs: closed by a ball on each side, twelve anchors with no kink, its
-  area in closed form, the neck growing as the square root of time and the centres closing so that the
-  closing of the exact circles keeps two discs' area (the outline as drawn, within `3·10⁻⁴` of it). `Tube.Bulge` changes a body's width by a profile given as data, its sides on a straight
-  tube the profile's exact cubics (the trapezoid spline, G2 where it meets the pipe), and draws a
-  swell as a bulb, a disc round the unit joined to the pipe by the blend. `Comb` is the curvature
-  comb of any list of cubics, with no root, and the marks of its joints. `Tube.Route` draws graph
-  edges as tubes: a route of stubs and bend-law arcs that arrives square, a split by da Vinci's rule
-  (angled at Murray's 75° or tangential), and an arrival docked on a frame.
+  into an arc. `Joint` reads the class of every joint of an outline from its control points. `Comb`
+  is the curvature comb of any list of cubics, with no root, and the marks of its joints.
 
-  Since slice S25: `Tube.Share` splits a stroke under its tracks into its tube under its bends and its
-  scalars under the rest, so a stroke that shares a line's bends is the line's tube with its own
-  scalars at every moment of a film. `Tube.Moments` chooses the moments of a bend greedily, so that a
-  browser's straight reading between exact samples stays within a stated distance of the mix, and checks the
-  written film's reading against the exact mix. `Tube.Carry`
-  moves a stretch and a bulb along a straight run by a translation. `Tube.Stage` gives tube motions the
-  scene's order in time through a timing shadow, less motion, a plan and a run. `Tube.Rows` writes a
-  film's samples as rows whose straight reading is SMIL's linear one.
+  The tube language of slices S23 to S25, its films and the pegs left the kit on 2026-10-14, at the
+  owner's word; they stand at the tag `archive/tube`.
 
 The library imports no module of `Whatwg.Html` (ruling SV-6). The seam that admits `svg` in an
 HTML tree is in `Whatwg.Html`, and so is the judgment of the values of a tree.
