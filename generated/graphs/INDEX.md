@@ -2,7 +2,7 @@
 
 # Graph ledger index
 
-Totals: 16 graph(s), 160 edges (105 required-open, 39 required-closed, 16 not-applicable), 3 leaf record(s), 17 unrouted prefix(es).
+Totals: 17 graph(s), 170 edges (113 required-open, 39 required-closed, 18 not-applicable), 3 leaf record(s), 17 unrouted prefix(es).
 
 ## Graphs
 
@@ -23,6 +23,7 @@ Totals: 16 graph(s), 160 edges (105 required-open, 39 required-closed, 16 not-ap
 | [`SVG-PG-SEAM`](SVG-PG-SEAM.md) | `docs/SVG-SEAM-DAG.md` | 9 | 0 | 1 |
 | [`SVG-PG-MOTION`](SVG-PG-MOTION.md) | `docs/SVG-MOTION-DAG.md` | 10 | 0 | 0 |
 | [`SVG-PG-PEG`](SVG-PG-PEG.md) | `docs/SVG-PEG-DAG.md` | 8 | 0 | 2 |
+| [`SVG-PG-RIBBON`](SVG-PG-RIBBON.md) | `docs/SVG-RIBBON-DAG.md` | 8 | 0 | 2 |
 | [`CSS-PG-SYNTAX`](CSS-PG-SYNTAX.md) | `docs/CSS-SYNTAX-DAG.md` | 10 | 0 | 0 |
 
 ## Leaf records
@@ -30,7 +31,7 @@ Totals: 16 graph(s), 160 edges (105 required-open, 39 required-closed, 16 not-ap
 | Leaf | Document | Parent | Declarations |
 | --- | --- | --- | ---: |
 | `INFRA-LF-INTEGER` | `docs/INFRA-INTEGER-CONSTRUCTIVE.md` | standalone | 9 |
-| `SVG-LF-GRAMMAR` | `docs/SVG-PACKAGE-PLAN.md` | `SVG-PG-SEAM` representation | 97 |
+| `SVG-LF-GRAMMAR` | `docs/SVG-PACKAGE-PLAN.md` | `SVG-PG-SEAM` representation | 98 |
 | `SVG-LF-SCENE` | `docs/SVG-PACKAGE-PLAN.md` | standalone | 48 |
 
 ## Unrouted prefixes

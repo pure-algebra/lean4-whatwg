@@ -38,6 +38,6 @@ flowchart LR
 ```
 
 `WhatwgTest/Ledger/SvgRibbon.lean` owns every edge's status.
-`lake exe whatwg_ledger --write` renders the graph under `generated/graphs/`.
+`lake exe whatwg_ledger --write` renders `generated/graphs/SVG-PG-RIBBON.md`.
 `docs/receipts/SVG-PG-RIBBON.md` holds the landing history.
 No graph edge closes in this first constructor slice.

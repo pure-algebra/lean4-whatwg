@@ -1,4 +1,4 @@
-#declarations format=1 generator=Gates.DeclSnapshot library=WhatwgSvg rows=11471 regenerate=lake exe whatwg_declsnapshot --write
+#declarations format=1 generator=Gates.DeclSnapshot library=WhatwgSvg rows=11506 regenerate=lake exe whatwg_declsnapshot --write
 #name	module	kind	origin	universes	type-sha256	axioms	frozen-by	mask	anchor	graph	counterexamples	record	route
 Whatwg.Svg.Content.Content	Whatwg.Svg.Content.Context	inductive	authored	0	50bdba2d5863881f005509db232fe17f42bf02f6331fd501f1607c7d6004b6f7	-	-	-	-	-	-	-	-
 Whatwg.Svg.Content.Content.casesOn	Whatwg.Svg.Content.Context	definition	authored	1	ec85af42764af02e42698ff8b5e58ba281a06be64cb8fdd8d6de91802cc8b6f0	-	-	-	-	-	-	-	-
@@ -3053,6 +3053,30 @@ Whatwg.Svg.Scene.Reorder.whole.inj	Whatwg.Svg.Scene.Patch.Order	theorem	generate
 Whatwg.Svg.Scene.Reorder.whole.injEq	Whatwg.Svg.Scene.Patch.Order	theorem	generated	0	307fbc4aead0d53ae54f366ecc4d30c33fef1a34ac80bc0df583c4d72e1451fd	propext	-	-	-	-	-	-	-
 Whatwg.Svg.Scene.Reorder.whole.noConfusion	Whatwg.Svg.Scene.Patch.Order	definition	authored	1	1b08e5bbff321804b48cf0e2503d204233f0350d5652d067ba4fedb98f38f66f	-	-	-	-	-	-	-	-
 Whatwg.Svg.Scene.Reorder.whole.sizeOf_spec	Whatwg.Svg.Scene.Patch.Order	theorem	generated	0	dc09a7c53332cb078cb2ae0c83d78ab85716e5afbce6f71c4f4f60e6e2989a18	-	-	-	-	-	-	-	-
+Whatwg.Svg.Scene.Ribbon	Whatwg.Svg.Scene.Ribbon	inductive	authored	0	50bdba2d5863881f005509db232fe17f42bf02f6331fd501f1607c7d6004b6f7	-	-	-	-	-	-	-	-
+Whatwg.Svg.Scene.Ribbon.cap	Whatwg.Svg.Scene.Ribbon	definition	authored	0	8cde6240f57a8702c60264bcd648d13a63005e9226ed76e3da53434b28b746b8	-	-	-	-	-	-	-	-
+Whatwg.Svg.Scene.Ribbon.casesOn	Whatwg.Svg.Scene.Ribbon	definition	authored	1	9d923203004051e8d60a04bc48beb0e7c369460857f30528417830ddbb9372a8	-	-	-	-	-	-	-	-
+Whatwg.Svg.Scene.Ribbon.ctorIdx	Whatwg.Svg.Scene.Ribbon	definition	generated	0	dfdfb4c8fdb780803ba48143a12d70d252df76681e010fb87c3559787dd999b4	-	-	-	-	-	-	-	-
+Whatwg.Svg.Scene.Ribbon.edges	Whatwg.Svg.Scene.Ribbon	definition	authored	0	610051668c12c9699b30cbd8ed50392af77bf7bc4a4ef6af960a89e99a7aa15b	-	-	-	-	-	-	-	-
+Whatwg.Svg.Scene.Ribbon.lefts	Whatwg.Svg.Scene.Ribbon	definition	authored	0	82f0825306cb3b706a460514a42445344032678d1beedf2fa64d0f77875ba291	-	-	-	-	-	-	-	-
+Whatwg.Svg.Scene.Ribbon.mk	Whatwg.Svg.Scene.Ribbon	constructor	authored	0	0078d1a07dd9a746d53cef41904b0c177076a4e17ecb272de1ef4aedba036f28	-	-	-	-	-	-	-	-
+Whatwg.Svg.Scene.Ribbon.mk.inj	Whatwg.Svg.Scene.Ribbon	theorem	generated	0	3382604656fc78f3cdeb7b0fccd59d57cada53c4c3391bd369a681650c54ded4	-	-	-	-	-	-	-	-
+Whatwg.Svg.Scene.Ribbon.mk.injEq	Whatwg.Svg.Scene.Ribbon	theorem	generated	0	01ce33cc03b5771c46af80deb28c49a81fabc78690650bdf8d03c9eb49faa2e2	propext	-	-	-	-	-	-	-
+Whatwg.Svg.Scene.Ribbon.mk.noConfusion	Whatwg.Svg.Scene.Ribbon	definition	authored	1	a838dd3cf416bfb093f0406d4fd72767846e450704d3f48c586b17f014c102df	-	-	-	-	-	-	-	-
+Whatwg.Svg.Scene.Ribbon.mk.sizeOf_spec	Whatwg.Svg.Scene.Ribbon	theorem	generated	0	0144b5de2fcc23ac2f451eb2616cefc42a166ce34f90545bb7df5411e144f973	-	-	-	-	-	-	-	-
+Whatwg.Svg.Scene.Ribbon.noConfusion	Whatwg.Svg.Scene.Ribbon	definition	authored	1	feeb97de0418d18aa0755c9dff6c47f4bb4e362353bec547f1d90ca3cba0d1f5	-	-	-	-	-	-	-	-
+Whatwg.Svg.Scene.Ribbon.noConfusionType	Whatwg.Svg.Scene.Ribbon	definition	generated	1	fa38ed68f52d3ea44d93ec42296d1f503fb1d2d42d43a52a7239f33165f697ca	-	-	-	-	-	-	-	-
+Whatwg.Svg.Scene.Ribbon.outline	Whatwg.Svg.Scene.Ribbon	definition	authored	0	82f0825306cb3b706a460514a42445344032678d1beedf2fa64d0f77875ba291	-	-	-	-	-	-	-	-
+Whatwg.Svg.Scene.Ribbon.outline.eq_1	Whatwg.Svg.Scene.Ribbon	theorem	generated	0	e6d42ad823691de0b03356d0bce0074bd2eed59f876fb87d6601b2e83c63eb78	-	-	-	-	-	-	-	-
+Whatwg.Svg.Scene.Ribbon.outline.match_1	Whatwg.Svg.Scene.Ribbon	definition	generated	1	ff8e4c6a340221108550a8ecaabab920e0526d06e8fdc96e0eeb629178d7d24f	-	-	-	-	-	-	-	-
+Whatwg.Svg.Scene.Ribbon.outline_endpoints	Whatwg.Svg.Scene.Ribbon	theorem	authored	0	dc8a1cf86c8b035e4f95a11b7d06ecd90d971c1072f8856c55c9b284965ea2fb	propext	-	-	-	-	-	-	-
+Whatwg.Svg.Scene.Ribbon.outline_head	Whatwg.Svg.Scene.Ribbon	theorem	authored	0	220354286967ca8dcf210cababf749063b492ed1db2f710ea8f7225b60db7939	-	-	-	-	-	-	-	-
+Whatwg.Svg.Scene.Ribbon.outline_last	Whatwg.Svg.Scene.Ribbon	theorem	authored	0	d59a1d648ddff00a01d112f39f7eb431f163cb1e436255daedc88b0c8a170800	propext	-	-	-	-	-	-	-
+Whatwg.Svg.Scene.Ribbon.outline_nil	Whatwg.Svg.Scene.Ribbon	theorem	authored	0	8960bd53da6db368be448ee6f370c63dbc49b7cf51f0b9fd6262d002f4960291	-	-	-	-	-	-	-	-
+Whatwg.Svg.Scene.Ribbon.rec	Whatwg.Svg.Scene.Ribbon	recursor	authored	1	ef7ae7e99b1e1cd8ec766cc7f4665bea29d6042d3ef466c62bc7df0117274b30	-	-	-	-	-	-	-	-
+Whatwg.Svg.Scene.Ribbon.recOn	Whatwg.Svg.Scene.Ribbon	definition	authored	1	9d923203004051e8d60a04bc48beb0e7c369460857f30528417830ddbb9372a8	-	-	-	-	-	-	-	-
+Whatwg.Svg.Scene.Ribbon.reverseEdge	Whatwg.Svg.Scene.Ribbon	definition	authored	0	798aac291ea9e8bdf3901160eeac06c2da0442b5c9112518da5040f1c37257cb	-	-	-	-	-	-	-	-
+Whatwg.Svg.Scene.Ribbon.rights	Whatwg.Svg.Scene.Ribbon	definition	authored	0	82f0825306cb3b706a460514a42445344032678d1beedf2fa64d0f77875ba291	-	-	-	-	-	-	-	-
 Whatwg.Svg.Scene.Row.Apart	Whatwg.Svg.Scene.Row.Spread	definition	authored	0	91ffaf90c8917645f7331ded457f8c1fdfb763c8e242862383a6cd43d6094184	propext	-	-	-	-	-	-	-
 Whatwg.Svg.Scene.Row.Apart.match_1	Whatwg.Svg.Scene.Row.Spread	definition	generated	1	37b0760e6da3ad3b4e7597d10d79c86b8a634a9f3bcafbee0ef3d815f0d0aea5	propext	-	-	-	-	-	-	-
 Whatwg.Svg.Scene.Row.Apart.pairwise	Whatwg.Svg.Scene.Row.Spread	theorem	authored	0	97adf1965f15411cebefc80e82a8b011d53c898d9a122a5d1e5b7cb589e1d78d	propext,Quot.sound	-	-	-	-	-	-	-
@@ -4585,6 +4609,9 @@ Whatwg.Svg.Scene.instDecidableEqProperty	Whatwg.Svg.Scene.Frame	definition	autho
 Whatwg.Svg.Scene.instDecidableEqReorder	Whatwg.Svg.Scene.Patch.Order	definition	authored	0	ae2ed75d4ca635eb586897692a0e02c66827806b5a1060735124e3957bfd6973	-	-	-	-	-	-	-	-
 Whatwg.Svg.Scene.instDecidableEqReorder.decEq	Whatwg.Svg.Scene.Patch.Order	definition	authored	0	092f171d5dd227443238a4b85d7216cd06ae59147090bde28ab3e6213ed3fe03	-	-	-	-	-	-	-	-
 Whatwg.Svg.Scene.instDecidableEqReorder.decEq.match_1	Whatwg.Svg.Scene.Patch.Order	definition	generated	1	52e5d1df7d6fd4e2e29a62eaa9ecc8149ee35edbb50960575b3c9ed03d2b877e	-	-	-	-	-	-	-	-
+Whatwg.Svg.Scene.instDecidableEqRibbon	Whatwg.Svg.Scene.Ribbon	definition	authored	0	6919ae92a4eb6b44b2553a081ef868e074e2b55f7bfd76c8e9f6d2186ef8cbb7	-	-	-	-	-	-	-	-
+Whatwg.Svg.Scene.instDecidableEqRibbon.decEq	Whatwg.Svg.Scene.Ribbon	definition	authored	0	86dfea9738ac8aa9b5055aed92485ba843714bb6fcedff3fdca4ec900ccc93b9	-	-	-	-	-	-	-	-
+Whatwg.Svg.Scene.instDecidableEqRibbon.decEq.match_1	Whatwg.Svg.Scene.Ribbon	definition	generated	1	93aaddea064908c72ce519760226cbc7f6072b2677071dea5bf90da1f7f55de7	-	-	-	-	-	-	-	-
 Whatwg.Svg.Scene.instDecidableEqScale	Whatwg.Svg.Scene.Scale	definition	authored	0	d0d25d9d8cb179da3e84dca9776a73b2629a4a52994634c5f50f230fd8298cfb	-	-	-	-	-	-	-	-
 Whatwg.Svg.Scene.instDecidableEqScale.decEq	Whatwg.Svg.Scene.Scale	definition	authored	0	c872e10234214f847a6bbfe0e7dc1cf6d03d2302eb585c16d83f666bdb91d854	-	-	-	-	-	-	-	-
 Whatwg.Svg.Scene.instDecidableEqScale.decEq.match_1	Whatwg.Svg.Scene.Scale	definition	generated	1	4c2a27d66e6d897fb7bd7a2ecd85a56c9c0e0e68eaca0da96d1427154cf0c34c	-	-	-	-	-	-	-	-
@@ -4662,6 +4689,8 @@ Whatwg.Svg.Scene.instInhabitedPose	Whatwg.Svg.Scene.Motion	definition	authored	0
 Whatwg.Svg.Scene.instInhabitedPose.default	Whatwg.Svg.Scene.Motion	definition	generated	0	07f8dfc5122bc8faccada9c5cdf2a48bc6aafe51740bfc2a6ce481ec601813c6	-	-	-	-	-	-	-	-
 Whatwg.Svg.Scene.instInhabitedProperty	Whatwg.Svg.Scene.Frame	definition	authored	0	26d43eef8a060aa89b8bbba2862f2283c785b6834078f4666a5cd00fb4b7f194	-	-	-	-	-	-	-	-
 Whatwg.Svg.Scene.instInhabitedProperty.default	Whatwg.Svg.Scene.Frame	definition	generated	0	1dd3ce6a30a21c8fdd8ae5dd9627f26ff4e3249b88788cb54737fcc900891109	-	-	-	-	-	-	-	-
+Whatwg.Svg.Scene.instInhabitedRibbon	Whatwg.Svg.Scene.Ribbon	definition	authored	0	df860fb86e27cff66cbc8929cc5b065fd33c691a24bd01d25be6ef0617c5d6f2	-	-	-	-	-	-	-	-
+Whatwg.Svg.Scene.instInhabitedRibbon.default	Whatwg.Svg.Scene.Ribbon	definition	generated	0	224566f3a2f5559f97fdbe6ff95fe2fe2ca0f7c110ff47e8b7674bef16cc1928	-	-	-	-	-	-	-	-
 Whatwg.Svg.Scene.instInhabitedShare	Whatwg.Svg.Scene.Branch	definition	authored	0	a9c2482e0c93083f92d7a2c4b974d213770adae293f02c5ec7a26c155aac2f0d	-	-	-	-	-	-	-	-
 Whatwg.Svg.Scene.instInhabitedShare.default	Whatwg.Svg.Scene.Branch	definition	generated	0	d71d51bf2eb99c233e0f817950a16820db76995bf6b251d0ccaffa446ffab008	-	-	-	-	-	-	-	-
 Whatwg.Svg.Scene.instInhabitedSkeleton	Whatwg.Svg.Scene.Skeleton	definition	authored	0	0879e16a427dbc5b0b1dfc61c92982c49534db756b29a6fc484019f44425e28b	-	-	-	-	-	-	-	-
@@ -4735,6 +4764,8 @@ Whatwg.Svg.Scene.instReprProperty.repr.match_1	Whatwg.Svg.Scene.Frame	definition
 Whatwg.Svg.Scene.instReprReorder	Whatwg.Svg.Scene.Patch.Order	definition	authored	0	ca4dd59e398c7bbeeed11e8495400750a209d7c50afc6b1acb274a172c523a40	propext	-	-	-	-	-	-	-
 Whatwg.Svg.Scene.instReprReorder.repr	Whatwg.Svg.Scene.Patch.Order	definition	authored	0	ceb2380daeecd8d9f91ac3d9395d52353b7defb2a99d72d92cae7132290a81fe	propext	-	-	-	-	-	-	-
 Whatwg.Svg.Scene.instReprReorder.repr.match_1	Whatwg.Svg.Scene.Patch.Order	definition	generated	1	6deb39c4126d363b33532d44c9c185b24283d49ad99cbef2827d54ce07d96619	-	-	-	-	-	-	-	-
+Whatwg.Svg.Scene.instReprRibbon	Whatwg.Svg.Scene.Ribbon	definition	authored	0	de8935774647d0564d770e445a2d0d9dd3f3ea0deb3de1cf8587ebca6c1bef78	propext	-	-	-	-	-	-	-
+Whatwg.Svg.Scene.instReprRibbon.repr	Whatwg.Svg.Scene.Ribbon	definition	authored	0	6c09fb58f8034bf16e05c6981a99938a358e6b7c696ef77e87104ea0e059261c	propext	-	-	-	-	-	-	-
 Whatwg.Svg.Scene.instReprScale	Whatwg.Svg.Scene.Scale	definition	authored	0	34b092090221b80e35a8b0a3c6144f9c3899272747f1673d0bb4ceafad21863a	propext	-	-	-	-	-	-	-
 Whatwg.Svg.Scene.instReprScale.repr	Whatwg.Svg.Scene.Scale	definition	authored	0	c284bcbedef86e0b850206f24e8d42b56efd2aaeea11fa80405d06893156a108	propext	-	-	-	-	-	-	-
 Whatwg.Svg.Scene.instReprScale.repr.match_1	Whatwg.Svg.Scene.Scale	definition	generated	1	3ab37d8af2fcb990a9fa10b6a0aee130b90d2db06787b59e23bc4c244d867388	-	-	-	-	-	-	-	-
@@ -8716,6 +8747,10 @@ Whatwg.Svg.Value.Ribbon.Span.move_move	Whatwg.Svg.Geometry.Ribbon.Laws	theorem	a
 Whatwg.Svg.Value.Ribbon.Span.move_zero	Whatwg.Svg.Geometry.Ribbon.Laws	theorem	authored	0	e5de5103ae91c66650764210da7c306de63a95145644fc0193f22b769718f507	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Ribbon.Span.noConfusion	Whatwg.Svg.Geometry.Ribbon	definition	authored	1	2c8ea3c85f17d108919a0b78179c7467c4033cf0fb3f8d802ffa8a11b789f1b5	-	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Ribbon.Span.noConfusionType	Whatwg.Svg.Geometry.Ribbon	definition	generated	1	11add6ede64a288f1d0417625bcbb7e03b0bc832f885babd09408d4b61f7de5e	-	-	-	-	-	-	-	-
+Whatwg.Svg.Value.Ribbon.Span.ofEdges	Whatwg.Svg.Geometry.Ribbon	definition	authored	0	224633f5b6dd7ed547b4e89c422662a1224f5b43ea1d8f41b361c01d29fdb2fd	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
+Whatwg.Svg.Value.Ribbon.Span.ofEdges.eq_1	Whatwg.Svg.Geometry.Ribbon.Laws	theorem	generated	0	b65d12d6d22c581e15432377b84b14897600a09ded3bc3b751e6bd557070db4d	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
+Whatwg.Svg.Value.Ribbon.Span.ofEdges_left	Whatwg.Svg.Geometry.Ribbon.Laws	theorem	authored	0	8fb4558e81228859f96b68cc95fe9edc903538eb63dd429bc9ffae6be387a433	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
+Whatwg.Svg.Value.Ribbon.Span.ofEdges_right	Whatwg.Svg.Geometry.Ribbon.Laws	theorem	authored	0	6c69698b16ab73302be4733f2d17e657efb411153cee73b3c173e8f72e62fb8c	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Ribbon.Span.part	Whatwg.Svg.Geometry.Ribbon	definition	authored	0	b2261905720d18eea0e3e2a747107c0c697a8e7ca6c2b4684b95e75629fcda6f	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Ribbon.Span.part.eq_1	Whatwg.Svg.Geometry.Ribbon.Laws	theorem	generated	0	9a18a4f49dec11df8335485c4b7ea10240e3fd3058ecde230b35eaee2321aabf	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-
 Whatwg.Svg.Value.Ribbon.Span.part_finish	Whatwg.Svg.Geometry.Ribbon.Laws	theorem	authored	0	bbb3fded0d9a0e83c3a360ffae594acb22180c9fd732e86e6306d137f494ca5f	propext,Classical.choice,Quot.sound	-	-	-	-	-	-	-

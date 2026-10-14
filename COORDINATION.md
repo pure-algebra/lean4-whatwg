@@ -28,10 +28,6 @@ P6a landed at `afb57f8`; P7a and its verified receipt landed at `6bb79d2`.
 The operator stopped further semantics formalization until more consumers
 exist. The separate P8a draft is held outside the approval submission.
 
-Codex ribbon edges claims Whatwg/Svg/Geometry/Ribbon.lean, Ribbon/Laws.lean, WhatwgTest/Html/SvgRibbon.lean, the grammar leaf record, generated declaration and graph projections, and its receipt on codex/ribbon-edges from 1ecaf5c. The slice adds only a paired-edge constructor and exact recovery laws. The original checkout stays untouched.
-
-Codex ribbon edges also claims Whatwg/Svg/Scene/Ribbon.lean, its SVG/test root imports, WhatwgTest/Svg/Ribbon.lean, WhatwgTest/Ledger/SvgRibbon.lean, docs/SVG-RIBBON-DAG.md and its receipt log. The integer stage avoids core Rat operations and leaves general chaining and tangent obligations open.
-
 ## Who is active
 
 | Agent | Working on |
@@ -379,4 +375,6 @@ Self-test redesign seat rulings (2026-10-11; a series of its own, because seat S
 
 - R-S57 (generic peg ownership, 2026-10-13). The coordinator requests one geometric owner with thin Effect4 adapters. The design is `docs/research/2026-10-13-codex-kit-pegs.md`. The graph `SVG-PG-PEG` owns the integer belt, the rooted contour fold, passive peg figures and the shared outline calculation. It starts with open edges. The six carrier dispositions are in that design; no SVG standard algorithm owns their meaning. The kit reuses `IVec` and `ICubic`. Effect4 retains authored glyphs, markings and SVG styling. No graph edge closes from this transfer. The narrow and full builds, trust gate, declarations, ledger, citations, vendor seal, CSS blocks and trust self-test pass. Kernel replay passes the changed modules and roots. The measured results live in the design receipt. The claim is released.
 
-- R-S58 (paired ribbon edges, 2026-10-13). The rational constructor Ribbon.Span.ofEdges and its recovery laws remain under Geometry's existing R-11 ceiling. Its exact audit reaches Classical.choice through core Rat arithmetic. The consumer keeps integer controls, so SVG-PG-RIBBON owns Whatwg/Svg/Scene/Ribbon.lean, a paired-edge carrier and perimeter assembly without Rat. Endpoint observations establish no general chaining or tangent claim. The design and receipt is docs/research/2026-10-13-ribbon-edges-receipt.md. The graph starts with no closed edge.
+- R-S58 (paired ribbon edges, 2026-10-13). The rational constructor `Ribbon.Span.ofEdges` and its recovery laws remain under Geometry's existing R-11 ceiling. Its exact audit reaches `Classical.choice` through core Rat arithmetic. The consumer keeps integer controls, so `SVG-PG-RIBBON` owns `Whatwg/Svg/Scene/Ribbon.lean`, a paired-edge carrier and perimeter assembly without Rat. Endpoint observations establish no general chaining or tangent claim. The design and receipt is `docs/research/2026-10-13-ribbon-edges-receipt.md`. The graph starts with no closed edge.
+
+The R-S58 source is `e77e9d0`. Narrow and full builds, the checked strict audit of the integer owner, declaration and graph drift, the executable trust gate, citations, vendor seal, CSS blocks and trust controls pass. The completion receipt records kernel replay and the exact commands. The ribbon edges claim is released.
