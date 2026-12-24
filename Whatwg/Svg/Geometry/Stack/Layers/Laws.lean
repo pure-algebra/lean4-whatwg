@@ -384,19 +384,19 @@ theorem signedFrom_up (edges : List (Rat × Rat)) (layer : List Rat) (rest : Lis
     zipWith_congr_mem edges layer fun e v hv => by
       have h0 := h v hv
       rw [hangs_of_nonneg h]
-      simp only [signedAt, baseAt, Bool.false_eq_true, if_false]
+      simp only [signedAt, baseAt, Bool.false_eq_true, ite_false]
       by_cases hp : 0 < v
-      · rw [if_pos hp]
-      · rw [if_neg hp, if_neg (by grind)]
+      · rw [ite_eq_left hp]
+      · rw [ite_eq_right hp, ite_eq_right (by grind)]
   have e2 : List.zipWith grow edges layer =
       List.zipWith (fun e v => (e.1 + v, e.2)) edges layer :=
     zipWith_congr_mem edges layer fun e v hv => by
       have h0 := h v hv
       simp only [grow]
       by_cases hp : 0 < v
-      · rw [if_pos hp]
+      · rw [ite_eq_left hp]
       · have hz : v = 0 := by grind
-        rw [if_neg hp, if_neg (by grind), hz, Rat.add_zero]
+        rw [ite_eq_right hp, ite_eq_right (by grind), hz, Rat.add_zero]
   show List.zipWith (signedAt (hangs layer)) edges layer ::
     signedFrom (List.zipWith grow edges layer) rest = _
   rw [e1, e2]
@@ -414,19 +414,19 @@ theorem signedFrom_down (edges : List (Rat × Rat)) (layer : List Rat) (rest : L
     zipWith_congr_mem edges layer fun e v hv => by
       have h0 := h v hv
       rw [hd]
-      simp only [signedAt, baseAt, if_true]
+      simp only [signedAt, baseAt, ite_true]
       by_cases hn : v < 0
-      · rw [if_neg (by grind), if_pos hn]
-      · rw [if_neg (by grind), if_neg hn]
+      · rw [ite_eq_right (by grind), ite_eq_left hn]
+      · rw [ite_eq_right (by grind), ite_eq_right hn]
   have e2 : List.zipWith grow edges layer =
       List.zipWith (fun e v => (e.1, e.2 + v)) edges layer :=
     zipWith_congr_mem edges layer fun e v hv => by
       have h0 := h v hv
       simp only [grow]
       by_cases hn : v < 0
-      · rw [if_neg (by grind), if_pos hn]
+      · rw [ite_eq_right (by grind), ite_eq_left hn]
       · have hz : v = 0 := by grind
-        rw [if_neg (by grind), if_neg hn, hz, Rat.add_zero]
+        rw [ite_eq_right (by grind), ite_eq_right hn, hz, Rat.add_zero]
   show List.zipWith (signedAt (hangs layer)) edges layer ::
     signedFrom (List.zipWith grow edges layer) rest = _
   rw [e1, e2]
@@ -466,10 +466,10 @@ theorem divergingAt_eq_span (down : Bool) (e : Rat × Rat) {v : Rat} (hv : v ≠
     divergingAt e v = span (signedAt down e v) := by
   simp only [divergingAt, span, signedAt, baseAt]
   by_cases hp : 0 < v
-  · rw [if_pos hp, if_pos hp]
+  · rw [ite_eq_left hp, ite_eq_left hp]
     exact Prod.ext (by show e.1 = min e.1 (e.1 + v); grind) (by show e.1 + v = max e.1 (e.1 + v); grind)
   · have hn : v < 0 := by grind
-    rw [if_neg hp, if_pos hn, if_neg hp, if_pos hn]
+    rw [ite_eq_right hp, ite_eq_left hn, ite_eq_right hp, ite_eq_left hn]
     exact Prod.ext (by show e.2 + v = min e.2 (e.2 + v); grind) (by show e.2 = max e.2 (e.2 + v); grind)
 
 /-- d3's diverging offset from two edges at each beat is the signed stack from them, wherever no
@@ -580,7 +580,7 @@ theorem distinct_of_pairwise : ∀ {ps : List Vec}, ps.Pairwise (fun p q => p �
     have hab : a ≠ b := (List.pairwise_cons.mp h).1 b List.mem_cons_self
     show (if a = b then Monotone.distinct (b :: rest) else a :: Monotone.distinct (b :: rest)) =
       a :: b :: rest
-    rw [if_neg hab, distinct_of_pairwise (List.pairwise_cons.mp h).2]
+    rw [ite_eq_right hab, distinct_of_pairwise (List.pairwise_cons.mp h).2]
 
 /-- The points of an edge at abscissae that go up are each another point than every later
 one. -/

@@ -222,7 +222,7 @@ theorem at_zero [BEq κ] (r : Reel α κ) : r.at 0 = r.first.map fun a => (a, Fr
   show (if min 0 r.span = 0 then r.first.map fun a => (a, Frame.rest)
     else (r.step ((min 0 r.span - 1) / 1000)).sample
       (min 0 r.span - 1000 * ((min 0 r.span - 1) / 1000))) = _
-  rw [if_pos (Nat.zero_min _)]
+  rw [ite_eq_left (Nat.zero_min _)]
 
 /-- A moment past the end reads as the end. -/
 theorem at_clamp [BEq κ] (r : Reel α κ) (T : Nat) : r.at T = r.at (min T r.span) := by
@@ -247,7 +247,7 @@ theorem at_inside [BEq κ] (r : Reel α κ) {k t : Nat} (hk : k < r.rest.length)
   show (if min (1000 * k + t) r.span = 0 then r.first.map fun a => (a, Frame.rest)
     else (r.step ((min (1000 * k + t) r.span - 1) / 1000)).sample
       (min (1000 * k + t) r.span - 1000 * ((min (1000 * k + t) r.span - 1) / 1000))) = _
-  rw [hm, if_neg hne, hq, ht]
+  rw [hm, ite_eq_right hne, hq, ht]
 
 /-- The things of the run between two joints are the things that the step draws then. -/
 theorem at_things [BEq κ] (r : Reel α κ) {k t : Nat} (hk : k < r.rest.length) (h0 : 0 < t)
@@ -300,11 +300,11 @@ theorem at_extend [BEq κ] (r : Reel α κ) (newer : List α) {T : Nat} (h : T �
         (min T r.span - 1000 * ((min T r.span - 1) / 1000)))
   rw [hm1, hm2]
   cases Nat.eq_zero_or_pos T with
-  | inl h0 => rw [if_pos h0, if_pos h0]
+  | inl h0 => rw [ite_eq_left h0, ite_eq_left h0]
   | inr hpos =>
     have hne : ¬ T = 0 := Nat.pos_iff_ne_zero.mp hpos
     have hlt : (T - 1) / 1000 < r.rest.length := by omega
-    rw [if_neg hne, if_neg hne, step_extend r newer hlt]
+    rw [ite_eq_right hne, ite_eq_right hne, step_extend r newer hlt]
 
 /-! ## The step after starts from the joint -/
 

@@ -63,10 +63,10 @@ theorem settle_contains (count : Nat) : ∀ (rounds : Nat) (before : Decimal) (s
   | rounds + 1, before, start, stop, r, h => by
     rw [settle_succ] at h
     by_cases hs : step start stop count = before
-    · rw [if_pos hs] at h
+    · rw [ite_eq_left hs] at h
       cases h
       exact ⟨Rat.le_refl, Rat.le_refl⟩
-    · rw [if_neg hs] at h
+    · rw [ite_eq_right hs] at h
       have ih := settle_contains count rounds _ _ _ r h
       have w := widen_contains start stop (step_pos start stop count)
       exact ⟨Rat.le_trans ih.1 w.1, Rat.le_trans w.2 ih.2⟩
@@ -80,14 +80,14 @@ theorem settle_settled (count : Nat) : ∀ (rounds : Nat) (before : Decimal) (i 
   | rounds + 1, before, i, j, r, hb, h => by
     rw [settle_succ] at h
     by_cases hs : step ((i : Rat) * before.toRat) ((j : Rat) * before.toRat) count = before
-    · rw [if_pos hs] at h
+    · rw [ite_eq_left hs] at h
       cases h
       show widen ((i : Rat) * before.toRat) ((j : Rat) * before.toRat)
           (step ((i : Rat) * before.toRat) ((j : Rat) * before.toRat) count) =
         ((i : Rat) * before.toRat, (j : Rat) * before.toRat)
       rw [hs]
       exact widen_of_multiples hb i j
-    · rw [if_neg hs] at h
+    · rw [ite_eq_right hs] at h
       exact settle_settled count rounds
         (step ((i : Rat) * before.toRat) ((j : Rat) * before.toRat) count)
         (high ((i : Rat) * before.toRat)
@@ -103,9 +103,9 @@ theorem nice_contains {start stop : Rat} (h : start < stop) (count rounds : Nat)
     (nice start stop count rounds).1 ≤ start ∧ stop ≤ (nice start stop count rounds).2 := by
   unfold nice
   by_cases hn : count = 0 ∨ start = stop
-  · rw [if_pos hn]
+  · rw [ite_eq_left hn]
     exact ⟨Rat.le_refl, Rat.le_refl⟩
-  · rw [if_neg hn, if_pos h]
+  · rw [ite_eq_right hn, ite_eq_left h]
     cases hr : settle count rounds (step start stop count)
         (widen start stop (step start stop count)).1
         (widen start stop (step start stop count)).2 with
@@ -121,9 +121,9 @@ theorem nice_settled {start stop : Rat} (h : start < stop) (count rounds : Nat) 
       Settled (nice start stop count rounds).1 (nice start stop count rounds).2 count := by
   unfold nice
   by_cases hn : count = 0 ∨ start = stop
-  · rw [if_pos hn]
+  · rw [ite_eq_left hn]
     exact Or.inl rfl
-  · rw [if_neg hn, if_pos h]
+  · rw [ite_eq_right hn, ite_eq_left h]
     cases hr : settle count rounds (step start stop count)
         (widen start stop (step start stop count)).1
         (widen start stop (step start stop count)).2 with
@@ -150,10 +150,10 @@ theorem between_ends {s : Decimal} (hs : 0 < s.toRat) {i j : Int} (hij : i ≤ j
   unfold between
   rw [el, eh, List.map_map]
   constructor
-  · rw [List.head?_map, List.head?_range, if_neg hn]
+  · rw [List.head?_map, List.head?_range, ite_eq_right hn]
     show some ((times s (i + ((0 : Nat) : Int))).toRat) = some ((i : Rat) * s.toRat)
     rw [e0, toRat_times]
-  · rw [List.getLast?_map, List.getLast?_range, if_neg hn]
+  · rw [List.getLast?_map, List.getLast?_range, ite_eq_right hn]
     show some ((times s (i + (((j - i + 1).toNat - 1 : Nat) : Int))).toRat) =
       some ((j : Rat) * s.toRat)
     rw [e1, toRat_times]
@@ -178,7 +178,7 @@ theorem settled_ends {start stop : Rat} (h : start < stop) {count : Nat} (hc : c
   have key := between_ends hS hij
   rw [e1, e2] at key
   unfold values ticks
-  rw [if_neg fun hn => hn.elim hc (Rat.ne_of_lt h), if_pos h]
+  rw [ite_eq_right fun hn => hn.elim hc (Rat.ne_of_lt h), ite_eq_left h]
   exact key
 
 end Ticks

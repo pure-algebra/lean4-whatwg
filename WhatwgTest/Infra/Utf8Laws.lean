@@ -310,7 +310,7 @@ step 3's switch, and step 4 always emits a first byte. -/
 -- `(…).length`, it elaborated to `Whatwg.Infra.ByteSequence.length`, another
 -- function, which `#check` unfolded to accept (FREEZE-CE-002).
 #whatwg_freeze (@Whatwg.Infra.Utf8.encodeScalar_length_mem :
-  (s : Whatwg.Infra.ScalarValue) → List.length (Whatwg.Infra.Utf8.encodeScalar s) ∈ [1, 2, 3, 4]) axioms [propext, Quot.sound]
+  (s : Whatwg.Infra.ScalarValue) → List.length (Whatwg.Infra.Utf8.encodeScalar s) ∈ [1, 2, 3, 4]) axioms [propext]
 
 #whatwg_freeze (@Whatwg.Infra.Utf8.encodeScalar_ne_nil :
   (s : Whatwg.Infra.ScalarValue) → Whatwg.Infra.Utf8.encodeScalar s ≠ []) axioms [propext]

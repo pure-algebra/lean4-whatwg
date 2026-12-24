@@ -75,14 +75,14 @@ theorem serializeNameCodePoint_shape (c : Char) (hc : c.toNat ≠ 0) :
   · right
     obtain ⟨x, tl, htext, hx, hcons⟩ := escapeAsCodePoint_shape c hc
     refine ⟨x, tl, ?_, isNewline_of_isHexDigit hx, hcons⟩
-    rw [serializeNameCodePoint, if_neg hc, if_pos hcontrol, htext]
+    rw [serializeNameCodePoint, ite_eq_right hc, ite_eq_left hcontrol, htext]
   · by_cases hident : isIdent c = true
     · left
       refine ⟨hident, ?_⟩
-      rw [serializeNameCodePoint, if_neg hc, if_neg hcontrol, if_pos hident]
+      rw [serializeNameCodePoint, ite_eq_right hc, ite_eq_right hcontrol, ite_eq_left hident]
     · right
       refine ⟨c, [], ?_, isNewline_of_not_isControl (Bool.eq_false_iff.mpr hcontrol), fun rest => ?_⟩
-      · rw [serializeNameCodePoint, if_neg hc, if_neg hcontrol, if_neg hident]
+      · rw [serializeNameCodePoint, ite_eq_right hc, ite_eq_right hcontrol, ite_eq_right hident]
         rfl
       · exact consumeEscapedCodePoint_of_not_hex c rest
           (isHexDigit_of_not_isIdent (Bool.eq_false_iff.mpr hident))
@@ -93,7 +93,7 @@ theorem consumeIdentSequence_ident (c : Char) (rest : List Char) (h : isIdent c 
     consumeIdentSequence (c :: rest) =
       (c :: (consumeIdentSequence rest).1, (consumeIdentSequence rest).2) := by
   rw [consumeIdentSequence]
-  simp only [h, if_true]
+  simp only [h, ite_true]
 
 theorem consumeIdentSequence_escaped (x : Char) (tl rest : List Char) (c : Char)
     (hx : isNewline x = false) (he : consumeEscapedCodePoint (x :: tl ++ rest) = (c, rest)) :
@@ -105,8 +105,8 @@ theorem consumeIdentSequence_escaped (x : Char) (tl rest : List Char) (c : Char)
     rfl
   rw [List.cons_append] at he
   rw [List.cons_append, List.cons_append, consumeIdentSequence]
-  simp only [show isIdent '\\' = false from rfl, Bool.false_eq_true, if_false, List.getElem?_cons_zero, hv,
-    if_true, he]
+  simp only [show isIdent '\\' = false from rfl, Bool.false_eq_true, ite_false, List.getElem?_cons_zero, hv,
+    ite_true, he]
 
 theorem consumeIdentSequence_nameCodePoint (c : Char) (rest : List Char) (hc : c.toNat ≠ 0) :
     consumeIdentSequence (serializeNameCodePoint c ++ rest) =
@@ -151,27 +151,27 @@ theorem consumeIdentSequence_serializeIdentifier (name rest : List Char)
       rw [serializeIdentifier]
       by_cases h₁ : c = '-'
       · subst h₁
-        rw [if_pos rfl]
+        rw [ite_eq_left rfl]
         exact (consumeIdentSequence_escaped '-' [] rest '-' rfl
           (consumeEscapedCodePoint_of_not_hex '-' rest rfl)).trans (by rw [base])
-      · rw [if_neg h₁]
+      · rw [ite_eq_right h₁]
         by_cases h₂ : isDigit c = true
-        · rw [if_pos h₂, consumeIdentSequence_escapeAsCodePoint c rest hc, base]
-        · rw [if_neg h₂, consumeIdentSequence_nameCodePoint c rest hc, base]
+        · rw [ite_eq_left h₂, consumeIdentSequence_escapeAsCodePoint c rest hc, base]
+        · rw [ite_eq_right h₂, consumeIdentSequence_nameCodePoint c rest hc, base]
     | cons d tail' =>
       have hname := consumeIdentSequence_serializeName (d :: tail') rest htail hr
       rw [serializeIdentifier]
       by_cases h₂ : isDigit c = true
-      · rw [if_pos h₂, List.append_assoc, consumeIdentSequence_escapeAsCodePoint c _ hc, hname]
-      · rw [if_neg h₂]
+      · rw [ite_eq_left h₂, List.append_assoc, consumeIdentSequence_escapeAsCodePoint c _ hc, hname]
+      · rw [ite_eq_right h₂]
         by_cases h₃ : c = '-' ∧ isDigit d = true
-        · rw [if_pos h₃]
+        · rw [ite_eq_left h₃]
           obtain ⟨rfl, -⟩ := h₃
           simp only [List.all_cons, Bool.and_eq_true, bne_iff_ne, ne_eq] at htail
           rw [List.cons_append, List.append_assoc, consumeIdentSequence_ident '-' _ rfl,
             consumeIdentSequence_escapeAsCodePoint d _ htail.1,
             consumeIdentSequence_serializeName tail' rest htail.2 hr]
-        · rw [if_neg h₃, List.append_assoc, consumeIdentSequence_nameCodePoint c _ hc, hname]
+        · rw [ite_eq_right h₃, List.append_assoc, consumeIdentSequence_nameCodePoint c _ hc, hname]
 
 /-! ## How the text of an identifier starts -/
 
@@ -216,10 +216,10 @@ theorem serializeIdentifier_shape (name rest : List Char) (hne : name ≠ [])
       by_cases h₂ : isDigit c = true
       · obtain ⟨x, tl, htext, hx, -⟩ := escapeAsCodePoint_shape c hc
         have ht : serializeIdentifier [c] = '\\' :: x :: tl := by
-          rw [serializeIdentifier, if_neg h₁, if_pos h₂, htext]
+          rw [serializeIdentifier, ite_eq_right h₁, ite_eq_left h₂, htext]
         exact Or.inr (Or.inl ⟨x, tl ++ rest, congrArg (· ++ rest) ht, isNewline_of_isHexDigit hx⟩)
       · have ht : serializeIdentifier [c] = serializeNameCodePoint c := by
-          rw [serializeIdentifier, if_neg h₁, if_neg h₂]
+          rw [serializeIdentifier, ite_eq_right h₁, ite_eq_right h₂]
         rcases serializeNameCodePoint_shape c hc with ⟨hi, htc⟩ | ⟨x, tl, htc, hx, -⟩
         · rw [htc] at ht
           exact Or.inl ⟨c, rest, congrArg (· ++ rest) ht,
@@ -233,20 +233,20 @@ theorem serializeIdentifier_shape (name rest : List Char) (hne : name ≠ [])
       · obtain ⟨x, tl, htext, hx, -⟩ := escapeAsCodePoint_shape c hc
         have ht : serializeIdentifier (c :: d :: tail') =
             ('\\' :: x :: tl) ++ serializeName (d :: tail') := by
-          rw [serializeIdentifier, if_pos h₂, htext]
+          rw [serializeIdentifier, ite_eq_left h₂, htext]
         exact Or.inr (Or.inl ⟨x, tl ++ serializeName (d :: tail') ++ rest, congrArg (· ++ rest) ht,
           isNewline_of_isHexDigit hx⟩)
       by_cases h₃ : c = '-' ∧ isDigit d = true
       · obtain ⟨x, tl, htext, hx, -⟩ := escapeAsCodePoint_shape d hd
         have ht : serializeIdentifier (c :: d :: tail') =
             c :: (('\\' :: x :: tl) ++ serializeName tail') := by
-          rw [serializeIdentifier, if_neg h₂, if_pos h₃, htext]
+          rw [serializeIdentifier, ite_eq_right h₂, ite_eq_left h₃, htext]
         obtain ⟨rfl, -⟩ := h₃
         exact Or.inr (Or.inr (Or.inr ⟨x, tl ++ serializeName tail' ++ rest, congrArg (· ++ rest) ht,
           isNewline_of_isHexDigit hx⟩))
       · have ht : serializeIdentifier (c :: d :: tail') =
             serializeNameCodePoint c ++ (serializeNameCodePoint d ++ serializeName tail') := by
-          rw [serializeIdentifier, if_neg h₂, if_neg h₃]
+          rw [serializeIdentifier, ite_eq_right h₂, ite_eq_right h₃]
           rfl
         rcases serializeNameCodePoint_shape c hc with ⟨hi, htc⟩ | ⟨x, tl, htc, hx, -⟩
         · rw [htc] at ht
@@ -295,7 +295,7 @@ theorem wouldStart_serializeIdentifier (name rest : List Char) (hne : name ≠ [
   · rw [hT]
     show wouldStartIdentSequence (some '-') (some d) X[0]? = true
     rcases hd with hd | rfl
-    · simp only [wouldStartIdentSequence, if_true, Option.any_some, hd, Bool.true_or]
+    · simp only [wouldStartIdentSequence, ite_true, Option.any_some, hd, Bool.true_or]
     · rfl
   · rw [hT]
     show (!isNewline x) = true

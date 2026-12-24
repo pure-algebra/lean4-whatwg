@@ -101,14 +101,14 @@ theorem dropWhile_of_all_false {p : Char → Bool} : ∀ {l : List Char},
   | [], _ => rfl
   | c :: rest, h => by
     rw [List.dropWhile_cons, h c List.mem_cons_self]
-    exact if_neg Bool.false_ne_true
+    exact ite_eq_right Bool.false_ne_true
 
 /-- `takeWhile` takes everything where the test holds of every element. -/
 theorem takeWhile_of_all {p : Char → Bool} : ∀ {l : List Char},
     (∀ c ∈ l, p c = true) → l.takeWhile p = l
   | [], _ => rfl
   | c :: rest, h => by
-    rw [List.takeWhile_cons, h c List.mem_cons_self, if_pos rfl,
+    rw [List.takeWhile_cons, h c List.mem_cons_self, ite_eq_left rfl,
       takeWhile_of_all fun d hd => h d (List.mem_cons_of_mem c hd)]
 
 /-- The reader's cleaning leaves a text alone when every character is above U+0020. -/
@@ -128,7 +128,7 @@ theorem schemeEnds_append : ∀ (l tail : List Char), (∀ c ∈ l, c ≠ ':') �
     schemeEnds tail = false → schemeEnds (l ++ tail) = false
   | [], _, _, htail => htail
   | c :: rest, tail, h, htail => by
-    rw [List.cons_append, schemeEnds, if_neg (by rw [beq_iff_eq]; exact h c List.mem_cons_self)]
+    rw [List.cons_append, schemeEnds, ite_eq_right (by rw [beq_iff_eq]; exact h c List.mem_cons_self)]
     split
     · exact schemeEnds_append rest tail (fun d hd => h d (List.mem_cons_of_mem c hd)) htail
     · rfl
@@ -153,7 +153,7 @@ theorem hasScheme_append {l tail : List Char} (h : ∀ c ∈ l, c ≠ ':')
             unfold Char.isAlphanum
             rw [halpha]
             rfl
-          rw [hnum, Bool.true_or, Bool.true_or, Bool.true_or, if_pos rfl] at htail
+          rw [hnum, Bool.true_or, Bool.true_or, Bool.true_or, ite_eq_left rfl] at htail
           rw [htail]
           rfl
   | cons c rest =>
@@ -166,9 +166,9 @@ theorem hasScheme_append {l tail : List Char} (h : ∀ c ∈ l, c ≠ ':')
 theorem segmentsFrom_name : ∀ (name run rest : List Char), (∀ c ∈ name, isSlash c = false) →
     segmentsFrom run (name ++ '/' :: rest) = (run.reverse ++ name) :: segmentsFrom [] rest
   | [], run, rest, _ => by
-    rw [List.nil_append, segmentsFrom, if_pos (by decide), List.append_nil]
+    rw [List.nil_append, segmentsFrom, ite_eq_left (by decide), List.append_nil]
   | c :: name, run, rest, h => by
-    rw [List.cons_append, segmentsFrom, if_neg (ne_true_of_eq_false (h c List.mem_cons_self)),
+    rw [List.cons_append, segmentsFrom, ite_eq_right (Bool.ne_true_of_eq_false (h c List.mem_cons_self)),
       segmentsFrom_name name (c :: run) rest (fun d hd => h d (List.mem_cons_of_mem c hd)),
       List.reverse_cons, List.append_assoc]
     rfl
@@ -215,7 +215,7 @@ theorem segmentsFrom_run : ∀ (name run : List Char), (∀ c ∈ name, isSlash 
     segmentsFrom run name = [run.reverse ++ name]
   | [], run, _ => by rw [segmentsFrom, List.append_nil]
   | c :: name, run, h => by
-    rw [segmentsFrom, if_neg (ne_true_of_eq_false (h c List.mem_cons_self)),
+    rw [segmentsFrom, ite_eq_right (Bool.ne_true_of_eq_false (h c List.mem_cons_self)),
       segmentsFrom_run name (c :: run) (fun d hd => h d (List.mem_cons_of_mem c hd)),
       List.reverse_cons, List.append_assoc]
     rfl
@@ -250,7 +250,7 @@ theorem walk_cons_of_ne_nil (path : List String) (segment : List Char) :
 /-- A double dot takes one folder away. -/
 theorem stepSegment_doubleDot (path : List String) :
     stepSegment path ['.', '.'] false = path.dropLast := by
-  rw [stepSegment, if_pos (by decide)]
+  rw [stepSegment, ite_eq_left (by decide)]
   exact List.append_nil _
 
 /-- A plain name is the folder it names: it is no dot segment, and it is not decoded. -/
@@ -271,8 +271,8 @@ theorem stepSegment_plain {name : String} (h : plain name = true) (path : List S
     cases hc : name.toList.contains '%' with
     | false => rfl
     | true => exact absurd (List.contains_iff_mem.mp hc) hfree
-  rw [stepSegment, if_neg (ne_true_of_eq_false hdouble), if_neg (ne_true_of_eq_false hsingle),
-    nameOf, if_neg (ne_true_of_eq_false hcontains), String.ofList_toList]
+  rw [stepSegment, ite_eq_right (Bool.ne_true_of_eq_false hdouble), ite_eq_right (Bool.ne_true_of_eq_false hsingle),
+    nameOf, ite_eq_right (Bool.ne_true_of_eq_false hcontains), String.ofList_toList]
 
 /-- A double dot for each of `ups` folders takes that many folders away. -/
 theorem walk_ups : ∀ (ups : Nat) (path : List String) {tail : List (List Char)}, tail ≠ [] →
@@ -309,7 +309,7 @@ in a folder. -/
 theorem walk_downs (downs : List String) (path : List String)
     (h : ∀ name ∈ downs, plain name = true) :
     walk path (downs.map String.toList ++ [[]]) = path ++ downs ++ [""] := by
-  rw [walk_downs_then [] downs path h, stepSegment, if_neg (by decide), if_neg (by decide)]
+  rw [walk_downs_then [] downs path h, stepSegment, ite_eq_right (by decide), ite_eq_right (by decide)]
   rfl
 
 /-- **The walk of what `climb` writes**: `ups` folders are taken off the path, and the folders
@@ -329,8 +329,8 @@ theorem walk_segments_climb (path : List String) (ups : Nat) {downs : List Strin
     | cons name rest => exact hgeneral
     | nil =>
       show walk path [['.'], []] = _
-      rw [walk, stepSegment, if_neg (by decide), if_pos (by decide), walk, stepSegment,
-        if_neg (by decide), if_neg (by decide), Nat.sub_zero, List.take_length]
+      rw [walk, stepSegment, ite_eq_right (by decide), ite_eq_left (by decide), walk, stepSegment,
+        ite_eq_right (by decide), ite_eq_right (by decide), Nat.sub_zero, List.take_length]
       rfl
 
 /-- **The walk of a link to a file**: `ups` folders are taken off the path, the folders `downs`
@@ -453,7 +453,7 @@ theorem resolve_relative (here : List String) {link tail : List Char}
   have hends : schemeEnds tail = false := by
     rcases hopens with rfl | ⟨after, rfl⟩
     · rfl
-    · rw [schemeEnds, if_neg (by decide), if_neg (by decide)]
+    · rw [schemeEnds, ite_eq_right (by decide), ite_eq_right (by decide)]
   have htake : (tail.takeWhile fun c => c != '#') = [] := by
     rcases hopens with rfl | ⟨after, rfl⟩
     · rfl
@@ -465,11 +465,11 @@ theorem resolve_relative (here : List String) {link tail : List Char}
   obtain ⟨first, rest, rfl, hfirst⟩ := hhead
   unfold resolve
   dsimp only
-  rw [cleaned_ofList hedge, hasScheme_append hcolon hends, if_neg Bool.false_ne_true,
+  rw [cleaned_ofList hedge, hasScheme_append hcolon hends, ite_eq_right Bool.false_ne_true,
     List.takeWhile_append_of_pos hhash, List.dropWhile_append_of_pos hhash, htake, hdrop,
     List.append_nil, takeWhile_of_all hquery]
   dsimp only
-  rw [if_neg (ne_true_of_eq_false hfirst)]
+  rw [ite_eq_right (Bool.ne_true_of_eq_false hfirst)]
   cases tail <;> rfl
 
 /-! ## The folders two paths share -/
@@ -507,7 +507,7 @@ theorem take_shared : ∀ here there : List String,
 theorem shared_self : ∀ path : List String, shared path path = path.length
   | [] => rfl
   | name :: rest => by
-    rw [shared, if_pos (beq_self_eq_true name), shared_self rest]
+    rw [shared, ite_eq_left (beq_self_eq_true name), shared_self rest]
     rfl
 
 /-- The link from a page to itself is its own folder. -/

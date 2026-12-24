@@ -366,7 +366,7 @@ nothing (`WS-PROM-CE-041`). A started job's serial is its reaction identity
   ∀ {value reason body : Type} (a : Agent.Agent value reason body) (promise : Nat)
     (result : Except reason value) (kind : Promise.ReactionType),
     a.table.get promise = some Promise.State.pending →
-      Promise.Reactions.waitingOn (Agent.settle a promise result).reactions promise kind = []) axioms [propext, Quot.sound]
+      Promise.Reactions.waitingOn (Agent.settle a promise result).reactions promise kind = []) axioms [propext]
 #whatwg_freeze (@Whatwg.Ecma262.Agent.settle_trace :
   ∀ {value reason body : Type} (a : Agent.Agent value reason body) (promise : Nat)
     (result : Except reason value),

@@ -125,7 +125,7 @@ theorem asciiEncode?_eq (input : JsString) (h : ∀ unit ∈ input, unit.toNat �
   have hA : input.isAsciiString = true := isAsciiString_of_units input h
   have hlead : ∀ unit ∈ input, unit.toNat < 0xD800 := fun x hx => by
     have := h x hx; omega
-  rw [asciiEncode?, dif_pos hA, asciiEncode, isomorphicEncode_eq,
+  rw [asciiEncode?, dite_eq_left hA, asciiEncode, isomorphicEncode_eq,
     codePoints_of_no_lead input hlead, List.map_map]
   rfl
 

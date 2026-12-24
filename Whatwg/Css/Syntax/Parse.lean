@@ -205,14 +205,14 @@ theorem consumeUntil_nil (ends : Token → Bool) : consumeUntil ends [] = ([], [
 theorem consumeUntil_of_ends {ends : Token → Bool} {token : Token} (rest : List Token)
     (h : ends token = true) : consumeUntil ends (token :: rest) = ([], token :: rest) := by
   unfold consumeUntil
-  rw [consumeUntilSized, if_pos h]
+  rw [consumeUntilSized, ite_eq_left h]
 
 /-- The loop at a token that does not end it takes that token: what is left is shorter. -/
 theorem consumeUntil_length_lt {ends : Token → Bool} {token : Token} (rest : List Token)
     (h : ends token = false) :
     (consumeUntil ends (token :: rest)).2.length < (token :: rest).length := by
   unfold consumeUntil
-  rw [consumeUntilSized, if_neg (by rw [h]; exact Bool.false_ne_true)]
+  rw [consumeUntilSized, ite_eq_right (by rw [h]; exact Bool.false_ne_true)]
   exact Nat.lt_succ_of_le (Nat.le_trans (consumeUntilSized ends _).property
     (consumeComponentValueSized token rest).property)
 

@@ -112,7 +112,7 @@ open Whatwg.Streams
         a = { b with destination := a.destination }
     | .sourceError reason =>
         a = { b with source := Readable.error b.source reason }
-    | .administrative => a = b)) axioms [propext, Quot.sound]
+    | .administrative => a = b)) axioms [propext]
 
 #whatwg_freeze (@Piping.observationChain_nil_iff :
   ∀ {α ε : Type} (a b : Piping.Snapshot α ε),
@@ -128,7 +128,7 @@ open Whatwg.Streams
   ∀ {α ε : Type} (o : Piping.ShutdownObservation α ε),
   Piping.ForwardShutdownSpec o ↔ Piping.InitialSnapshot o.initial ∧
     Piping.ObservationChain o.initial o.records o.current ∧
-    ∀ r ∈ o.records, Piping.RecordAllowed r) axioms [propext, Quot.sound]
+    ∀ r ∈ o.records, Piping.RecordAllowed r) axioms [propext]
 
 #whatwg_freeze (@Piping.snapshot_eq :
   ∀ {α ε : Type} (s : Piping.State α ε),
@@ -256,7 +256,7 @@ open Whatwg.Streams
   ∀ {α ε : Type} (s : Piping.State α ε) (d : Option (Writable.Decision α ε)),
   Piping.stepWritable s d =
     (match d with | none => Writable.tick s.destination | some a => Writable.decide s.destination a).map
-      (fun w => Piping.emit s (.writable d) { s with destination := w })) axioms [propext, Quot.sound]
+      (fun w => Piping.emit s (.writable d) { s with destination := w })) axioms [propext]
 
 #whatwg_freeze (@Piping.externalFrontier_eq :
   ∀ {α ε : Type} (s : Piping.State α ε),
@@ -276,7 +276,7 @@ open Whatwg.Streams
     | .sourceError e => some (Piping.emit s (.sourceError e)
         { s with source := Readable.error s.source e })
     | .writable a => if Piping.foreignDecision a then Piping.stepWritable s (some a) else none
-    else none)) axioms [propext, Quot.sound]
+    else none)) axioms [propext]
 
 #whatwg_freeze (@Piping.tick_eq :
   ∀ {α ε : Type} (s : Piping.State α ε),
@@ -320,26 +320,26 @@ open Whatwg.Streams
               | some (.rejected reason) => some (Piping.requestFinalize s reason)
               | _ => Piping.stepWritable s none
           | _, _ => none
-      | .readyToFinalize _ => none) axioms [propext, Quot.sound]
+      | .readyToFinalize _ => none) axioms [propext]
 
 #whatwg_freeze (@Piping.step_iff :
   ∀ {α ε : Type} (s t : Piping.State α ε) (d : Option (Piping.Decision α ε)),
-  Piping.Step s d t ↔ (match d with | none => Piping.tick s | some a => Piping.decide s a) = some t) axioms [propext, Quot.sound]
+  Piping.Step s d t ↔ (match d with | none => Piping.tick s | some a => Piping.decide s a) = some t) axioms [propext]
 
 #whatwg_freeze (@Piping.reaches_nil_iff :
   ∀ {α ε : Type} (s t : Piping.State α ε),
-  Piping.Reaches s [] t ↔ s = t) axioms [propext, Quot.sound]
+  Piping.Reaches s [] t ↔ s = t) axioms [propext]
 
 #whatwg_freeze (@Piping.reaches_cons_iff :
   ∀ {α ε : Type} (s t : Piping.State α ε)
   (d : Option (Piping.Decision α ε)) (ds : List (Option (Piping.Decision α ε))),
-  Piping.Reaches s (d :: ds) t ↔ ∃ mid, Piping.Step s d mid ∧ Piping.Reaches mid ds t) axioms [propext, Quot.sound]
+  Piping.Reaches s (d :: ds) t ↔ ∃ mid, Piping.Step s d mid ∧ Piping.Reaches mid ds t) axioms [propext]
 
 #whatwg_freeze (@Piping.reaches_append_iff :
   ∀ {α ε : Type} (s t : Piping.State α ε)
   (left right : List (Option (Piping.Decision α ε))),
   Piping.Reaches s (left ++ right) t ↔
-    ∃ mid, Piping.Reaches s left mid ∧ Piping.Reaches mid right t) axioms [propext, Quot.sound]
+    ∃ mid, Piping.Reaches s left mid ∧ Piping.Reaches mid right t) axioms [propext]
 
 #whatwg_freeze (@Piping.admitted_iff :
   ∀ {α ε : Type} (s : Piping.State α ε),

@@ -86,7 +86,7 @@ theorem coupled_write_read_enqueue :
     | exact Reaches.nil _
     | apply Reaches.cons
     | (unfold Step; simp (config := { zetaDelta := true })
-        [Nat.add_assoc, -BEq.rfl, beq_self_eq_true', -Nat.add_eq_left, -Nat.left_eq_add,
+        [Nat.add_assoc, -BEq.rfl, beq_self_eq_true', -Std.le_refl, Int.le_refl, -Nat.add_eq_left, -Nat.left_eq_add,
           add_eq_left_cf, left_eq_add_cf])
     | rfl
     | (simp (config := { zetaDelta := true })
@@ -133,7 +133,7 @@ theorem coupled_error_during_transform :
     | exact Reaches.nil _
     | apply Reaches.cons
     | (unfold Step; simp (config := { zetaDelta := true })
-        [Nat.add_assoc, -BEq.rfl, beq_self_eq_true', -Nat.add_eq_left, -Nat.left_eq_add,
+        [Nat.add_assoc, -BEq.rfl, beq_self_eq_true', -Std.le_refl, Int.le_refl, -Nat.add_eq_left, -Nat.left_eq_add,
           add_eq_left_cf, left_eq_add_cf])
     | rfl
     | (simp (config := { zetaDelta := true })
@@ -180,7 +180,7 @@ theorem coupled_positive_readable_capacity :
     | exact Reaches.nil _
     | apply Reaches.cons
     | (unfold Step; simp (config := { zetaDelta := true })
-        [Nat.add_assoc, -BEq.rfl, beq_self_eq_true', -Nat.add_eq_left, -Nat.left_eq_add,
+        [Nat.add_assoc, -BEq.rfl, beq_self_eq_true', -Std.le_refl, Int.le_refl, -Nat.add_eq_left, -Nat.left_eq_add,
           left_eq_add_cf])
     | rfl
     | (simp (config := { zetaDelta := true })

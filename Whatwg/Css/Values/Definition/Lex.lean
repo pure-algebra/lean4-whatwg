@@ -29,9 +29,9 @@ theorem takeWhile_append_stop {p : Char → Bool} {w rest : List Char}
     cases rest with
     | nil => rfl
     | cons c t =>
-      simp only [List.nil_append, List.takeWhile_cons, hr c t rfl, Bool.false_eq_true, if_false]
+      simp only [List.nil_append, List.takeWhile_cons, hr c t rfl, Bool.false_eq_true, ite_false]
   | cons a w ih =>
-    simp only [List.cons_append, List.takeWhile_cons, hw a List.mem_cons_self, if_true]
+    simp only [List.cons_append, List.takeWhile_cons, hw a List.mem_cons_self, ite_true]
     rw [ih (fun c hc => hw c (List.mem_cons_of_mem a hc))]
 
 /-- What is left after such a run is what followed it. -/
@@ -43,9 +43,9 @@ theorem dropWhile_append_stop {p : Char → Bool} {w rest : List Char}
     cases rest with
     | nil => rfl
     | cons c t =>
-      simp only [List.nil_append, List.dropWhile_cons, hr c t rfl, Bool.false_eq_true, if_false]
+      simp only [List.nil_append, List.dropWhile_cons, hr c t rfl, Bool.false_eq_true, ite_false]
   | cons a w ih =>
-    simp only [List.cons_append, List.dropWhile_cons, hw a List.mem_cons_self, if_true]
+    simp only [List.cons_append, List.dropWhile_cons, hw a List.mem_cons_self, ite_true]
     exact ih (fun c hc => hw c (List.mem_cons_of_mem a hc))
 
 /-- A run of characters of a class is taken whole. -/
@@ -141,22 +141,22 @@ theorem readRepeat_body (r : Repeat) : readRepeat r.body = some r := by
   cases r with
   | exactly a =>
     simp only [Repeat.body, readRepeat, takeWhile_all (natText_isDigit a),
-      dropWhile_all (natText_isDigit a), natText_isEmpty, Bool.false_eq_true, if_false,
+      dropWhile_all (natText_isDigit a), natText_isEmpty, Bool.false_eq_true, ite_false,
       readNat_natText]
   | between a b =>
     have ht : (natText a ++ ',' :: natText b).takeWhile Char.isDigit = natText a :=
       takeWhile_append_stop (natText_isDigit a) (fun c t h => by cases h; rfl)
     have hd : (natText a ++ ',' :: natText b).dropWhile Char.isDigit = ',' :: natText b :=
       dropWhile_append_stop (natText_isDigit a) (fun c t h => by cases h; rfl)
-    simp only [Repeat.body, readRepeat, ht, hd, natText_isEmpty, Bool.false_eq_true, if_false,
-      List.all_eq_true.mpr (natText_isDigit b), if_true, readNat_natText]
+    simp only [Repeat.body, readRepeat, ht, hd, natText_isEmpty, Bool.false_eq_true, ite_false,
+      List.all_eq_true.mpr (natText_isDigit b), ite_true, readNat_natText]
   | atLeast a =>
     have ht : (natText a ++ [',']).takeWhile Char.isDigit = natText a :=
       takeWhile_append_stop (natText_isDigit a) (fun c t h => by cases h; rfl)
     have hd : (natText a ++ [',']).dropWhile Char.isDigit = [','] :=
       dropWhile_append_stop (natText_isDigit a) (fun c t h => by cases h; rfl)
-    simp only [Repeat.body, readRepeat, ht, hd, natText_isEmpty, Bool.false_eq_true, if_false,
-      List.isEmpty_nil, if_true, readNat_natText]
+    simp only [Repeat.body, readRepeat, ht, hd, natText_isEmpty, Bool.false_eq_true, ite_false,
+      List.isEmpty_nil, ite_true, readNat_natText]
 
 /-- No character between the braces of a repeat closes them. -/
 theorem Repeat.body_no_close (r : Repeat) : ∀ c ∈ r.body, (c != '}') = true := by
@@ -214,7 +214,7 @@ theorem readMagnitude_text (n : Nat) (u : String) (hu : u.toList.all isUnit = tr
     isUnit_not_digit (List.all_eq_true.mp hu c (h ▸ List.mem_cons_self))
   simp only [readMagnitude, takeWhile_append_stop (natText_isDigit n) hstop,
     dropWhile_append_stop (natText_isDigit n) hstop, natText_isEmpty, hu, Bool.not_true,
-    Bool.or_self, Bool.false_eq_true, if_false, readNat_natText, String.ofList_toList]
+    Bool.or_self, Bool.false_eq_true, ite_false, readNat_natText, String.ofList_toList]
 
 /-- A bound is read from what the printer writes for it. -/
 theorem readBound_text (b : Bound) (h : b.wf = true) : readBound b.text = some b := by
@@ -233,7 +233,7 @@ theorem readBound_text (b : Bound) (h : b.wf = true) : readBound b.text = some b
         have hd : d.isDigit = true := natText_isDigit n d (hn ▸ List.mem_cons_self)
         rw [hn] at hm
         simp only [List.cons_append] at hm ⊢
-        simp only [readBound, hd, if_true, hm, Option.map_some]
+        simp only [readBound, hd, ite_true, hm, Option.map_some]
     | negSucc n =>
       have hm := readMagnitude_text (n + 1) u hu
       show readBound ('-' :: (natText (n + 1) ++ u.toList)) = _
@@ -249,7 +249,7 @@ theorem readBound_text (b : Bound) (h : b.wf = true) : readBound b.text = some b
         have h1 : ('-' : Char).isDigit = false := by decide
         have h2 : (('-' : Char) == '∞') = false := by decide
         have h3 : (('-' : Char) == '-') = true := by decide
-        simp only [readBound, h1, h2, h3, hlist, hm, Bool.false_eq_true, if_false, if_true,
+        simp only [readBound, h1, h2, h3, hlist, hm, Bool.false_eq_true, ite_false, ite_true,
           Option.map_some]
         rfl
 
@@ -327,7 +327,7 @@ theorem readAngle_property {c : Char} {t : List Char} (hname : isNameChars (c ::
   have hd : (c :: (t ++ ['\''])).dropWhile isWord = ['\''] := dropWhile_append_stop hw hstop
   have hq : (('\'' : Char) == '\'') = true := by decide
   have hl : ((['\''] : List Char) == ['\'']) = true := by decide
-  simp only [readAngle, hq, if_true, ht, hd, hname, hl, Bool.and_self]
+  simp only [readAngle, hq, ite_true, ht, hd, hname, hl, Bool.and_self]
 
 theorem readAngle_type {c : Char} {t : List Char} (hc : isStart c = true)
     (hw : ∀ x ∈ c :: t, isWord x = true) (hf : ((c :: t) != functionToken) = true) :
@@ -338,8 +338,8 @@ theorem readAngle_type {c : Char} {t : List Char} (hc : isStart c = true)
   have hf' : ((c :: t) == functionToken) = false := by
     simp only [bne, Bool.not_eq_true'] at hf
     exact hf
-  simp only [readAngle, hq, hc, ht, hd, hf', Bool.false_eq_true, if_false, Bool.not_true,
-    List.filter_nil, List.isEmpty_nil, if_true]
+  simp only [readAngle, hq, hc, ht, hd, hf', Bool.false_eq_true, ite_false, Bool.not_true,
+    List.filter_nil, List.isEmpty_nil, ite_true]
 
 theorem readAngle_functionType {c : Char} {t : List Char} (hc : isStart c = true)
     (hw : ∀ x ∈ c :: t, isWord x = true) :
@@ -352,8 +352,8 @@ theorem readAngle_functionType {c : Char} {t : List Char} (hc : isStart c = true
     dropWhile_append_stop hw hstop
   have hfil : (['(', ')'] : List Char).filter (fun x => !isSpace x) = ['(', ')'] := by decide
   have hbeq : ((['(', ')'] : List Char) == ['(', ')']) = true := by decide
-  simp only [readAngle, hq, hc, ht, hd, hfil, hbeq, Bool.false_eq_true, if_false, Bool.not_true,
-    List.isEmpty_cons, if_true]
+  simp only [readAngle, hq, hc, ht, hd, hfil, hbeq, Bool.false_eq_true, ite_false, Bool.not_true,
+    List.isEmpty_cons, ite_true]
 
 theorem readAngle_ranged {c : Char} {t : List Char} (hc : isStart c = true)
     (hw : ∀ x ∈ c :: t, isWord x = true) (r : Range) (hr : r.wf = true) :
@@ -369,7 +369,7 @@ theorem readAngle_ranged {c : Char} {t : List Char} (hc : isStart c = true)
   have hsp : isSpace ' ' = true := by decide
   have hfil : (' ' :: r.text).filter (fun x => !isSpace x) = r.text := by
     rw [List.filter_cons, hsp]
-    simp only [Bool.not_true, Bool.false_eq_true, if_false]
+    simp only [Bool.not_true, Bool.false_eq_true, ite_false]
     exact List.filter_eq_self.mpr fun x hx => by
       rw [(Range.text_chars r hr x hx).1]
       rfl
@@ -378,7 +378,7 @@ theorem readAngle_ranged {c : Char} {t : List Char} (hc : isStart c = true)
     have h : (('[' : Char) == '(') = false := by decide
     rw [Range.text_eq]
     simp only [List.cons_beq_cons, h, Bool.false_and]
-  simp only [readAngle, hq, hc, ht, hd, hfil, hne, hpar, Bool.false_eq_true, if_false,
+  simp only [readAngle, hq, hc, ht, hd, hfil, hne, hpar, Bool.false_eq_true, ite_false,
     Bool.not_true, readRange_text r hr, Option.map_some]
 
 /-! ## One printed lexeme -/
@@ -406,7 +406,7 @@ theorem readRepeat_stops {rest : List Char} (hs : Stops rest) :
     have hd : c.isDigit = false := by
       revert hb
       exact (by decide : ∀ c ∈ boundary, c.isDigit = false) c
-    simp only [List.takeWhile_cons, hc, if_true, readRepeat, hd, Bool.false_eq_true, if_false,
+    simp only [List.takeWhile_cons, hc, ite_true, readRepeat, hd, Bool.false_eq_true, ite_false,
       List.isEmpty_nil]
 
 theorem lexOne_keyword {c : Char} {t rest : List Char} (hc : isStart c = true)
@@ -415,8 +415,8 @@ theorem lexOne_keyword {c : Char} {t rest : List Char} (hc : isStart c = true)
   have hstop := hs.fails isWord (by decide)
   have ht : (c :: (t ++ rest)).takeWhile isWord = c :: t := takeWhile_append_stop hw hstop
   have hd : (c :: (t ++ rest)).dropWhile isWord = rest := dropWhile_append_stop hw hstop
-  simp only [lexOne, hc, if_true, lexWord, ht, hd, hs.head_ne '(' (by decide),
-    Bool.false_eq_true, if_false]
+  simp only [lexOne, hc, ite_true, lexWord, ht, hd, hs.head_ne '(' (by decide),
+    Bool.false_eq_true, ite_false]
 
 theorem lexOne_function {c : Char} {t : List Char} (rest : List Char) (hc : isStart c = true)
     (hw : ∀ x ∈ c :: t, isWord x = true) :
@@ -427,7 +427,7 @@ theorem lexOne_function {c : Char} {t : List Char} (rest : List Char) (hc : isSt
   have ht : (c :: (t ++ '(' :: rest)).takeWhile isWord = c :: t := takeWhile_append_stop hw hstop
   have hd : (c :: (t ++ '(' :: rest)).dropWhile isWord = '(' :: rest :=
     dropWhile_append_stop hw hstop
-  simp only [lexOne, hc, if_true, lexWord, ht, hd, List.head?_cons, BEq.rfl, List.tail_cons]
+  simp only [lexOne, hc, ite_true, lexWord, ht, hd, List.head?_cons, BEq.rfl, List.tail_cons]
 
 theorem lexOne_atKeyword {c : Char} {t rest : List Char} (hname : isNameChars (c :: t) = true)
     (hw : ∀ x ∈ c :: t, isWord x = true) (hs : Stops rest) :
@@ -438,14 +438,14 @@ theorem lexOne_atKeyword {c : Char} {t rest : List Char} (hname : isNameChars (c
   have hd : (c :: (t ++ rest)).dropWhile isWord = rest := dropWhile_append_stop hw hstop
   have h1 : isStart '@' = false := by decide
   have h2 : (('@' : Char) == '@') = true := by decide
-  simp only [lexOne, h1, h2, Bool.false_eq_true, if_false, if_true, lexAt, ht, hd, hname]
+  simp only [lexOne, h1, h2, Bool.false_eq_true, ite_false, ite_true, lexAt, ht, hd, hname]
 
 /-- After `<`, the text is read by `lexAngle`. -/
 theorem lexOne_angle (s : List Char) : lexOne ('<' :: s) = lexAngle s := by
   have h1 : isStart '<' = false := by decide
   have h2 : (('<' : Char) == '@') = false := by decide
   have h3 : (('<' : Char) == '<') = true := by decide
-  simp only [lexOne, h1, h2, h3, Bool.false_eq_true, if_false, if_true]
+  simp only [lexOne, h1, h2, h3, Bool.false_eq_true, ite_false, ite_true]
 
 /-- After `{`, the text is read by `lexBrace`. -/
 theorem lexOne_brace (s : List Char) : lexOne ('{' :: s) = lexBrace s := by
@@ -456,7 +456,7 @@ theorem lexOne_brace (s : List Char) : lexOne ('{' :: s) = lexBrace s := by
   have h5 : (('{' : Char) == '|') = false := by decide
   have h6 : (('{' : Char) == '&') = false := by decide
   have h7 : (('{' : Char) == '{') = true := by decide
-  simp only [lexOne, h1, h2, h3, h4, h5, h6, h7, Bool.false_eq_true, if_false, if_true]
+  simp only [lexOne, h1, h2, h3, h4, h5, h6, h7, Bool.false_eq_true, ite_false, ite_true]
 
 /-- After `|`, the text is read by `lexBar`. -/
 theorem lexOne_bar (s : List Char) : lexOne ('|' :: s) = lexBar s := by
@@ -465,7 +465,7 @@ theorem lexOne_bar (s : List Char) : lexOne ('|' :: s) = lexBar s := by
   have h3 : (('|' : Char) == '<') = false := by decide
   have h4 : (('|' : Char) == '\'') = false := by decide
   have h5 : (('|' : Char) == '|') = true := by decide
-  simp only [lexOne, h1, h2, h3, h4, h5, Bool.false_eq_true, if_false, if_true]
+  simp only [lexOne, h1, h2, h3, h4, h5, Bool.false_eq_true, ite_false, ite_true]
 
 /-- After a quote, the text is read by `lexQuoted`. -/
 theorem lexOne_quote (s : List Char) : lexOne ('\'' :: s) = lexQuoted s := by
@@ -473,14 +473,14 @@ theorem lexOne_quote (s : List Char) : lexOne ('\'' :: s) = lexQuoted s := by
   have h2 : (('\'' : Char) == '@') = false := by decide
   have h3 : (('\'' : Char) == '<') = false := by decide
   have h4 : (('\'' : Char) == '\'') = true := by decide
-  simp only [lexOne, h1, h2, h3, h4, Bool.false_eq_true, if_false, if_true]
+  simp only [lexOne, h1, h2, h3, h4, Bool.false_eq_true, ite_false, ite_true]
 
 /-- A character that opens no longer lexeme is read by `single`. -/
 theorem lexOne_single (c : Char) (s : List Char) (h1 : isStart c = false)
     (h2 : (c == '@') = false) (h3 : (c == '<') = false) (h4 : (c == '\'') = false)
     (h5 : (c == '|') = false) (h6 : (c == '&') = false) (h7 : (c == '{') = false) :
     lexOne (c :: s) = (single c).map fun t => (t, s) := by
-  simp only [lexOne, h1, h2, h3, h4, h5, h6, h7, Bool.false_eq_true, if_false]
+  simp only [lexOne, h1, h2, h3, h4, h5, h6, h7, Bool.false_eq_true, ite_false]
 
 /-- The reader takes a printed lexeme whole, when what follows it is the end, a space or a
 multiplier: that is what `render` writes after a lexeme. -/
@@ -569,7 +569,7 @@ theorem lexOne_text (t : Lexeme) (ht : t.ok = true) {rest : List Char} (hs : Sto
     | any => rfl
     | one =>
       simp only [Lexeme.text, List.cons_append, List.nil_append, lexOne_bar, lexBar,
-        hs.head_ne '|' (by decide), Bool.false_eq_true, if_false]
+        hs.head_ne '|' (by decide), Bool.false_eq_true, ite_false]
   | mult m =>
     cases m with
     | star => rfl
@@ -587,7 +587,7 @@ theorem lexOne_text (t : Lexeme) (ht : t.ok = true) {rest : List Char} (hs : Sto
         List.nil_append, lexOne_brace, lexBrace,
         takeWhile_append_stop (Repeat.body_no_close r) hstop,
         dropWhile_append_stop (Repeat.body_no_close r) hstop, readRepeat_body,
-        List.head?_cons, BEq.rfl, if_true, List.tail_cons]
+        List.head?_cons, BEq.rfl, ite_true, List.tail_cons]
   | enter e =>
     cases e with
     | brackets => rfl
@@ -676,16 +676,16 @@ theorem lexGo_render : ∀ (ts : List Lexeme), (∀ t ∈ ts, t.ok = true) →
           | cons u us =>
             cases hm : u.isMult with
             | true =>
-              simp only [gap, hm, if_true, List.nil_append] at hlen ⊢
+              simp only [gap, hm, ite_true, List.nil_append] at hlen ⊢
               exact ih fuel hlen
             | false =>
-              simp only [gap, hm, Bool.false_eq_true, if_false, List.cons_append,
+              simp only [gap, hm, Bool.false_eq_true, ite_false, List.cons_append,
                 List.nil_append, List.length_cons] at hlen ⊢
               cases fuel with
               | zero => omega
               | succ fuel =>
                 have hsp : isSpace ' ' = true := by decide
-                simp only [lexGo, lexOne_space, hsp, if_true]
+                simp only [lexGo, lexOne_space, hsp, ite_true]
                 exact ih fuel (by omega)
         show lexGo (fuel + 1) (c :: (cs ++ (gap ts ++ render ts))) = some (t :: ts)
         simp only [lexGo, hone, hrest, Option.map_some]

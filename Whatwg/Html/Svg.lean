@@ -260,15 +260,15 @@ theorem Pos.child_ns (p : Pos) (name : String) : (p.child name).ns = p.ns.step n
     have hname := isIntegrationName_of_tag ht
     rw [hb, Option.isSome_some] at hname
     show Ns.html = Ns.step .svg name
-    rw [Ns.step, hname, if_pos rfl]
+    rw [Ns.step, hname, ite_eq_left rfl]
   · rename_i hb ht
     have hname := isIntegrationName_of_tag ht
     rw [hb, Option.isSome_none] at hname
     show Ns.svg = Ns.step .svg name
-    rw [Ns.step, hname, if_neg Bool.false_ne_true]
+    rw [Ns.step, hname, ite_eq_right Bool.false_ne_true]
   · rename_i ht
     show Ns.svg = Ns.step .svg name
-    rw [Ns.step, isIntegrationName_of_unknown ht, if_neg Bool.false_ne_true]
+    rw [Ns.step, isIntegrationName_of_unknown ht, ite_eq_right Bool.false_ne_true]
 
 /-! ## The exclusions -/
 

@@ -390,15 +390,15 @@ set_option autoImplicit false
       if s.pullAgain then
         Whatwg.Streams.Readable.callPullIfNeeded
           { s with pulling := false, pullAgain := false }
-      else { s with pulling := false }) axioms [propext, Quot.sound]
+      else { s with pulling := false }) axioms [propext]
 
 #whatwg_freeze (@Whatwg.Streams.Readable.reactPull_rejected :
   ∀ {α ε : Type} (s : Whatwg.Streams.Readable.State α ε) (e : Whatwg.Streams.Boundary.Exception ε),
-    Whatwg.Streams.Readable.reactPull s (.rejected e) = Whatwg.Streams.Readable.error s e) axioms [propext, Quot.sound]
+    Whatwg.Streams.Readable.reactPull s (.rejected e) = Whatwg.Streams.Readable.error s e) axioms [propext]
 
 #whatwg_freeze (@Whatwg.Streams.Readable.runPullJob_suspended :
   ∀ {α ε : Type} (s : Whatwg.Streams.Readable.State α ε),
-    s.frames ≠ [] → Whatwg.Streams.Readable.runPullJob s = none) axioms [propext, Quot.sound]
+    s.frames ≠ [] → Whatwg.Streams.Readable.runPullJob s = none) axioms [propext]
 
 #whatwg_freeze (@Whatwg.Streams.Readable.runPullJob_empty :
   ∀ {α ε : Type} (s : Whatwg.Streams.Readable.State α ε),
@@ -416,12 +416,12 @@ set_option autoImplicit false
 
 #whatwg_freeze (@Whatwg.Streams.Readable.close_blocked :
   ∀ {α ε : Type} (s : Whatwg.Streams.Readable.State α ε),
-    Whatwg.Streams.Readable.canCloseOrEnqueue s = false → Whatwg.Streams.Readable.close s = s) axioms [propext, Quot.sound]
+    Whatwg.Streams.Readable.canCloseOrEnqueue s = false → Whatwg.Streams.Readable.close s = s) axioms [propext]
 
 #whatwg_freeze (@Whatwg.Streams.Readable.close_deferred :
   ∀ {α ε : Type} (s : Whatwg.Streams.Readable.State α ε),
     Whatwg.Streams.Readable.canCloseOrEnqueue s = true → s.queue.entries ≠ [] →
-      Whatwg.Streams.Readable.close s = { s with closeRequested := true }) axioms [propext, Quot.sound]
+      Whatwg.Streams.Readable.close s = { s with closeRequested := true }) axioms [propext]
 
 #whatwg_freeze (@Whatwg.Streams.Readable.close_empty :
   ∀ {α ε : Type} (s : Whatwg.Streams.Readable.State α ε),
@@ -437,7 +437,7 @@ set_option autoImplicit false
 
 #whatwg_freeze (@Whatwg.Streams.Readable.error_terminal :
   ∀ {α ε : Type} (s : Whatwg.Streams.Readable.State α ε) (e : Whatwg.Streams.Boundary.Exception ε),
-    s.status ≠ .readable → Whatwg.Streams.Readable.error s e = s) axioms [propext, Quot.sound]
+    s.status ≠ .readable → Whatwg.Streams.Readable.error s e = s) axioms [propext]
 
 #whatwg_freeze (@Whatwg.Streams.Readable.error_readable :
   ∀ {α ε : Type} (s : Whatwg.Streams.Readable.State α ε) (e : Whatwg.Streams.Boundary.Exception ε),
@@ -461,7 +461,7 @@ set_option autoImplicit false
       { s with
         nextRead := s.nextRead + 1,
         readPromises := s.readPromises ++ [(s.nextRead, .fulfilled .done)],
-        trace := s.trace ++ [.settled (.read s.nextRead (.ok .done))] }) axioms [propext, Quot.sound]
+        trace := s.trace ++ [.settled (.read s.nextRead (.ok .done))] }) axioms [propext]
 
 #whatwg_freeze (@Whatwg.Streams.Readable.read_errored :
   ∀ {α ε : Type} (s : Whatwg.Streams.Readable.State α ε) (e : Whatwg.Streams.Boundary.Exception ε),
@@ -469,7 +469,7 @@ set_option autoImplicit false
       { s with
         nextRead := s.nextRead + 1,
         readPromises := s.readPromises ++ [(s.nextRead, .rejected e)],
-        trace := s.trace ++ [.settled (.read s.nextRead (.error e))] }) axioms [propext, Quot.sound]
+        trace := s.trace ++ [.settled (.read s.nextRead (.error e))] }) axioms [propext]
 
 #whatwg_freeze (@Whatwg.Streams.Readable.read_empty :
   ∀ {α ε : Type} (s : Whatwg.Streams.Readable.State α ε),
@@ -478,7 +478,7 @@ set_option autoImplicit false
         { s with
           nextRead := s.nextRead + 1,
           readPromises := s.readPromises ++ [(s.nextRead, .pending)],
-          readRequests := s.readRequests ++ [s.nextRead] }) axioms [propext, Quot.sound]
+          readRequests := s.readRequests ++ [s.nextRead] }) axioms [propext]
 
 #whatwg_freeze (@Whatwg.Streams.Readable.read_nextRead :
   ∀ {α ε : Type} (s : Whatwg.Streams.Readable.State α ε), (Whatwg.Streams.Readable.read s).nextRead
@@ -490,7 +490,7 @@ set_option autoImplicit false
 #whatwg_freeze (@Whatwg.Streams.Readable.beginEnqueue_blocked :
   ∀ {α ε : Type} (s : Whatwg.Streams.Readable.State α ε) (chunk : α),
     Whatwg.Streams.Readable.canCloseOrEnqueue s = false → Whatwg.Streams.Readable.beginEnqueue s
-      chunk = s) axioms [propext, Quot.sound]
+      chunk = s) axioms [propext]
 
 #whatwg_freeze (@Whatwg.Streams.Readable.beginEnqueue_pending :
   ∀ {α ε : Type} (s : Whatwg.Streams.Readable.State α ε) (chunk : α) (id : Nat)
@@ -513,7 +513,7 @@ set_option autoImplicit false
       Whatwg.Streams.Readable.beginEnqueue s chunk = Whatwg.Streams.Readable.finishEnqueue
         { s with
           nextEnqueue := s.nextEnqueue + 1 } s.nextEnqueue chunk (.value
-            Whatwg.Streams.Readable.sizes.one)) axioms [propext, Quot.sound]
+            Whatwg.Streams.Readable.sizes.one)) axioms [propext]
 
 #whatwg_freeze (@Whatwg.Streams.Readable.beginEnqueue_foreign :
   ∀ {α ε : Type} (s : Whatwg.Streams.Readable.State α ε) (chunk : α) (a :
@@ -524,12 +524,12 @@ set_option autoImplicit false
         { s with
           nextEnqueue := s.nextEnqueue + 1,
           frames := .size s.nextEnqueue chunk :: s.frames,
-          trace := s.trace ++ [.sizeCalled s.nextEnqueue name chunk] }) axioms [propext, Quot.sound]
+          trace := s.trace ++ [.sizeCalled s.nextEnqueue name chunk] }) axioms [propext]
 
 #whatwg_freeze (@Whatwg.Streams.Readable.beginEnqueue_missing :
   ∀ {α ε : Type} (s : Whatwg.Streams.Readable.State α ε) (chunk : α),
     Whatwg.Streams.Readable.canCloseOrEnqueue s = true → s.readRequests = [] → s.algorithms = none →
-      Whatwg.Streams.Readable.beginEnqueue s chunk = s) axioms [propext, Quot.sound]
+      Whatwg.Streams.Readable.beginEnqueue s chunk = s) axioms [propext]
 
 #whatwg_freeze (@Whatwg.Streams.Readable.finishEnqueue_value :
   ∀ {α ε : Type} (s : Whatwg.Streams.Readable.State α ε) (call : Nat) (chunk : α)
@@ -538,7 +538,7 @@ set_option autoImplicit false
     Whatwg.Streams.Data.enqueueValueWithSize Whatwg.Streams.Readable.sizes s.queue chunk size = .ok
       q →
       Whatwg.Streams.Readable.finishEnqueue s call chunk (.value size) =
-        Whatwg.Streams.Readable.callPullIfNeededWith { s with queue := q } (.returnEnqueue call)) axioms [propext, Quot.sound]
+        Whatwg.Streams.Readable.callPullIfNeededWith { s with queue := q } (.returnEnqueue call)) axioms [propext]
 
 #whatwg_freeze (@Whatwg.Streams.Readable.finishEnqueue_invalid :
   ∀ {α ε : Type} (s : Whatwg.Streams.Readable.State α ε) (call : Nat) (chunk : α)
@@ -550,7 +550,7 @@ set_option autoImplicit false
           Whatwg.Streams.Boundary.Exception.ofRangeError s.nextError .rangeError
         let t := Whatwg.Streams.Readable.error { s with nextError := s.nextError + 1 } e
         { t with
-          trace := t.trace ++ [.enqueueReturned call (.error e)] }) axioms [propext, Quot.sound]
+          trace := t.trace ++ [.enqueueReturned call (.error e)] }) axioms [propext]
 
 #whatwg_freeze (@Whatwg.Streams.Readable.finishEnqueue_thrown :
   ∀ {α ε : Type} (s : Whatwg.Streams.Readable.State α ε) (call : Nat) (chunk : α)
@@ -558,13 +558,13 @@ set_option autoImplicit false
     Whatwg.Streams.Readable.finishEnqueue s call chunk (.thrown e) =
       let t := Whatwg.Streams.Readable.error s e
       { t with
-        trace := t.trace ++ [.enqueueReturned call (.error e)] }) axioms [propext, Quot.sound]
+        trace := t.trace ++ [.enqueueReturned call (.error e)] }) axioms [propext]
 
 #whatwg_freeze (@Whatwg.Streams.Readable.resumeSize_empty :
   ∀ {α ε : Type} (s : Whatwg.Streams.Readable.State α ε)
     (answer : Whatwg.Streams.Data.SizeAnswer Whatwg.Streams.Readable.Size
       (Whatwg.Streams.Boundary.Exception ε)),
-    s.frames = [] → Whatwg.Streams.Readable.resumeSize s answer = none) axioms [propext, Quot.sound]
+    s.frames = [] → Whatwg.Streams.Readable.resumeSize s answer = none) axioms [propext]
 
 
 /-! Observation masks and the relational external-decision face. -/
@@ -627,51 +627,51 @@ set_option autoImplicit false
 
 #whatwg_freeze (@Whatwg.Streams.Readable.step_read :
   ∀ {α ε : Type} (s : Whatwg.Streams.Readable.State α ε),
-    Whatwg.Streams.Readable.step s .read = some (Whatwg.Streams.Readable.read s)) axioms [propext, Quot.sound]
+    Whatwg.Streams.Readable.step s .read = some (Whatwg.Streams.Readable.read s)) axioms [propext]
 
 #whatwg_freeze (@Whatwg.Streams.Readable.step_enqueue :
   ∀ {α ε : Type} (s : Whatwg.Streams.Readable.State α ε) (chunk : α),
     Whatwg.Streams.Readable.step s (.enqueue chunk) = some (Whatwg.Streams.Readable.beginEnqueue s
-      chunk)) axioms [propext, Quot.sound]
+      chunk)) axioms [propext]
 
 #whatwg_freeze (@Whatwg.Streams.Readable.step_close :
   ∀ {α ε : Type} (s : Whatwg.Streams.Readable.State α ε),
-    Whatwg.Streams.Readable.step s .close = some (Whatwg.Streams.Readable.close s)) axioms [propext, Quot.sound]
+    Whatwg.Streams.Readable.step s .close = some (Whatwg.Streams.Readable.close s)) axioms [propext]
 
 #whatwg_freeze (@Whatwg.Streams.Readable.step_error :
   ∀ {α ε : Type} (s : Whatwg.Streams.Readable.State α ε) (e : Whatwg.Streams.Boundary.Exception ε),
-    Whatwg.Streams.Readable.step s (.error e) = some (Whatwg.Streams.Readable.error s e)) axioms [propext, Quot.sound]
+    Whatwg.Streams.Readable.step s (.error e) = some (Whatwg.Streams.Readable.error s e)) axioms [propext]
 
 #whatwg_freeze (@Whatwg.Streams.Readable.step_size :
   ∀ {α ε : Type} (s : Whatwg.Streams.Readable.State α ε) (a : Whatwg.Streams.Data.SizeAnswer
     Whatwg.Streams.Readable.Size (Whatwg.Streams.Boundary.Exception ε)),
-    Whatwg.Streams.Readable.step s (.size a) = Whatwg.Streams.Readable.resumeSize s a) axioms [propext, Quot.sound]
+    Whatwg.Streams.Readable.step s (.size a) = Whatwg.Streams.Readable.resumeSize s a) axioms [propext]
 
 #whatwg_freeze (@Whatwg.Streams.Readable.step_pull :
   ∀ {α ε : Type} (s : Whatwg.Streams.Readable.State α ε) (a : Whatwg.Streams.Readable.PullAnswer ε),
-    Whatwg.Streams.Readable.step s (.pull a) = Whatwg.Streams.Readable.acceptPullAnswer s a) axioms [propext, Quot.sound]
+    Whatwg.Streams.Readable.step s (.pull a) = Whatwg.Streams.Readable.acceptPullAnswer s a) axioms [propext]
 
 #whatwg_freeze (@Whatwg.Streams.Readable.step_iff :
   ∀ {α ε : Type} (s t : Whatwg.Streams.Readable.State α ε) (d : Whatwg.Streams.Readable.Decision α
     ε),
-    Whatwg.Streams.Readable.Step s d t ↔ Whatwg.Streams.Readable.step s d = some t) axioms [propext, Quot.sound]
+    Whatwg.Streams.Readable.Step s d t ↔ Whatwg.Streams.Readable.step s d = some t) axioms [propext]
 
 #whatwg_freeze (@Whatwg.Streams.Readable.steps_nil_iff :
   ∀ {α ε : Type} (s t : Whatwg.Streams.Readable.State α ε), Whatwg.Streams.Readable.Steps s [] t ↔
-    s = t) axioms [propext, Quot.sound]
+    s = t) axioms [propext]
 
 #whatwg_freeze (@Whatwg.Streams.Readable.steps_cons_iff :
   ∀ {α ε : Type} (s t : Whatwg.Streams.Readable.State α ε) (d : Whatwg.Streams.Readable.Decision α
     ε)
     (ds : List (Whatwg.Streams.Readable.Decision α ε)), Whatwg.Streams.Readable.Steps s (d :: ds) t
       ↔
-      ∃ mid, Whatwg.Streams.Readable.Step s d mid ∧ Whatwg.Streams.Readable.Steps mid ds t) axioms [propext, Quot.sound]
+      ∃ mid, Whatwg.Streams.Readable.Step s d mid ∧ Whatwg.Streams.Readable.Steps mid ds t) axioms [propext]
 
 #whatwg_freeze (@Whatwg.Streams.Readable.steps_append_iff :
   ∀ {α ε : Type} (s t : Whatwg.Streams.Readable.State α ε)
     (left right : List (Whatwg.Streams.Readable.Decision α ε)), Whatwg.Streams.Readable.Steps s
       (left ++ right) t ↔
-      ∃ mid, Whatwg.Streams.Readable.Steps s left mid ∧ Whatwg.Streams.Readable.Steps mid right t) axioms [propext, Quot.sound]
+      ∃ mid, Whatwg.Streams.Readable.Steps s left mid ∧ Whatwg.Streams.Readable.Steps mid right t) axioms [propext]
 
 
 /-! Quantified production regressions for the pinned reentrant algorithms. M1 and the
@@ -907,7 +907,7 @@ set_option autoImplicit false
 
 #whatwg_freeze (@Whatwg.Streams.Readable.streamClose_terminal :
   ∀ {α ε : Type} (s : Whatwg.Streams.Readable.State α ε),
-    s.status ≠ .readable → Whatwg.Streams.Readable.streamClose s = s) axioms [propext, Quot.sound]
+    s.status ≠ .readable → Whatwg.Streams.Readable.streamClose s = s) axioms [propext]
 
 #whatwg_freeze (@Whatwg.Streams.Readable.read_queued_eq :
   ∀ {α ε : Type} (s : Whatwg.Streams.Readable.State α ε) (chunk : α)
@@ -922,7 +922,7 @@ set_option autoImplicit false
           Whatwg.Streams.Readable.continuePull (Whatwg.Streams.Readable.streamClose { t with
             algorithms := none })
             (.settleRead s.nextRead chunk)
-        else Whatwg.Streams.Readable.callPullIfNeededWith t (.settleRead s.nextRead chunk)) axioms [propext, Quot.sound]
+        else Whatwg.Streams.Readable.callPullIfNeededWith t (.settleRead s.nextRead chunk)) axioms [propext]
 
 #whatwg_freeze (@Whatwg.Streams.Readable.finishEnqueue_thrown_nextError :
   ∀ {α ε : Type} (s : Whatwg.Streams.Readable.State α ε) (call : Nat) (chunk : α)
@@ -935,7 +935,7 @@ set_option autoImplicit false
     (answer : Whatwg.Streams.Data.SizeAnswer Whatwg.Streams.Readable.Size
       (Whatwg.Streams.Boundary.Exception ε)),
     s.frames = .size call chunk :: rest → Whatwg.Streams.Readable.resumeSize s answer =
-      some (Whatwg.Streams.Readable.finishEnqueue { s with frames := rest } call chunk answer)) axioms [propext, Quot.sound]
+      some (Whatwg.Streams.Readable.finishEnqueue { s with frames := rest } call chunk answer)) axioms [propext]
 
 #whatwg_freeze (@Whatwg.Streams.Readable.resumeSize_pull :
   ∀ {α ε : Type} (s : Whatwg.Streams.Readable.State α ε) (k :
@@ -943,7 +943,7 @@ set_option autoImplicit false
     (rest : List (Whatwg.Streams.Readable.Frame α))
     (answer : Whatwg.Streams.Data.SizeAnswer Whatwg.Streams.Readable.Size
       (Whatwg.Streams.Boundary.Exception ε)),
-    s.frames = .pull k :: rest → Whatwg.Streams.Readable.resumeSize s answer = none) axioms [propext, Quot.sound]
+    s.frames = .pull k :: rest → Whatwg.Streams.Readable.resumeSize s answer = none) axioms [propext]
 
 #whatwg_freeze (@Whatwg.Streams.Readable.pull_reentrant_error_before_chunk :
   ∀ {α ε : Type} (a : α) (e : ε),
@@ -1064,8 +1064,8 @@ set_option autoImplicit false
   ∀ {α ε : Type} (s : Whatwg.Streams.Readable.State α ε) (result :
     Whatwg.Streams.Readable.PullReturn ε),
     Whatwg.Streams.Readable.step s (.pullReturn result) = Whatwg.Streams.Readable.returnPull s
-      result) axioms [propext, Quot.sound]
+      result) axioms [propext]
 
 #whatwg_freeze (@Whatwg.Streams.Readable.step_desiredSize :
   ∀ {α ε : Type} (s : Whatwg.Streams.Readable.State α ε),
-    Whatwg.Streams.Readable.step s .desiredSize = some (Whatwg.Streams.Readable.queryDesiredSize s)) axioms [propext, Quot.sound]
+    Whatwg.Streams.Readable.step s .desiredSize = some (Whatwg.Streams.Readable.queryDesiredSize s)) axioms [propext]

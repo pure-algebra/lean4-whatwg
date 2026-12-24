@@ -396,12 +396,12 @@ private theorem pose_onto (p : Pose) (f : Frame) (π : Property) :
 
 /-- A frame under a pose shows that pose. -/
 private theorem pose_onto_self (p : Pose) (f : Frame) : (p.onto f).pose p.property = some p :=
-  (pose_onto p f p.property).trans (if_pos rfl)
+  (pose_onto p f p.property).trans (ite_eq_left rfl)
 
 /-- A pose leaves the other properties as they are. -/
 private theorem pose_onto_of_ne {p : Pose} {π : Property} (h : p.property ≠ π) (f : Frame) :
     (p.onto f).pose π = f.pose π :=
-  (pose_onto p f π).trans (if_neg h)
+  (pose_onto p f π).trans (ite_eq_right h)
 
 /-- A pose changes nothing of a frame exactly where the frame shows it. -/
 private theorem onto_eq_iff (p : Pose) (f : Frame) :
@@ -414,8 +414,8 @@ private theorem onto_eq_iff (p : Pose) (f : Frame) :
     rw [pose_onto]
     cases Decidable.em (p.property = π) with
     | inl e =>
-      rw [if_pos e, ← e, h]
-    | inr e => rw [if_neg e]
+      rw [ite_eq_left e, ← e, h]
+    | inr e => rw [ite_eq_right e]
 
 /-! ### Poses, one after another -/
 
@@ -747,10 +747,10 @@ private theorem under_ite (f : Frame) (c : Prop) [Decidable c] (p : Pose)
     (h : c → p.onto f = f) : f.under (if c then [] else [p]) = p.onto f := by
   cases Decidable.em c with
   | inl hc =>
-    rw [if_pos hc]
+    rw [ite_eq_left hc]
     exact (h hc).symm
   | inr hc =>
-    rw [if_neg hc]
+    rw [ite_eq_right hc]
     rfl
 
 /-- One member, or none, is a part of the list of that member. -/
@@ -758,10 +758,10 @@ private theorem ite_sublist {α : Type} (c : Prop) [Decidable c] (a : α) :
     List.Sublist (if c then [] else [a]) [a] := by
   cases Decidable.em c with
   | inl hc =>
-    rw [if_pos hc]
+    rw [ite_eq_left hc]
     exact List.nil_sublist [a]
   | inr hc =>
-    rw [if_neg hc]
+    rw [ite_eq_right hc]
     exact List.Sublist.refl [a]
 
 /-- **The poses of a frame give the frame back.** A frame is the still picture under its
@@ -821,7 +821,7 @@ private theorem pose_merge {ps qs : List Pose} (hd : ((ps ++ qs).map Pose.proper
     have hno : ∀ p ∈ qs, p.property ≠ π := fun p hp e =>
       List.find?_eq_none.mp hfind p hp (decide_eq_true e)
     have e2 : (ofPoses qs).pose π = rest.pose π := pose_under_of_no hno rest
-    rw [pose_under_of_no hno (ofPoses ps), if_pos e2]
+    rw [pose_under_of_no hno (ofPoses ps), ite_eq_left e2]
   | some q =>
     have hq : q ∈ qs := List.mem_of_find?_eq_some hfind
     have hπ : q.property = π :=
@@ -839,9 +839,9 @@ private theorem pose_merge {ps qs : List Pose} (hd : ((ps ++ qs).map Pose.proper
     rw [e1, e2, e3]
     cases Decidable.em (some q = rest.pose q.property) with
     | inl h =>
-      rw [if_pos h]
+      rw [ite_eq_left h]
       exact h
-    | inr h => rw [if_neg h]
+    | inr h => rw [ite_eq_right h]
 
 end Frame
 
@@ -1372,10 +1372,10 @@ private theorem mem_ite {α : Type} {c : Prop} [Decidable c] {a x : α} :
     a ∈ (if c then [] else [x]) ↔ ¬c ∧ a = x := by
   cases Decidable.em c with
   | inl hc =>
-    rw [if_pos hc]
+    rw [ite_eq_left hc]
     exact ⟨fun h => (nomatch h), fun h => absurd hc h.1⟩
   | inr hc =>
-    rw [if_neg hc]
+    rw [ite_eq_right hc]
     exact ⟨fun h => ⟨hc, List.mem_singleton.mp h⟩, fun h => List.mem_singleton.mpr h.2⟩
 
 /-- A function over a list of one member or none. -/

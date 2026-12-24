@@ -394,30 +394,30 @@ theorem Numeric.writable_of (q : Rat) :
   by_cases hs : q.num < 0
   · have hn : Numeric.of q = { value := q, sign := some .minus } := by
       unfold Numeric.of
-      rw [if_pos hs]
+      rw [ite_eq_left hs]
     have hle : decide (q.num ≤ 0) = true := decide_eq_true (Int.le_of_lt hs)
     by_cases hd : q.den = 1
-    · have hf : NumberFlag.of q = .integer := if_pos hd
+    · have hf : NumberFlag.of q = .integer := ite_eq_left hd
       rw [hn, hf, whole hd]
       show (decide (q.num ≤ 0) && (q.den == 1)) = true
       rw [hle, hd]
       rfl
-    · have hf : NumberFlag.of q = .number := if_neg hd
+    · have hf : NumberFlag.of q = .number := ite_eq_right hd
       rw [hn, hf]
       show (decide (q.num ≤ 0) && (10 ^ max 1 (fractionDigits q.den) % q.den == 0)) = isDecimal q
       rw [hle]
       rfl
   · have hn : Numeric.of q = { value := q, sign := none } := by
       unfold Numeric.of
-      rw [if_neg hs]
+      rw [ite_eq_right hs]
     have hle : decide (0 ≤ q.num) = true := decide_eq_true (Int.not_lt.mp hs)
     by_cases hd : q.den = 1
-    · have hf : NumberFlag.of q = .integer := if_pos hd
+    · have hf : NumberFlag.of q = .integer := ite_eq_left hd
       rw [hn, hf, whole hd]
       show (decide (0 ≤ q.num) && (q.den == 1)) = true
       rw [hle, hd]
       rfl
-    · have hf : NumberFlag.of q = .number := if_neg hd
+    · have hf : NumberFlag.of q = .number := ite_eq_right hd
       rw [hn, hf]
       show (decide (0 ≤ q.num) && (10 ^ max 1 (fractionDigits q.den) % q.den == 0)) = isDecimal q
       rw [hle]
@@ -438,7 +438,7 @@ theorem decimal_of_dvd_thousand :
 number that the tokenizer reads back, whatever the count. -/
 theorem isDecimal_mkRat_thousand (n : Int) : isDecimal (mkRat n 1000) = true := by
   have hd : (mkRat n 1000).den ∣ 1000 := by
-    rw [Rat.den_mkRat, if_neg (by decide)]
+    rw [Rat.den_mkRat, ite_eq_right (by decide)]
     exact Nat.div_dvd_of_dvd (Nat.gcd_dvd_left _ _)
   have h := decimal_of_dvd_thousand _ (Nat.le_of_dvd (by decide) hd) (Nat.mod_eq_zero_of_dvd hd)
   unfold isDecimal
@@ -591,9 +591,9 @@ theorem quiet_var (name : String) (fallback : Value) :
     (var name fallback).quiet = fallback.quiet := by
   rw [var, quiet_function]
   by_cases he : fallback.isEmpty = true
-  · rw [if_pos he, Value.quiet_singleton, List.isEmpty_iff.mp he]
+  · rw [ite_eq_left he, Value.quiet_singleton, List.isEmpty_iff.mp he]
     rfl
-  · rw [if_neg he, Value.quiet_cons_comma]
+  · rw [ite_eq_right he, Value.quiet_cons_comma]
     rfl
 
 end Component

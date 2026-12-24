@@ -120,7 +120,7 @@ something else. Mask M1. -/
           readPromises := s.readPromises.map fun p =>
             if p.1 ∈ s.readRequests then (p.1, .fulfilled .done) else p
           trace := s.trace ++ [.settled (.closed (.ok ()))] ++
-            s.readRequests.map (fun id => .settled (.read id (.ok .done))) }) axioms [propext, Quot.sound]
+            s.readRequests.map (fun id => .settled (.read id (.ok .done))) }) axioms [propext]
 
 #whatwg_freeze (@Whatwg.Streams.Readable.error_body :
   ∀ {α ε : Type} (s : Readable.State α ε) (e : Boundary.Exception ε),
@@ -132,7 +132,7 @@ something else. Mask M1. -/
           readPromises := s.readPromises.map fun p =>
             if p.1 ∈ s.readRequests then (p.1, .rejected e) else p
           trace := s.trace ++ [.settled (.closed (.error e))] ++
-            s.readRequests.map (fun id => .settled (.read id (.error e))) }) axioms [propext, Quot.sound]
+            s.readRequests.map (fun id => .settled (.read id (.error e))) }) axioms [propext]
 
 #whatwg_freeze (@Whatwg.Streams.Readable.beginEnqueue_settle_body :
   ∀ {α ε : Type} (s : Readable.State α ε) (chunk : α) (id : Nat) (rest : List Nat),
@@ -144,7 +144,7 @@ something else. Mask M1. -/
             readPromises := s.readPromises.map fun p =>
               if p.1 = id then (p.1, .fulfilled (.chunk chunk)) else p
             trace := s.trace ++ [.settled (.read id (.ok (.chunk chunk)))] }
-          (.returnEnqueue s.nextEnqueue)) axioms [propext, Quot.sound]
+          (.returnEnqueue s.nextEnqueue)) axioms [propext]
 
 #whatwg_freeze (@Whatwg.Streams.Readable.read_body :
   ∀ {α ε : Type} (s : Readable.State α ε),
@@ -176,7 +176,7 @@ something else. Mask M1. -/
               if s.closeRequested = true ∧ q.entries = [] then
                 Readable.continuePull (Readable.streamClose { t with algorithms := none })
                   (.settleRead s.nextRead chunk)
-              else Readable.callPullIfNeededWith t (.settleRead s.nextRead chunk))) axioms [propext, Quot.sound]
+              else Readable.callPullIfNeededWith t (.settleRead s.nextRead chunk))) axioms [propext]
 
 /-! ## Row 14 — `Transform.notify` (`E-32`, generalize)
 
@@ -204,7 +204,7 @@ queue. -/
     Transform.notify s sub answer = some t →
       Transform.jobQueue t =
         Whatwg.Ecma262.Jobs.Queue.enqueue (Transform.jobQueue s)
-          (Transform.notifyJob sub answer)) axioms [propext, Quot.sound]
+          (Transform.notifyJob sub answer)) axioms [propext]
 
 /-! ## Row 15 — `Transform.settle` (`E-33`, generalize)
 
@@ -240,7 +240,7 @@ Anchors: `op.fulfillpromise` (2695419..2696230), `op.rejectpromise`
       Transform.jobQueue t =
         Whatwg.Ecma262.Jobs.Queue.enqueueAll (Transform.jobQueue s)
           ((s.subscriptions.filter (fun sub => Transform.subscriptionPromise sub == id)).map
-            (fun sub => Transform.notifyJob sub answer))) axioms [propext, Quot.sound]
+            (fun sub => Transform.notifyJob sub answer))) axioms [propext]
 
 #whatwg_freeze (@Whatwg.Streams.Transform.settle_waiting_once :
   ∀ {α β ε : Type} (s : Transform.State α β ε) (id : Nat)
@@ -271,7 +271,7 @@ the second. -/
         some (first, Whatwg.Ecma262.Jobs.Queue.mk rest) →
     first.kind = Writable.SinkKind.write → first.request = request →
       Transform.runJob s (.writable request) =
-        (Writable.tick s.writable).map (Transform.withWritable s)) axioms [propext, Quot.sound]
+        (Writable.tick s.writable).map (Transform.withWritable s)) axioms [propext]
 
 #whatwg_freeze (@Whatwg.Streams.Transform.runJob_writable_blocked :
   ∀ {α β ε : Type} (s : Transform.State α β ε) (request : Nat),

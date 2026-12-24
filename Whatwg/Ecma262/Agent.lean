@@ -567,7 +567,7 @@ theorem callFunctions_fired :
   unfold callFunctions
   rw [h]
   dsimp only
-  rw [if_pos hr]
+  rw [ite_eq_left hr]
 
 /-- A fresh function sets the marker (RESOLVING steps 3) and settles and
 triggers its own promise. Defining equation; DB-04 M2. -/
@@ -584,7 +584,7 @@ theorem callFunctions_fresh :
   unfold callFunctions
   rw [h]
   dsimp only
-  rw [if_neg (by rw [hr]; exact Bool.false_ne_true)]
+  rw [ite_eq_right (by rw [hr]; exact Bool.false_ne_true)]
 
 /-- `resolve` calls the stored function of the capability's `[[Resolve]]`
 identity with a fulfilment. Defining equation (Web IDL `op.resolve`); DB-04
@@ -1156,12 +1156,12 @@ theorem resolve_table :
   dsimp only
   cases hr : f.alreadyResolved with
   | false =>
-      rw [if_neg (by exact Bool.false_ne_true)]
+      rw [ite_eq_right (by exact Bool.false_ne_true)]
       show (Promise.Table.settleAndTrigger a.table a.reactions a.queue f.promise
         (Except.ok v)).1 = _
       rw [settleAndTrigger_table, hfp]
   | true =>
-      rw [if_pos rfl]
+      rw [ite_eq_left rfl]
       have hset := hw.resolvedSettled f (List.mem_of_find?_eq_some hf) hr
       rw [hfp] at hset
       exact (Promise.Table.settle_other a.table cap.promise (Except.ok v) (fun hp =>
@@ -1185,12 +1185,12 @@ theorem reject_table :
   dsimp only
   cases hr : f.alreadyResolved with
   | false =>
-      rw [if_neg (by exact Bool.false_ne_true)]
+      rw [ite_eq_right (by exact Bool.false_ne_true)]
       show (Promise.Table.settleAndTrigger a.table a.reactions a.queue f.promise
         (Except.error r)).1 = _
       rw [settleAndTrigger_table, hfp]
   | true =>
-      rw [if_pos rfl]
+      rw [ite_eq_left rfl]
       have hset := hw.resolvedSettled f (List.mem_of_find?_eq_some hf) hr
       rw [hfp] at hset
       exact (Promise.Table.settle_other a.table cap.promise (Except.error r) (fun hp =>
@@ -1287,7 +1287,7 @@ theorem react_resolve_enqueues :
   unfold resolve callFunctions
   rw [hfind]
   dsimp only
-  rw [if_neg (by rw [hfr]; exact Bool.false_ne_true)]
+  rw [ite_eq_right (by rw [hfr]; exact Bool.false_ne_true)]
   show (Promise.Table.settleAndTrigger
       (Promise.Table.markHandled (newPromise a).1.table cap.promise)
       (Promise.Reactions.add a.reactions cap.promise (some h) none (some (newPromise a).2)).1
@@ -1366,7 +1366,7 @@ theorem finishJob_settles_capability :
   unfold callFunctions
   rw [hf]
   dsimp only
-  rw [if_neg (by rw [hfr]; exact Bool.false_ne_true)]
+  rw [ite_eq_right (by rw [hfr]; exact Bool.false_ne_true)]
   refine ⟨?_, rfl⟩
   show (Promise.Table.settleAndTrigger a.table a.reactions a.queue f.promise _).1 = _
   rw [settleAndTrigger_table, hfp]

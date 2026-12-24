@@ -72,11 +72,11 @@ theorem stripZeros_exponent : ∀ (fuel : Nat) (m e : Int), e ≤ (stripZeros fu
   | fuel + 1, m, e => by
     cases h : decide (m % 10 = 0) with
     | true =>
-      rw [stripZeros, if_pos (of_decide_eq_true h)]
+      rw [stripZeros, ite_eq_left (of_decide_eq_true h)]
       have ih := stripZeros_exponent fuel (m / 10) (e + 1)
       omega
     | false =>
-      rw [stripZeros, if_neg (of_decide_eq_false h)]
+      rw [stripZeros, ite_eq_right (of_decide_eq_false h)]
       exact Int.le_refl e
 
 /-- With fuel for each digit, the mantissa that is left does not end in zero. -/
@@ -87,10 +87,10 @@ theorem stripZeros_last : ∀ (fuel : Nat) (m e : Int), m ≠ 0 → m.natAbs ≤
     cases h : decide (m % 10 = 0) with
     | true =>
       have hz : m % 10 = 0 := of_decide_eq_true h
-      rw [stripZeros, if_pos hz]
+      rw [stripZeros, ite_eq_left hz]
       exact stripZeros_last fuel (m / 10) (e + 1) (by omega) (by omega)
     | false =>
-      rw [stripZeros, if_neg (of_decide_eq_false h)]
+      rw [stripZeros, ite_eq_right (of_decide_eq_false h)]
       exact of_decide_eq_false h
 
 /-- Moving zeros into the exponent keeps the number. -/
@@ -106,13 +106,13 @@ theorem stripZeros_scale : ∀ (fuel : Nat) (m e : Int),
       have hz : m % 10 = 0 := of_decide_eq_true h
       have hle := stripZeros_exponent fuel (m / 10) (e + 1)
       have ih := stripZeros_scale fuel (m / 10) (e + 1)
-      rw [stripZeros, if_pos hz]
+      rw [stripZeros, ite_eq_left hz]
       have hsub : ((stripZeros fuel (m / 10) (e + 1)).exponent - e).toNat =
           ((stripZeros fuel (m / 10) (e + 1)).exponent - (e + 1)).toNat + 1 := by omega
       rw [hsub, Int.pow_succ, ← Int.mul_assoc, ih]
       omega
     | false =>
-      rw [stripZeros, if_neg (of_decide_eq_false h)]
+      rw [stripZeros, ite_eq_right (of_decide_eq_false h)]
       show m * 10 ^ (e - e).toNat = m
       have h : (e - e).toNat = 0 := by omega
       rw [h, Int.pow_zero, Int.mul_one]
@@ -121,13 +121,13 @@ theorem stripZeros_scale : ∀ (fuel : Nat) (m e : Int),
 theorem isReduced_reduce (d : Decimal) : d.reduce.isReduced = true := by
   cases h : decide (d.mantissa = 0) with
   | true =>
-    rw [reduce, if_pos (of_decide_eq_true h)]
+    rw [reduce, ite_eq_left (of_decide_eq_true h)]
     rfl
   | false =>
     have hm : d.mantissa ≠ 0 := of_decide_eq_false h
     have hlast := stripZeros_last d.mantissa.natAbs d.mantissa d.exponent hm (Nat.le_refl _)
     have hne : (stripZeros d.mantissa.natAbs d.mantissa d.exponent).mantissa ≠ 0 := by omega
-    rw [reduce, if_neg hm, isReduced, if_neg hne, bne_iff_ne]
+    rw [reduce, ite_eq_right hm, isReduced, ite_eq_right hne, bne_iff_ne]
     exact hlast
 
 /-- A canonical value is its own canonical value. -/
@@ -139,19 +139,19 @@ theorem reduce_of_isReduced {d : Decimal} (h : d.isReduced = true) : d.reduce = 
       have hm : m = 0 := of_decide_eq_true hz
       have he : (e == 0) = true := by
         have h' := h
-        rw [isReduced, if_pos hm] at h'
+        rw [isReduced, ite_eq_left hm] at h'
         exact h'
-      rw [reduce, if_pos hm, hm, eq_of_beq he]
+      rw [reduce, ite_eq_left hm, hm, eq_of_beq he]
     | false =>
       have hm : m ≠ 0 := of_decide_eq_false hz
       have hlast : ¬ m % 10 = 0 := by
         have h' := h
-        rw [isReduced, if_neg hm, bne_iff_ne] at h'
+        rw [isReduced, ite_eq_right hm, bne_iff_ne] at h'
         exact h'
-      rw [reduce, if_neg hm]
+      rw [reduce, ite_eq_right hm]
       cases hfuel : m.natAbs with
       | zero => omega
-      | succ fuel => rw [stripZeros, if_neg hlast]
+      | succ fuel => rw [stripZeros, ite_eq_right hlast]
 
 /-- Moving zeros into the exponent keeps the number, whatever the fuel. -/
 theorem stripZeros_same (fuel : Nat) (m e : Int) : (stripZeros fuel m e).Same ⟨m, e⟩ := by
@@ -166,9 +166,9 @@ theorem same_reduce (d : Decimal) : d.reduce.Same d := by
   cases h : decide (d.mantissa = 0) with
   | true =>
     have hm : d.mantissa = 0 := of_decide_eq_true h
-    rw [reduce, if_pos hm, Same, hm, Int.zero_mul, Int.zero_mul]
+    rw [reduce, ite_eq_left hm, Same, hm, Int.zero_mul, Int.zero_mul]
   | false =>
-    rw [reduce, if_neg (of_decide_eq_false h)]
+    rw [reduce, ite_eq_right (of_decide_eq_false h)]
     exact stripZeros_same _ d.mantissa d.exponent
 
 /-- Each step moves one zero, so the exponent rises by the fuel at most. -/
@@ -180,11 +180,11 @@ theorem stripZeros_exponent_le : ∀ (fuel : Nat) (m e : Int),
   | fuel + 1, m, e => by
     cases h : decide (m % 10 = 0) with
     | true =>
-      rw [stripZeros, if_pos (of_decide_eq_true h)]
+      rw [stripZeros, ite_eq_left (of_decide_eq_true h)]
       have ih := stripZeros_exponent_le fuel (m / 10) (e + 1)
       omega
     | false =>
-      rw [stripZeros, if_neg (of_decide_eq_false h)]
+      rw [stripZeros, ite_eq_right (of_decide_eq_false h)]
       show e ≤ e + ((fuel + 1 : Nat) : Int)
       omega
 
@@ -296,13 +296,13 @@ theorem Same.exponent_le {a b : Decimal} (h : a.Same b) (hb : b.mantissa % 10 �
 /-- A canonical value with mantissa zero has exponent zero. -/
 theorem exponent_eq_zero_of_isReduced {d : Decimal} (h : d.isReduced = true)
     (hm : d.mantissa = 0) : d.exponent = 0 := by
-  rw [isReduced, if_pos hm] at h
+  rw [isReduced, ite_eq_left hm] at h
   exact eq_of_beq h
 
 /-- A canonical value with a mantissa that is not zero does not end in zero. -/
 theorem last_ne_zero_of_isReduced {d : Decimal} (h : d.isReduced = true)
     (hm : d.mantissa ≠ 0) : d.mantissa % 10 ≠ 0 := by
-  rw [isReduced, if_neg hm, bne_iff_ne] at h
+  rw [isReduced, ite_eq_right hm, bne_iff_ne] at h
   exact h
 
 /-- Two values with one mantissa and one exponent are one value. -/

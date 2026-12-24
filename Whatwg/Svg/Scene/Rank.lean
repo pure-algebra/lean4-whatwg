@@ -65,10 +65,10 @@ theorem mem_put (le : κ → κ → Bool) (a x : κ) : ∀ l : List κ, x ∈ pu
   | b :: rest => by
     cases h : le a b with
     | true =>
-      rw [put, if_pos h]
+      rw [put, ite_eq_left h]
       exact List.mem_cons
     | false =>
-      rw [put, if_neg (fun e => Bool.false_ne_true (h.symm.trans e)), List.mem_cons,
+      rw [put, ite_eq_right (fun e => Bool.false_ne_true (h.symm.trans e)), List.mem_cons,
         mem_put le a x rest, List.mem_cons]
       exact ⟨fun h1 => h1.elim (fun e => Or.inr (Or.inl e))
           fun h2 => h2.elim Or.inl fun m => Or.inr (Or.inr m),
@@ -85,9 +85,9 @@ theorem length_put (le : κ → κ → Bool) (a : κ) : ∀ l : List κ, (put le
   | [] => rfl
   | b :: rest => by
     cases h : le a b with
-    | true => rw [put, if_pos h, List.length_cons]
+    | true => rw [put, ite_eq_left h, List.length_cons]
     | false =>
-      rw [put, if_neg (fun e => Bool.false_ne_true (h.symm.trans e)), List.length_cons,
+      rw [put, ite_eq_right (fun e => Bool.false_ne_true (h.symm.trans e)), List.length_cons,
         length_put le a rest, List.length_cons]
 
 /-- The row has as many things as were given. -/
@@ -102,11 +102,11 @@ theorem put_nodup (le : κ → κ → Bool) (a : κ) : ∀ l : List κ, a ∉ l 
   | b :: rest, ha, hn => by
     cases h : le a b with
     | true =>
-      rw [put, if_pos h]
+      rw [put, ite_eq_left h]
       exact List.nodup_cons.mpr ⟨ha, hn⟩
     | false =>
       have nd := List.nodup_cons.mp hn
-      rw [put, if_neg (fun e => Bool.false_ne_true (h.symm.trans e))]
+      rw [put, ite_eq_right (fun e => Bool.false_ne_true (h.symm.trans e))]
       refine List.nodup_cons.mpr ⟨fun hb => ?_,
         put_nodup le a rest (fun m => ha (List.mem_cons_of_mem b m)) nd.2⟩
       cases (mem_put le a b rest).mp hb with
@@ -129,7 +129,7 @@ theorem sortBy_of_sorted (le : κ → κ → Bool) : ∀ {l : List κ},
   | [_], _ => rfl
   | a :: b :: rest, h => by
     have h' := List.pairwise_cons.mp h
-    rw [sortBy, sortBy_of_sorted le h'.2, put, if_pos (h'.1 b List.mem_cons_self)]
+    rw [sortBy, sortBy_of_sorted le h'.2, put, ite_eq_left (h'.1 b List.mem_cons_self)]
 
 /-- A thing put into a row that is in order leaves it in order. -/
 theorem put_sorted {le : κ → κ → Bool} (total : ∀ a b, le a b = true ∨ le b a = true)
@@ -140,7 +140,7 @@ theorem put_sorted {le : κ → κ → Bool} (total : ∀ a b, le a b = true ∨
     have h' := List.pairwise_cons.mp h
     cases hab : le a b with
     | true =>
-      rw [put, if_pos hab]
+      rw [put, ite_eq_left hab]
       refine List.Pairwise.cons (fun y hy => ?_) h
       cases List.mem_cons.mp hy with
       | inl e =>
@@ -150,7 +150,7 @@ theorem put_sorted {le : κ → κ → Bool} (total : ∀ a b, le a b = true ∨
     | false =>
       have hba : le b a = true :=
         (total a b).resolve_left fun e => Bool.false_ne_true (hab.symm.trans e)
-      rw [put, if_neg (fun e => Bool.false_ne_true (hab.symm.trans e))]
+      rw [put, ite_eq_right (fun e => Bool.false_ne_true (hab.symm.trans e))]
       refine List.Pairwise.cons (fun y hy => ?_) (put_sorted total trans a rest h'.2)
       cases (mem_put le a y rest).mp hy with
       | inl e =>

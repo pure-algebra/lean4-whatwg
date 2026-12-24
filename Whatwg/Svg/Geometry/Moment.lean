@@ -554,19 +554,19 @@ namespace Transition
 /-- From its end on, a transition reads the end of its easing. -/
 theorem exact_done (tr : Transition) (τ : Rat)
     (h : ((tr.delay + tr.duration : Nat) : Rat) ≤ τ) : tr.exact τ = tr.ease.exact 1 := by
-  rw [Transition.exact, if_pos h]
+  rw [Transition.exact, ite_eq_left h]
 
 /-- Up to its delay, a transition that has not ended reads the start of its easing. -/
 theorem exact_before (tr : Transition) (τ : Rat) (h1 : τ ≤ (tr.delay : Rat))
     (h2 : τ < ((tr.delay + tr.duration : Nat) : Rat)) : tr.exact τ = tr.ease.exact 0 := by
-  rw [Transition.exact, if_neg (Rat.not_le.mpr h2), if_pos h1]
+  rw [Transition.exact, ite_eq_right (Rat.not_le.mpr h2), ite_eq_left h1]
 
 /-- Between its delay and its end, a transition reads its easing at the share of its duration
 that has passed. -/
 theorem exact_between (tr : Transition) (τ : Rat) (h1 : (tr.delay : Rat) < τ)
     (h2 : τ < ((tr.delay + tr.duration : Nat) : Rat)) :
     tr.exact τ = tr.ease.exact ((τ - (tr.delay : Rat)) / (tr.duration : Rat)) := by
-  rw [Transition.exact, if_neg (Rat.not_le.mpr h2), if_neg (Rat.not_le.mpr h1)]
+  rw [Transition.exact, ite_eq_right (Rat.not_le.mpr h2), ite_eq_right (Rat.not_le.mpr h1)]
 
 /-- From its end on, a transition with a proper easing reads the whole. A value that takes it
 stands at its place in the next picture (`mixExact_one`). -/

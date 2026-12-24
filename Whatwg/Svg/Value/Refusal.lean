@@ -74,11 +74,11 @@ theorem runMany_answer {α : Type} (step : List Char → Nat × Option (α × Li
     simp only [readMany, hread]
   | case3 fuel s reach x s₁ hstep hlt more ih =>
     have hread : read s = some (x, s₁) := (h s).symm.trans (congrArg Prod.snd hstep)
-    simp only [readMany, hread, if_pos hlt, ← ih]
+    simp only [readMany, hread, ite_eq_left hlt, ← ih]
     rfl
   | case4 fuel s reach x s₁ hstep hlt =>
     have hread : read s = some (x, s₁) := (h s).symm.trans (congrArg Prod.snd hstep)
-    simp only [readMany, hread, if_neg hlt]
+    simp only [readMany, hread, ite_eq_right hlt]
 
 /-- A run of `runMany` stands on no text longer than its own, when no step does. -/
 theorem runMany_reach_le {α : Type} (step : List Char → Nat × Option (α × List Char))
@@ -152,8 +152,8 @@ theorem run_answer {α : Type} (g : Syn α) : ∀ s : List Char, (g.run s).2 = g
     | nil => rfl
     | cons c t =>
       cases hm : set.mem c with
-      | false => simp only [run, read, hm, Bool.false_eq_true, if_false]
-      | true => simp only [run, read, hm, if_true]
+      | false => simp only [run, read, hm, Bool.false_eq_true, ite_false]
+      | true => simp only [run, read, hm, ite_true]
   | seq a b iha ihb =>
     intro s
     cases hra : a.run s with
@@ -409,7 +409,7 @@ theorem runMany_local {α : Type} (step : List Char → Nat × Option (α × Lis
     · cases hdec : decide (s₂.length < (p ++ r).length) with
       | false =>
         have hlen := of_decide_eq_false hdec
-        simp only [runMany, hstep, if_neg hlen, Prod.mk.injEq] at h
+        simp only [runMany, hstep, ite_eq_right hlen, Prod.mk.injEq] at h
         obtain ⟨rfl, rfl, rfl⟩ := h
         obtain ⟨⟨⟩, _⟩ | ⟨v, q, hout, hstep'⟩ := hloc p reach₀ _ hstep hlt
         cases hout
@@ -417,11 +417,11 @@ theorem runMany_local {α : Type} (step : List Char → Nat × Option (α × Lis
         have hlen' : ¬ (q ++ r').length < (p ++ r').length := by
           rw [List.length_append, List.length_append]
           omega
-        exact ⟨p, rfl, by simp only [runMany, hstep', if_neg hlen']⟩
+        exact ⟨p, rfl, by simp only [runMany, hstep', ite_eq_right hlen']⟩
       | true =>
         have hlen := of_decide_eq_true hdec
         rcases hmore : runMany step fuel s₂ with ⟨reach₁, ys, s₃⟩
-        simp only [runMany, hstep, if_pos hlen, hmore, Prod.mk.injEq] at h
+        simp only [runMany, hstep, ite_eq_left hlen, hmore, Prod.mk.injEq] at h
         obtain ⟨rfl, rfl, rfl⟩ := h
         rw [Nat.lt_min] at hlt
         obtain ⟨⟨⟩, _⟩ | ⟨v, q, hout, hstep'⟩ := hloc p reach₀ _ hstep hlt.1
@@ -434,7 +434,7 @@ theorem runMany_local {α : Type} (step : List Char → Nat × Option (α × Lis
         obtain ⟨q', rfl, hmore'⟩ := runMany_local step hle r r' hloc fuel f' q reach₁ ys s₃
           (by rw [List.length_append]; omega) (by rw [List.length_append]; omega) hmore hlt.2
         exact ⟨q', rfl, by
-          simp only [runMany, hstep', if_pos hlen', hmore', Nat.add_min_add_right,
+          simp only [runMany, hstep', ite_eq_left hlen', hmore', Nat.add_min_add_right,
             Nat.sub_min_sub_right]⟩
 
 namespace Syn
@@ -469,16 +469,16 @@ theorem run_local {α : Type} (g : Syn α) :
     | cons c p' =>
       cases hm : set.mem c with
       | true =>
-        simp only [List.cons_append, run, hm, if_true] at h
+        simp only [List.cons_append, run, hm, ite_true] at h
         cases h
         exact Or.inr ⟨c, p', rfl, by
-          simp only [List.cons_append, run, hm, if_true, List.length_append,
+          simp only [List.cons_append, run, hm, ite_true, List.length_append,
             Nat.add_sub_cancel]⟩
       | false =>
-        simp only [List.cons_append, run, hm, Bool.false_eq_true, if_false] at h
+        simp only [List.cons_append, run, hm, Bool.false_eq_true, ite_false] at h
         cases h
         refine Or.inl ⟨rfl, ?_⟩
-        simp only [List.cons_append, run, hm, Bool.false_eq_true, if_false, List.length_cons,
+        simp only [List.cons_append, run, hm, Bool.false_eq_true, ite_false, List.length_cons,
           List.length_append, Prod.mk.injEq, and_true]
         omega
   | seq a b iha ihb =>

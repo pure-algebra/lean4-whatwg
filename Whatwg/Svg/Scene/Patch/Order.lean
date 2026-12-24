@@ -99,7 +99,7 @@ theorem insertsOf_of_all (kept : κ → Bool) : ∀ (l : List κ) (prev : Option
   | [], _, _ => rfl
   | k :: rest, prev, h => by
     have e : insertsOf kept prev (k :: rest) = insertsOf kept (some k) rest :=
-      if_pos (h k List.mem_cons_self)
+      ite_eq_left (h k List.mem_cons_self)
     rw [e]
     exact insertsOf_of_all kept rest (some k) fun j hj => h j (List.mem_cons_of_mem k hj)
 
@@ -142,14 +142,14 @@ theorem insertAfter_mid (k last : κ) (rest : List κ) : ∀ pre : List κ, last
   | [], _ => by
     show (if last = last then last :: k :: rest else last :: putAfter k last rest) =
       last :: k :: rest
-    exact if_pos rfl
+    exact ite_eq_left rfl
   | x :: xs, h => by
     have hx : ¬x = last := fun e => h (List.mem_cons.mpr (Or.inl e.symm))
     have ih : putAfter k last (xs ++ last :: rest) = xs ++ last :: k :: rest :=
       insertAfter_mid k last rest xs fun hm => h (List.mem_cons_of_mem x hm)
     show (if x = last then x :: k :: (xs ++ last :: rest)
       else x :: putAfter k last (xs ++ last :: rest)) = x :: (xs ++ last :: k :: rest)
-    rw [if_neg hx, ih]
+    rw [ite_eq_right hx, ih]
 
 /-- **The new keys of an order, put in turn into its kept keys, give the order**, after a part
 that ends at `last`. -/
@@ -167,13 +167,13 @@ theorem rebuild_insertsOf (kept : κ → Bool) : ∀ (rest pre : List κ) (last 
     rw [List.append_assoc, List.append_assoc] at ih
     cases hk : kept x with
     | true =>
-      have e1 : insertsOf kept (some last) (x :: rest) = insertsOf kept (some x) rest := if_pos hk
+      have e1 : insertsOf kept (some last) (x :: rest) = insertsOf kept (some x) rest := ite_eq_left hk
       rw [e1, List.filter_cons_of_pos hk]
       exact ih
     | false =>
       have hk' : ¬kept x = true := fun e => Bool.false_ne_true (hk.symm.trans e)
       have e1 : insertsOf kept (some last) (x :: rest) =
-          (x, some last) :: insertsOf kept (some x) rest := if_neg hk'
+          (x, some last) :: insertsOf kept (some x) rest := ite_eq_right hk'
       rw [e1, List.filter_cons_of_neg hk']
       show rebuild (insertsOf kept (some x) rest)
         (insertAfter x (some last) (pre ++ last :: rest.filter kept)) = pre ++ last :: x :: rest
@@ -189,13 +189,13 @@ theorem rebuild_insertsOf_none (kept : κ → Bool) : ∀ new : List κ, new.Nod
       rebuild_insertsOf kept rest [] x hnd
     cases hk : kept x with
     | true =>
-      have e1 : insertsOf kept none (x :: rest) = insertsOf kept (some x) rest := if_pos hk
+      have e1 : insertsOf kept none (x :: rest) = insertsOf kept (some x) rest := ite_eq_left hk
       rw [e1, List.filter_cons_of_pos hk]
       exact ih
     | false =>
       have hk' : ¬kept x = true := fun e => Bool.false_ne_true (hk.symm.trans e)
       have e1 : insertsOf kept none (x :: rest) = (x, none) :: insertsOf kept (some x) rest :=
-        if_neg hk'
+        ite_eq_right hk'
       rw [e1, List.filter_cons_of_neg hk']
       show rebuild (insertsOf kept (some x) rest) (insertAfter x none (rest.filter kept)) =
         x :: rest
@@ -209,11 +209,11 @@ theorem apply_ofBy {old new : List κ} (inOld : κ → Bool) {inNew stays : κ �
     (ofBy inOld inNew old new).apply stays old = new := by
   unfold ofBy
   by_cases h : new.filter inOld = old.filter inNew
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
     show rebuild (insertsOf inOld none new) (old.filter stays) = new
     rw [filter_congr_mem hs, ← h]
     exact rebuild_insertsOf_none inOld new hn
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     rfl
 
 /-- **The coding gives the new order back.** The new order has no repeat, and `stays` is true
@@ -225,7 +225,7 @@ theorem apply_of {old new : List κ} (hn : new.Nodup) {stays : κ → Bool}
 /-- **An order that did not change is coded with nothing.** -/
 theorem of_self (l : List κ) : of l l = .inserts [] := by
   unfold of ofBy
-  rw [if_pos rfl, insertsOf_of_all _ l none fun k hk => decide_eq_true hk]
+  rw [ite_eq_left rfl, insertsOf_of_all _ l none fun k hk => decide_eq_true hk]
 
 end Reorder
 

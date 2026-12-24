@@ -119,14 +119,14 @@ theorem _root_.Whatwg.Svg.Scene.Step.nodes_inline (s : Step α κ) (play : Play)
     rw [h]
     decide
   unfold Step.nodes
-  rw [if_neg hn]
+  rw [ite_eq_right hn]
 
 /-- **By the sheet a step is its things, and no sheet stands among its nodes.** -/
 theorem _root_.Whatwg.Svg.Scene.Step.nodes_sheet (s : Step α κ) (play : Play)
     (draw : α → Svg.Moving → SvgNode) (more : Css.Sheet) (h : play.reach = .sheet) :
     s.nodes play draw more = s.things play draw := by
   unfold Step.nodes
-  rw [if_pos h]
+  rw [ite_eq_left h]
 
 /-- The inline way a step is written as one sheet and one node for each thing drawn. -/
 theorem _root_.Whatwg.Svg.Scene.Step.length_nodes (s : Step α κ) (play : Play)

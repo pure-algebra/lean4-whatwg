@@ -222,7 +222,7 @@ theorem attach_of_canTake {x : Definition} {m : Multiplier} (h : canTake x m = t
   unfold attach
   split
   · exact Bool.noConfusion h
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
 
 /-- Whether `#` may follow a part does not depend on the repeat after it. -/
 theorem canTake_hash (x : Definition) (r r' : Option Repeat) :
@@ -323,7 +323,7 @@ theorem split_clean (c : Combinator) : ∀ is : List Item, (∀ i ∈ is, i.isOp
   | [], _ => rfl
   | i :: is, h => by
     have ih := split_clean c is (fun j hj => h j (List.mem_cons_of_mem i hj))
-    simp only [split, h i List.mem_cons_self, Bool.false_eq_true, if_false, ih]
+    simp only [split, h i List.mem_cons_self, Bool.false_eq_true, ite_false, ih]
 
 /-- Items with no mark of the combinator stay in the first piece. -/
 theorem split_append (c : Combinator) (rest : List Item) : ∀ x : List Item,
@@ -332,7 +332,7 @@ theorem split_append (c : Combinator) (rest : List Item) : ∀ x : List Item,
   | [], _ => rfl
   | i :: x, h => by
     have ih := split_append c rest x (fun j hj => h j (List.mem_cons_of_mem i hj))
-    simp only [List.cons_append, split, h i List.mem_cons_self, Bool.false_eq_true, if_false, ih]
+    simp only [List.cons_append, split, h i List.mem_cons_self, Bool.false_eq_true, ite_false, ih]
 
 /-- Pieces with no mark inside, each after a mark, are cut back into the pieces. -/
 theorem split_pieces (c : Combinator) : ∀ ys : List (List Item),
@@ -346,7 +346,7 @@ theorem split_pieces (c : Combinator) : ∀ ys : List (List Item),
       show (c == c) = true
       exact beq_self_eq_true c
     show split c (Item.op c :: (y ++ ys.flatMap ([Item.op c] ++ ·))) = ([], y :: ys)
-    rw [split, if_pos hop, hy, ih]
+    rw [split, ite_eq_left hop, hy, ih]
     simp only [List.append_nil]
 
 /-- A first piece and the pieces after it, each after a mark, are cut back into them. -/
@@ -469,7 +469,7 @@ theorem Builds.nest (e : Enclosure) {ts : List Lexeme} {d : Definition} (h : Bui
       build (ts ++ (.leave e.closer :: rest)) [] ((e, acc) :: stack) := rfl
   simp only [List.cons_append, List.append_assoc, List.nil_append]
   rw [step, h]
-  simp only [build, List.append_nil, List.reverse_reverse, ha, if_true, List.reverse_cons,
+  simp only [build, List.append_nil, List.reverse_reverse, ha, ite_true, List.reverse_cons,
     List.reverse_nil, List.nil_append, List.cons_append]
 
 theorem Builds.sep (c : Combinator) : Builds c.sep c.sepItems := by

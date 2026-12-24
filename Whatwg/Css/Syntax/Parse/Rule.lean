@@ -247,7 +247,7 @@ theorem consumeDeclaration_fst_of_block {nested : Bool} {input rest afterColon :
     · rename_i afterColon' heq
       rw [hcolon] at heq
       cases heq
-      exact if_pos ⟨hname, hvalue⟩
+      exact ite_eq_left ⟨hname, hvalue⟩
     · rfl
   · rfl
 
@@ -547,7 +547,7 @@ theorem consumeBlock_written {ds : List Declaration} {rs : List Rule}
         fun X => ?_⟩
       · unfold blockTokens
         simp only [Declaration.tokensAll_isEmpty, hrs, List.isEmpty_nil, List.isEmpty_cons,
-          if_true, Bool.false_eq_true, if_false]
+          ite_true, Bool.false_eq_true, ite_false]
       · rw [consumeBlock_eq]
         show Rule.splitBlock (consumeBlockContents (Token.whitespace ::
             ((Rule.tokensAll (r :: more) ++ [Token.whitespace, Token.closeCurly]) ++ X))).1 = _ ∧
@@ -569,7 +569,7 @@ theorem consumeBlock_written {ds : List Declaration} {rs : List Rule}
       · unfold blockTokens
         rw [Rule.tokensAll]
         simp only [Declaration.tokensAll_isEmpty, List.isEmpty_nil, List.isEmpty_cons,
-          if_true, Bool.false_eq_true, if_false]
+          ite_true, Bool.false_eq_true, ite_false]
       · have hdr := consumeBlockContents_declarations (d :: ds') hds 1 (.closeCurly :: X) rfl
         rw [consumeBlockContents_closeCurly, foldr_consDeclaration hne rfl] at hdr
         rw [consumeBlock_eq]
@@ -589,7 +589,7 @@ theorem consumeBlock_written {ds : List Declaration} {rs : List Rule}
           Rule.tokensAll (r :: more)) ++ [.whitespace, .closeCurly]), ?_, fun X => ?_⟩
       · unfold blockTokens
         simp only [Declaration.tokensAll_isEmpty, hrs, List.isEmpty_cons, Bool.false_eq_true,
-          if_false, isEmpty_append_cons]
+          ite_false, isEmpty_append_cons]
       · have hdr := consumeBlockContents_declarations (d :: ds') hds 0
           (.semicolon :: .whitespace ::
             (Rule.tokensAll (r :: more) ++ Token.whitespace :: Token.closeCurly :: X)) rfl
@@ -652,6 +652,6 @@ theorem consumeQualifiedRule_written {stop : Option Token} {nested : Bool}
   show (if startsAsCustomProperty prelude = true then _ else
     (some (Rule.qualified prelude (Rule.splitBlock (consumeBlock (after ++ X)).1).1
       (Rule.splitBlock (consumeBlock (after ++ X)).1).2), (consumeBlock (after ++ X)).2)) = _
-  rw [if_neg (by rw [hcustom]; exact Bool.false_ne_true), (hblock X).1, (hblock X).2]
+  rw [ite_eq_right (by rw [hcustom]; exact Bool.false_ne_true), (hblock X).1, (hblock X).2]
 
 end Whatwg.Css.Syntax

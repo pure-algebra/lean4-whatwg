@@ -128,9 +128,9 @@ theorem lifecycle_two_writes_abort_rejection :
   | apply And.intro
   | exact Reaches.nil _
   | apply Reaches.cons
-  | (unfold Step; simp (config := { zetaDelta := true }) [-BEq.rfl, beq_self_eq_true'])
+  | (unfold Step; simp (config := { zetaDelta := true }) [-BEq.rfl, beq_self_eq_true', -Std.le_refl, Int.le_refl])
   | rfl
-  | (simp (config := { zetaDelta := true }) [-BEq.rfl, beq_self_eq_true'])
+  | (simp (config := { zetaDelta := true }) [-BEq.rfl, beq_self_eq_true', -Std.le_refl, Int.le_refl])
 
 /-- Frozen canonical prefix/run witness for write rejection with either prevention flag. -/
 theorem lifecycle_write_rejection_retains_source :
@@ -207,7 +207,7 @@ theorem lifecycle_write_rejection_retains_source :
     | apply And.intro
     | exact Reaches.nil _
     | apply Reaches.cons
-    | (unfold Step; simp (config := { zetaDelta := true }) [-BEq.rfl, beq_self_eq_true'])
+    | (unfold Step; simp (config := { zetaDelta := true }) [-BEq.rfl, beq_self_eq_true', -Std.le_refl, Int.le_refl])
     | rfl
     | (simp (config := { zetaDelta := true }))
 
@@ -243,7 +243,7 @@ theorem lifecycle_write_rejection_retains_source :
     | apply And.intro
     | exact Reaches.nil _
     | apply Reaches.cons
-    | (unfold Step; simp (config := { zetaDelta := true }) [-BEq.rfl, beq_self_eq_true'])
+    | (unfold Step; simp (config := { zetaDelta := true }) [-BEq.rfl, beq_self_eq_true', -Std.le_refl, Int.le_refl])
     | rfl
     | (simp (config := { zetaDelta := true }))
 

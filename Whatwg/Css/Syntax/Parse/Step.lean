@@ -94,13 +94,13 @@ theorem consumeBlockContents_discard {token : Token} (rest : List Token)
     (h : token = .whitespace ∨ token = .semicolon) :
     consumeBlockContents (token :: rest) = consumeBlockContents rest := by
   unfold consumeBlockContents
-  rw [consumeBlockContentsSized, dif_pos h]
+  rw [consumeBlockContentsSized, dite_eq_left h]
 
 /-- `consume-block-contents` at a right curly bracket: return, and the token stays. -/
 theorem consumeBlockContents_closeCurly (rest : List Token) :
     consumeBlockContents (.closeCurly :: rest) = ([], .closeCurly :: rest) := by
   unfold consumeBlockContents
-  rw [consumeBlockContentsSized, dif_neg (fun h => by rcases h with h | h <;> cases h), dif_pos rfl]
+  rw [consumeBlockContentsSized, dite_eq_right (fun h => by rcases h with h | h <;> cases h), dite_eq_left rfl]
 
 /-- `consume-block-contents` at an at-keyword token: an at-rule, and the contents after it. -/
 theorem consumeBlockContents_atKeyword (name : List Char) (rest : List Token) :
@@ -108,8 +108,8 @@ theorem consumeBlockContents_atKeyword (name : List Char) (rest : List Token) :
       ((consumeAtRule name true rest).1 :: (consumeBlockContents (consumeAtRule name true rest).2).1,
         (consumeBlockContents (consumeAtRule name true rest).2).2) := by
   unfold consumeBlockContents consumeAtRule
-  rw [consumeBlockContentsSized, dif_neg (fun h => by rcases h with h | h <;> cases h),
-    dif_neg (fun h => by cases h)]
+  rw [consumeBlockContentsSized, dite_eq_right (fun h => by rcases h with h | h <;> cases h),
+    dite_eq_right (fun h => by cases h)]
   rfl
 
 /-- `consume-block-contents` at any other token, where a declaration is returned: it joins the
@@ -121,7 +121,7 @@ theorem consumeBlockContents_declaration {token : Token} {rest : List Token} {d 
       (Rule.consDeclaration d (consumeBlockContents (consumeDeclaration true (token :: rest)).2).1,
         (consumeBlockContents (consumeDeclaration true (token :: rest)).2).2) := by
   unfold consumeBlockContents
-  rw [consumeBlockContentsSized, dif_neg hs, dif_neg hc]
+  rw [consumeBlockContentsSized, dite_eq_right hs, dite_eq_right hc]
   split
   · rename_i heq
     rw [hk] at heq
@@ -145,7 +145,7 @@ theorem consumeBlockContents_rule {token : Token} {rest : List Token}
           (consumeBlockContents (consumeQualifiedRule (some .semicolon) true (token :: rest)).2).1,
         (consumeBlockContents (consumeQualifiedRule (some .semicolon) true (token :: rest)).2).2) := by
   unfold consumeBlockContents consumeQualifiedRule
-  rw [consumeBlockContentsSized, dif_neg hs, dif_neg hc]
+  rw [consumeBlockContentsSized, dite_eq_right hs, dite_eq_right hc]
   split
   · rename_i heq
     rw [hk] at heq
@@ -164,7 +164,7 @@ theorem consumeStylesheetContents_nil : consumeStylesheetContents [] = [] := by
 theorem consumeStylesheetContents_discard {token : Token} (rest : List Token)
     (h : token = .whitespace ∨ token = .cdo ∨ token = .cdc) :
     consumeStylesheetContents (token :: rest) = consumeStylesheetContents rest := by
-  rw [consumeStylesheetContents, if_pos h]
+  rw [consumeStylesheetContents, ite_eq_left h]
 
 /-- `consume-stylesheet-contents` at an at-keyword token: an at-rule, and the contents after
 it. -/
@@ -173,7 +173,7 @@ theorem consumeStylesheetContents_atKeyword (name : List Char) (rest : List Toke
       (consumeAtRule name false rest).1 ::
         consumeStylesheetContents (consumeAtRule name false rest).2 := by
   rw [consumeStylesheetContents,
-    if_neg (fun h => by rcases h with h | h | h <;> cases h)]
+    ite_eq_right (fun h => by rcases h with h | h | h <;> cases h)]
   rfl
 
 /-- `consume-stylesheet-contents` at any other token: a qualified rule where one is returned,
@@ -183,7 +183,7 @@ theorem consumeStylesheetContents_rule {token : Token} (rest : List Token)
     consumeStylesheetContents (token :: rest) =
       (consumeQualifiedRule none false (token :: rest)).1.toList ++
         consumeStylesheetContents (consumeQualifiedRule none false (token :: rest)).2 := by
-  rw [consumeStylesheetContents, if_neg hs]
+  rw [consumeStylesheetContents, ite_eq_right hs]
   split
   · rename_i heq
     rw [hk] at heq

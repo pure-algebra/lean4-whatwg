@@ -141,7 +141,7 @@ theorem roundQuotient_bound (num den : Int) (places : Nat) (h : 0 < den) :
   have habs : (den.natAbs : Int) = den := Int.natAbs_of_nonneg (Int.le_of_lt h)
   have hpos : 0 < 2 * den := by omega
   have hq : roundQuotient num den places = (2 * (num * 10 ^ places) + den) / (2 * den) := by
-    simp only [roundQuotient, if_neg hne, if_pos h, habs]
+    simp only [roundQuotient, ite_eq_right hne, ite_eq_left h, habs]
   rw [hq, Int.mul_comm (2 * den), Int.mul_comm (2 * den)]
   exact ⟨Int.ediv_mul_le _ (Int.ne_of_gt hpos), Int.lt_ediv_add_one_mul_self _ hpos⟩
 
@@ -152,11 +152,11 @@ theorem roundQuotient_neg (num den : Int) (places : Nat) (h : den < 0) :
   have h2 : ¬ 0 < den := by omega
   have h3 : -den ≠ 0 := by omega
   have h4 : 0 < -den := by omega
-  simp only [roundQuotient, if_neg h1, if_neg h2, if_neg h3, if_pos h4, Int.natAbs_neg]
+  simp only [roundQuotient, ite_eq_right h1, ite_eq_right h2, ite_eq_right h3, ite_eq_left h4, Int.natAbs_neg]
 
 /-- A zero divisor rounds to zero. -/
 theorem roundQuotient_zero (num : Int) (places : Nat) : roundQuotient num 0 places = 0 := by
-  rw [roundQuotient, if_pos rfl]
+  rw [roundQuotient, ite_eq_left rfl]
 
 /-! ## Text -/
 

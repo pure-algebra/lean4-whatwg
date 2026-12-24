@@ -574,7 +574,7 @@ identity the next allocation takes. DB-04 M1. -/
 #whatwg_freeze (@Whatwg.Ecma262.Agent.WF.get_lt :
   ∀ {value reason body : Type} {a : Agent.Agent value reason body}, Agent.WF a →
     ∀ {p : Nat} {s : Promise.State value reason},
-      Promise.Table.get a.table p = some s → p < a.table.next) axioms [propext, Quot.sound]
+      Promise.Table.get a.table p = some s → p < a.table.next) axioms [propext]
 
 /-! ## 7. Views onto the landed store-level operations
 

@@ -433,7 +433,7 @@ theorem register_reactions_bridge {α ε : Type} (c : Config α ε)
             (fun x => x.2.1)) := by
   intro howner hpending
   have hlookup : lookup c p = some Whatwg.Ecma262.Promise.State.pending := by
-    rw [lookup_bridge, if_pos howner, hpending]
+    rw [lookup_bridge, ite_eq_left howner, hpending]
   rw [register_eq, hlookup]
   rw [Whatwg.WebIdl.Promise.react,
     Whatwg.Ecma262.Promise.performPromiseThen_pending _ _ _ _ _ _ _ hpending]
@@ -590,7 +590,7 @@ private theorem eraseStep_noop (id : Nat) :
           a.promise = id ∧ y.id = a.id) := by
         rintro ⟨_, _, hid⟩
         exact ha hid.symm
-      have hy : eraseStep id a y = y := by simp only [eraseStep, if_neg hcond]
+      have hy : eraseStep id a y = y := by simp only [eraseStep, ite_eq_right hcond]
       simp only [List.foldl_cons, hy]
       exact eraseStep_noop id m y (fun r hr => h r (List.mem_cons_of_mem _ hr))
 
@@ -630,7 +630,7 @@ private theorem eraseStep_single (id : Nat) :
             a.promise = id ∧ y.id = a.id) := by
           rintro ⟨_, _, hid⟩
           exact hax hid.symm
-        have ha : eraseStep id a y = y := by simp only [eraseStep, if_neg hcond]
+        have ha : eraseStep id a y = y := by simp only [eraseStep, ite_eq_right hcond]
         simp only [List.foldl_cons, ha]
         exact eraseStep_single id l x y hyx hndl hxl
 

@@ -549,7 +549,7 @@ theorem time_admits_ms (n : Nat) :
   have hl : (Basic.lookup timeUnits ['m', 's']).isSome = true := by decide
   have hn : (0 : Rat) ≤ (n : Rat) := Rat.natCast_nonneg
   simp only [msToken, Basic.dimension, hl, Basic.inRange, Basic.atMost, Basic.atLeast, BEq.rfl,
-    if_true, hn, decide_true, Bool.and_self]
+    ite_true, hn, decide_true, Bool.and_self]
 
 /-- A writer of durations is sound against the sealed grammar: whatever whole milliseconds it
 writes, one or more with a comma between two, `animation-duration` admits the value, in every

@@ -260,7 +260,7 @@ theorem decide_intrinsic_gap {α ε : Type} (c : Config α ε) (job : Job) (d : 
   have hf : authorFrontier c = false := by
     unfold authorFrontier
     rw [ha, hc]
-  cases d <;> unfold decide <;> simp only [hf, ha, Bool.false_eq_true, if_false]
+  cases d <;> unfold decide <;> simp only [hf, ha, Bool.false_eq_true, ite_false]
 
 /-- Class [A]. Mask M1. -/
 theorem decide_checkpoint_writable {α ε : Type} (c : Config α ε) (d : Writable.Decision α ε) :
@@ -270,7 +270,7 @@ theorem decide_checkpoint_writable {α ε : Type} (c : Config α ε) (d : Writab
     unfold authorFrontier
     rw [ha]
   unfold decide
-  simp only [hf, Bool.false_eq_true, if_false]
+  simp only [hf, Bool.false_eq_true, ite_false]
 
 /-- Class [A]. Mask M1. -/
 theorem decide_checkpoint_observe {α ε : Type} (c : Config α ε)
@@ -281,7 +281,7 @@ theorem decide_checkpoint_observe {α ε : Type} (c : Config α ε)
     unfold authorFrontier
     rw [ha]
   unfold decide
-  simp only [hf, Bool.false_eq_true, if_false]
+  simp only [hf, Bool.false_eq_true, ite_false]
 
 /-- Class [A]. Mask M2. -/
 theorem decide_scriptReturn {α ε : Type} (c : Config α ε) :
@@ -325,7 +325,7 @@ theorem takeSinkHead_matching {α ε : Type} (c : Config α ε) (token : Job)
   intro ha hc hj hm hk
   unfold takeSinkHead
   rw [ha, hc, hj, hm]
-  simp only [hk, if_pos]
+  simp only [hk, ite_eq_left]
 
 /-- Class [A]. Mask M1. -/
 theorem takeSinkHead_active {α ε : Type} (c : Config α ε) (token : Job) :
@@ -377,7 +377,7 @@ theorem takeSinkHead_not_head {α ε : Type} (c : Config α ε) (token head : Jo
       cases hcontrol : c.writable.control with
       | nil =>
           rw [hj]
-          simp only [if_neg hne]
+          simp only [ite_eq_right hne]
       | cons _ _ => rfl
   | script => rfl
   | intrinsic _ => rfl
@@ -397,8 +397,8 @@ theorem takeSinkHead_empty_mailbox {α ε : Type} (c : Config α ε) (token : Jo
           | nil => rfl
           | cons head tokens =>
               by_cases hh : token = head
-              · simp only [if_pos hh, hm]
-              · simp only [if_neg hh]
+              · simp only [ite_eq_left hh, hm]
+              · simp only [ite_eq_right hh]
       | cons _ _ => rfl
   | script => rfl
   | intrinsic _ => rfl
@@ -419,10 +419,10 @@ theorem takeSinkHead_not_sink {α ε : Type} (c : Config α ε) (token : Job) :
           | cons head tokens =>
               by_cases hh : token = head
               · cases hm : c.writable.jobs with
-                | nil => simp only [if_pos hh]
+                | nil => simp only [ite_eq_left hh]
                 | cons payload mailbox =>
-                    simp only [if_pos hh, if_neg (hk payload.kind payload.request)]
-              · simp only [if_neg hh]
+                    simp only [ite_eq_left hh, ite_eq_right (hk payload.kind payload.request)]
+              · simp only [ite_eq_right hh]
       | cons _ _ => rfl
   | script => rfl
   | intrinsic _ => rfl
@@ -444,8 +444,8 @@ theorem takeSinkHead_wrong_key {α ε : Type} (c : Config α ε) (token : Job)
           | nil => rfl
           | cons head tokens =>
               by_cases hh : token = head
-              · simp only [if_pos hh, hm, if_neg hk]
-              · simp only [if_neg hh]
+              · simp only [ite_eq_left hh, hm, ite_eq_right hk]
+              · simp only [ite_eq_right hh]
       | cons _ _ => rfl
   | script => rfl
   | intrinsic _ => rfl
@@ -473,13 +473,13 @@ theorem takeSinkHead_canonical_tick {α ε : Type} (c t : Config α ε) (token :
           | cons head tokens =>
               simp only [hj] at h
               by_cases hh : token = head
-              · simp only [if_pos hh] at h
+              · simp only [ite_eq_left hh] at h
                 cases hm : c.writable.jobs with
                 | nil => simp [hm] at h
                 | cons payload mailbox =>
                     simp only [hm] at h
                     by_cases hk : token.kind = JobKind.sink payload.kind payload.request
-                    · simp only [if_pos hk, Option.some.injEq] at h
+                    · simp only [ite_eq_left hk, Option.some.injEq] at h
                       subst h
                       exact ⟨by simp [Writable.tick, hcontrol, hm], rfl⟩
                     · simp [hk] at h

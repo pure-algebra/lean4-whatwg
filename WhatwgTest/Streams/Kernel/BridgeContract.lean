@@ -35,11 +35,11 @@ open Whatwg.Streams
 /-! ## Readable (READABLE-PG-DEFAULT) -/
 
 #whatwg_freeze (@Readable.step_eq_graph :
-  ∀ {α ε : Type}, @Readable.Step α ε = Kernel.Graph (@Readable.step α ε)) axioms [propext, Quot.sound]
+  ∀ {α ε : Type}, @Readable.Step α ε = Kernel.Graph (@Readable.step α ε)) axioms [propext]
 
 #whatwg_freeze (@Readable.steps_iff_path :
   ∀ {α ε : Type} {s t : Readable.State α ε} {ds : List (Readable.Decision α ε)},
-    Readable.Steps s ds t ↔ Kernel.Path Readable.Step s ds t) axioms [propext, Quot.sound]
+    Readable.Steps s ds t ↔ Kernel.Path Readable.Step s ds t) axioms [propext]
 
 /-! ## Writable (WRITABLE-PG-DEFAULT) -/
 
@@ -47,11 +47,11 @@ open Whatwg.Streams
   ∀ {α ε : Type} (s : Writable.State α ε) (d : Option (Writable.Decision α ε))
     (t : Writable.State α ε),
     Writable.Step s d t ↔
-      Kernel.Graph (Kernel.stage (@Writable.tick α ε) (@Writable.decide α ε)) s d t) axioms [propext, Quot.sound]
+      Kernel.Graph (Kernel.stage (@Writable.tick α ε) (@Writable.decide α ε)) s d t) axioms [propext]
 
 #whatwg_freeze (@Writable.reaches_iff_path :
   ∀ {α ε : Type} {s t : Writable.State α ε} {ds : List (Option (Writable.Decision α ε))},
-    Writable.Reaches s ds t ↔ Kernel.Path Writable.Step s ds t) axioms [propext, Quot.sound]
+    Writable.Reaches s ds t ↔ Kernel.Path Writable.Step s ds t) axioms [propext]
 
 /-! ## Transform (TRANSFORM-PG-BACKPRESSURE) -/
 
@@ -59,12 +59,12 @@ open Whatwg.Streams
   ∀ {α β ε : Type} (s : Transform.State α β ε)
     (d : Option (Transform.Decision α β ε)) (t : Transform.State α β ε),
     Transform.Step s d t ↔
-      Kernel.Graph (Kernel.stage (@Transform.tick α β ε) (@Transform.decide α β ε)) s d t) axioms [propext, Quot.sound]
+      Kernel.Graph (Kernel.stage (@Transform.tick α β ε) (@Transform.decide α β ε)) s d t) axioms [propext]
 
 #whatwg_freeze (@Transform.reaches_iff_path :
   ∀ {α β ε : Type} {s t : Transform.State α β ε}
     {ds : List (Option (Transform.Decision α β ε))},
-    Transform.Reaches s ds t ↔ Kernel.Path Transform.Step s ds t) axioms [propext, Quot.sound]
+    Transform.Reaches s ds t ↔ Kernel.Path Transform.Step s ds t) axioms [propext]
 
 /-! ## Piping (PIPING-PG-FORWARD-SHUTDOWN) -/
 
@@ -72,11 +72,11 @@ open Whatwg.Streams
   ∀ {α ε : Type} (s : Piping.State α ε) (d : Option (Piping.Decision α ε))
     (t : Piping.State α ε),
     Piping.Step s d t ↔
-      Kernel.Graph (Kernel.stage (@Piping.tick α ε) (@Piping.decide α ε)) s d t) axioms [propext, Quot.sound]
+      Kernel.Graph (Kernel.stage (@Piping.tick α ε) (@Piping.decide α ε)) s d t) axioms [propext]
 
 #whatwg_freeze (@Piping.reaches_iff_path :
   ∀ {α ε : Type} {s t : Piping.State α ε} {ds : List (Option (Piping.Decision α ε))},
-    Piping.Reaches s ds t ↔ Kernel.Path Piping.Step s ds t) axioms [propext, Quot.sound]
+    Piping.Reaches s ds t ↔ Kernel.Path Piping.Step s ds t) axioms [propext]
 
 /-! ## The configuration (CONFIGURATION-PG-ORDERING) -/
 
@@ -85,12 +85,12 @@ open Whatwg.Streams
     (d : Option (Semantics.Ordering.Decision α ε)) (t : Semantics.Ordering.Config α ε),
     Semantics.Ordering.Step s d t ↔
       Kernel.Graph
-        (Kernel.stage (@Semantics.Ordering.tick α ε) (@Semantics.Ordering.decide α ε)) s d t) axioms [propext, Quot.sound]
+        (Kernel.stage (@Semantics.Ordering.tick α ε) (@Semantics.Ordering.decide α ε)) s d t) axioms [propext]
 
 #whatwg_freeze (@Semantics.Ordering.reaches_iff_path :
   ∀ {α ε : Type} {s t : Semantics.Ordering.Config α ε}
     {ds : List (Option (Semantics.Ordering.Decision α ε))},
-    Semantics.Ordering.Reaches s ds t ↔ Kernel.Path Semantics.Ordering.Step s ds t) axioms [propext, Quot.sound]
+    Semantics.Ordering.Reaches s ds t ↔ Kernel.Path Semantics.Ordering.Step s ds t) axioms [propext]
 
 -- An episode prefix is a kernel derivation of the one-step relation restricted
 -- to sources that are not a checkpoint: `EpisodePrefix.cons` takes the guard
@@ -104,11 +104,11 @@ open Whatwg.Streams
             (d : Option (Semantics.Ordering.Decision α ε))
             (u : Semantics.Ordering.Config α ε) =>
           c.active ≠ Semantics.Ordering.Active.checkpoint ∧ Semantics.Ordering.Step c d u)
-        s ds t) axioms [propext, Quot.sound]
+        s ds t) axioms [propext]
 
 -- Decision 7 of the configuration as the kernel's exclusivity; the hypothesis
 -- under which the two Decision-8 laws of `Semantics/Runs.lean` become
 -- corollaries of `Kernel.prefix_comparable` and `Kernel.normalized_unique`.
 #whatwg_freeze (@Semantics.Ordering.exclusive :
   ∀ {α ε : Type},
-    Kernel.Exclusive (@Semantics.Ordering.tick α ε) (@Semantics.Ordering.decide α ε)) axioms [propext, Quot.sound]
+    Kernel.Exclusive (@Semantics.Ordering.tick α ε) (@Semantics.Ordering.decide α ε)) axioms [propext]

@@ -229,7 +229,7 @@ theorem admits_seq_cons (env : Env) {p : Definition} {ps : List Definition}
     simp only [List.any_cons, Bool.or_eq_false_iff] at hcomma
     exact hcomma.2
   simp only [admits, Definition.seq, Definition.language, hps, hcomma, Bool.and_false,
-    Bool.false_eq_true, if_false, Definition.languages, strip_append] at h₂ ⊢
+    Bool.false_eq_true, ite_false, Definition.languages, strip_append] at h₂ ⊢
   refine Language.seq_cons_append ?_ h₂
   rw [← Definition.language_part env _ hp true]
   exact h₁
@@ -305,7 +305,7 @@ theorem admits_type_production (env : Env) {name : String} {d : Definition}
     (h : env.type name = some (.production d)) (value : List Component) (depth : Nat) :
     admits env (.type name none) value (depth + 1) = admits env d value depth := by
   simp only [admits, Definition.type, Definition.language, Atom.language, h, Option.isNone_none,
-    if_true, unfoldAt]
+    ite_true, unfoldAt]
 
 /-- `<name()>` admits what the definition of the function admits, at one less of depth. -/
 theorem admits_functionType (env : Env) {name : String} {d : Definition}

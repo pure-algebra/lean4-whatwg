@@ -281,7 +281,7 @@ theorem check?_eq_some_iff {nodes : List RawNode} {r : Run ctx t a b} :
     · exact nomatch h
   · intro h
     subst h
-    rw [dif_pos (And.intro r.valid r.steps)]
+    rw [dite_eq_left (And.intro r.valid r.steps)]
 
 /-- `check?` answers exactly when the checker accepts the nodes and the model goes from the
 one state to the other. -/

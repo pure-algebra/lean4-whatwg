@@ -138,7 +138,7 @@ theorem plain_startAt (pen : Pen) (p : Point) (h : pen.Plain = true) :
 /-- A pen that is where the segment starts is not moved. -/
 theorem startAt_of_current (pen : Pen) (p : Point) (h : pen.current = p) : pen.startAt p = pen := by
   unfold startAt
-  rw [if_pos (congrArg Point.toVec h)]
+  rw [ite_eq_left (congrArg Point.toVec h)]
 
 /-- The pen that starts at a point is at that point, as a number. -/
 theorem toVec_current_startAt (pen : Pen) (p : Point) :

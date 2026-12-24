@@ -209,12 +209,12 @@ theorem digitsValue_natDigitsAux : ∀ fuel n : Nat, n < fuel →
     cases hlt : decide (n < 10) with
     | true =>
       have hlt' : n < 10 := of_decide_eq_true hlt
-      rw [if_pos hlt']
+      rw [ite_eq_left hlt']
       show 0 * 10 + n % 10 = n
       omega
     | false =>
       have hge : ¬ n < 10 := of_decide_eq_false hlt
-      rw [if_neg hge, digitsValue_natDigitsAux fuel (n / 10) (by omega)]
+      rw [ite_eq_right hge, digitsValue_natDigitsAux fuel (n / 10) (by omega)]
       omega
 
 /-- The digits of a number write that number. -/
@@ -349,7 +349,7 @@ theorem ofReading_toReading (u : Magnitude) : ofReading (toReading u) = u := by
           have h := congrArg List.length hfix
           rw [List.length_cons, length_fixedDigits] at h
           exact h
-        rw [if_pos rfl]
+        rw [ite_eq_left rfl]
         show Magnitude.mk
           (digitsValue (((headTail (natDigits (m / 10 ^ (k + 1)))).1 ::
             (headTail (natDigits (m / 10 ^ (k + 1)))).2) ++
@@ -359,7 +359,7 @@ theorem ofReading_toReading (u : Magnitude) : ofReading (toReading u) = u := by
           length_fixedDigits, div_mul_add_fixedDigits]
         rfl
       | false =>
-        rw [if_neg Bool.false_ne_true]
+        rw [ite_eq_right Bool.false_ne_true]
         show Magnitude.mk (digitsValue ((headTail (natDigits m)).1 :: (headTail (natDigits m)).2))
           (-((k + 1 : Nat) : Int)) = _
         rw [digitsValue_headTail, digitsValue_natDigits]

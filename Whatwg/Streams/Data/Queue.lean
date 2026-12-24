@@ -1,3 +1,5 @@
+import Whatwg.Infra.Equality
+
 /-!
 # Data.Queue.lean
 
@@ -566,7 +568,7 @@ theorem enqueueValueWithSize_eq_of_admissible (sizes : SizeClass Size) (q : Queu
                    totalSize := sizes.add q.totalSize size } : Queue α Size) := by
   have h := (SizeClass.admissible_iff_accepted sizes size).mp hadmissible
   unfold enqueueValueWithSize
-  rw [if_neg (by simp [h.1]), if_neg (by simp [h.2])]
+  rw [ite_eq_right (by simp [h.1]), ite_eq_right (by simp [h.2])]
 
 /-- A successful enqueue means both refusal steps were passed, which is the
 admissible set. Proved by case analysis on the two decision bits rather than

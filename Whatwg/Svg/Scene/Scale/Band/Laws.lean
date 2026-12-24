@@ -193,7 +193,7 @@ theorem invert_some {b : Band} {x : Int} {i : Nat} (h : b.invert x = some i) :
   unfold invert at h
   rcases Decidable.em (0 ≤ (x - b.start) / b.step ∧ (x - b.start) / b.step < (b.count : Int) ∧
       0 ≤ (x - b.start) % b.step ∧ (x - b.start) % b.step < (b.width : Int)) with hc | hc
-  · rw [if_pos hc] at h
+  · rw [ite_eq_left hc] at h
     have e : ((x - b.start) / b.step).toNat = i := Option.some.inj h
     have hk := Int.emod_add_mul_ediv (x - b.start) b.step
     obtain ⟨c1, c2, c3, c4⟩ := hc
@@ -208,7 +208,7 @@ theorem invert_some {b : Band} {x : Int} {i : Nat} (h : b.invert x = some i) :
     · omega
     · omega
     · omega
-  · rw [if_neg hc] at h
+  · rw [ite_eq_right hc] at h
     exact nomatch h
 
 /-- **A place in a band answers its band**, where the bands are apart. -/
@@ -218,7 +218,7 @@ theorem invert_of_mem {b : Band} (ha : b.Apart) {i : Nat} (hi : i < b.count) {x 
   have hc : 0 ≤ (i : Int) ∧ (i : Int) < (b.count : Int) ∧ 0 ≤ x - Band.at b i ∧
       x - Band.at b i < (b.width : Int) := ⟨by omega, by omega, by omega, by omega⟩
   unfold invert
-  rw [hq, hr, if_pos hc, Int.toNat_natCast]
+  rw [hq, hr, ite_eq_left hc, Int.toNat_natCast]
 
 /-- **The band under a place.** Where the bands are apart, `invert x` is `some i` exactly when
 `i` is a band and `x` is in it. -/
@@ -296,30 +296,30 @@ theorem fit_count (count : Nat) (lo hi : Int) (p : Padding) :
     (fit count lo hi p).count = count := by
   unfold fit
   rcases Decidable.em (lo ≤ hi) with h | h
-  · rw [if_pos h]
-  · rw [if_neg h]
+  · rw [ite_eq_left h]
+  · rw [ite_eq_right h]
 
 theorem fit_width (count : Nat) (lo hi : Int) (p : Padding) :
     (fit count lo hi p).width = widthOf p (stepOf p count (hi - lo).natAbs) := by
   unfold fit
   rcases Decidable.em (lo ≤ hi) with h | h
-  · rw [if_pos h]
-  · rw [if_neg h]
+  · rw [ite_eq_left h]
+  · rw [ite_eq_right h]
 
 theorem fit_step_of_le {lo hi : Int} (h : lo ≤ hi) (count : Nat) (p : Padding) :
     (fit count lo hi p).step = (stepOf p count (hi - lo).natAbs : Nat) := by
   unfold fit
-  rw [if_pos h]
+  rw [ite_eq_left h]
 
 theorem fit_step_of_lt {lo hi : Int} (h : hi < lo) (count : Nat) (p : Padding) :
     (fit count lo hi p).step = -(stepOf p count (hi - lo).natAbs : Nat) := by
   unfold fit
-  rw [if_neg (Int.not_le.mpr h)]
+  rw [ite_eq_right (Int.not_le.mpr h)]
 
 theorem fit_start_of_le {lo hi : Int} (h : lo ≤ hi) (count : Nat) (p : Padding) :
     (fit count lo hi p).start = lo + (beforeOf p count (hi - lo).natAbs : Nat) := by
   unfold fit
-  rw [if_pos h]
+  rw [ite_eq_left h]
 
 /-- The edges of bands on a range that rises. -/
 theorem fit_at_of_le {lo hi : Int} (h : lo ≤ hi) (count : Nat) (p : Padding) (i : Nat) :
@@ -328,7 +328,7 @@ theorem fit_at_of_le {lo hi : Int} (h : lo ≤ hi) (count : Nat) (p : Padding) (
         ((stepOf p count (hi - lo).natAbs * i : Nat) : Int) := by
   rw [Int.natCast_mul (stepOf p count (hi - lo).natAbs) i]
   unfold fit
-  rw [if_pos h]
+  rw [ite_eq_left h]
   rfl
 
 /-- The edges of bands on a range that descends. -/
@@ -339,7 +339,7 @@ theorem fit_at_of_lt {lo hi : Int} (h : hi < lo) (count : Nat) (p : Padding) (i 
         ((stepOf p count (hi - lo).natAbs * i : Nat) : Int) := by
   rw [Int.natCast_mul (stepOf p count (hi - lo).natAbs) i, Int.sub_eq_add_neg, ← Int.neg_mul]
   unfold fit
-  rw [if_neg (Int.not_le.mpr h)]
+  rw [ite_eq_right (Int.not_le.mpr h)]
   rfl
 
 /-! ## Bands shared out over a range: the laws -/

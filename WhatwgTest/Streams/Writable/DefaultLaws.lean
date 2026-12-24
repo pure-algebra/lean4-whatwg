@@ -128,13 +128,13 @@ set_option autoImplicit false
 -- READYERROR
 #whatwg_freeze (@Whatwg.Streams.Writable.markHandled_eq :
   ∀ {α ε : Type} (s : Whatwg.Streams.Writable.State α ε) (id : Nat),
-    Whatwg.Streams.Writable.markHandled s id = if id ∈ s.handled then s else { s with handled := s.handled ++ [id] }) axioms [propext, Quot.sound]
+    Whatwg.Streams.Writable.markHandled s id = if id ∈ s.handled then s else { s with handled := s.handled ++ [id] }) axioms [propext]
 
 -- READYERROR
 #whatwg_freeze (@Whatwg.Streams.Writable.ensureReadyRejected_pending :
   ∀ {α ε : Type} (s : Whatwg.Streams.Writable.State α ε) (e : Whatwg.Streams.Boundary.Exception ε),
     Whatwg.Streams.Writable.lookupPromise s s.readyPromise = some .pending →
-    Whatwg.Streams.Writable.ensureReadyRejected s e = Whatwg.Streams.Writable.markHandled (Whatwg.Streams.Writable.settle s s.readyPromise (.error e)) s.readyPromise) axioms [propext, Quot.sound]
+    Whatwg.Streams.Writable.ensureReadyRejected s e = Whatwg.Streams.Writable.markHandled (Whatwg.Streams.Writable.settle s s.readyPromise (.error e)) s.readyPromise) axioms [propext]
 
 -- READYERROR
 #whatwg_freeze (@Whatwg.Streams.Writable.ensureReadyRejected_other :
@@ -142,7 +142,7 @@ set_option autoImplicit false
     Whatwg.Streams.Writable.lookupPromise s s.readyPromise ≠ some .pending →
     Whatwg.Streams.Writable.ensureReadyRejected s e =
       let r := Whatwg.Streams.Writable.freshPromise s (.rejected e)
-      Whatwg.Streams.Writable.markHandled { r.1 with readyPromise := r.2 } r.2) axioms [propext, Quot.sound]
+      Whatwg.Streams.Writable.markHandled { r.1 with readyPromise := r.2 } r.2) axioms [propext]
 
 -- BACKPRESSURE
 #whatwg_freeze (@Whatwg.Streams.Writable.updateBackpressure_same :
@@ -373,29 +373,29 @@ set_option autoImplicit false
 
 -- PROCESSWRITE
 #whatwg_freeze (@Whatwg.Streams.Writable.tick_foreign_marker :
-  ∀ {α ε : Type} (s : Whatwg.Streams.Writable.State α ε), s.control ≠ [] → Whatwg.Streams.Writable.externalFrontier s = true → Whatwg.Streams.Writable.tick s = none) axioms [propext, Quot.sound]
+  ∀ {α ε : Type} (s : Whatwg.Streams.Writable.State α ε), s.control ≠ [] → Whatwg.Streams.Writable.externalFrontier s = true → Whatwg.Streams.Writable.tick s = none) axioms [propext]
 
 -- PROCESSWRITE
 #whatwg_freeze (@Whatwg.Streams.Writable.tick_no_job :
-  ∀ {α ε : Type} (s : Whatwg.Streams.Writable.State α ε), s.control = [] → s.jobs = [] → Whatwg.Streams.Writable.tick s = none) axioms [propext, Quot.sound]
+  ∀ {α ε : Type} (s : Whatwg.Streams.Writable.State α ε), s.control = [] → s.jobs = [] → Whatwg.Streams.Writable.tick s = none) axioms [propext]
 
 -- PROCESSWRITE
 #whatwg_freeze (@Whatwg.Streams.Writable.tick_job_fifo :
   ∀ {α ε : Type} (s : Whatwg.Streams.Writable.State α ε) (job : Whatwg.Streams.Writable.SinkJob α ε) (jobs : List (Whatwg.Streams.Writable.SinkJob α ε)),
     Whatwg.Streams.Writable.tick { s with control := [], jobs := job :: jobs } =
-      some { s with control := [.react job], jobs := jobs }) axioms [propext, Quot.sound]
+      some { s with control := [.react job], jobs := jobs }) axioms [propext]
 
 -- WRITE
 #whatwg_freeze (@Whatwg.Streams.Writable.tick_returnPromise :
   ∀ {α ε : Type} (s : Whatwg.Streams.Writable.State α ε) (tail : List (Whatwg.Streams.Writable.Control α ε)) (call id : Nat),
     Whatwg.Streams.Writable.tick { s with control := .returnPromise call id :: tail } =
-      some { s with control := tail, trace := s.trace ++ [.returned call id] }) axioms [propext, Quot.sound]
+      some { s with control := tail, trace := s.trace ++ [.returned call id] }) axioms [propext]
 
 -- PUBLICERROR
 #whatwg_freeze (@Whatwg.Streams.Writable.tick_returnUnit :
   ∀ {α ε : Type} (s : Whatwg.Streams.Writable.State α ε) (tail : List (Whatwg.Streams.Writable.Control α ε)) (call : Nat),
     Whatwg.Streams.Writable.tick { s with control := .returnUnit call :: tail } =
-      some { s with control := tail, trace := s.trace ++ [.controllerReturned call] }) axioms [propext, Quot.sound]
+      some { s with control := tail, trace := s.trace ++ [.controllerReturned call] }) axioms [propext]
 
 -- SIZE
 #whatwg_freeze (@Whatwg.Streams.Writable.tick_getSize :
@@ -405,7 +405,7 @@ set_option autoImplicit false
         | none | some .one => { s with control := .afterSize call chunk Whatwg.Streams.Writable.sizes.one :: tail }
         | some (.foreign name) => { s with
             control := .awaitSize call chunk :: tail,
-            trace := s.trace ++ [.sizeCalled name call chunk] })) axioms [propext, Quot.sound]
+            trace := s.trace ++ [.sizeCalled name call chunk] })) axioms [propext]
 
 -- WRITE
 #whatwg_freeze (@Whatwg.Streams.Writable.tick_afterSize_errored :
@@ -413,7 +413,7 @@ set_option autoImplicit false
     s.status = .errored reason →
     Whatwg.Streams.Writable.tick { s with control := .afterSize call chunk size :: tail } =
       let r := Whatwg.Streams.Writable.freshPromise { s with control := tail } (.rejected reason)
-      some { r.1 with control := .returnPromise call r.2 :: tail }) axioms [propext, Quot.sound]
+      some { r.1 with control := .returnPromise call r.2 :: tail }) axioms [propext]
 
 -- WRITE
 #whatwg_freeze (@Whatwg.Streams.Writable.tick_afterSize_closing :
@@ -431,7 +431,7 @@ set_option autoImplicit false
     s.status = .erroring reason → Whatwg.Streams.Writable.closeQueuedOrInFlight s = false →
     Whatwg.Streams.Writable.tick { s with control := .afterSize call chunk size :: tail } =
       let r := Whatwg.Streams.Writable.freshPromise { s with control := tail } (.rejected reason)
-      some { r.1 with control := .returnPromise call r.2 :: tail }) axioms [propext, Quot.sound]
+      some { r.1 with control := .returnPromise call r.2 :: tail }) axioms [propext]
 
 -- WRITE
 #whatwg_freeze (@Whatwg.Streams.Writable.tick_afterSize_writable :
@@ -441,7 +441,7 @@ set_option autoImplicit false
       let r := Whatwg.Streams.Writable.freshPromise { s with control := tail } .pending
       some { r.1 with
         writeRequests := s.writeRequests ++ [r.2],
-        control := .enqueueWrite chunk size :: .returnPromise call r.2 :: tail }) axioms [propext, Quot.sound]
+        control := .enqueueWrite chunk size :: .returnPromise call r.2 :: tail }) axioms [propext]
 
 -- ENQUEUE
 #whatwg_freeze (@Whatwg.Streams.Writable.tick_enqueueWrite_error :
@@ -450,7 +450,7 @@ set_option autoImplicit false
     Whatwg.Streams.Writable.tick { s with control := .enqueueWrite chunk size :: tail } =
       some { s with
         nextError := s.nextError + 1,
-        control := .errorIfNeeded (.rangeError s.nextError) :: tail }) axioms [propext, Quot.sound]
+        control := .errorIfNeeded (.rangeError s.nextError) :: tail }) axioms [propext]
 
 -- ENQUEUE
 #whatwg_freeze (@Whatwg.Streams.Writable.tick_enqueueWrite_ok :
@@ -461,26 +461,26 @@ set_option autoImplicit false
       some (match s.status with
         | .writable => if Whatwg.Streams.Writable.closeQueuedOrInFlight s then b else
             Whatwg.Streams.Writable.updateBackpressure b (Whatwg.Streams.Writable.getBackpressure b)
-        | _ => b)) axioms [propext, Quot.sound]
+        | _ => b)) axioms [propext]
 
 -- ADVANCE
 #whatwg_freeze (@Whatwg.Streams.Writable.tick_advance_busy :
   ∀ {α ε : Type} (s : Whatwg.Streams.Writable.State α ε) (tail : List (Whatwg.Streams.Writable.Control α ε)) (id : Nat) (phase : Whatwg.Streams.Writable.OperationPhase),
     s.inFlightWrite = some (id, phase) →
-    Whatwg.Streams.Writable.tick { s with control := .advance :: tail } = some { s with control := tail }) axioms [propext, Quot.sound]
+    Whatwg.Streams.Writable.tick { s with control := .advance :: tail } = some { s with control := tail }) axioms [propext]
 
 -- ADVANCE
 #whatwg_freeze (@Whatwg.Streams.Writable.tick_advance_erroring :
   ∀ {α ε : Type} (s : Whatwg.Streams.Writable.State α ε) (tail : List (Whatwg.Streams.Writable.Control α ε)) (reason : Whatwg.Streams.Boundary.Exception ε),
     s.inFlightWrite = none → s.status = .erroring reason →
     Whatwg.Streams.Writable.tick { s with control := .advance :: tail } =
-      some { s with control := .finishErroring :: tail }) axioms [propext, Quot.sound]
+      some { s with control := .finishErroring :: tail }) axioms [propext]
 
 -- ADVANCE
 #whatwg_freeze (@Whatwg.Streams.Writable.tick_advance_empty :
   ∀ {α ε : Type} (s : Whatwg.Streams.Writable.State α ε) (tail : List (Whatwg.Streams.Writable.Control α ε)), s.inFlightWrite = none → s.status = .writable →
     s.queue.entries = [] → Whatwg.Streams.Writable.tick { s with control := .advance :: tail } =
-      some { s with control := tail }) axioms [propext, Quot.sound]
+      some { s with control := tail }) axioms [propext]
 
 -- PROCESSWRITE
 #whatwg_freeze (@Whatwg.Streams.Writable.tick_advance_write :
@@ -491,7 +491,7 @@ set_option autoImplicit false
     Whatwg.Streams.Writable.tick { s with control := .advance :: tail } =
       Whatwg.Streams.Writable.invokeSink { s with
         control := tail, writeRequests := ids,
-        inFlightWrite := some (id, .invoking) } (.write id chunk)) axioms [propext, Quot.sound]
+        inFlightWrite := some (id, .invoking) } (.write id chunk)) axioms [propext]
 
 -- PROCESSCLOSE
 #whatwg_freeze (@Whatwg.Streams.Writable.tick_advance_close :
@@ -501,7 +501,7 @@ set_option autoImplicit false
     Whatwg.Streams.Writable.tick { s with control := .advance :: tail } =
       Whatwg.Streams.Writable.invokeSink { s with
         control := tail, queue := queue,
-        closeState := .inFlight id .invoking } (.close id)) axioms [propext, Quot.sound]
+        closeState := .inFlight id .invoking } (.close id)) axioms [propext]
 
 -- PUBLICCLOSE; CLOSE
 #whatwg_freeze (@Whatwg.Streams.Writable.tick_beginClose_rejected :
@@ -510,7 +510,7 @@ set_option autoImplicit false
     Whatwg.Streams.Writable.tick { s with control := .beginClose call :: tail } =
       let r := Whatwg.Streams.Writable.freshPromise { s with control := tail, nextError := s.nextError + 1 }
         (.rejected (.typeError s.nextError))
-      some { r.1 with control := .returnPromise call r.2 :: tail }) axioms [propext, Quot.sound]
+      some { r.1 with control := .returnPromise call r.2 :: tail }) axioms [propext]
 
 -- CLOSE
 #whatwg_freeze (@Whatwg.Streams.Writable.tick_beginClose_admitted :
@@ -525,7 +525,7 @@ set_option autoImplicit false
         control := .advance :: .returnPromise call r.2 :: tail }
       some (match s.status with
         | .writable => if s.backpressure then Whatwg.Streams.Writable.settle b s.readyPromise (.ok ()) else b
-        | _ => b)) axioms [propext, Quot.sound]
+        | _ => b)) axioms [propext]
 
 -- ABORT
 #whatwg_freeze (@Whatwg.Streams.Writable.tick_beginAbort_terminal :
@@ -533,7 +533,7 @@ set_option autoImplicit false
     (s.status = .closed ∨ ∃ e, s.status = .errored e) →
     Whatwg.Streams.Writable.tick { s with control := .beginAbort call reason :: tail } =
       let r := Whatwg.Streams.Writable.freshPromise { s with control := tail } (.fulfilled ())
-      some { r.1 with control := .returnPromise call r.2 :: tail }) axioms [propext, Quot.sound]
+      some { r.1 with control := .returnPromise call r.2 :: tail }) axioms [propext]
 
 -- ABORT
 #whatwg_freeze (@Whatwg.Streams.Writable.tick_afterSignal_terminal :
@@ -541,7 +541,7 @@ set_option autoImplicit false
     (s.status = .closed ∨ ∃ e, s.status = .errored e) →
     Whatwg.Streams.Writable.tick { s with control := .afterSignal call reason :: tail } =
       let r := Whatwg.Streams.Writable.freshPromise { s with control := tail } (.fulfilled ())
-      some { r.1 with control := .returnPromise call r.2 :: tail }) axioms [propext, Quot.sound]
+      some { r.1 with control := .returnPromise call r.2 :: tail }) axioms [propext]
 
 -- ABORT
 #whatwg_freeze (@Whatwg.Streams.Writable.tick_beginAbort_signal :
@@ -550,14 +550,14 @@ set_option autoImplicit false
     Whatwg.Streams.Writable.tick { s with control := .beginAbort call reason :: tail } =
       some { s with
         signalArgument := some reason, control := .awaitSignal call reason :: tail,
-        trace := s.trace ++ [.signalCalled call reason] }) axioms [propext, Quot.sound]
+        trace := s.trace ++ [.signalCalled call reason] }) axioms [propext]
 
 -- ABORT
 #whatwg_freeze (@Whatwg.Streams.Writable.tick_beginAbort_signaled :
   ∀ {α ε : Type} (s : Whatwg.Streams.Writable.State α ε) (tail : List (Whatwg.Streams.Writable.Control α ε)) (call : Nat) (reason first : Whatwg.Streams.Boundary.Exception ε),
     (s.status = .writable ∨ ∃ e, s.status = .erroring e) → s.signalArgument = some first →
     Whatwg.Streams.Writable.tick { s with control := .beginAbort call reason :: tail } =
-      some { s with control := .afterSignal call reason :: tail }) axioms [propext, Quot.sound]
+      some { s with control := .afterSignal call reason :: tail }) axioms [propext]
 
 -- ABORT
 #whatwg_freeze (@Whatwg.Streams.Writable.tick_afterSignal_existing :
@@ -566,7 +566,7 @@ set_option autoImplicit false
     (s.status = .writable ∨ ∃ e, s.status = .erroring e) → s.pendingAbort = some pending →
     (match pending with | .requested n _ | .alreadyErroring n => n) = id →
     Whatwg.Streams.Writable.tick { s with control := .afterSignal call reason :: tail } =
-      some { s with control := .returnPromise call id :: tail }) axioms [propext, Quot.sound]
+      some { s with control := .returnPromise call id :: tail }) axioms [propext]
 
 -- ABORT
 #whatwg_freeze (@Whatwg.Streams.Writable.tick_afterSignal_writable :
@@ -576,7 +576,7 @@ set_option autoImplicit false
       let r := Whatwg.Streams.Writable.freshPromise { s with control := tail } .pending
       some { r.1 with
         pendingAbort := some (.requested r.2 reason),
-        control := .startErroring reason :: .returnPromise call r.2 :: tail }) axioms [propext, Quot.sound]
+        control := .startErroring reason :: .returnPromise call r.2 :: tail }) axioms [propext]
 
 -- ABORT
 #whatwg_freeze (@Whatwg.Streams.Writable.tick_afterSignal_erroring :
@@ -586,7 +586,7 @@ set_option autoImplicit false
       let r := Whatwg.Streams.Writable.freshPromise { s with control := tail } .pending
       some { r.1 with
         pendingAbort := some (.alreadyErroring r.2),
-        control := .returnPromise call r.2 :: tail }) axioms [propext, Quot.sound]
+        control := .returnPromise call r.2 :: tail }) axioms [propext]
 
 -- ERRORIF
 #whatwg_freeze (@Whatwg.Streams.Writable.tick_errorIfNeeded :
@@ -594,7 +594,7 @@ set_option autoImplicit false
     Whatwg.Streams.Writable.tick { s with control := .errorIfNeeded reason :: tail } =
       some { s with
         control := match s.status with
-        | .writable => .controllerError reason :: tail | _ => tail }) axioms [propext, Quot.sound]
+        | .writable => .controllerError reason :: tail | _ => tail }) axioms [propext]
 
 -- PUBLICERROR; ERROR
 #whatwg_freeze (@Whatwg.Streams.Writable.tick_controllerError :
@@ -602,7 +602,7 @@ set_option autoImplicit false
     Whatwg.Streams.Writable.tick { s with control := .controllerError reason :: tail } =
       some (match s.status with
         | .writable => Whatwg.Streams.Writable.clearAlgorithms { s with control := .startErroring reason :: tail }
-        | _ => { s with control := tail })) axioms [propext, Quot.sound]
+        | _ => { s with control := tail })) axioms [propext]
 
 -- STARTERROR
 #whatwg_freeze (@Whatwg.Streams.Writable.tick_startErroring :
@@ -611,7 +611,7 @@ set_option autoImplicit false
       some (Whatwg.Streams.Writable.ensureReadyRejected
         { s with
           status := .erroring reason,
-          control := if Whatwg.Streams.Writable.hasInFlight s then tail else .finishErroring :: tail } reason)) axioms [propext, Quot.sound]
+          control := if Whatwg.Streams.Writable.hasInFlight s then tail else .finishErroring :: tail } reason)) axioms [propext]
 
 -- DEAL
 #whatwg_freeze (@Whatwg.Streams.Writable.tick_dealRejection :
@@ -620,7 +620,7 @@ set_option autoImplicit false
       match s.status with
       | .writable => some { s with control := .startErroring reason :: tail }
       | .erroring _ => some { s with control := .finishErroring :: tail }
-      | _ => none) axioms [propext, Quot.sound]
+      | _ => none) axioms [propext]
 
 -- FINISHERROR; ERRORSTEPS; ABORTSTEPS
 #whatwg_freeze (@Whatwg.Streams.Writable.tick_finishErroring :
@@ -635,12 +635,12 @@ set_option autoImplicit false
       | none => some { b with control := .rejectCloseClosed stored :: tail }
       | some (.alreadyErroring id) =>
         some { Whatwg.Streams.Writable.settle b id (.error stored) with control := .rejectCloseClosed stored :: tail }
-      | some (.requested id reason) => Whatwg.Streams.Writable.invokeSink b (.abort id reason)) axioms [propext, Quot.sound]
+      | some (.requested id reason) => Whatwg.Streams.Writable.invokeSink b (.abort id reason)) axioms [propext]
 
 -- FINISHERROR; INFLIGHT
 #whatwg_freeze (@Whatwg.Streams.Writable.tick_finishErroring_inFlight :
   ∀ {α ε : Type} (s : Whatwg.Streams.Writable.State α ε) (tail : List (Whatwg.Streams.Writable.Control α ε)), Whatwg.Streams.Writable.hasInFlight s = true →
-    Whatwg.Streams.Writable.tick { s with control := .finishErroring :: tail } = none) axioms [propext, Quot.sound]
+    Whatwg.Streams.Writable.tick { s with control := .finishErroring :: tail } = none) axioms [propext]
 
 -- REJECTCLOSED
 #whatwg_freeze (@Whatwg.Streams.Writable.tick_rejectCloseClosed :
@@ -724,27 +724,27 @@ set_option autoImplicit false
 -- ADVANCE
 #whatwg_freeze (@Whatwg.Streams.Writable.step_iff :
   ∀ {α ε : Type} (s : Whatwg.Streams.Writable.State α ε) (d : Option (Whatwg.Streams.Writable.Decision α ε)) (t : Whatwg.Streams.Writable.State α ε),
-    Whatwg.Streams.Writable.Step s d t ↔ match d with | none => Whatwg.Streams.Writable.tick s = some t | some a => Whatwg.Streams.Writable.decide s a = some t) axioms [propext, Quot.sound]
+    Whatwg.Streams.Writable.Step s d t ↔ match d with | none => Whatwg.Streams.Writable.tick s = some t | some a => Whatwg.Streams.Writable.decide s a = some t) axioms [propext]
 
 -- ADVANCE
 #whatwg_freeze (@Whatwg.Streams.Writable.reaches_nil :
-  ∀ {α ε : Type} (s : Whatwg.Streams.Writable.State α ε) (t : Whatwg.Streams.Writable.State α ε), Whatwg.Streams.Writable.Reaches s [] t ↔ s = t) axioms [propext, Quot.sound]
+  ∀ {α ε : Type} (s : Whatwg.Streams.Writable.State α ε) (t : Whatwg.Streams.Writable.State α ε), Whatwg.Streams.Writable.Reaches s [] t ↔ s = t) axioms [propext]
 
 -- ADVANCE
 #whatwg_freeze (@Whatwg.Streams.Writable.reaches_cons :
   ∀ {α ε : Type} (s : Whatwg.Streams.Writable.State α ε) (d : Option (Whatwg.Streams.Writable.Decision α ε)) (ds : List (Option (Whatwg.Streams.Writable.Decision α ε)))
     (t : Whatwg.Streams.Writable.State α ε), Whatwg.Streams.Writable.Reaches s (d :: ds) t ↔
-      ∃ u, Whatwg.Streams.Writable.Step s d u ∧ Whatwg.Streams.Writable.Reaches u ds t) axioms [propext, Quot.sound]
+      ∃ u, Whatwg.Streams.Writable.Step s d u ∧ Whatwg.Streams.Writable.Reaches u ds t) axioms [propext]
 
 -- ADVANCE
 #whatwg_freeze (@Whatwg.Streams.Writable.reaches_append_iff :
   ∀ {α ε : Type} (s : Whatwg.Streams.Writable.State α ε) (ds es : List (Option (Whatwg.Streams.Writable.Decision α ε))) (t : Whatwg.Streams.Writable.State α ε),
-    Whatwg.Streams.Writable.Reaches s (ds ++ es) t ↔ ∃ u, Whatwg.Streams.Writable.Reaches s ds u ∧ Whatwg.Streams.Writable.Reaches u es t) axioms [propext, Quot.sound]
+    Whatwg.Streams.Writable.Reaches s (ds ++ es) t ↔ ∃ u, Whatwg.Streams.Writable.Reaches s ds u ∧ Whatwg.Streams.Writable.Reaches u es t) axioms [propext]
 
 -- ADVANCE
 #whatwg_freeze (@Whatwg.Streams.Writable.step_deterministic :
   ∀ {α ε : Type} (s : Whatwg.Streams.Writable.State α ε) (d : Option (Whatwg.Streams.Writable.Decision α ε)) (t u : Whatwg.Streams.Writable.State α ε),
-    Whatwg.Streams.Writable.Step s d t → Whatwg.Streams.Writable.Step s d u → t = u) axioms [propext, Quot.sound]
+    Whatwg.Streams.Writable.Step s d t → Whatwg.Streams.Writable.Step s d u → t = u) axioms [propext]
 
 -- PROCESSWRITE
 #whatwg_freeze (@Whatwg.Streams.Writable.sinkInput_eq :

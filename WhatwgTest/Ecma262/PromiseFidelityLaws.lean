@@ -189,7 +189,7 @@ so neither side is exempt. -/
   ∀ {body : Type} (rs : Whatwg.Ecma262.Promise.Reactions body) (promise : Nat)
     (kind : Whatwg.Ecma262.Promise.ReactionType),
     Whatwg.Ecma262.Promise.Reactions.waitingOn
-      (Whatwg.Ecma262.Promise.Reactions.clear rs promise) promise kind = []) axioms [propext, Quot.sound]
+      (Whatwg.Ecma262.Promise.Reactions.clear rs promise) promise kind = []) axioms [propext]
 
 /-! Mask M1: clearing one promise's registrations leaves every other promise's
 alone, in both lists. -/
@@ -199,7 +199,7 @@ alone, in both lists. -/
     other ≠ promise →
       Whatwg.Ecma262.Promise.Reactions.waitingOn
           (Whatwg.Ecma262.Promise.Reactions.clear rs promise) other kind =
-        Whatwg.Ecma262.Promise.Reactions.waitingOn rs other kind) axioms [propext, Quot.sound]
+        Whatwg.Ecma262.Promise.Reactions.waitingOn rs other kind) axioms [propext]
 
 /-! Mask M1: clearing consumes no registration cursor. -/
 #whatwg_freeze (@Whatwg.Ecma262.Promise.Reactions.clear_next :
@@ -217,7 +217,7 @@ list. The amended `Table.settleAndTrigger_pending` gives the exact equation. -/
     (kind : Whatwg.Ecma262.Promise.ReactionType),
     Whatwg.Ecma262.Promise.Table.get t id = some Whatwg.Ecma262.Promise.State.pending →
       Whatwg.Ecma262.Promise.Reactions.waitingOn
-        (Whatwg.Ecma262.Promise.Table.settleAndTrigger t rs q id result).2.1 id kind = []) axioms [propext, Quot.sound]
+        (Whatwg.Ecma262.Promise.Table.settleAndTrigger t rs q id result).2.1 id kind = []) axioms [propext]
 
 /-! ## F4 — the reaction job, its capability and the handler as a decision
 
@@ -368,7 +368,7 @@ host allocated for the *TypeError* the step creates. -/
     f.alreadyResolved = false →
       Whatwg.Ecma262.Promise.ResolvingFunctions.callResolveSelf f t f.promise selfError =
         some ({ f with alreadyResolved := true },
-          Whatwg.Ecma262.Promise.Table.settle t f.promise (Except.error selfError))) axioms [propext, Quot.sound]
+          Whatwg.Ecma262.Promise.Table.settle t f.promise (Except.error selfError))) axioms [propext]
 
 /-! Mask M1: off the self branch the operation answers `none` — the `G-04` and
 `G-05` frontier — rather than guessing at a resolution it cannot inspect. -/
@@ -377,7 +377,7 @@ host allocated for the *TypeError* the step creates. -/
     (t : Whatwg.Ecma262.Promise.Table value reason) (resolution : Nat) (selfError : reason),
     resolution ≠ f.promise →
       Whatwg.Ecma262.Promise.ResolvingFunctions.callResolveSelf f t resolution selfError =
-        none) axioms [propext, Quot.sound]
+        none) axioms [propext]
 
 /-! ## F6 — the settlement trace
 

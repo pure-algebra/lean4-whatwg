@@ -69,7 +69,7 @@ def refusedWords : List RefusedWord :=
     "implemented_by", "extern", "debug.skipKernelTC", "admit", "impossible", "apply?", "try?",
     "grind?", "debug.byAsSorry", "debug.terminalTacticsAsSorry", "warn.sorry",
     "warningAsError"].map refusedWord ++
-  (forbiddenAxioms ++ [``Lean.reduceBool, ``Lean.reduceNat]).map refusedAxiomWord
+  (forbiddenAxioms ++ [`Lean.reduceBool, `Lean.reduceNat]).map refusedAxiomWord
 
 /-- Whether one token of code carries the word. -/
 def RefusedWord.carriedBy (word : RefusedWord) : Syntax → Bool

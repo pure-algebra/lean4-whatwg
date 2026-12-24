@@ -83,18 +83,18 @@ theorem intCompare_def (x y : Int) :
 
 /-- An integer less than another compares less. -/
 theorem intCompare_of_lt {x y : Int} (h : x < y) : Ord.compare x y = .lt := by
-  rw [intCompare_def, if_pos h]
+  rw [intCompare_def, ite_eq_left h]
 
 /-- Equal integers compare equal. -/
 theorem intCompare_of_eq {x y : Int} (h : x = y) : Ord.compare x y = .eq := by
   have hn : ¬ x < y := by omega
-  rw [intCompare_def, if_neg hn, if_pos h]
+  rw [intCompare_def, ite_eq_right hn, ite_eq_left h]
 
 /-- An integer greater than another compares greater. -/
 theorem intCompare_of_gt {x y : Int} (h : y < x) : Ord.compare x y = .gt := by
   have hn : ¬ x < y := by omega
   have hne : ¬ x = y := by omega
-  rw [intCompare_def, if_neg hn, if_neg hne]
+  rw [intCompare_def, ite_eq_right hn, ite_eq_right hne]
 
 /-- Two integers stand in one of three orders, and each order fixes the comparison. -/
 theorem intCompare_cases (x y : Int) :
@@ -325,53 +325,53 @@ theorem mul_le_mul_of_nonneg_left {a b : Decimal} (h : a ≤ b) {c : Decimal} (h
 theorem min_le_left (a b : Decimal) : min a b ≤ a := by
   cases Decidable.em (a ≤ b) with
   | inl h =>
-    rw [min_def, if_pos h]
+    rw [min_def, ite_eq_left h]
     exact le_refl a
   | inr h =>
-    rw [min_def, if_neg h]
+    rw [min_def, ite_eq_right h]
     exact (le_total a b).resolve_left h
 
 /-- The lesser of two values is at most the right one. -/
 theorem min_le_right (a b : Decimal) : min a b ≤ b := by
   cases Decidable.em (a ≤ b) with
   | inl h =>
-    rw [min_def, if_pos h]
+    rw [min_def, ite_eq_left h]
     exact h
   | inr h =>
-    rw [min_def, if_neg h]
+    rw [min_def, ite_eq_right h]
     exact le_refl b
 
 /-- The left one of two values is at most the greater. -/
 theorem le_max_left (a b : Decimal) : a ≤ max a b := by
   cases Decidable.em (a ≤ b) with
   | inl h =>
-    rw [max_def, if_pos h]
+    rw [max_def, ite_eq_left h]
     exact h
   | inr h =>
-    rw [max_def, if_neg h]
+    rw [max_def, ite_eq_right h]
     exact le_refl a
 
 /-- The right one of two values is at most the greater. -/
 theorem le_max_right (a b : Decimal) : b ≤ max a b := by
   cases Decidable.em (a ≤ b) with
   | inl h =>
-    rw [max_def, if_pos h]
+    rw [max_def, ite_eq_left h]
     exact le_refl b
   | inr h =>
-    rw [max_def, if_neg h]
+    rw [max_def, ite_eq_right h]
     exact (le_total a b).resolve_left h
 
 /-- The lesser of two values is one of the two. -/
 theorem min_eq_or (a b : Decimal) : min a b = a ∨ min a b = b := by
   cases Decidable.em (a ≤ b) with
-  | inl h => exact Or.inl ((min_def a b).trans (if_pos h))
-  | inr h => exact Or.inr ((min_def a b).trans (if_neg h))
+  | inl h => exact Or.inl ((min_def a b).trans (ite_eq_left h))
+  | inr h => exact Or.inr ((min_def a b).trans (ite_eq_right h))
 
 /-- The greater of two values is one of the two. -/
 theorem max_eq_or (a b : Decimal) : max a b = a ∨ max a b = b := by
   cases Decidable.em (a ≤ b) with
-  | inl h => exact Or.inr ((max_def a b).trans (if_pos h))
-  | inr h => exact Or.inl ((max_def a b).trans (if_neg h))
+  | inl h => exact Or.inr ((max_def a b).trans (ite_eq_left h))
+  | inr h => exact Or.inl ((max_def a b).trans (ite_eq_right h))
 
 /-- A clamped value is at least the lower bound. -/
 theorem le_clamp {lo hi : Decimal} (d : Decimal) : lo ≤ clamp lo hi d :=

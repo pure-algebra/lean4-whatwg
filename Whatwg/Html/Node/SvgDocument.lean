@@ -44,20 +44,20 @@ theorem identOf?_toPair (p : SvgAttr t) :
   rw [identOf?, toPair_fst]
   split
   · next h =>
-    rw [if_pos (Key.name_injective ((eq_of_beq h).trans hname.symm))]
+    rw [ite_eq_left (Key.name_injective ((eq_of_beq h).trans hname.symm))]
   · next h =>
     have hkey : p.key ≠ .attr .id := fun hkey => h (by rw [hkey, hname]; exact beq_self_eq_true _)
-    rw [if_neg hkey]
+    rw [ite_eq_right hkey]
 
 /-- `SvgAttr.ident` gives its element that identifier. -/
 theorem identOf?_ident (id : String) : identOf? (SvgAttr.ident (t := t) id).toPair = some id := by
-  rw [identOf?_toPair, if_pos (show (SvgAttr.ident (t := t) id).key = Key.attr .id from rfl)]
+  rw [identOf?_toPair, ite_eq_left (show (SvgAttr.ident (t := t) id).key = Key.attr .id from rfl)]
   rfl
 
 /-- `SvgAttr.clipPath` gives its element no identifier. -/
 theorem identOf?_clipPath (id : String) :
     identOf? (SvgAttr.clipPath (t := t) id).toPair = none := by
-  rw [identOf?_toPair, if_neg (by exact nofun)]
+  rw [identOf?_toPair, ite_eq_right (by exact nofun)]
 
 /-- `SvgAttr.ident` makes no reference. -/
 theorem linksOf_ident (element id : String) :
@@ -143,7 +143,7 @@ theorem namesAt_toRaw_svg_of {attrs : List (SvgAttr .svg)} {children : List SvgN
 theorem step_name_of_plain {t : Tag} (h : integrationBase t = none) : Ns.svg.step t.name = .svg := by
   have hname := Content.isIntegrationName_of_tag (ofChars?_name t)
   rw [h, Option.isSome_none] at hname
-  rw [Ns.step, hname, if_neg Bool.false_ne_true]
+  rw [Ns.step, hname, ite_eq_right Bool.false_ne_true]
 
 end SvgNode
 

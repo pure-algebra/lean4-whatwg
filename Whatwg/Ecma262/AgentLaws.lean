@@ -503,7 +503,7 @@ theorem settle_get_other {value reason : Type} (t : Promise.Table value reason)
               | false => rfl
               | true => exact absurd ((beq_iff_eq.mp hb).symm.trans hq).symm hne
             show some (if _ then _ else e).2.state = some e.2.state
-            rw [if_neg (by rw [hid]; exact Bool.false_ne_true)]
+            rw [ite_eq_right (by rw [hid]; exact Bool.false_ne_true)]
       · intro e
         show (if _ then _ else e).1 = e.1
         split <;> rfl

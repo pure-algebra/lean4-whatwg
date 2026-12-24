@@ -192,7 +192,7 @@ theorem at_cubic (tr : Transition) (y1 y2 : Int) (he : tr.ease = .cubic y1 y2) (
   have hd : 0 < tr.duration := by omega
   have n1 : ¬ (tr.delay + tr.duration ≤ t) := by omega
   have n2 : ¬ (t ≤ tr.delay) := by omega
-  simp only [Transition.at, if_neg n1, if_neg n2, he, Easing.of]
+  simp only [Transition.at, ite_eq_right n1, ite_eq_right n2, he, Easing.of]
   exact Easing.cubicOf_eq_floor y1 y2 _ _ hd
 
 end Whatwg.Svg.Scene.Transition

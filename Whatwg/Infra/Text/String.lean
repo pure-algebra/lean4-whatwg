@@ -92,7 +92,7 @@ theorem codePoints_of_no_lead (input : JsString)
       omega
     have hrest : ∀ unit ∈ rest, unit.toNat < 0xD800 := fun x hx =>
       h x (List.mem_cons_of_mem _ hx)
-    rw [codePoints, dif_neg hu, ih hrest, List.map_cons]
+    rw [codePoints, dite_eq_right hu, ih hrest, List.map_cons]
 
 /-- The code units of one code point: itself below U+10000, and otherwise the
 surrogate pair of ECMA-262 §6.1.4. -/

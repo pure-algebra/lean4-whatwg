@@ -1,3 +1,5 @@
+import Whatwg.Infra.Equality
+
 /-!
 # Primitive.Singleton
 

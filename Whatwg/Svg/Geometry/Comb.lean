@@ -88,7 +88,7 @@ theorem tooth_still (c : Cubic) (s t : Rat) (h : c.velocity t = Vec.zero) : (c.t
     rw [h]
     simp only [Vec.normSq, Vec.dot, Vec.zero]
     grind
-  simp only [tooth, hq, if_pos]
+  simp only [tooth, hq, ite_eq_left]
 
 /-- **A straight segment's comb lies on it**: its acceleration is along its velocity, so the curvature,
 and every tooth, is nothing. -/

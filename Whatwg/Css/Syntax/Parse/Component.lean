@@ -92,7 +92,7 @@ theorem consumeUntil_step {ends : Token → Bool} {input rest : List Token} {c :
       rw [he token rfl]
       exact Bool.false_ne_true
     unfold consumeUntil
-    rw [consumeUntilSized, if_neg hne]
+    rw [consumeUntilSized, ite_eq_right hne]
     show ((consumeComponentValueSized token tail).val.1 ::
         (consumeUntilSized ends (consumeComponentValueSized token tail).val.2).val.1,
       (consumeUntilSized ends (consumeComponentValueSized token tail).val.2).val.2) = _

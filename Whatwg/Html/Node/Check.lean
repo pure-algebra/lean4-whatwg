@@ -96,7 +96,7 @@ theorem check?_eq_some_iff {node : RawNode} {c : Child ctx} :
     · exact nomatch h
   · intro h
     subst h
-    rw [dif_pos c.valid]
+    rw [dite_eq_left c.valid]
 
 /-- A child checks back to itself. -/
 theorem check?_raw (c : Child ctx) : check? c.raw = some c := check?_eq_some_iff.mpr rfl

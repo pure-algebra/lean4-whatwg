@@ -279,7 +279,7 @@ reaction left, so no reaction job is enqueued twice. -/
     (kind : Whatwg.Ecma262.Promise.ReactionType) (argument : Except reason value)
     (q : Whatwg.Ecma262.Jobs.Queue (Whatwg.Ecma262.Jobs.ReactionJob (Except reason value))),
     Whatwg.Ecma262.Promise.Reactions.waitingOn
-      (Whatwg.Ecma262.Promise.triggerReactions rs promise kind argument q).1 promise kind = []) axioms [propext, Quot.sound]
+      (Whatwg.Ecma262.Promise.triggerReactions rs promise kind argument q).1 promise kind = []) axioms [propext]
 
 #whatwg_freeze (@Whatwg.Ecma262.Promise.triggerReactions_other_promise :
   ∀ {value reason body : Type} (rs : Whatwg.Ecma262.Promise.Reactions body)
@@ -289,7 +289,7 @@ reaction left, so no reaction job is enqueued twice. -/
     other ≠ promise →
       Whatwg.Ecma262.Promise.Reactions.waitingOn
           (Whatwg.Ecma262.Promise.triggerReactions rs promise kind argument q).1 other kind =
-        Whatwg.Ecma262.Promise.Reactions.waitingOn rs other kind) axioms [propext, Quot.sound]
+        Whatwg.Ecma262.Promise.Reactions.waitingOn rs other kind) axioms [propext]
 
 /-! **Annotated by the Q3b fidelity addendum, 2026-09-07** (finding F3,
 WS-PROM-CE-025). The statement is unchanged and stays frozen: it is a law about

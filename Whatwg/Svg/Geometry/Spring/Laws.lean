@@ -206,9 +206,9 @@ theorem resumed_proper (s : Spring) (x0 x1 : Rat) (n : Nat) (h : s.run x0 x1 n �
     (s.resumed x0 x1 n).Proper := by
   rw [resumed_stops]
   apply Easing.proper_stops
-  · rw [List.head?_map, List.head?_range, if_neg (Nat.succ_ne_zero n)]
+  · rw [List.head?_map, List.head?_range, ite_eq_right (Nat.succ_ne_zero n)]
     exact congrArg some (s.stop_zero x0 x1 n)
-  · rw [List.getLast?_map, List.getLast?_range, if_neg (Nat.succ_ne_zero n)]
+  · rw [List.getLast?_map, List.getLast?_range, ite_eq_right (Nat.succ_ne_zero n)]
     exact congrArg some (s.stop_last x0 x1 n h)
 
 /-- **The easing of a spring is proper**, where the response has moved at all by its last

@@ -1,3 +1,5 @@
+import Whatwg.Infra.Equality
+
 /-!
 # Whatwg.Svg.Scene.Branch
 
@@ -88,10 +90,10 @@ theorem rootDown.step_spec (k n r : Nat) (h1 : r ^ k ≤ n / 2 ^ k) (h2 : n / 2 
   unfold rootDown.step
   cases Nat.decLe ((2 * r + 1) ^ k) n with
   | isTrue h =>
-    rw [if_pos h]
+    rw [ite_eq_left h]
     exact ⟨h, hi⟩
   | isFalse h =>
-    rw [if_neg h]
+    rw [ite_eq_right h]
     exact ⟨lo, Nat.lt_of_not_le h⟩
 
 /-- With fuel enough, the root on a fuel has the two bounds. -/
@@ -104,10 +106,10 @@ theorem rootDown.go_spec (k : Nat) (hk : 0 < k) : ∀ (fuel n : Nat), n ≤ fuel
     rw [rootDown.go]
     cases Nat.decEq n 0 with
     | isTrue hn =>
-      rw [if_pos hn, Nat.zero_pow hk, Nat.zero_add, Nat.one_pow]
+      rw [ite_eq_left hn, Nat.zero_pow hk, Nat.zero_add, Nat.one_pow]
       exact ⟨Nat.zero_le n, Nat.lt_of_le_of_lt (Nat.le_of_eq hn) Nat.one_pos⟩
     | isFalse hn =>
-      rw [if_neg hn]
+      rw [ite_eq_right hn]
       have hlt : n / 2 ^ k < n :=
         Nat.div_lt_self (Nat.pos_of_ne_zero hn) (Nat.one_lt_two_pow (Nat.ne_of_gt hk))
       have ih := rootDown.go_spec k hk fuel (n / 2 ^ k)
@@ -116,12 +118,12 @@ theorem rootDown.go_spec (k : Nat) (hk : 0 < k) : ∀ (fuel n : Nat), n ≤ fuel
 
 /-- **The `k`-th power of the root is `n` at most.** -/
 theorem rootDown_pow_le (k n : Nat) (hk : 0 < k) : rootDown k n ^ k ≤ n := by
-  rw [rootDown, if_neg (Nat.ne_of_gt hk)]
+  rw [rootDown, ite_eq_right (Nat.ne_of_gt hk)]
   exact (rootDown.go_spec k hk n n (Nat.le_refl n)).1
 
 /-- **The `k`-th power of the next number is more than `n`.** -/
 theorem lt_rootDown_succ_pow (k n : Nat) (hk : 0 < k) : n < (rootDown k n + 1) ^ k := by
-  rw [rootDown, if_neg (Nat.ne_of_gt hk)]
+  rw [rootDown, ite_eq_right (Nat.ne_of_gt hk)]
   exact (rootDown.go_spec k hk n n (Nat.le_refl n)).2
 
 /-- The root is the greatest: a number whose `k`-th power is `n` at most is the root at most. -/

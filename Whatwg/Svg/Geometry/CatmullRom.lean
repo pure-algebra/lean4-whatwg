@@ -207,12 +207,12 @@ theorem catmullRomSegment_meets (w : Vec → Rat) (p0 p1 p2 p3 p4 : Vec) (h12 : 
   generalize hV : Vec.scale (a * a) (p3 - p2) + Vec.scale (b * b) (p2 - p1) = V at hv
   have v1 : (catmullRomSegment w p0 p1 p2 p3).velocity 1 = Vec.scale (3 * (1 / (3 * b * (b + a)))) V := by
     rw [Cubic.velocity_one]
-    simp only [catmullRomSegment, ha, hb, if_pos h23]
+    simp only [catmullRomSegment, ha, hb, ite_eq_left h23]
     rw [← hV]
     apply Vec.ext <;> simp only [Vec.scale, Vec.sub_def, Vec.add_def] <;> grind
   have v0 : (catmullRomSegment w p1 p2 p3 p4).velocity 0 = Vec.scale (3 * (1 / (3 * a * (a + b)))) V := by
     rw [Cubic.velocity_zero]
-    simp only [catmullRomSegment, ha, hb, if_pos h12]
+    simp only [catmullRomSegment, ha, hb, ite_eq_left h12]
     rw [← hV]
     apply Vec.ext <;> simp only [Vec.scale, Vec.sub_def, Vec.add_def] <;> grind
   refine ⟨rfl, ?_, 3 * a * (a + b), 3 * b * (b + a), hn, hm, ?_⟩

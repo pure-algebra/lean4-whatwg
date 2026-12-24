@@ -60,7 +60,7 @@ theorem urlRef?_urlRef (id : String) : urlRef? (urlRef id) = some id := by
   rw [toList_urlRef]
   show (if (id.toList ++ [')']).getLast? = some ')' then
     some (String.ofList (id.toList ++ [')']).dropLast) else none) = some id
-  rw [List.getLast?_concat, if_pos rfl, List.dropLast_concat, String.ofList_toList]
+  rw [List.getLast?_concat, ite_eq_left rfl, List.dropLast_concat, String.ofList_toList]
 
 /-- A fragment reads back as its identifier. -/
 theorem fragment?_append (id : String) : fragment? ("#" ++ id) = some id := by

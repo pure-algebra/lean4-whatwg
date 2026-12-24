@@ -53,20 +53,20 @@ variable {σ τ κ α : Type} [DecidableEq κ] [Store σ κ α] [Store τ κ α]
 
 /-- A lookup at the inserted key answers the inserted thing. -/
 theorem get?_insert_self (s : σ) (k : κ) (v : α) : get? (insert s k v) k = some v :=
-  (get?_insert s k k v).trans (if_pos rfl)
+  (get?_insert s k k v).trans (ite_eq_left rfl)
 
 /-- A lookup at another key answers as before the insert. -/
 theorem get?_insert_of_ne (s : σ) {k j : κ} (h : k ≠ j) (v : α) :
     get? (insert s k v) j = get? s j :=
-  (get?_insert s k j v).trans (if_neg h)
+  (get?_insert s k j v).trans (ite_eq_right h)
 
 /-- A lookup at the erased key answers nothing. -/
 theorem get?_erase_self (s : σ) (k : κ) : get? (erase s k) k = none :=
-  (get?_erase s k k).trans (if_pos rfl)
+  (get?_erase s k k).trans (ite_eq_left rfl)
 
 /-- A lookup at another key answers as before the erase. -/
 theorem get?_erase_of_ne (s : σ) {k j : κ} (h : k ≠ j) : get? (erase s k) j = get? s j :=
-  (get?_erase s k j).trans (if_neg h)
+  (get?_erase s k j).trans (ite_eq_right h)
 
 /-- **Two tables that answer alike at each key of an order have the same things in it.** The
 tables may be of two kinds. -/
@@ -190,9 +190,9 @@ theorem Op.change_key {k : κ} {o n : Option α} {op : Op κ α δ} (h : Op.chan
     | some b =>
       have h' : (if a = b then none else some (Op.step k b a)) = some op := h
       by_cases e : a = b
-      · rw [if_pos e] at h'
+      · rw [ite_eq_left e] at h'
         exact nomatch h'
-      · rw [if_neg e] at h'
+      · rw [ite_eq_right e] at h'
         rw [← Option.some.inj h']
         exact Op.step_key k b a
 
@@ -213,9 +213,9 @@ theorem Op.change_ne_drop (k j : κ) (o n : Option α) :
     | some b =>
       have h' : (if a = b then none else some (Op.step k b a)) = some (Op.drop j) := h
       by_cases e : a = b
-      · rw [if_pos e] at h'
+      · rw [ite_eq_left e] at h'
         exact nomatch h'
-      · rw [if_neg e] at h'
+      · rw [ite_eq_right e] at h'
         exact Op.step_ne_drop k j b a (Option.some.inj h')
 
 /-- A key with no new thing needs nothing here: its drop is `Op.leave`. -/
@@ -230,7 +230,7 @@ theorem Op.change_same (k : κ) (o : Option α) : (Op.change k o o : Option (Op 
   | none => rfl
   | some a =>
     show (if a = a then none else some (Op.step k a a)) = none
-    exact if_pos rfl
+    exact ite_eq_left rfl
 
 /-- **What a key needs gives its new thing**: done to the old thing, or with nothing done where
 nothing is needed, the key has the new thing. -/
@@ -242,9 +242,9 @@ theorem Op.change_at (k : κ) (o : Option α) (a : α) :
     show (((if a = b then none else some (Op.step k b a) : Option (Op κ α δ))).map
       fun op => op.at (some b)).getD (some b) = some a
     by_cases e : a = b
-    · rw [if_pos e]
+    · rw [ite_eq_left e]
       exact congrArg some e.symm
-    · rw [if_neg e]
+    · rw [ite_eq_right e]
       exact Op.step_at k b a
 
 end
@@ -298,17 +298,17 @@ theorem Op.apply_self (f : κ → Option α) (op : Op κ α δ) :
   cases op with
   | put k a =>
     show (if k = k then some a else f k) = some a
-    exact if_pos rfl
+    exact ite_eq_left rfl
   | move k d =>
     show ((f k).elim f fun a => Store.insert f k (Moves.move d a)) k = (f k).map (Moves.move d)
     cases h : f k with
     | none => exact h
     | some a =>
       show (if k = k then some (Moves.move d a) else f k) = some (Moves.move d a)
-      exact if_pos rfl
+      exact ite_eq_left rfl
   | drop k =>
     show (if k = k then none else f k) = none
-    exact if_pos rfl
+    exact ite_eq_left rfl
 
 /-- At every other key an operation changes nothing. -/
 theorem Op.apply_of_ne (f : κ → Option α) (op : Op κ α δ) {j : κ} (h : op.key ≠ j) :
@@ -316,17 +316,17 @@ theorem Op.apply_of_ne (f : κ → Option α) (op : Op κ α δ) {j : κ} (h : o
   cases op with
   | put k a =>
     show (if k = j then some a else f j) = f j
-    exact if_neg h
+    exact ite_eq_right h
   | move k d =>
     show ((f k).elim f fun a => Store.insert f k (Moves.move d a)) j = f j
     cases f k with
     | none => rfl
     | some a =>
       show (if k = j then some (Moves.move d a) else f j) = f j
-      exact if_neg h
+      exact ite_eq_right h
   | drop k =>
     show (if k = j then none else f j) = f j
-    exact if_neg h
+    exact ite_eq_right h
 
 /-- Operations on other keys leave the thing at a key. -/
 theorem Op.foldl_of_ne (j : κ) : ∀ (ops : List (Op κ α δ)) (f : κ → Option α),
@@ -347,7 +347,7 @@ theorem Op.foldl_none (k : κ) : ∀ (ops : List (Op κ α δ)) (f : κ → Opti
     by_cases e : op.key = k
     · rw [hd op List.mem_cons_self e]
       show (if k = k then none else f k) = none
-      exact if_pos rfl
+      exact ite_eq_left rfl
     · rw [Op.apply_of_ne f op e]
       exact h
 
@@ -362,7 +362,7 @@ theorem Op.foldl_dropped (k : κ) : ∀ (ops : List (Op κ α δ)) (f : κ → O
     · refine Op.foldl_none k ops _ (fun o ho => hd o (List.mem_cons_of_mem op ho)) ?_
       rw [hd op List.mem_cons_self e]
       show (if k = k then none else f k) = none
-      exact if_pos rfl
+      exact ite_eq_left rfl
     · obtain ⟨o, ho, hk⟩ := hex
       have ho' : o ∈ ops := (List.mem_cons.mp ho).resolve_left fun eo => e (eo ▸ hk)
       exact Op.foldl_dropped k ops _ (fun o ho => hd o (List.mem_cons_of_mem op ho))
@@ -524,9 +524,9 @@ theorem reorder_of (old : σ) (oldOrder : List κ) (new : τ) (newOrder : List �
     (Patch.of old oldOrder new newOrder : Patch κ α δ).reorder oldOrder = newOrder := by
   show (if newOrder = oldOrder then none else some newOrder).getD oldOrder = newOrder
   by_cases e : newOrder = oldOrder
-  · rw [if_pos e]
+  · rw [ite_eq_left e]
     exact e.symm
-  · rw [if_neg e]
+  · rw [ite_eq_right e]
     rfl
 
 /-- **The things drawn after the patch are the new things.** The new order has no repeat, and
@@ -559,7 +559,7 @@ theorem of_kept {old : σ} {oldOrder : List κ} {new : τ} {newOrder : List κ} 
 /-- **The patch from a kept picture to itself is the empty patch.** -/
 theorem of_self (s : σ) (order : List κ) :
     (Patch.of s order s order : Patch κ α δ) = Patch.empty := by
-  refine ext' (eq_nil_of_no_mem fun op hop => ?_) (if_pos rfl)
+  refine ext' (eq_nil_of_no_mem fun op hop => ?_) (ite_eq_left rfl)
   exact of_kept (δ := δ) (k := op.key) rfl op hop rfl
 
 /-! ## A thing that moved is moved -/
@@ -583,7 +583,7 @@ theorem of_moved (old : σ) (oldOrder : List κ) (new : τ) {newOrder : List κ}
     rw [ho, hnw]
     show (if Moves.move d b = b then none else some (Op.step k b (Moves.move d b))) =
       some (Op.move k e)
-    rw [if_neg hne]
+    rw [ite_eq_right hne]
     unfold Op.step
     rw [h]
 
@@ -599,9 +599,9 @@ theorem of_moved_no_put (old : σ) (oldOrder : List κ) (new : τ) (newOrder : L
     have h3 : (if Moves.move d b = b then none else some (Op.step k b (Moves.move d b))) =
         some (Op.put k c) := h2
     by_cases e : Moves.move d b = b
-    · rw [if_pos e] at h3
+    · rw [ite_eq_left e] at h3
       exact nomatch h3
-    · rw [if_neg e] at h3
+    · rw [ite_eq_right e] at h3
       have h4 : Op.step k b (Moves.move d b) = Op.put k c := Option.some.inj h3
       unfold Op.step at h4
       cases h : MovedBy.amount b (Moves.move d b) with

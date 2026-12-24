@@ -25,7 +25,7 @@ theorem isDigit_of_mem_toDigits (n : Nat) : ∀ c ∈ Nat.toDigits 10 n, isDigit
   induction n using Nat.strongRecOn with
   | _ n ih =>
     intro c hc
-    rw [Nat.toDigits_eq_if (by decide)] at hc
+    rw [Nat.toDigits_eq_ite (by decide)] at hc
     split at hc
     · rename_i hlt
       rw [List.mem_singleton] at hc
@@ -69,7 +69,7 @@ theorem consumeSign_text (sign : Option Sign) (d : Char) (rest : List Char)
     have h₁ : d ≠ '+' := by rintro rfl; exact absurd hd (by decide)
     have h₂ : d ≠ '-' := by rintro rfl; exact absurd hd (by decide)
     simp only [signText, List.nil_append, consumeSign, List.getElem?_cons_zero, Option.some.injEq, h₁,
-      h₂, if_false]
+      h₂, ite_false]
   | some s => cases s <;> rfl
 
 theorem consumeDigits_append (digits rest : List Char) (hd : ∀ c ∈ digits, isDigit c = true)
@@ -79,20 +79,20 @@ theorem consumeDigits_append (digits rest : List Char) (hd : ∀ c ∈ digits, i
     | nil => rfl
     | cons c rest =>
       simp only [List.getElem?_cons_zero, Option.any_some] at hr
-      simp only [List.takeWhile_cons, hr, Bool.false_eq_true, if_false]
+      simp only [List.takeWhile_cons, hr, Bool.false_eq_true, ite_false]
   have h₂ : rest.dropWhile isDigit = rest := by
     cases rest with
     | nil => rfl
     | cons c rest =>
       simp only [List.getElem?_cons_zero, Option.any_some] at hr
-      simp only [List.dropWhile_cons, hr, Bool.false_eq_true, if_false]
+      simp only [List.dropWhile_cons, hr, Bool.false_eq_true, ite_false]
   simp only [consumeDigits, List.takeWhile_append_of_pos hd, List.dropWhile_append_of_pos hd, h₁, h₂,
     List.append_nil]
 
 theorem consumeFraction_none (rest : List Char)
     (h : ¬(rest[0]? = some '.' ∧ rest[1]?.any isDigit = true)) :
     consumeFraction rest = (none, rest) := by
-  simp only [consumeFraction, h, if_false]
+  simp only [consumeFraction, h, ite_false]
 
 theorem consumeFraction_text (d : Char) (digits rest : List Char) (hd : isDigit d = true)
     (hds : ∀ c ∈ digits, isDigit c = true) (hr : rest[0]?.any isDigit = false) :
@@ -105,12 +105,12 @@ theorem consumeFraction_text (d : Char) (digits rest : List Char) (hd : isDigit 
   have := consumeDigits_append (d :: digits) rest hall hr
   rw [List.cons_append] at this
   simp only [consumeFraction, List.getElem?_cons_zero, List.getElem?_cons_succ, Option.any_some, hd,
-    and_self, if_true, List.drop_succ_cons, List.drop_zero, this]
+    and_self, ite_true, List.drop_succ_cons, List.drop_zero, this]
 
 /-- A text that does not start with `E` or `e` starts no exponent. -/
 theorem consumeExponent_none (rest : List Char)
     (h : rest[0]? ≠ some 'E' ∧ rest[0]? ≠ some 'e') : consumeExponent rest = (none, rest) := by
-  simp only [consumeExponent, h.1, h.2, or_self, if_false]
+  simp only [consumeExponent, h.1, h.2, or_self, ite_false]
 
 /-- **The tokenizer reads a whole number**: a sign, digits, and then a text that does not go
 on the number. -/
@@ -130,7 +130,7 @@ theorem consumeNumber_integer (sign : Option Sign) (d : Char) (digits tail : Lis
   have hB := consumeDigits_append (d :: digits) tail hall h₁
   rw [List.cons_append] at hB
   simp only [consumeNumber, hA, hB, consumeFraction_none tail h₂, h₃, Option.getD_none,
-    Option.isSome_none, Bool.or_self, Bool.false_eq_true, if_false]
+    Option.isSome_none, Bool.or_self, Bool.false_eq_true, ite_false]
 
 /-- **The tokenizer reads a number with a fraction**: a sign, digits, a full stop, digits, and
 then a text that does not go on the number. -/
@@ -149,7 +149,7 @@ theorem consumeNumber_fraction (sign : Option Sign) (d : Char) (digits : List Ch
   have hB := consumeDigits_append (d :: digits) ('.' :: e :: (places ++ tail)) hall rfl
   rw [List.cons_append] at hB
   simp only [consumeNumber, hA, hB, consumeFraction_text e places tail he hps h₁, h₃,
-    Option.getD_some, Option.isSome_some, Bool.true_or, if_true]
+    Option.getD_some, Option.isSome_some, Bool.true_or, ite_true]
 
 /-! ## The value -/
 
@@ -177,9 +177,9 @@ theorem decimal_value (v : Rat) (negative : Bool) (k : Nat) (whole fraction : Li
   unfold decimal
   simp only [hmag]
   rcases hsign with ⟨rfl, hnum⟩ | ⟨rfl, hnum⟩
-  · simp only [if_true, Rat.neg_mkRat]
+  · simp only [ite_true, Rat.neg_mkRat]
     rw [← Int.eq_neg_natAbs_of_nonpos hnum, Rat.mkRat_self]
-  · simp only [Bool.false_eq_true, if_false]
+  · simp only [Bool.false_eq_true, ite_false]
     rw [Int.natAbs_of_nonneg hnum, Rat.mkRat_self]
 
 theorem Numeric.sign_cases (n : Numeric) (flag : NumberFlag) (h : n.writable flag = true) :
@@ -252,7 +252,7 @@ theorem consumeNumber_text (n : Numeric) (flag : NumberFlag) (tail : List Char)
     | cons e places =>
       rw [hfixed] at hplaces
       have htext : n.text .number = signText n.sign ++ (d :: digits ++ '.' :: e :: places) := by
-        simp only [Numeric.text, hdigits, hfixed, Nat.ne_of_gt hk, if_false]
+        simp only [Numeric.text, hdigits, hfixed, Nat.ne_of_gt hk, ite_false]
       have hvalue : decimal (n.sign == some .minus) (d :: digits) (e :: places) = n.value := by
         apply decimal_value n.value _ (n.places .number) _ _ hsign hden
         · rw [← hfixed]

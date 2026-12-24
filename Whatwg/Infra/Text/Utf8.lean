@@ -386,7 +386,7 @@ ioQueue." -/
 theorem push_before_endOfQueue {α : Type} (q : IoQueue α) (a : α) :
     push (q ++ [Item.endOfQueue]) (Item.value a) =
       q ++ [Item.value a, Item.endOfQueue] := by
-  simp only [push, lastIsEndOfQueue_concat, if_true]
+  simp only [push, lastIsEndOfQueue_concat, ite_true]
   have hlen : (q ++ [Item.endOfQueue]).length - 1 = q.length := by simp
   simp only [hlen]
   simp
@@ -394,7 +394,7 @@ theorem push_before_endOfQueue {α : Type} (q : IoQueue α) (a : α) :
 /-- PUSH [8448,9041) step 1.1: "If item is end-of-queue, do nothing." -/
 theorem push_endOfQueue_idem {α : Type} (q : IoQueue α) :
     push (q ++ [Item.endOfQueue]) Item.endOfQueue = q ++ [Item.endOfQueue] := by
-  simp only [push, lastIsEndOfQueue_concat, if_true]
+  simp only [push, lastIsEndOfQueue_concat, ite_true]
 
 /-- RESTORE [9271,9726): "perform the list prepend operation". -/
 theorem restore_eq {α : Type} (q : IoQueue α) (a : α) :
@@ -747,8 +747,8 @@ private theorem encoderTail_three (v : Nat) :
 return a byte whose value is codePoint." -/
 theorem encodeScalar_ascii (s : ScalarValue) (h : s.val.val ≤ 0x7F) :
     encodeScalar s = [UInt8.ofNat s.val.val] := by
-  have hc : encoderCount s.val = 0 := by rw [encoderCount_eq, if_pos h]
-  have ho : encoderOffset s.val = 0x00 := by rw [encoderOffset_eq, if_pos h]
+  have hc : encoderCount s.val = 0 := by rw [encoderCount_eq, ite_eq_left h]
+  have ho : encoderOffset s.val = 0x00 := by rw [encoderOffset_eq, ite_eq_left h]
   rw [encodeScalar_eq, hc, ho, encoderTail_zero, Nat.mul_zero, Nat.shiftRight_zero,
     Nat.add_zero]
 
@@ -757,9 +757,9 @@ private theorem encodeScalar_two_eq (s : ScalarValue) (h1 : 0x80 ≤ s.val.val)
     encodeScalar s =
       [UInt8.ofNat (s.val.val / 64 + 0xC0), UInt8.ofNat (0x80 + s.val.val % 64)] := by
   have hc : encoderCount s.val = 1 := by
-    rw [encoderCount_eq, if_neg (by omega), if_pos h2]
+    rw [encoderCount_eq, ite_eq_right (by omega), ite_eq_left h2]
   have ho : encoderOffset s.val = 0xC0 := by
-    rw [encoderOffset_eq, if_neg (by omega), if_pos h2]
+    rw [encoderOffset_eq, ite_eq_right (by omega), ite_eq_left h2]
   rw [encodeScalar_eq, hc, ho, encoderTail_one, show 6 * 1 = 6 from rfl, shiftRight_div,
     show (2 : Nat) ^ 6 = 64 by decide]
 
@@ -769,9 +769,9 @@ private theorem encodeScalar_three_eq (s : ScalarValue) (h1 : 0x800 ≤ s.val.va
       [UInt8.ofNat (s.val.val / 4096 + 0xE0), UInt8.ofNat (0x80 + s.val.val / 64 % 64),
         UInt8.ofNat (0x80 + s.val.val % 64)] := by
   have hc : encoderCount s.val = 2 := by
-    rw [encoderCount_eq, if_neg (by omega), if_neg (by omega), if_pos h2]
+    rw [encoderCount_eq, ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_left h2]
   have ho : encoderOffset s.val = 0xE0 := by
-    rw [encoderOffset_eq, if_neg (by omega), if_neg (by omega), if_pos h2]
+    rw [encoderOffset_eq, ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_left h2]
   rw [encodeScalar_eq, hc, ho, encoderTail_two, show 6 * 2 = 12 from rfl, shiftRight_div,
     show (2 : Nat) ^ 12 = 4096 by decide]
 
@@ -780,9 +780,9 @@ private theorem encodeScalar_four_eq (s : ScalarValue) (h1 : 0x10000 ≤ s.val.v
       [UInt8.ofNat (s.val.val / 262144 + 0xF0), UInt8.ofNat (0x80 + s.val.val / 4096 % 64),
         UInt8.ofNat (0x80 + s.val.val / 64 % 64), UInt8.ofNat (0x80 + s.val.val % 64)] := by
   have hc : encoderCount s.val = 3 := by
-    rw [encoderCount_eq, if_neg (by omega), if_neg (by omega), if_neg (by omega)]
+    rw [encoderCount_eq, ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega)]
   have ho : encoderOffset s.val = 0xF0 := by
-    rw [encoderOffset_eq, if_neg (by omega), if_neg (by omega), if_neg (by omega)]
+    rw [encoderOffset_eq, ite_eq_right (by omega), ite_eq_right (by omega), ite_eq_right (by omega)]
   rw [encodeScalar_eq, hc, ho, encoderTail_three, show 6 * 3 = 18 from rfl, shiftRight_div,
     show (2 : Nat) ^ 18 = 262144 by decide]
 
@@ -1008,12 +1008,12 @@ theorem encode_eq (input : JsString) (h : JsString.isScalarValueString input = t
 
 /-- `encode?` answers on a scalar value string. -/
 theorem encode?_eq_some (input : JsString) (h : JsString.isScalarValueString input = true) :
-    encode? input = some (encode input h) := by rw [encode?, dif_pos h]
+    encode? input = some (encode input h) := by rw [encode?, dite_eq_left h]
 
 /-- `encode?` refuses a string that is not a scalar value string. -/
 theorem encode?_eq_none (input : JsString)
     (h : JsString.isScalarValueString input = false) : encode? input = none := by
-  rw [encode?, dif_neg (by rw [h]; exact Bool.false_ne_true)]
+  rw [encode?, dite_eq_right (by rw [h]; exact Bool.false_ne_true)]
 
 /-- Infra's "prefix" loop of section `byte-sequences` is `List.isPrefixOf` from
 the scanned index on. The `startsWith` reasoning of DECODE [45059,45762) rests
@@ -1028,22 +1028,22 @@ private theorem isPrefixLoop_eq (p x : ByteSequence) :
     have hlt' : i < List.length p := by omega
     have hlt : i < ByteSequence.length p := by rw [ByteSequence.length]; omega
     have hpd : p.drop i = p[i] :: p.drop (i + 1) := List.drop_eq_getElem_cons hlt'
-    rw [ByteSequence.isPrefixLoop, dif_pos hlt, hpd]
+    rw [ByteSequence.isPrefixLoop, dite_eq_left hlt, hpd]
     by_cases hx' : i < List.length x
     · have hx : i < ByteSequence.length x := by rw [ByteSequence.length]; omega
       have hxd : x.drop i = x[i] :: x.drop (i + 1) := List.drop_eq_getElem_cons hx'
-      rw [dif_pos hx, hxd, List.isPrefixOf]
+      rw [dite_eq_left hx, hxd, List.isPrefixOf]
       cases hb : (p[i] == x[i]) with
       | true =>
         have hne : (p[i] != x[i]) = false := by rw [bne, hb]; rfl
-        rw [if_neg (by rw [hne]; exact Bool.false_ne_true),
+        rw [ite_eq_right (by rw [hne]; exact Bool.false_ne_true),
           isPrefixLoop_eq p x fuel (i + 1) (by omega), Bool.true_and]
       | false =>
         have hne : (p[i] != x[i]) = true := by rw [bne, hb]; rfl
-        rw [if_pos hne, Bool.false_and]
+        rw [ite_eq_left hne, Bool.false_and]
     · have hx : ¬ (i < ByteSequence.length x) := by rw [ByteSequence.length]; omega
       have hxd : x.drop i = [] := List.drop_eq_nil_of_le (by omega)
-      rw [dif_neg hx, hxd]
+      rw [dite_eq_right hx, hxd]
       rfl
 
 /-- Infra's "starts with" of section `byte-sequences` at the byte order mark:
@@ -1135,8 +1135,8 @@ private theorem codePoints_single (u : CodeUnit) :
   show (if _hl : 0xD800 ≤ u.toNat ∧ u.toNat ≤ 0xDBFF then [CodePoint.ofUnit u]
       else CodePoint.ofUnit u :: JsString.codePoints ([] : JsString)) = [CodePoint.ofUnit u]
   by_cases hl : 0xD800 ≤ u.toNat ∧ u.toNat ≤ 0xDBFF
-  · rw [dif_pos hl]
-  · rw [dif_neg hl]; rfl
+  · rw [dite_eq_left hl]
+  · rw [dite_eq_right hl]; rfl
 
 private theorem codePoints_cons₂ (u v : CodeUnit) (rest : JsString) :
     JsString.codePoints (u :: v :: rest) =
@@ -1158,19 +1158,19 @@ private theorem units_le_of_codePoints_le : ∀ (input : JsString),
   | u :: v :: rest', h => by
     rw [codePoints_cons₂] at h
     by_cases hl : 0xD800 ≤ u.toNat ∧ u.toNat ≤ 0xDBFF
-    · rw [dif_pos hl] at h
+    · rw [dite_eq_left hl] at h
       by_cases ht : 0xDC00 ≤ v.toNat ∧ v.toNat ≤ 0xDFFF
-      · rw [dif_pos ht] at h
+      · rw [dite_eq_left ht] at h
         have hpair := h _ (List.mem_cons_self ..)
         simp only [JsString.pairValue] at hpair
         omega
-      · rw [dif_neg ht] at h
+      · rw [dite_eq_right ht] at h
         intro unit hmem
         rcases List.mem_cons.mp hmem with rfl | hm
         · exact h _ (List.mem_cons_self ..)
         · exact units_le_of_codePoints_le (v :: rest')
             (fun c hc => h c (List.mem_cons_of_mem _ hc)) unit hm
-    · rw [dif_neg hl] at h
+    · rw [dite_eq_right hl] at h
       intro unit hmem
       rcases List.mem_cons.mp hmem with rfl | hm
       · exact h _ (List.mem_cons_self ..)
@@ -1292,12 +1292,12 @@ theorem getAnEncoder?_utf8 : getAnEncoder? Name.utf8 = some Encoder.utf8 := rfl
 /-- GETENC [50829,51166) refuses the three encoder-less names. -/
 theorem getAnEncoder?_eq_none (n : Name) (h : Name.hasEncoder n = false) :
     getAnEncoder? n = none := by
-  rw [getAnEncoder?, dif_neg (by rw [h]; exact Bool.false_ne_true)]
+  rw [getAnEncoder?, dite_eq_right (by rw [h]; exact Bool.false_ne_true)]
 
 /-- GETENC [50829,51166) with the assertion discharged. -/
 theorem getAnEncoder?_eq_some (n : Name) (h : Name.hasEncoder n = true) :
     getAnEncoder? n = some (getAnEncoder n h) := by
-  rw [getAnEncoder?, dif_pos h]
+  rw [getAnEncoder?, dite_eq_left h]
 
 /-- The UTF-8 instance encodes to UTF-8. -/
 theorem Encoder.name_utf8 : Encoder.name Encoder.utf8 = Name.utf8 := rfl
@@ -1431,7 +1431,7 @@ private theorem mk_fields (cp seen needed : Nat) (lo hi : Byte)
       (DecoderState.mk cp seen needed lo hi).bytesNeeded = needed ∧
       (DecoderState.mk cp seen needed lo hi).lowerBoundary = lo ∧
       (DecoderState.mk cp seen needed lo hi).upperBoundary = hi := by
-  rw [DecoderState.mk, dif_pos h]
+  rw [DecoderState.mk, dite_eq_left h]
   exact ⟨rfl, rfl, rfl, rfl, rfl⟩
 
 private theorem state_inv (st : DecoderState) :
@@ -1535,14 +1535,14 @@ theorem decoderHandler_endOfQueue_pending (st : DecoderState) (q : IoQueue Byte)
     decoderHandler st q Item.endOfQueue =
       (Encoding.HandlerResult.error none,
         DecoderState.mk st.codePoint st.bytesSeen 0 st.lowerBoundary st.upperBoundary, q) := by
-  simp only [decoderHandler, dif_pos h]
+  simp only [decoderHandler, dite_eq_left h]
 
 /-- DECODER [86515,90406) step 2: "If byte is end-of-queue, then return
 finished." -/
 theorem decoderHandler_endOfQueue_idle (st : DecoderState) (q : IoQueue Byte)
     (h : st.bytesNeeded = 0) :
     decoderHandler st q Item.endOfQueue = (Encoding.HandlerResult.finished, st, q) := by
-  simp only [decoderHandler, dif_neg (show ¬ (st.bytesNeeded ≠ 0) from fun hc => hc h)]
+  simp only [decoderHandler, dite_eq_right (show ¬ (st.bytesNeeded ≠ 0) from fun hc => hc h)]
 
 /-- DECODER [86515,90406) step 3, switch row "0x00 to 0x7F": "Return a code
 point whose value is byte." -/
@@ -1552,7 +1552,7 @@ theorem decoderHandler_ascii (st : DecoderState) (q : IoQueue Byte) (b : Byte)
       decoderHandler st q (Item.value b) = (Encoding.HandlerResult.items [c], st, q) ∧
         c.val = b.toNat := by
   refine ⟨⟨b.toNat, Nat.le_trans hA (by decide)⟩, ?_, rfl⟩
-  simp only [decoderHandler, dif_pos hzero, dif_pos hA]
+  simp only [decoderHandler, dite_eq_left hzero, dite_eq_left hA]
 
 /-- DECODER [86515,90406) step 3, switch row "0xC2 to 0xDF": bytes needed 1,
 code point `byte & 0x1F`, "the five least significant bits of byte". -/
@@ -1561,8 +1561,8 @@ theorem decoderHandler_lead_two (st : DecoderState) (q : IoQueue Byte) (b : Byte
     decoderHandler st q (Item.value b) =
       (Encoding.HandlerResult.continues,
         DecoderState.mk (b.toNat &&& 0x1F) st.bytesSeen 1 (0x80 : Byte) (0xBF : Byte), q) := by
-  simp only [decoderHandler, dif_pos hzero, dif_neg (show ¬ b.toNat ≤ 0x7F by omega),
-    dif_pos (show 0xC2 ≤ b.toNat ∧ b.toNat ≤ 0xDF from ⟨h1, h2⟩)]
+  simp only [decoderHandler, dite_eq_left hzero, dite_eq_right (show ¬ b.toNat ≤ 0x7F by omega),
+    dite_eq_left (show 0xC2 ≤ b.toNat ∧ b.toNat ≤ 0xDF from ⟨h1, h2⟩)]
 
 /-- DECODER [86515,90406) step 3, switch row "0xE0 to 0xEF", with its boundary
 table: "If byte is 0xE0, then set UTF-8 lower boundary to 0xA0. If byte is 0xED,
@@ -1574,9 +1574,9 @@ theorem decoderHandler_lead_three (st : DecoderState) (q : IoQueue Byte) (b : By
         DecoderState.mk (b.toNat &&& 0xF) st.bytesSeen 2
           (if b.toNat = 0xE0 then (0xA0 : Byte) else (0x80 : Byte))
           (if b.toNat = 0xED then (0x9F : Byte) else (0xBF : Byte)), q) := by
-  simp only [decoderHandler, dif_pos hzero, dif_neg (show ¬ b.toNat ≤ 0x7F by omega),
-    dif_neg (show ¬ (0xC2 ≤ b.toNat ∧ b.toNat ≤ 0xDF) by omega),
-    dif_pos (show 0xE0 ≤ b.toNat ∧ b.toNat ≤ 0xEF from ⟨h1, h2⟩)]
+  simp only [decoderHandler, dite_eq_left hzero, dite_eq_right (show ¬ b.toNat ≤ 0x7F by omega),
+    dite_eq_right (show ¬ (0xC2 ≤ b.toNat ∧ b.toNat ≤ 0xDF) by omega),
+    dite_eq_left (show 0xE0 ≤ b.toNat ∧ b.toNat ≤ 0xEF from ⟨h1, h2⟩)]
 
 /-- DECODER [86515,90406) step 3, switch row "0xF0 to 0xF4", with its boundary
 table: "If byte is 0xF0, then set UTF-8 lower boundary to 0x90. If byte is 0xF4,
@@ -1588,10 +1588,10 @@ theorem decoderHandler_lead_four (st : DecoderState) (q : IoQueue Byte) (b : Byt
         DecoderState.mk (b.toNat &&& 0x7) st.bytesSeen 3
           (if b.toNat = 0xF0 then (0x90 : Byte) else (0x80 : Byte))
           (if b.toNat = 0xF4 then (0x8F : Byte) else (0xBF : Byte)), q) := by
-  simp only [decoderHandler, dif_pos hzero, dif_neg (show ¬ b.toNat ≤ 0x7F by omega),
-    dif_neg (show ¬ (0xC2 ≤ b.toNat ∧ b.toNat ≤ 0xDF) by omega),
-    dif_neg (show ¬ (0xE0 ≤ b.toNat ∧ b.toNat ≤ 0xEF) by omega),
-    dif_pos (show 0xF0 ≤ b.toNat ∧ b.toNat ≤ 0xF4 from ⟨h1, h2⟩)]
+  simp only [decoderHandler, dite_eq_left hzero, dite_eq_right (show ¬ b.toNat ≤ 0x7F by omega),
+    dite_eq_right (show ¬ (0xC2 ≤ b.toNat ∧ b.toNat ≤ 0xDF) by omega),
+    dite_eq_right (show ¬ (0xE0 ≤ b.toNat ∧ b.toNat ≤ 0xEF) by omega),
+    dite_eq_left (show 0xF0 ≤ b.toNat ∧ b.toNat ≤ 0xF4 from ⟨h1, h2⟩)]
 
 /-- DECODER [86515,90406) step 3, switch row "Otherwise": every byte from 0x80
 to 0xC1 and every byte from 0xF5 upward is an error at bytes-needed 0, with no
@@ -1600,10 +1600,10 @@ theorem decoderHandler_lead_error (st : DecoderState) (q : IoQueue Byte) (b : By
     (hzero : st.bytesNeeded = 0)
     (h : (0x80 ≤ b.toNat ∧ b.toNat ≤ 0xC1) ∨ 0xF5 ≤ b.toNat) :
     decoderHandler st q (Item.value b) = (Encoding.HandlerResult.error none, st, q) := by
-  simp only [decoderHandler, dif_pos hzero, dif_neg (show ¬ b.toNat ≤ 0x7F by omega),
-    dif_neg (show ¬ (0xC2 ≤ b.toNat ∧ b.toNat ≤ 0xDF) by omega),
-    dif_neg (show ¬ (0xE0 ≤ b.toNat ∧ b.toNat ≤ 0xEF) by omega),
-    dif_neg (show ¬ (0xF0 ≤ b.toNat ∧ b.toNat ≤ 0xF4) by omega)]
+  simp only [decoderHandler, dite_eq_left hzero, dite_eq_right (show ¬ b.toNat ≤ 0x7F by omega),
+    dite_eq_right (show ¬ (0xC2 ≤ b.toNat ∧ b.toNat ≤ 0xDF) by omega),
+    dite_eq_right (show ¬ (0xE0 ≤ b.toNat ∧ b.toNat ≤ 0xEF) by omega),
+    dite_eq_right (show ¬ (0xF0 ≤ b.toNat ∧ b.toNat ≤ 0xF4) by omega)]
 
 /-- DECODER [86515,90406) step 4: "If byte is not in the range UTF-8 lower
 boundary to UTF-8 upper boundary, inclusive: Set UTF-8 code point, UTF-8 bytes
@@ -1614,7 +1614,7 @@ theorem decoderHandler_out_of_boundary (st : DecoderState) (q : IoQueue Byte) (b
     (hout : b.toNat < st.lowerBoundary.toNat ∨ st.upperBoundary.toNat < b.toNat) :
     decoderHandler st q (Item.value b) =
       (Encoding.HandlerResult.error none, DecoderState.initial, IoQueue.restore q b) := by
-  simp only [decoderHandler, dif_neg hzero, dif_pos hout]
+  simp only [decoderHandler, dite_eq_right hzero, dite_eq_left hout]
 
 /-- DECODER [86515,90406) steps 5 to 8: reset the boundaries to 0x80 and 0xBF,
 shift the accumulator left by six and take the byte's six least significant
@@ -1626,10 +1626,10 @@ theorem decoderHandler_accumulate (st : DecoderState) (q : IoQueue Byte) (b : By
       (Encoding.HandlerResult.continues,
         DecoderState.mk ((st.codePoint <<< 6) ||| (b.toNat &&& 0x3F)) (st.bytesSeen + 1)
           st.bytesNeeded (0x80 : Byte) (0xBF : Byte), q) := by
-  simp only [decoderHandler, dif_neg hzero,
-    dif_neg (show ¬ (b.toNat < st.lowerBoundary.toNat ∨ st.upperBoundary.toNat < b.toNat) by
+  simp only [decoderHandler, dite_eq_right hzero,
+    dite_eq_right (show ¬ (b.toNat < st.lowerBoundary.toNat ∨ st.upperBoundary.toNat < b.toNat) by
       omega),
-    dif_neg hne]
+    dite_eq_right hne]
 
 /-- DECODER [86515,90406) steps 9 to 11: "Let codePoint be UTF-8 code point. Set
 UTF-8 code point, UTF-8 bytes needed, and UTF-8 bytes seen to 0. Return a code
@@ -1645,7 +1645,7 @@ theorem decoderHandler_complete (st : DecoderState) (q : IoQueue Byte) (b : Byte
   have hout : ¬ (b.toNat < st.lowerBoundary.toNat ∨ st.upperBoundary.toNat < b.toNat) := by omega
   refine ⟨⟨(st.codePoint <<< 6) ||| (b.toNat &&& 0x3F),
     complete_le st b hzero hout hcomp⟩, ?_, rfl⟩
-  simp only [decoderHandler, dif_neg hzero, dif_neg hout, dif_pos hcomp]
+  simp only [decoderHandler, dite_eq_right hzero, dite_eq_right hout, dite_eq_left hcomp]
 
 /-- DECODER [86515,90406) step 3's "Otherwise" row, reached from the four rows
 the byte is not in. Proved by comparisons on the byte: `omega` given the negated
@@ -1840,11 +1840,11 @@ private theorem runMeasure_ge (st : DecoderState) (input : IoQueue Byte) :
 
 private theorem runMeasure_of_zero (st : DecoderState) (input : IoQueue Byte)
     (h : st.bytesNeeded = 0) : runMeasure st input = 2 * input.length := by
-  rw [runMeasure, if_pos h, Nat.add_zero]
+  rw [runMeasure, ite_eq_left h, Nat.add_zero]
 
 private theorem runMeasure_of_pos (st : DecoderState) (input : IoQueue Byte)
     (h : st.bytesNeeded ≠ 0) : runMeasure st input = 2 * input.length + 1 := by
-  rw [runMeasure, if_neg h]
+  rw [runMeasure, ite_eq_right h]
 
 private theorem initial_bytesNeeded : DecoderState.initial.bytesNeeded = 0 := rfl
 
@@ -2758,34 +2758,34 @@ private theorem run_scalar_three (mode : Encoding.DecoderErrorMode) (s : ScalarV
         else (0xBF : Byte))).toNat := by
     refine Or.inr ⟨by omega, by omega, ?_, ?_, ?_, ?_⟩
     · by_cases he : (UInt8.ofNat (s.val.val / 4096 + 0xE0)).toNat = 0xE0
-      · rw [if_pos he]; exact (by decide : (0x80 : Nat) ≤ ((0xA0 : Byte)).toNat)
-      · rw [if_neg he]; exact (by decide : (0x80 : Nat) ≤ ((0x80 : Byte)).toNat)
+      · rw [ite_eq_left he]; exact (by decide : (0x80 : Nat) ≤ ((0xA0 : Byte)).toNat)
+      · rw [ite_eq_right he]; exact (by decide : (0x80 : Nat) ≤ ((0x80 : Byte)).toNat)
     · by_cases he : (UInt8.ofNat (s.val.val / 4096 + 0xE0)).toNat = 0xED
-      · rw [if_pos he]; exact (by decide : ((0x9F : Byte)).toNat ≤ 0xBF)
-      · rw [if_neg he]; exact (by decide : ((0xBF : Byte)).toNat ≤ 0xBF)
+      · rw [ite_eq_left he]; exact (by decide : ((0x9F : Byte)).toNat ≤ 0xBF)
+      · rw [ite_eq_right he]; exact (by decide : ((0xBF : Byte)).toNat ≤ 0xBF)
     · rw [show (2 : Nat) - 0 - 1 = 1 from rfl, Nat.pow_one]
       by_cases he : (UInt8.ofNat (s.val.val / 4096 + 0xE0)).toNat = 0xED
-      · rw [if_pos he, hb0] at *
+      · rw [ite_eq_left he, hb0] at *
         show s.val.val / 4096 * 64 * 64 + (159 - 0x80) * 64 + (64 - 1) ≤ 0x10FFFF
         omega
-      · rw [if_neg he]
+      · rw [ite_eq_right he]
         show s.val.val / 4096 * 64 * 64 + (191 - 0x80) * 64 + (64 - 1) ≤ 0x10FFFF
         omega
     · rw [show (2 : Nat) - 0 - 1 = 1 from rfl, Nat.pow_one]
       by_cases he : (UInt8.ofNat (s.val.val / 4096 + 0xE0)).toNat = 0xED
       · left
-        rw [if_pos he, hb0] at *
+        rw [ite_eq_left he, hb0] at *
         show s.val.val / 4096 * 64 * 64 + (159 - 0x80) * 64 + (64 - 1) < 0xD800
         omega
-      · rw [if_neg he]
+      · rw [ite_eq_right he]
         rw [hb0] at he
         by_cases he0 : (UInt8.ofNat (s.val.val / 4096 + 0xE0)).toNat = 0xE0
-        · rw [if_pos he0]
+        · rw [ite_eq_left he0]
           rw [hb0] at he0
           left
           show s.val.val / 4096 * 64 * 64 + (191 - 0x80) * 64 + (64 - 1) < 0xD800
           omega
-        · rw [if_neg he0]
+        · rw [ite_eq_right he0]
           rw [hb0] at he0
           rcases Nat.lt_or_ge (s.val.val / 4096) 14 with hkk | hkk
           · left
@@ -2803,10 +2803,10 @@ private theorem run_scalar_three (mode : Encoding.DecoderErrorMode) (s : ScalarV
       else (0x80 : Byte)).toNat ≤ (UInt8.ofNat (0x80 + s.val.val / 64 % 64)).toNat := by
     rw [hb1]
     by_cases he : (UInt8.ofNat (s.val.val / 4096 + 0xE0)).toNat = 0xE0
-    · rw [if_pos he, hb0] at *
+    · rw [ite_eq_left he, hb0] at *
       show (0xA0 : Nat) ≤ 0x80 + s.val.val / 64 % 64
       omega
-    · rw [if_neg he]
+    · rw [ite_eq_right he]
       show (0x80 : Nat) ≤ 0x80 + s.val.val / 64 % 64
       omega
   have hhigh : (UInt8.ofNat (0x80 + s.val.val / 64 % 64)).toNat ≤
@@ -2814,10 +2814,10 @@ private theorem run_scalar_three (mode : Encoding.DecoderErrorMode) (s : ScalarV
         else (0xBF : Byte)).toNat := by
     rw [hb1]
     by_cases he : (UInt8.ofNat (s.val.val / 4096 + 0xE0)).toNat = 0xED
-    · rw [if_pos he, hb0] at *
+    · rw [ite_eq_left he, hb0] at *
       show 0x80 + s.val.val / 64 % 64 ≤ (0x9F : Nat)
       omega
-    · rw [if_neg he]
+    · rw [ite_eq_right he]
       show 0x80 + s.val.val / 64 % 64 ≤ (0xBF : Nat)
       omega
   have hacc := decoderHandler_accumulate
@@ -2933,29 +2933,29 @@ private theorem run_scalar_four (mode : Encoding.DecoderErrorMode) (s : ScalarVa
         else (0xBF : Byte))).toNat := by
     refine Or.inr ⟨by omega, by omega, ?_, ?_, ?_, ?_⟩
     · by_cases he : (UInt8.ofNat (s.val.val / 262144 + 0xF0)).toNat = 0xF0
-      · rw [if_pos he]; exact (by decide : (0x80 : Nat) ≤ ((0x90 : Byte)).toNat)
-      · rw [if_neg he]; exact (by decide : (0x80 : Nat) ≤ ((0x80 : Byte)).toNat)
+      · rw [ite_eq_left he]; exact (by decide : (0x80 : Nat) ≤ ((0x90 : Byte)).toNat)
+      · rw [ite_eq_right he]; exact (by decide : (0x80 : Nat) ≤ ((0x80 : Byte)).toNat)
     · by_cases he : (UInt8.ofNat (s.val.val / 262144 + 0xF0)).toNat = 0xF4
-      · rw [if_pos he]; exact (by decide : ((0x8F : Byte)).toNat ≤ 0xBF)
-      · rw [if_neg he]; exact (by decide : ((0xBF : Byte)).toNat ≤ 0xBF)
+      · rw [ite_eq_left he]; exact (by decide : ((0x8F : Byte)).toNat ≤ 0xBF)
+      · rw [ite_eq_right he]; exact (by decide : ((0xBF : Byte)).toNat ≤ 0xBF)
     · rw [show (3 : Nat) - 0 - 1 = 2 from rfl, show (64 : Nat) ^ 2 = 4096 from rfl]
       by_cases he : (UInt8.ofNat (s.val.val / 262144 + 0xF0)).toNat = 0xF4
-      · rw [if_pos he]
+      · rw [ite_eq_left he]
         rw [hb0] at he
         show s.val.val / 262144 * 64 * 4096 + (143 - 0x80) * 4096 + (4096 - 1) ≤ 0x10FFFF
         omega
-      · rw [if_neg he]
+      · rw [ite_eq_right he]
         rw [hb0] at he
         show s.val.val / 262144 * 64 * 4096 + (191 - 0x80) * 4096 + (4096 - 1) ≤ 0x10FFFF
         omega
     · rw [show (3 : Nat) - 0 - 1 = 2 from rfl, show (64 : Nat) ^ 2 = 4096 from rfl]
       right
       by_cases he : (UInt8.ofNat (s.val.val / 262144 + 0xF0)).toNat = 0xF0
-      · rw [if_pos he]
+      · rw [ite_eq_left he]
         rw [hb0] at he
         show 0xDFFF < s.val.val / 262144 * 64 * 4096 + (144 - 0x80) * 4096
         omega
-      · rw [if_neg he]
+      · rw [ite_eq_right he]
         rw [hb0] at he
         show 0xDFFF < s.val.val / 262144 * 64 * 4096 + (128 - 0x80) * 4096
         omega
@@ -2969,11 +2969,11 @@ private theorem run_scalar_four (mode : Encoding.DecoderErrorMode) (s : ScalarVa
       else (0x80 : Byte)).toNat ≤ (UInt8.ofNat (0x80 + s.val.val / 4096 % 64)).toNat := by
     rw [hb1]
     by_cases he : (UInt8.ofNat (s.val.val / 262144 + 0xF0)).toNat = 0xF0
-    · rw [if_pos he]
+    · rw [ite_eq_left he]
       rw [hb0] at he
       show (0x90 : Nat) ≤ 0x80 + s.val.val / 4096 % 64
       omega
-    · rw [if_neg he]
+    · rw [ite_eq_right he]
       show (0x80 : Nat) ≤ 0x80 + s.val.val / 4096 % 64
       omega
   have hhigh : (UInt8.ofNat (0x80 + s.val.val / 4096 % 64)).toNat ≤
@@ -2981,11 +2981,11 @@ private theorem run_scalar_four (mode : Encoding.DecoderErrorMode) (s : ScalarVa
         else (0xBF : Byte)).toNat := by
     rw [hb1]
     by_cases he : (UInt8.ofNat (s.val.val / 262144 + 0xF0)).toNat = 0xF4
-    · rw [if_pos he]
+    · rw [ite_eq_left he]
       rw [hb0] at he
       show 0x80 + s.val.val / 4096 % 64 ≤ (0x8F : Nat)
       omega
-    · rw [if_neg he]
+    · rw [ite_eq_right he]
       show 0x80 + s.val.val / 4096 % 64 ≤ (0xBF : Nat)
       omega
   have hacc1 := decoderHandler_accumulate
@@ -3193,7 +3193,7 @@ private theorem unitsOfCodePoint_ofUnit (u : CodeUnit) :
     show u.toNat < 0x10000
     rw [show (2 : Nat) ^ 16 = 0x10000 from rfl] at h1
     exact h1
-  rw [JsString.unitsOfCodePoint, if_pos hlt]
+  rw [JsString.unitsOfCodePoint, ite_eq_left hlt]
   show [UInt16.ofNat u.toNat] = [u]
   rw [UInt16.ofNat_toNat]
 
@@ -3203,7 +3203,7 @@ private theorem unitsOfCodePoint_pair (u v : CodeUnit)
   have hval : (JsString.pairValue u v hl ht).val =
       (u.toNat - 0xD800) * 0x400 + (v.toNat - 0xDC00) + 0x10000 := rfl
   have hge : ¬ ((JsString.pairValue u v hl ht).val < 0x10000) := by rw [hval]; omega
-  rw [JsString.unitsOfCodePoint, if_neg hge]
+  rw [JsString.unitsOfCodePoint, ite_eq_right hge]
   show [UInt16.ofNat (0xD800 + ((JsString.pairValue u v hl ht).val - 0x10000) / 0x400),
     UInt16.ofNat (0xDC00 + ((JsString.pairValue u v hl ht).val - 0x10000) % 0x400)] = [u, v]
   rw [hval]
@@ -3224,19 +3224,19 @@ private theorem ofCodePoints_codePoints : ∀ (input : JsString),
   | u :: v :: rest => by
     rw [codePoints_cons₂]
     by_cases hl : 0xD800 ≤ u.toNat ∧ u.toNat ≤ 0xDBFF
-    · rw [dif_pos hl]
+    · rw [dite_eq_left hl]
       by_cases ht : 0xDC00 ≤ v.toNat ∧ v.toNat ≤ 0xDFFF
-      · rw [dif_pos ht, JsString.ofCodePoints, List.flatMap_cons, unitsOfCodePoint_pair]
+      · rw [dite_eq_left ht, JsString.ofCodePoints, List.flatMap_cons, unitsOfCodePoint_pair]
         have ih := ofCodePoints_codePoints rest
         rw [JsString.ofCodePoints] at ih
         rw [ih]
         rfl
-      · rw [dif_neg ht, JsString.ofCodePoints, List.flatMap_cons, unitsOfCodePoint_ofUnit]
+      · rw [dite_eq_right ht, JsString.ofCodePoints, List.flatMap_cons, unitsOfCodePoint_ofUnit]
         have ih := ofCodePoints_codePoints (v :: rest)
         rw [JsString.ofCodePoints] at ih
         rw [ih]
         rfl
-    · rw [dif_neg hl, JsString.ofCodePoints, List.flatMap_cons, unitsOfCodePoint_ofUnit]
+    · rw [dite_eq_right hl, JsString.ofCodePoints, List.flatMap_cons, unitsOfCodePoint_ofUnit]
       have ih := ofCodePoints_codePoints (v :: rest)
       rw [JsString.ofCodePoints] at ih
       rw [ih]
@@ -3274,14 +3274,14 @@ private theorem allScalarQueue_push (q : IoQueue CodePoint) (item : Item CodePoi
     allScalarQueue (IoQueue.push q item) = true := by
   simp only [IoQueue.push]
   by_cases hlast : IoQueue.lastIsEndOfQueue q = true
-  · rw [if_pos hlast]
+  · rw [ite_eq_left hlast]
     match item with
     | Item.endOfQueue => exact hq
     | Item.value a =>
       rw [allScalarQueue_append, allScalarQueue_take q _ hq, Bool.true_and, allScalarQueue,
         List.all_cons, List.all_cons, List.all_nil]
       simpa using hi
-  · rw [if_neg hlast, allScalarQueue_append, hq, Bool.true_and, allScalarQueue, List.all_cons,
+  · rw [ite_eq_right hlast, allScalarQueue_append, hq, Bool.true_and, allScalarQueue, List.all_cons,
       List.all_nil]
     simpa using hi
 
@@ -3391,36 +3391,36 @@ private theorem inv_lead_three (b : Byte) (h1 : 0xE0 ≤ b.toNat) (h2 : b.toNat 
   rw [land_four]
   refine Or.inr ⟨by omega, by omega, ?_, ?_, ?_, ?_⟩
   · by_cases he : b.toNat = 0xE0
-    · rw [if_pos he]; exact (by decide : (0x80 : Nat) ≤ ((0xA0 : Byte)).toNat)
-    · rw [if_neg he]; exact (by decide : (0x80 : Nat) ≤ ((0x80 : Byte)).toNat)
+    · rw [ite_eq_left he]; exact (by decide : (0x80 : Nat) ≤ ((0xA0 : Byte)).toNat)
+    · rw [ite_eq_right he]; exact (by decide : (0x80 : Nat) ≤ ((0x80 : Byte)).toNat)
   · by_cases he : b.toNat = 0xED
-    · rw [if_pos he]; exact (by decide : ((0x9F : Byte)).toNat ≤ 0xBF)
-    · rw [if_neg he]; exact (by decide : ((0xBF : Byte)).toNat ≤ 0xBF)
+    · rw [ite_eq_left he]; exact (by decide : ((0x9F : Byte)).toNat ≤ 0xBF)
+    · rw [ite_eq_right he]; exact (by decide : ((0xBF : Byte)).toNat ≤ 0xBF)
   · rw [show (2 : Nat) - 0 - 1 = 1 from rfl, Nat.pow_one]
     by_cases he : b.toNat = 0xED
-    · rw [if_pos he]
+    · rw [ite_eq_left he]
       show b.toNat % 16 * 64 * 64 + (159 - 0x80) * 64 + (64 - 1) ≤ 0x10FFFF
       omega
-    · rw [if_neg he]
+    · rw [ite_eq_right he]
       show b.toNat % 16 * 64 * 64 + (191 - 0x80) * 64 + (64 - 1) ≤ 0x10FFFF
       omega
   · rw [show (2 : Nat) - 0 - 1 = 1 from rfl, Nat.pow_one]
     by_cases hed : b.toNat = 0xED
     · left
-      rw [if_pos hed]
+      rw [ite_eq_left hed]
       show b.toNat % 16 * 64 * 64 + (159 - 0x80) * 64 + (64 - 1) < 0xD800
       omega
-    · rw [if_neg hed]
+    · rw [ite_eq_right hed]
       rcases Nat.lt_or_ge (b.toNat % 16) 14 with hkk | hkk
       · left
         show b.toNat % 16 * 64 * 64 + (191 - 0x80) * 64 + (64 - 1) < 0xD800
         omega
       · right
         by_cases he0 : b.toNat = 0xE0
-        · rw [if_pos he0]
+        · rw [ite_eq_left he0]
           show 0xDFFF < b.toNat % 16 * 64 * 64 + (160 - 0x80) * 64
           omega
-        · rw [if_neg he0]
+        · rw [ite_eq_right he0]
           show 0xDFFF < b.toNat % 16 * 64 * 64 + (128 - 0x80) * 64
           omega
 
@@ -3431,26 +3431,26 @@ private theorem inv_lead_four (b : Byte) (h1 : 0xF0 ≤ b.toNat) (h2 : b.toNat �
   rw [land_three]
   refine Or.inr ⟨by omega, by omega, ?_, ?_, ?_, ?_⟩
   · by_cases he : b.toNat = 0xF0
-    · rw [if_pos he]; exact (by decide : (0x80 : Nat) ≤ ((0x90 : Byte)).toNat)
-    · rw [if_neg he]; exact (by decide : (0x80 : Nat) ≤ ((0x80 : Byte)).toNat)
+    · rw [ite_eq_left he]; exact (by decide : (0x80 : Nat) ≤ ((0x90 : Byte)).toNat)
+    · rw [ite_eq_right he]; exact (by decide : (0x80 : Nat) ≤ ((0x80 : Byte)).toNat)
   · by_cases he : b.toNat = 0xF4
-    · rw [if_pos he]; exact (by decide : ((0x8F : Byte)).toNat ≤ 0xBF)
-    · rw [if_neg he]; exact (by decide : ((0xBF : Byte)).toNat ≤ 0xBF)
+    · rw [ite_eq_left he]; exact (by decide : ((0x8F : Byte)).toNat ≤ 0xBF)
+    · rw [ite_eq_right he]; exact (by decide : ((0xBF : Byte)).toNat ≤ 0xBF)
   · rw [show (3 : Nat) - 0 - 1 = 2 from rfl, show (64 : Nat) ^ 2 = 4096 from rfl]
     by_cases he : b.toNat = 0xF4
-    · rw [if_pos he]
+    · rw [ite_eq_left he]
       show b.toNat % 8 * 64 * 4096 + (143 - 0x80) * 4096 + (4096 - 1) ≤ 0x10FFFF
       omega
-    · rw [if_neg he]
+    · rw [ite_eq_right he]
       show b.toNat % 8 * 64 * 4096 + (191 - 0x80) * 4096 + (4096 - 1) ≤ 0x10FFFF
       omega
   · rw [show (3 : Nat) - 0 - 1 = 2 from rfl, show (64 : Nat) ^ 2 = 4096 from rfl]
     right
     by_cases he : b.toNat = 0xF0
-    · rw [if_pos he]
+    · rw [ite_eq_left he]
       show 0xDFFF < b.toNat % 8 * 64 * 4096 + (144 - 0x80) * 4096
       omega
-    · rw [if_neg he]
+    · rw [ite_eq_right he]
       show 0xDFFF < b.toNat % 8 * 64 * 4096 + (128 - 0x80) * 4096
       omega
 
@@ -3686,20 +3686,20 @@ private theorem exists_scalar_three (b0 b1 b2 : Byte) (h1 : 0xE0 ≤ b0.toNat)
     ∃ s : ScalarValue, encodeScalar s = [b0, b1, b2] := by
   have hlo : (if b0.toNat = 0xE0 then 0xA0 else 0x80) ≤ b1.toNat := by
     by_cases he : b0.toNat = 0xE0
-    · rw [if_pos he]; rw [if_pos he] at h3; exact h3
-    · rw [if_neg he]; rw [if_neg he] at h3; exact h3
+    · rw [ite_eq_left he]; rw [ite_eq_left he] at h3; exact h3
+    · rw [ite_eq_right he]; rw [ite_eq_right he] at h3; exact h3
   have hhi : b1.toNat ≤ (if b0.toNat = 0xED then 0x9F else 0xBF) := by
     by_cases he : b0.toNat = 0xED
-    · rw [if_pos he]; rw [if_pos he] at h4; exact h4
-    · rw [if_neg he]; rw [if_neg he] at h4; exact h4
+    · rw [ite_eq_left he]; rw [ite_eq_left he] at h4; exact h4
+    · rw [ite_eq_right he]; rw [ite_eq_right he] at h4; exact h4
   have hlo' : b0.toNat = 0xE0 → 0xA0 ≤ b1.toNat := by
-    intro he; rw [if_pos he] at hlo; exact hlo
+    intro he; rw [ite_eq_left he] at hlo; exact hlo
   have hlo'' : b0.toNat ≠ 0xE0 → 0x80 ≤ b1.toNat := by
-    intro he; rw [if_neg he] at hlo; exact hlo
+    intro he; rw [ite_eq_right he] at hlo; exact hlo
   have hhi' : b0.toNat = 0xED → b1.toNat ≤ 0x9F := by
-    intro he; rw [if_pos he] at hhi; exact hhi
+    intro he; rw [ite_eq_left he] at hhi; exact hhi
   have hhi'' : b0.toNat ≠ 0xED → b1.toNat ≤ 0xBF := by
-    intro he; rw [if_neg he] at hhi; exact hhi
+    intro he; rw [ite_eq_right he] at hhi; exact hhi
   have hb1lo : 0x80 ≤ b1.toNat := by
     by_cases he : b0.toNat = 0xE0
     · have := hlo' he; omega
@@ -3742,13 +3742,13 @@ private theorem exists_scalar_four (b0 b1 b2 b3 : Byte) (h1 : 0xF0 ≤ b0.toNat)
     (h8 : b3.toNat ≤ 0xBF) :
     ∃ s : ScalarValue, encodeScalar s = [b0, b1, b2, b3] := by
   have hlo' : b0.toNat = 0xF0 → 0x90 ≤ b1.toNat := by
-    intro he; rw [if_pos he] at h3; exact h3
+    intro he; rw [ite_eq_left he] at h3; exact h3
   have hlo'' : b0.toNat ≠ 0xF0 → 0x80 ≤ b1.toNat := by
-    intro he; rw [if_neg he] at h3; exact h3
+    intro he; rw [ite_eq_right he] at h3; exact h3
   have hhi' : b0.toNat = 0xF4 → b1.toNat ≤ 0x8F := by
-    intro he; rw [if_pos he] at h4; exact h4
+    intro he; rw [ite_eq_left he] at h4; exact h4
   have hhi'' : b0.toNat ≠ 0xF4 → b1.toNat ≤ 0xBF := by
-    intro he; rw [if_neg he] at h4; exact h4
+    intro he; rw [ite_eq_right he] at h4; exact h4
   have hb1lo : 0x80 ≤ b1.toNat := by
     by_cases he : b0.toNat = 0xF0
     · have := hlo' he; omega
@@ -3991,7 +3991,7 @@ theorem decode_bom_prefix (b : ByteSequence) : decode (bom ++ b) = decodeWithout
   have hbc : bom ++ b = (0xEF : Byte) :: 0xBB :: 0xBF :: b := rfl
   have hpeek : IoQueue.peekPrefix (IoQueue.convertTo (bom ++ b)) 3 = bom := by
     rw [IoQueue.peekPrefix_convertTo, hbc]; rfl
-  rw [decode, decodeQueue, if_pos hpeek, hbc]
+  rw [decode, decodeQueue, ite_eq_left hpeek, hbc]
   simp only [readItems_three]
   rfl
 
@@ -4009,7 +4009,7 @@ theorem decode_no_bom (b : ByteSequence)
     have hyes := (startsWith_bom_iff b).mpr ⟨b.drop 3, hsplit⟩
     rw [h] at hyes
     exact absurd hyes (by simp)
-  rw [decode, decodeQueue, if_neg hne]
+  rw [decode, decodeQueue, ite_eq_right hne]
   rfl
 
 /-- The second mark of `decode_bom_once` decodes to U+FEFF. A finite probe. -/
@@ -4118,18 +4118,18 @@ private theorem cont1_range_three (s : ScalarValue) (h1 : 0x800 ≤ s.val.val)
   constructor
   · rw [hb1]
     by_cases he : (UInt8.ofNat (s.val.val / 4096 + 0xE0)).toNat = 0xE0
-    · rw [if_pos he, hb0] at *
+    · rw [ite_eq_left he, hb0] at *
       show (0xA0 : Nat) ≤ 0x80 + s.val.val / 64 % 64
       omega
-    · rw [if_neg he]
+    · rw [ite_eq_right he]
       show (0x80 : Nat) ≤ 0x80 + s.val.val / 64 % 64
       omega
   · rw [hb1]
     by_cases he : (UInt8.ofNat (s.val.val / 4096 + 0xE0)).toNat = 0xED
-    · rw [if_pos he, hb0] at *
+    · rw [ite_eq_left he, hb0] at *
       show 0x80 + s.val.val / 64 % 64 ≤ (0x9F : Nat)
       omega
-    · rw [if_neg he]
+    · rw [ite_eq_right he]
       show 0x80 + s.val.val / 64 % 64 ≤ (0xBF : Nat)
       omega
 
@@ -4147,18 +4147,18 @@ private theorem cont1_range_four (s : ScalarValue) (h1 : 0x10000 ≤ s.val.val)
   constructor
   · rw [hb1]
     by_cases he : (UInt8.ofNat (s.val.val / 262144 + 0xF0)).toNat = 0xF0
-    · rw [if_pos he, hb0] at *
+    · rw [ite_eq_left he, hb0] at *
       show (0x90 : Nat) ≤ 0x80 + s.val.val / 4096 % 64
       omega
-    · rw [if_neg he]
+    · rw [ite_eq_right he]
       show (0x80 : Nat) ≤ 0x80 + s.val.val / 4096 % 64
       omega
   · rw [hb1]
     by_cases he : (UInt8.ofNat (s.val.val / 262144 + 0xF0)).toNat = 0xF4
-    · rw [if_pos he, hb0] at *
+    · rw [ite_eq_left he, hb0] at *
       show 0x80 + s.val.val / 4096 % 64 ≤ (0x8F : Nat)
       omega
-    · rw [if_neg he]
+    · rw [ite_eq_right he]
       show 0x80 + s.val.val / 4096 % 64 ≤ (0xBF : Nat)
       omega
 
@@ -4492,14 +4492,14 @@ private theorem codePoints_ofCodePoints : ∀ (cs : List CodePoint),
     rw [JsString.ofCodePoints, List.flatMap_cons, ← JsString.ofCodePoints,
       JsString.unitsOfCodePoint]
     by_cases hsmall : c.val < 0x10000
-    · rw [if_pos hsmall]
+    · rw [ite_eq_left hsmall]
       have hu : (UInt16.ofNat c.val).toNat = c.val := by
         rw [UInt16.toNat_ofNat_of_lt' (by rw [show UInt16.size = 65536 from rfl]; omega)]
       rw [List.cons_append, List.nil_append, JsString.codePoints,
-        dif_neg (show ¬ (0xD800 ≤ (UInt16.ofNat c.val).toNat ∧
+        dite_eq_right (show ¬ (0xD800 ≤ (UInt16.ofNat c.val).toNat ∧
           (UInt16.ofNat c.val).toNat ≤ 0xDBFF) by rw [hu]; omega), hih]
       exact congrArg (fun x => x :: t) (CodePoint.ext hu)
-    · rw [if_neg hsmall]
+    · rw [ite_eq_right hsmall]
       have hlead : (UInt16.ofNat (0xD800 + (c.val - 0x10000) / 0x400)).toNat =
           0xD800 + (c.val - 0x10000) / 0x400 := by
         rw [UInt16.toNat_ofNat_of_lt' (by rw [show UInt16.size = 65536 from rfl]; omega)]
@@ -4507,10 +4507,10 @@ private theorem codePoints_ofCodePoints : ∀ (cs : List CodePoint),
           0xDC00 + (c.val - 0x10000) % 0x400 := by
         rw [UInt16.toNat_ofNat_of_lt' (by rw [show UInt16.size = 65536 from rfl]; omega)]
       rw [List.cons_append, List.cons_append, List.nil_append, codePoints_cons₂,
-        dif_pos (show 0xD800 ≤ (UInt16.ofNat (0xD800 + (c.val - 0x10000) / 0x400)).toNat ∧
+        dite_eq_left (show 0xD800 ≤ (UInt16.ofNat (0xD800 + (c.val - 0x10000) / 0x400)).toNat ∧
           (UInt16.ofNat (0xD800 + (c.val - 0x10000) / 0x400)).toNat ≤ 0xDBFF by
             rw [hlead]; exact ⟨by omega, by omega⟩),
-        dif_pos (show 0xDC00 ≤ (UInt16.ofNat (0xDC00 + (c.val - 0x10000) % 0x400)).toNat ∧
+        dite_eq_left (show 0xDC00 ≤ (UInt16.ofNat (0xDC00 + (c.val - 0x10000) % 0x400)).toNat ∧
           (UInt16.ofNat (0xDC00 + (c.val - 0x10000) % 0x400)).toNat ≤ 0xDFFF by
             rw [htrail]; exact ⟨by omega, by omega⟩),
         hih]

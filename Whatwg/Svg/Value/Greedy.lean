@@ -143,7 +143,7 @@ theorem readMany_nil {α : Type} (step : List Char → Option (α × List Char))
     | none => simp only [readMany, hstep]
     | some found =>
       have hnot : ¬ found.2.length < ([] : List Char).length := Nat.not_lt_zero _
-      simp only [readMany, hstep, if_neg hnot]
+      simp only [readMany, hstep, ite_eq_right hnot]
 
 /-- The outcome of `readMany` does not depend on its fuel, once the fuel covers the text. -/
 theorem readMany_fuel {α : Type} (step : List Char → Option (α × List Char)) :
@@ -158,13 +158,13 @@ theorem readMany_fuel {α : Type} (step : List Char → Option (α × List Char)
     | none => simp only [readMany, hstep]
     | some found =>
       cases hlt : decide (found.2.length < s.length) with
-      | false => simp only [readMany, hstep, if_neg (of_decide_eq_false hlt)]
+      | false => simp only [readMany, hstep, ite_eq_right (of_decide_eq_false hlt)]
       | true =>
         have hlt' : found.2.length < s.length := of_decide_eq_true hlt
         have ih := readMany_fuel step fuel₁ fuel₂ found.2
           (Nat.le_of_lt_succ (Nat.lt_of_lt_of_le hlt' h₁))
           (Nat.le_of_lt_succ (Nat.lt_of_lt_of_le hlt' h₂))
-        simp only [readMany, hstep, if_pos hlt', ih]
+        simp only [readMany, hstep, ite_eq_left hlt', ih]
 
 /-- A run of `readMany` whose step fails reads no part. -/
 theorem readMany_of_none {α : Type} {step : List Char → Option (α × List Char)}
@@ -177,7 +177,7 @@ theorem readMany_of_stall {α : Type} {step : List Char → Option (α × List C
     {s s₁ : List Char} {x : α} (h : step s = some (x, s₁)) (hle : s.length ≤ s₁.length) :
     ∀ fuel : Nat, readMany step fuel s = ([], s)
   | 0 => rfl
-  | fuel + 1 => by simp only [readMany, h, if_neg (Nat.not_lt.mpr hle)]
+  | fuel + 1 => by simp only [readMany, h, ite_eq_right (Nat.not_lt.mpr hle)]
 
 /-- A run of `readMany` whose step leaves a shorter text keeps the step's value and goes on
 from what the step leaves. Each run has the length of its text as its fuel. -/
@@ -192,7 +192,7 @@ theorem readMany_of_step {α : Type} {step : List Char → Option (α × List Ch
   | succ n =>
     have hle : s₁.length ≤ n := Nat.le_of_lt_succ (Nat.lt_of_lt_of_eq hlt hn)
     rw [readMany_fuel step s₁.length n s₁ (Nat.le_refl _) hle] at hrest
-    simp only [readMany, h, if_pos hlt, hrest]
+    simp only [readMany, h, ite_eq_left hlt, hrest]
 
 namespace Syn
 
@@ -254,10 +254,10 @@ theorem greedy_read {α : Type} (g : Syn α) : ∀ s : List Char, Greedy g s (g.
       show Greedy (.one set) (c :: t) (if set.mem c = true then some (c, t) else none)
       cases hm : set.mem c with
       | true =>
-        rw [if_pos rfl]
+        rw [ite_eq_left rfl]
         exact .oneMem hm
       | false =>
-        rw [if_neg Bool.false_ne_true]
+        rw [ite_eq_right Bool.false_ne_true]
         exact .oneNot hm
   | seq a b iha ihb =>
     intro s
@@ -339,10 +339,10 @@ theorem read_of_greedy {α : Type} {g : Syn α} {s : List Char} {o : Option (α 
   | oneNil => rfl
   | oneMem hm =>
     simp only [read]
-    rw [if_pos hm]
+    rw [ite_eq_left hm]
   | oneNot hm =>
     simp only [read]
-    rw [if_neg (ne_true_of_eq_false hm)]
+    rw [ite_eq_right (Bool.ne_true_of_eq_false hm)]
   | seqFail _ iha => simp only [read, iha]
   | seqRight _ _ iha ihb => simp only [read, iha, ihb]
   | seq _ _ iha ihb => simp only [read, iha, ihb]

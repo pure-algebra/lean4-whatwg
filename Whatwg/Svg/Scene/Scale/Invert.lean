@@ -104,16 +104,16 @@ theorem search_mem (f : Int → Int) (y : Int) : ∀ (fuel : Nat) (a : Int) (n :
   | fuel + 1, a, n => by
     rw [search_succ]
     rcases Decidable.em (n = 0) with h0 | h0
-    · rw [if_pos h0]
+    · rw [ite_eq_left h0]
       exact ⟨Int.le_refl a, by omega⟩
-    · rw [if_neg h0]
+    · rw [ite_eq_right h0]
       rcases Decidable.em (f (a + ((n + 1) / 2 : Nat)) ≤ y) with hf | hf
-      · rw [if_pos hf]
+      · rw [ite_eq_left hf]
         have ih := search_mem f y fuel (a + ((n + 1) / 2 : Nat)) (n - (n + 1) / 2)
         have h1 := ih.1
         have h2 := ih.2
         exact ⟨by omega, by omega⟩
-      · rw [if_neg hf]
+      · rw [ite_eq_right hf]
         have ih := search_mem f y fuel a ((n + 1) / 2 - 1)
         have h2 := ih.2
         exact ⟨ih.1, by omega⟩
@@ -141,11 +141,11 @@ theorem search_found (f : Int → Int) (y : Int) : ∀ (fuel : Nat) (a : Int) (n
   | fuel + 1, a, n, hn, ha => by
     rw [search_succ]
     rcases Decidable.em (n = 0) with h0 | h0
-    · rw [if_pos h0]
+    · rw [ite_eq_left h0]
       exact ⟨Int.le_refl a, by omega, ha, Or.inl (by omega)⟩
-    · rw [if_neg h0]
+    · rw [ite_eq_right h0]
       rcases Decidable.em (f (a + ((n + 1) / 2 : Nat)) ≤ y) with hf | hf
-      · rw [if_pos hf]
+      · rw [ite_eq_left hf]
         have ih := search_found f y fuel (a + ((n + 1) / 2 : Nat)) (n - (n + 1) / 2) (by omega) hf
         have h1 := ih.lo
         have h2 := ih.hi
@@ -153,7 +153,7 @@ theorem search_found (f : Int → Int) (y : Int) : ∀ (fuel : Nat) (a : Int) (n
         rcases ih.last with e | e
         · exact Or.inl (by omega)
         · exact Or.inr e
-      · rw [if_neg hf]
+      · rw [ite_eq_right hf]
         have ih := search_found f y fuel a ((n + 1) / 2 - 1) (by omega) ha
         have h2 := ih.hi
         refine ⟨ih.lo, by omega, ih.le, ?_⟩
@@ -188,8 +188,8 @@ theorem search_of_lt (f : Int → Int) (y : Int) : ∀ (fuel : Nat) (a : Int) (n
   | fuel + 1, a, n, h => by
     rw [search_succ]
     rcases Decidable.em (n = 0) with h0 | h0
-    · rw [if_pos h0]
-    · rw [if_neg h0, if_neg (Int.not_le.mpr (h _ (by omega) (by omega)))]
+    · rw [ite_eq_left h0]
+    · rw [ite_eq_right h0, ite_eq_right (Int.not_le.mpr (h _ (by omega) (by omega)))]
       exact search_of_lt f y fuel a _ fun v h1 h2 => h v h1 (by omega)
 
 /-! ## The range of the data -/
@@ -225,13 +225,13 @@ theorem invert_mem (s : Scale) (hd : s.domain.1 ≤ s.domain.2) (y : Int) :
     s.domain.1 ≤ s.invert y ∧ s.invert y ≤ s.domain.2 := by
   unfold invert
   rcases Decidable.em s.Rising with hr | hr
-  · rw [if_pos hr]
+  · rw [ite_eq_left hr]
     have h := search_mem s.at y (s.domain.2 - s.domain.1).toNat s.domain.1
       (s.domain.2 - s.domain.1).toNat
     have h1 := h.1
     have h2 := h.2
     exact ⟨h1, by omega⟩
-  · rw [if_neg hr]
+  · rw [ite_eq_right hr]
     have h := search_mem (fun k => s.at (s.domain.2 - k)) y (s.domain.2 - s.domain.1).toNat 0
       (s.domain.2 - s.domain.1).toNat
     have h1 := h.1
@@ -244,7 +244,7 @@ theorem invert_mem (s : Scale) (hd : s.domain.1 ≤ s.domain.2) (y : Int) :
 theorem found_of_rising (s : Scale) (hr : s.Rising) {y : Int} (hy : s.at s.domain.1 ≤ y) :
     Found s.at y s.domain.1 (s.domain.2 - s.domain.1).toNat (s.invert y) := by
   unfold invert
-  rw [if_pos hr]
+  rw [ite_eq_left hr]
   exact search_found s.at y _ _ _ (Nat.le_refl _) hy
 
 /-- **The mark of the value under a mark is no later than the mark**, on a scale that rises and
@@ -308,7 +308,7 @@ rises. -/
 theorem invert_of_lt (s : Scale) (hr : s.Rising) {y : Int} (hy : y < s.at s.domain.1) :
     s.invert y = s.domain.1 := by
   unfold invert
-  rw [if_pos hr]
+  rw [ite_eq_left hr]
   exact search_of_lt s.at y _ _ _ fun v h1 _ =>
     Int.lt_of_lt_of_le hy (at_mono s hr (Int.le_of_lt h1))
 
@@ -321,7 +321,7 @@ theorem found_of_falling (s : Scale) (hn : ¬ s.Rising) {y : Int} (hy : s.at s.d
       (s.domain.2 - s.invert y) := by
   have e : ∀ r : Int, s.domain.2 - (s.domain.2 - r) = r := fun r => by omega
   unfold invert
-  rw [if_neg hn, e]
+  rw [ite_eq_right hn, e]
   refine search_found _ y _ 0 _ (Nat.le_refl _) ?_
   show s.at (s.domain.2 - 0) ≤ y
   rw [Int.sub_zero]

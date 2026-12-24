@@ -218,7 +218,7 @@ root = "whatwgbin.TrustGate"
 [[require]]
 name = "hash"
 git = "https://github.com/pure-algebra/lean4-hash"
-rev = "c906b15dc3e94ebac0c10056270fbb345a1d2b6e"
+rev = "2616e9602ef20fa665f525d64ec4feb71ca8add9"
 
 # The generic effect algebra every standard here builds against (RS-D1 as
 # ruled in lean4-effect4 docs/EFFECTS-SPLIT-PLAN.md, EP-9), with signature
@@ -229,7 +229,7 @@ rev = "c906b15dc3e94ebac0c10056270fbb345a1d2b6e"
 [[require]]
 name = "effects"
 git = "https://github.com/pure-algebra/lean4-effects"
-rev = "a4ee7a14248ee5976039b73039319efa87834986"
+rev = "3832e4f8e4e7aba22224388b2712991af49943c9"
 
 # TypeScript as a target: syntax, renderer, identifier profile, host pins.
 # Exact commit of pure-algebra/lean4-typescript whose lakefile declares
@@ -240,7 +240,7 @@ rev = "a4ee7a14248ee5976039b73039319efa87834986"
 [[require]]
 name = "typescript"
 git = "https://github.com/pure-algebra/lean4-typescript"
-rev = "6afc9b841603796c16b266c0b8b92ded37a9445c"
+rev = "d6d80afa550ca59d580877c67a37813714ea6ee7"
 
 # Proof search for the law graphs: the named rule banks of
 # `Whatwg/Auto/RuleSets.lean` and the census instruments beside them (owner
@@ -251,4 +251,4 @@ rev = "6afc9b841603796c16b266c0b8b92ded37a9445c"
 [[require]]
 name = "aesop"
 git = "https://github.com/leanprover-community/aesop"
-rev = "3448c0bcc5ce01b2d1546e483ec3620e32df3d0e"
+rev = "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a"

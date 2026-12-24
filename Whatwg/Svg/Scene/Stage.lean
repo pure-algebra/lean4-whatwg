@@ -255,8 +255,8 @@ theorem Track.endBy_untimed (budget finish : Nat) (tr : Track κ) :
     (tr.endBy budget finish).untimed = tr.untimed := by
   unfold Track.endBy
   rcases Decidable.em (finish ≤ budget) with h | h
-  · rw [if_pos h]
-  · rw [if_neg h]
+  · rw [ite_eq_left h]
+  · rw [ite_eq_right h]
     rfl
 
 namespace Motion
@@ -344,12 +344,12 @@ def endBy (m : Motion κ) (budget : Nat) : Motion κ := m.map (Track.endBy budge
 
 /-- A motion that ends by the budget is left as it is. -/
 theorem endBy_of_le (m : Motion κ) {budget : Nat} (h : m.finish ≤ budget) : m.endBy budget = m :=
-  (List.map_congr_left fun _ _ => if_pos h).trans (List.map_id m)
+  (List.map_congr_left fun _ _ => ite_eq_left h).trans (List.map_id m)
 
 /-- A motion that ends after the budget is fitted to it. -/
 theorem endBy_of_lt (m : Motion κ) {budget : Nat} (h : budget < m.finish) :
     m.endBy budget = m.fit budget :=
-  List.map_congr_left fun _ _ => if_neg (Nat.not_le_of_lt h)
+  List.map_congr_left fun _ _ => ite_eq_right (Nat.not_le_of_lt h)
 
 /-- **A motion made to end by a moment ends by it.** -/
 theorem endBy_finish (m : Motion κ) (budget : Nat) : (m.endBy budget).finish ≤ budget := by

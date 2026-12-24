@@ -73,7 +73,7 @@ theorem wouldStartIdentSequence_none (c₂ c₃ : Option Char) :
 theorem wouldStartIdentSequence_of_isIdentStart (c : Char) (c₂ c₃ : Option Char)
     (h : isIdentStart c = true) : wouldStartIdentSequence (some c) c₂ c₃ = true := by
   have hne : c ≠ '-' := by rintro rfl; exact absurd h (by decide)
-  simp only [wouldStartIdentSequence, Option.some.injEq, hne, if_false, Option.any_some, h, if_true]
+  simp only [wouldStartIdentSequence, Option.some.injEq, hne, ite_false, Option.any_some, h, ite_true]
 
 /-- What the check says of the three code points it is true of. -/
 theorem wouldStartIdentSequence_cases {c₁ c₂ c₃ : Option Char}
@@ -123,7 +123,7 @@ theorem wouldStartNumber_minus_of_wouldStart {c₂ c₃ : Option Char}
         · exact Or.inr (Or.inl (Option.some.inj h))
         · exact Or.inr (Or.inr (Option.some.inj (areValidEscape_first h)))
       obtain ⟨hd, hdot⟩ := key x hx
-      simp only [wouldStartNumber, Option.some.injEq, Char.reduceEq, or_true, if_true, Option.any_some, hd,
+      simp only [wouldStartNumber, Option.some.injEq, Char.reduceEq, or_true, ite_true, Option.any_some, hd,
         Bool.false_or, Bool.and_eq_false_imp, beq_iff_eq]
       intro e
       exact absurd e hdot
@@ -144,11 +144,11 @@ theorem consumeToken_of_wouldStart (input : List Char)
     · obtain rfl := Option.some.inj hc
       rw [consumeToken_minus, wouldStartNumber_minus_of_wouldStart h]
       have hcdc' : ¬(rest[0]? = some '-' ∧ rest[1]? = some '>') := fun e => hcdc ⟨rfl, e⟩
-      simp only [Bool.false_eq_true, if_false, hcdc', h, if_true]
+      simp only [Bool.false_eq_true, ite_false, hcdc', h, ite_true]
     · exact consumeToken_identStart c rest hc
     · obtain rfl := Option.some.inj hc
       rw [consumeToken_reverseSolidus]
-      simp only [hv, if_true]
+      simp only [hv, ite_true]
 
 /-! ## A name with no escape -/
 
@@ -164,7 +164,7 @@ theorem consumeIdentSequence_of_nameStops (rest : List Char) (h : nameStops rest
     simp only [nameStops, List.getElem?_cons_zero, List.getElem?_cons_succ, Option.any_some,
       Bool.and_eq_true, Bool.not_eq_true'] at h
     rw [consumeIdentSequence]
-    simp only [h.1, h.2, Bool.false_eq_true, if_false]
+    simp only [h.1, h.2, Bool.false_eq_true, ite_false]
 
 /-- **A name of ident code points comes back**: before a text that does not go on the name,
 `consumeIdentSequence` returns the name and that text. -/
@@ -175,7 +175,7 @@ theorem consumeIdentSequence_append (name rest : List Char) (hn : name.all isIde
   | cons c name ih =>
     simp only [List.all_cons, Bool.and_eq_true] at hn
     rw [List.cons_append, consumeIdentSequence]
-    simp only [hn.1, if_true, ih hn.2]
+    simp only [hn.1, ite_true, ih hn.2]
 
 /-- The two shapes of a plain identifier: it starts with an ident-start code point, or with a
 hyphen-minus and then a hyphen-minus or an ident-start code point. -/
@@ -223,7 +223,7 @@ theorem wouldStart_of_isPlainIdentifier (name rest : List Char)
   obtain ⟨c, tail, rfl, -, hc | ⟨rfl, d, tail', rfl, hd⟩⟩ := isPlainIdentifier_shape h
   · exact wouldStartIdentSequence_of_isIdentStart c _ _ hc
   · simp only [List.cons_append, List.getElem?_cons_zero, List.getElem?_cons_succ, wouldStartIdentSequence,
-      if_true, Option.any_some, Bool.or_eq_true, beq_iff_eq, Option.some.injEq]
+      ite_true, Option.any_some, Bool.or_eq_true, beq_iff_eq, Option.some.injEq]
     rcases hd with hd | hd
     · exact Or.inl (Or.inl hd)
     · exact Or.inl (Or.inr hd)
@@ -260,7 +260,7 @@ theorem not_cdc_of_isPlainIdentifier (name rest : List Char) (h : isPlainIdentif
 theorem serializeNameCodePoint_of_isIdent (c : Char) (h : isIdent c = true) :
     serializeNameCodePoint c = [c] := by
   obtain ⟨h₀, h₁, -⟩ := isIdent_facts h
-  simp only [serializeNameCodePoint, h₀, if_false, h₁, Bool.false_eq_true, h, if_true]
+  simp only [serializeNameCodePoint, h₀, ite_false, h₁, Bool.false_eq_true, h, ite_true]
 
 theorem serializeName_of_all_isIdent (name : List Char) (h : name.all isIdent = true) :
     serializeName name = name := by
@@ -289,7 +289,7 @@ theorem serializeIdentifier_of_isPlainIdentifier (name : List Char)
       · rintro rfl
         exact absurd hc' (by decide)
       · cases htail
-    simp only [serializeIdentifier, hne, if_false, hcd, Bool.false_eq_true,
+    simp only [serializeIdentifier, hne, ite_false, hcd, Bool.false_eq_true,
       serializeNameCodePoint_of_isIdent c hc]
   | cons d tail' =>
     have hd : ¬(c = '-' ∧ isDigit d = true) := by
@@ -301,7 +301,7 @@ theorem serializeIdentifier_of_isPlainIdentifier (name : List Char)
         · rw [(isIdentStart_facts hd').2.1] at hd
           cases hd
         · exact absurd hd (by decide)
-    simp only [serializeIdentifier, hcd, Bool.false_eq_true, if_false, hd,
+    simp only [serializeIdentifier, hcd, Bool.false_eq_true, ite_false, hd,
       serializeNameCodePoint_of_isIdent c hc, serializeName_of_all_isIdent (d :: tail') hall,
       List.cons_append, List.nil_append]
 

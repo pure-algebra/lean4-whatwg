@@ -5,7 +5,7 @@ import Whatwg.Signatures.Ecma262
 
 `Effects.Signature` faces of this package's stateful layers. A face states one
 layer's first-order operations and total step function as an effect of the
-`effects` package (`pure-algebra/lean4-effects` at `a4ee7a1`, tag `v0.8.0`),
+`effects` package (`pure-algebra/lean4-effects` at `3832e4f`, version 0.10.1),
 with a canonical handler, a lens handler into any state that holds the layer's
 state, a sum handler beside a consumer's own signature, and the step-fold the
 handlers agree with. A face is an adapter: its semantics is the layer's step,

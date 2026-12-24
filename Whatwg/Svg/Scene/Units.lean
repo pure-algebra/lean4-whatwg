@@ -340,16 +340,16 @@ theorem shown_units (threshold k bound : Nat) (us : List υ) :
     (shown threshold k bound us).flatMap Slot.units = us := by
   unfold shown
   by_cases h : bound ≤ threshold
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
     exact slots_units bound us
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     exact marks_units k bound us
 
 theorem per_of_le {threshold k bound : Nat} (h : bound ≤ threshold) : per threshold k bound = 1 :=
-  if_pos h
+  ite_eq_left h
 
 theorem per_of_lt {threshold k bound : Nat} (h : threshold < bound) : per threshold k bound = k :=
-  if_neg (by omega)
+  ite_eq_right (by omega)
 
 /-! ## The look, and the row -/
 

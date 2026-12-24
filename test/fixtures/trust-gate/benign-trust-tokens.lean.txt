@@ -18,7 +18,7 @@ private def plantedTrustTokenCharacter : Char := 's'
 -- Name literals are data, like strings: they name a constant without using it.
 private def plantedTrustTokenNames : List Lean.Name :=
   [`native_decide, `sorry, `debug.skipKernelTC, `Lean.ofReduceBool,
-   ``Lean.ofReduceNat, ``Lean.trustCompiler]
+   `Lean.ofReduceNat, `Lean.trustCompiler]
 
 -- Identifiers that merely contain a refused word, or carry one as a component
 -- of a longer name, are names.

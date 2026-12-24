@@ -281,7 +281,7 @@ theorem faultOf_eq_none_iff (s : Site) (here : List String) (a : Address) :
         | none =>
           simp only [hfolder] at hlead
           show (if s.files.contains segments = true then none else some (Fault.dead segments)) = none
-          rw [if_pos (List.contains_iff_mem.mpr hlead)]
+          rw [ite_eq_left (List.contains_iff_mem.mpr hlead)]
         | some folder =>
           simp only [hfolder] at hlead
           obtain ⟨page, hat, hfragment⟩ := hlead
@@ -293,7 +293,7 @@ theorem faultOf_eq_none_iff (s : Site) (here : List String) (a : Address) :
           | some f =>
             show (if (⟨a.element, a.attr, .fragment, f⟩ : Ref).namesBy
               (Document.names page.tree).contains = true then none else _) = none
-            rw [if_pos ((Document.Ref.namesBy_iff (fun _ => List.contains_iff_mem) _).mpr
+            rw [ite_eq_left ((Document.Ref.namesBy_iff (fun _ => List.contains_iff_mem) _).mpr
               (hfragment f rfl))]
 
 /-! ## A page added to a sound site -/
@@ -318,10 +318,10 @@ theorem fault?_mono {pageAt pageAt' : List String → Option (String → Bool)}
   rw [fault?] at h ⊢
   split
   · next hbase =>
-    rw [if_pos hbase] at h
+    rw [ite_eq_left hbase] at h
     exact nomatch h
   · next hbase =>
-    rw [if_neg hbase] at h
+    rw [ite_eq_right hbase] at h
     cases hlead : resolve here a.href with
     | elsewhere => rfl
     | path segments fragment =>
@@ -332,7 +332,7 @@ theorem fault?_mono {pageAt pageAt' : List String → Option (String → Bool)}
         rw [hfolder] at h
         show (if fileAt' segments = true then none else some (Fault.dead segments)) = none
         cases hfile : fileAt segments with
-        | true => rw [if_pos (hfiles segments hfile)]
+        | true => rw [ite_eq_left (hfiles segments hfile)]
         | false =>
           simp only [hfile] at h
           exact nomatch h

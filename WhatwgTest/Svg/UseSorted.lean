@@ -101,9 +101,9 @@ theorem acceptWaits_keeps (n : Nat) (es : List Edge) (c : List (Nat × Nat)) :
       unfold accept
       by_cases ht : Layers.serves ends (acc.1 ++ [{ fr := c.1, to := c.2, drawn := false }])
           (order n (acc.1 ++ [{ fr := c.1, to := c.2, drawn := false }])) = true
-      · rw [if_pos ht]
+      · rw [ite_eq_left ht]
         exact List.mem_append_left _ (h e he)
-      · rw [if_neg ht]
+      · rw [ite_eq_right ht]
         exact h e he)
     c (es, [], []) fun _ he => he
 
@@ -119,9 +119,9 @@ theorem acceptWaits_serves (h : Nat → Int) {n : Nat} {es : List Edge}
       unfold accept
       by_cases ht : Layers.serves ends (acc.1 ++ [{ fr := c.1, to := c.2, drawn := false }])
           (order n (acc.1 ++ [{ fr := c.1, to := c.2, drawn := false }])) = true
-      · rw [if_pos ht]
+      · rw [ite_eq_left ht]
         exact (Layers.serves_iff _ _ _).mp ht
-      · rw [if_neg ht]
+      · rw [ite_eq_right ht]
         exact hs)
     c (es, [], [])
     (Layers.sorted_serves (range_nodup n)

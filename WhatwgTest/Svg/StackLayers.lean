@@ -311,6 +311,6 @@ is `stack_apart` of `Whatwg/Svg/Geometry/Stack.lean`, of the row of intervals at
 theorem above_apart {b : Nat} (hb : b < 10) :
     (Stack.column (Stack.pile (List.replicate 10 0) above) b).Pairwise fun p q => p.2 ≤ q.1 :=
   Stack.pile_apart above (List.replicate 10 0) b 0
-    (by rw [List.getElem?_replicate, if_pos hb]) (by decide) (by decide)
+    (by rw [List.getElem?_replicate, ite_eq_left hb]) (by decide) (by decide)
 
 end WhatwgTest.Svg.StackLayers

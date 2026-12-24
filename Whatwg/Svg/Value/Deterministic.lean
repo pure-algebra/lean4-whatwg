@@ -144,7 +144,7 @@ theorem matches_head {α : Type} (g : Syn α) : ∀ l : List Char, g.erase.Match
           rw [hea, hbe hl]
           rfl
         · rw [List.nil_append] at hl
-          rw [hea, if_pos rfl, CharSet.mem_union, hbf c t hl, Bool.or_true]
+          rw [hea, ite_eq_left rfl, CharSet.mem_union, hbf c t hl, Bool.or_true]
       | cons c' t' =>
         refine ⟨(fun hl => nomatch hl), fun c t hl => ?_⟩
         rw [List.cons_append, List.cons.injEq] at hl
@@ -152,7 +152,7 @@ theorem matches_head {α : Type} (g : Syn α) : ∀ l : List Char, g.erase.Match
         rw [hl.1] at hmem
         cases a.readsEmpty with
         | false => exact hmem
-        | true => rw [if_pos rfl, CharSet.mem_union, hmem, Bool.true_or]
+        | true => rw [ite_eq_left rfl, CharSet.mem_union, hmem, Bool.true_or]
   | alt a b iha ihb =>
     intro l h
     cases h with
@@ -239,7 +239,7 @@ theorem readMany_complete {α : Type} (a : Syn α)
         obtain ⟨vs, hvs⟩ := ih f hlen
         refine ⟨x :: vs, ?_⟩
         rw [List.append_assoc]
-        simp only [readMany, hx, if_pos hlt, hvs]
+        simp only [readMany, hx, ite_eq_left hlt, hvs]
 
 /-- Node V3c for a deterministic description: the reader reads every text of the language
 whole, when the text after it cannot continue it. -/
@@ -257,7 +257,7 @@ theorem read_complete {α : Type} (g : Syn α) : g.deterministic = true →
     | @set _ c hmem =>
       refine ⟨c, ?_⟩
       simp only [List.cons_append, List.nil_append, read]
-      rw [if_pos hmem]
+      rw [ite_eq_left hmem]
   | seq a b iha ihb =>
     intro hdet pre rest hm hstops
     simp only [deterministic, Bool.and_eq_true] at hdet
@@ -269,13 +269,13 @@ theorem read_complete {α : Type} (g : Syn α) : g.deterministic = true →
         simp only [readContinues] at hstops
         cases hbn : b.readsEmpty with
         | false => rw [hbn] at hstops; exact hstops
-        | true => rw [hbn, if_pos rfl] at hstops; exact hstops.of_union_left
+        | true => rw [hbn, ite_eq_left rfl] at hstops; exact hstops.of_union_left
       have ha : Stops a.readContinues (p₂ ++ rest) := by
         intro c t hc
         cases p₂ with
         | nil =>
           rw [List.nil_append] at hc
-          simp only [readContinues, hbe rfl, if_pos] at hstops
+          simp only [readContinues, hbe rfl, ite_eq_left] at hstops
           exact hstops.of_union_right c t hc
         | cons c' t' =>
           rw [List.cons_append, List.cons.injEq] at hc
@@ -293,7 +293,7 @@ theorem read_complete {α : Type} (g : Syn α) : g.deterministic = true →
       simp only [readContinues] at hstops
       cases hbn : b.readsEmpty with
       | false => rw [hbn] at hstops; exact hstops
-      | true => rw [hbn, if_pos rfl] at hstops; exact hstops.of_union_left
+      | true => rw [hbn, ite_eq_left rfl] at hstops; exact hstops.of_union_left
     cases hm with
     | altL h₁ =>
       obtain ⟨x, hx⟩ := iha hda pre rest h₁ hunion.of_union_left
@@ -306,7 +306,7 @@ theorem read_complete {α : Type} (g : Syn α) : g.deterministic = true →
         cases pre with
         | nil =>
           rw [List.nil_append] at hc
-          simp only [readContinues, hbe rfl, if_pos] at hstops
+          simp only [readContinues, hbe rfl, ite_eq_left] at hstops
           exact hstops.of_union_right c t hc
         | cons c' t' =>
           rw [List.cons_append, List.cons.injEq] at hc

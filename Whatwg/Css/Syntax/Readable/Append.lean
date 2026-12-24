@@ -42,7 +42,7 @@ theorem filterCodePoint_eq_self_iff (c : Char) : filterCodePoint c = c ↔ isFil
       · subst h₃
         decide
       · have hor : ¬(c = '\r' ∨ c = '\x0c') := fun h => h.elim h₁ h₂
-        rw [if_neg hor, if_neg h₃, bne_iff_ne.mpr h₁, bne_iff_ne.mpr h₂, bne_iff_ne.mpr h₃]
+        rw [ite_eq_right hor, ite_eq_right h₃, bne_iff_ne.mpr h₁, bne_iff_ne.mpr h₂, bne_iff_ne.mpr h₃]
         exact ⟨fun _ => rfl, fun _ => rfl⟩
 
 /-- **A text is its own preprocessing exactly when it has no carriage return, no form feed and
@@ -60,7 +60,7 @@ theorem filterCodePoints_eq_self_iff : ∀ text : List Char,
     have ih := filterCodePoints_eq_self_iff (d :: rest)
     rw [filterCodePoints]
     by_cases h : c = '\r' ∧ d = '\n'
-    · rw [if_pos h]
+    · rw [ite_eq_left h]
       obtain ⟨rfl, rfl⟩ := h
       constructor
       · intro heq
@@ -68,7 +68,7 @@ theorem filterCodePoints_eq_self_iff : ∀ text : List Char,
       · intro hall
         rw [List.all_cons] at hall
         exact Bool.noConfusion (show false = true from hall)
-    · rw [if_neg h, List.all_cons, Bool.and_eq_true, ← ih, ← filterCodePoint_eq_self_iff]
+    · rw [ite_eq_right h, List.all_cons, Bool.and_eq_true, ← ih, ← filterCodePoint_eq_self_iff]
       constructor
       · intro heq
         exact ⟨(List.cons.inj heq).1, (List.cons.inj heq).2⟩

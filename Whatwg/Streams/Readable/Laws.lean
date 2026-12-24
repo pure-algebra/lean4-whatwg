@@ -1020,7 +1020,7 @@ private theorem table_get_settle_other {value reason : Type}
       | some e =>
           have hb := List.find?_some hf
           have hi : e.1 = i := beq_iff_eq.mp hb
-          exact congrArg some (if_neg fun ha => hne (hi.symm.trans (beq_iff_eq.mp ha)))
+          exact congrArg some (ite_eq_right fun ha => hne (hi.symm.trans (beq_iff_eq.mp ha)))
     rw [Whatwg.Ecma262.Promise.Table.settle_pending _ _ _ hp]
     simp only [Whatwg.Ecma262.Promise.Table.get, Whatwg.Ecma262.Promise.Table.getCell]
     exact congrArg (Option.map Whatwg.Ecma262.Promise.Cell.state)

@@ -789,10 +789,10 @@ theorem acceptAnswer_jobs {α ε : Type} (s t : State α ε) (kind : SinkKind) (
   intro h
   simp only [acceptAnswer] at h
   by_cases hg : operationPhase s kind id = some OperationPhase.awaiting
-  · rw [if_pos hg] at h
+  · rw [ite_eq_left hg] at h
     rw [← Option.some.inj h]
     cases kind <;> simp [jobQueue, Whatwg.Ecma262.Jobs.Queue.enqueue]
-  · rw [if_neg hg] at h
+  · rw [ite_eq_right hg] at h
     exact absurd h (by simp)
 
 /--
@@ -1616,7 +1616,7 @@ theorem settlementTrace_bridge {α ε : Type} (s : State α ε) (ids : List Nat)
         simp only [Whatwg.Ecma262.Promise.SettlementTrace.firstRejection,
           List.findSome?_cons] at h
         by_cases hc : List.contains ids e.1 = true
-        · rw [if_pos hc] at h
+        · rw [ite_eq_left hc] at h
           cases he : e.2 with
           | error r' =>
               rw [he] at h
@@ -1629,7 +1629,7 @@ theorem settlementTrace_bridge {α ε : Type} (s : State α ε) (ids : List Nat)
               obtain ⟨id, hid, hmem⟩ :=
                 ih (by simpa [Whatwg.Ecma262.Promise.SettlementTrace.firstRejection] using h)
               exact ⟨id, hid, List.mem_cons_of_mem e hmem⟩
-        · rw [if_neg hc] at h
+        · rw [ite_eq_right hc] at h
           obtain ⟨id, hid, hmem⟩ :=
             ih (by simpa [Whatwg.Ecma262.Promise.SettlementTrace.firstRejection] using h)
           exact ⟨id, hid, List.mem_cons_of_mem e hmem⟩

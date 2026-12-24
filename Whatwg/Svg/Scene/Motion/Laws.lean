@@ -337,18 +337,18 @@ namespace Transition
 /-- Once its duration is over, a transition reads the end of its easing. -/
 theorem at_done (tr : Transition) (t : Nat) (h : tr.delay + tr.duration ≤ t) :
     tr.at t = tr.ease.at 1000 := by
-  rw [Transition.at, if_pos h]
+  rw [Transition.at, ite_eq_left h]
 
 /-- Until its delay is over, a transition that has not ended reads the start of its easing. -/
 theorem at_before (tr : Transition) (t : Nat) (h1 : t ≤ tr.delay)
     (h2 : t < tr.delay + tr.duration) : tr.at t = tr.ease.at 0 := by
-  rw [Transition.at, if_neg (Nat.not_le_of_lt h2), if_pos h1]
+  rw [Transition.at, ite_eq_right (Nat.not_le_of_lt h2), ite_eq_left h1]
 
 /-- Between its delay and its end, a transition reads its easing at the share of its duration
 that has passed. -/
 theorem at_between (tr : Transition) (t : Nat) (h1 : tr.delay < t)
     (h2 : t < tr.delay + tr.duration) : tr.at t = tr.ease.of (t - tr.delay) tr.duration := by
-  rw [Transition.at, if_neg (Nat.not_le_of_lt h2), if_neg (Nat.not_le_of_lt h1)]
+  rw [Transition.at, ite_eq_right (Nat.not_le_of_lt h2), ite_eq_right (Nat.not_le_of_lt h1)]
 
 /-- Once its duration is over, a transition with a proper easing reads `1000`. -/
 theorem at_done_proper (tr : Transition) (t : Nat) (hp : tr.ease.Proper)
@@ -422,8 +422,8 @@ theorem at_end (c : Change) : c.at 1000 = c.stop := by
       else if (1000 : Int) < 500 then Pose.shape a
       else Pose.shape b) = Pose.shape b
     cases Nat.decEq a.length b.length with
-    | isTrue h => rw [if_pos h, ICubic.zipWith_mix_end a b h]
-    | isFalse h => rw [if_neg h, if_neg (by decide)]
+    | isTrue h => rw [ite_eq_left h, ICubic.zipWith_mix_end a b h]
+    | isFalse h => rw [ite_eq_right h, ite_eq_right (by decide)]
 
 /-- At the eased progress `0` a change is its start. -/
 theorem at_start (c : Change) : c.at 0 = c.start := by
@@ -438,13 +438,13 @@ theorem at_start (c : Change) : c.at 0 = c.start := by
       else if (0 : Int) < 500 then Pose.shape a
       else Pose.shape b) = Pose.shape a
     cases Nat.decEq a.length b.length with
-    | isTrue h => rw [if_pos h, ICubic.zipWith_mix_start a b h]
-    | isFalse h => rw [if_neg h, if_pos (by decide)]
+    | isTrue h => rw [ite_eq_left h, ICubic.zipWith_mix_start a b h]
+    | isFalse h => rw [ite_eq_right h, ite_eq_left (by decide)]
 
 /-- **A change of shape between two lists of one length mixes them segment by segment.** -/
 theorem at_morph (a b : List ICubic) (e : Int) (h : a.length = b.length) :
     (Change.morph a b).at e = .shape (List.zipWith (fun x y => ICubic.mix x y e) a b) :=
-  if_pos h
+  ite_eq_left h
 
 /-- **A shape that is only moved changes as a shift does.** On its way from its copy moved by
 `d` to itself, a shape is itself moved by the step that `Change.shift d 0` sets at that

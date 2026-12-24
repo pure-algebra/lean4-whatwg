@@ -13,7 +13,7 @@ private def plantedV2bRawTrustTokenProse : String :=
 -- Name literals are data, like strings.
 private def plantedV2bTrustTokenNames : List Lean.Name :=
   [`admit, `impossible, `warn.sorry, `warningAsError, `debug.byAsSorry, ``sorryAx,
-   ``Lean.reduceBool, ``Lean.reduceNat]
+   `Lean.reduceBool, `Lean.reduceNat]
 
 -- Identifiers that merely contain an added word, or carry one of the
 -- whole-name words as a component of a longer name, are names.

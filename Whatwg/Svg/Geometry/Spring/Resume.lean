@@ -131,34 +131,34 @@ def resumeEase (s : Spring) (pieces : Nat) (keep : Bool) (seen next target moved
 /-- Where the thing is off its target and its run moves it, `onward` is the resumed easing. -/
 theorem onward_of_moving (s : Spring) (pieces : Nat) {x0 x1 : Rat} (h0 : x0 ≠ 0)
     (h : s.run x0 x1 pieces ≠ x0) : s.onward pieces x0 x1 = s.resumed x0 x1 pieces :=
-  if_pos ⟨h0, h⟩
+  ite_eq_left ⟨h0, h⟩
 
 /-- **A thing that keeps its speed still ends on its target**: the easing of `onward` is
 proper, where the response of the spring has moved by its last piece. -/
 theorem onward_proper (s : Spring) (pieces : Nat) (x0 x1 : Rat) (h : s.response pieces ≠ 1) :
     (s.onward pieces x0 x1).Proper := by
   by_cases hc : x0 ≠ 0 ∧ s.run x0 x1 pieces ≠ x0
-  · rw [onward, if_pos hc]
+  · rw [onward, ite_eq_left hc]
     exact s.resumed_proper x0 x1 pieces hc.2
-  · rw [onward, if_neg hc]
+  · rw [onward, ite_eq_right hc]
     exact s.easing_proper pieces h
 
 /-- The easing of `calmly` is proper, on the same term. -/
 theorem calmly_proper (s : Spring) (pieces : Nat) (x0 x1 : Rat) (h : s.response pieces ≠ 1) :
     (s.calmly pieces x0 x1).Proper := by
   by_cases hc : (s.onward pieces x0 x1).bounded = true
-  · rw [calmly, if_pos hc]
+  · rw [calmly, ite_eq_left hc]
     exact s.onward_proper pieces x0 x1 h
-  · rw [calmly, if_neg hc]
+  · rw [calmly, ite_eq_right hc]
     exact s.easing_proper pieces h
 
 /-- **The easing of `calmly` stays in range**, where the spring's own easing does. -/
 theorem calmly_bounded (s : Spring) (pieces : Nat) (x0 x1 : Rat)
     (h : (s.easing pieces).bounded = true) : (s.calmly pieces x0 x1).bounded = true := by
   by_cases hc : (s.onward pieces x0 x1).bounded = true
-  · rw [calmly, if_pos hc]
+  · rw [calmly, ite_eq_left hc]
     exact hc
-  · rw [calmly, if_neg hc]
+  · rw [calmly, ite_eq_right hc]
     exact h
 
 /-- `onward` is the same for offsets that are `l` times as far, where `l` is not `0`. -/
@@ -175,9 +175,9 @@ theorem onward_scale (s : Spring) (pieces : Nat) (l x0 x1 : Rat) (hl : l ≠ 0) 
       exact ⟨fun h => a (Decimal.rat_mul_right_cancel hl (by grind)),
         fun h => b (Decimal.rat_mul_right_cancel hl (by grind))⟩
   by_cases hc : x0 ≠ 0 ∧ s.run x0 x1 pieces ≠ x0
-  · rw [onward, if_pos (e.mpr hc), onward, if_pos hc]
+  · rw [onward, ite_eq_left (e.mpr hc), onward, ite_eq_left hc]
     exact s.resumed_scale l x0 x1 pieces hl
-  · rw [onward, if_neg (fun h => hc (e.mp h)), onward, if_neg hc]
+  · rw [onward, ite_eq_right (fun h => hc (e.mp h)), onward, ite_eq_right hc]
 
 /-- `calmly` is the same for offsets that are `l` times as far, where `l` is not `0`. -/
 theorem calmly_scale (s : Spring) (pieces : Nat) (l x0 x1 : Rat) (hl : l ≠ 0) :
@@ -191,17 +191,17 @@ theorem onward_rest (s : Spring) (pieces : Nat) (d : Rat) :
   by_cases hc : d ≠ 0 ∧ s.run d (d * s.rest) pieces ≠ d
   · have e := s.resumed_scale d 1 s.rest pieces hc.1
     rw [Rat.mul_one] at e
-    rw [onward, if_pos hc]
+    rw [onward, ite_eq_left hc]
     exact e
-  · rw [onward, if_neg hc]
+  · rw [onward, ite_eq_right hc]
 
 /-- A thing at rest takes the spring's own easing under `calmly` too. -/
 theorem calmly_rest (s : Spring) (pieces : Nat) (d : Rat) :
     s.calmly pieces d (d * s.rest) = s.easing pieces := by
   by_cases hc : (s.onward pieces d (d * s.rest)).bounded = true
-  · rw [calmly, if_pos hc]
+  · rw [calmly, ite_eq_left hc]
     exact s.onward_rest pieces d
-  · rw [calmly, if_neg hc]
+  · rw [calmly, ite_eq_right hc]
 
 /-- A calm thing on a critical spring that is moving at all has left its place by every later
 piece, on either side of its target. -/
@@ -224,7 +224,7 @@ theorem critical_calmly_of_calm (r c : Rat) (hr : 0 ≤ r) {x0 x1 : Rat} (h : Ca
     · exact hne (by rw [e] at b d ⊢; grind)
     · exact hne (by rw [e] at b d ⊢; grind)
   have e := onward_of_moving (critical r c) n h0 (critical_moved_calm r c hr h hne hn)
-  rw [calmly, e, if_pos (critical_resumed_bounded r c hr h n)]
+  rw [calmly, e, ite_eq_left (critical_resumed_bounded r c hr h n)]
 
 /-! ## Along the way -/
 
@@ -399,8 +399,8 @@ namespace Plan
 private theorem retimed_change (mv : Transition) (c : Change × Transition) :
     (if c.1.property = .place then (c.1, mv) else c).1 = c.1 := by
   by_cases h : c.1.property = .place
-  · rw [if_pos h]
-  · rw [if_neg h]
+  · rw [ite_eq_left h]
+  · rw [ite_eq_right h]
 
 /-- A plan with its moves retimed settles where the plan does. -/
 theorem moveBy_settles {p : Plan α} (move : α → α → Transition) (hp : p.Settles) :
@@ -417,9 +417,9 @@ theorem moveBy_proper {p : Plan α} {move : α → α → Transition} (hp : p.Pr
   refine ⟨fun o n c hc => ?_, hp.2.1, hp.2.2⟩
   obtain ⟨c0, h0, rfl⟩ := List.mem_map.mp hc
   by_cases h : c0.1.property = .place
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
     exact hm o n
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     exact hp.1 o n c0 h0
 
 /-- A plan with its moves retimed has one change for each property where the plan has. -/
@@ -449,7 +449,7 @@ theorem moveBy_moving (place : α → IVec) (move0 mv : Transition) (o n : α)
     · rw [Plan.moving_of_ne place move0 h, Plan.moving_of_ne place mv h]
       rfl
   have e2 : more.map (fun c => if c.1.property = .place then (c.1, mv) else c) = more :=
-    (List.map_congr_left fun c hc => if_neg (hm c hc)).trans (List.map_id more)
+    (List.map_congr_left fun c hc => ite_eq_right (hm c hc)).trans (List.map_id more)
   rw [List.map_append, e1, e2]
 
 end Plan

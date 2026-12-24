@@ -1,3 +1,5 @@
+import Whatwg.Infra.Equality
+
 /-!
 # ECMAScript jobs and job queues
 

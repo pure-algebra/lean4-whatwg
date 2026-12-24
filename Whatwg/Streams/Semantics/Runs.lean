@@ -199,9 +199,9 @@ private theorem growsJobs_notifyStep {α ε : Type} (acc : Config α ε)
   cases hp : r.phase with
   | waiting =>
       by_cases hq : (r.promise == id) = true
-      · simp only [hq, if_pos]
+      · simp only [hq, ite_eq_left]
         exact growsJobs_trans (growsJobs_enqueueJob acc _) (growsJobs_setPhase _ _ _)
-      · simp only [hq, Bool.false_eq_true, if_false]
+      · simp only [hq, Bool.false_eq_true, ite_false]
         exact growsJobs_refl acc
   | queued _ => exact growsJobs_refl acc
   | running _ => exact growsJobs_refl acc
@@ -345,7 +345,7 @@ private theorem step_growsJobs {α ε : Type} {c t : Config α ε}
           | true => simp only [hf] at hstep; exact absurd hstep (by simp)
           | false =>
               simp only [hf] at hstep
-              simp only [Bool.false_eq_true, if_false, Option.map_eq_some_iff] at hstep
+              simp only [Bool.false_eq_true, ite_false, Option.map_eq_some_iff] at hstep
               obtain ⟨w, _, hw⟩ := hstep
               subst hw
               exact growsJobs_liftWritable c w
@@ -359,7 +359,7 @@ private theorem step_growsJobs {α ε : Type} {c t : Config α ε}
           | false => simp only [hgate] at hstep; exact absurd hstep (by simp)
           | true =>
               simp only [hgate] at hstep
-              simp only [if_pos] at hstep
+              simp only [ite_eq_left] at hstep
               cases hstart : c.startup with
               | started =>
                   simp only [hstart] at hstep
@@ -373,7 +373,7 @@ private theorem step_growsJobs {α ε : Type} {c t : Config α ε}
                   | false => simp only [hpre] at hstep; exact absurd hstep (by simp)
                   | true =>
                       simp only [hpre] at hstep
-                      simp only [if_pos, Option.map_eq_some_iff] at hstep
+                      simp only [ite_eq_left, Option.map_eq_some_iff] at hstep
                       obtain ⟨w, _, hw⟩ := hstep
                       subst hw
                       exact growsJobs_liftWritable c w
@@ -383,7 +383,7 @@ private theorem step_growsJobs {α ε : Type} {c t : Config α ε}
           | false => simp only [hgate] at hstep; exact absurd hstep (by simp)
           | true =>
               simp only [hgate] at hstep
-              simp only [if_pos] at hstep
+              simp only [ite_eq_left] at hstep
               exact growsJobs_register hstep
       | observerReturn =>
           unfold decide at hstep
@@ -450,7 +450,7 @@ theorem step_owner {α ε : Type} {c t : Config α ε} {d : Option (Decision α 
             | true => simp only [hf] at hstep; exact absurd hstep (by simp)
             | false =>
                 simp only [hf] at hstep
-                simp only [Bool.false_eq_true, if_false, Option.map_eq_some_iff] at hstep
+                simp only [Bool.false_eq_true, ite_false, Option.map_eq_some_iff] at hstep
                 obtain ⟨w, _, hw⟩ := hstep
                 subst hw
                 exact (growsJobs_liftWritable c w).1.1
@@ -480,11 +480,11 @@ theorem step_owner {α ε : Type} {c t : Config α ε} {d : Option (Decision α 
                     | cons payload mailbox =>
                         simp only [hm] at hstep
                         by_cases hk : token.kind = JobKind.sink payload.kind payload.request
-                        · rw [if_pos hk] at hstep
+                        · rw [ite_eq_left hk] at hstep
                           injection hstep with hstep
                           subst hstep
                           rfl
-                        · rw [if_neg hk] at hstep; exact absurd hstep (by simp)
+                        · rw [ite_eq_right hk] at hstep; exact absurd hstep (by simp)
     | some decision =>
         unfold Step at hstep
         simp only at hstep
@@ -536,7 +536,7 @@ theorem step_trace_extends {α ε : Type} {c t : Config α ε} {d : Option (Deci
             | true => simp only [hf] at hstep; exact absurd hstep (by simp)
             | false =>
                 simp only [hf] at hstep
-                simp only [Bool.false_eq_true, if_false, Option.map_eq_some_iff] at hstep
+                simp only [Bool.false_eq_true, ite_false, Option.map_eq_some_iff] at hstep
                 obtain ⟨w, _, hw⟩ := hstep
                 subst hw
                 exact (growsJobs_liftWritable c w).1.2
@@ -566,11 +566,11 @@ theorem step_trace_extends {α ε : Type} {c t : Config α ε} {d : Option (Deci
                     | cons payload mailbox =>
                         simp only [hm] at hstep
                         by_cases hk : token.kind = JobKind.sink payload.kind payload.request
-                        · rw [if_pos hk] at hstep
+                        · rw [ite_eq_left hk] at hstep
                           injection hstep with hstep
                           subst hstep
                           exact ⟨[.jobStarted token], rfl⟩
-                        · rw [if_neg hk] at hstep; exact absurd hstep (by simp)
+                        · rw [ite_eq_right hk] at hstep; exact absurd hstep (by simp)
     | some decision =>
         unfold Step at hstep
         simp only at hstep

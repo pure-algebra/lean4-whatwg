@@ -451,7 +451,7 @@ theorem bestFrom_spec : ∀ (ds : List (List (List (Piece σ)))) (c : List (List
     rw [bestFrom]
     cases Nat.decLt (cost d) (cost c) with
     | isTrue h =>
-      rw [if_pos h]
+      rw [ite_eq_left h]
       obtain ⟨m, le, all⟩ := bestFrom_spec ds d
       refine ⟨Or.inr ?_, Nat.le_trans le (Nat.le_of_lt h), fun x hx => ?_⟩
       · cases m with
@@ -465,7 +465,7 @@ theorem bestFrom_spec : ∀ (ds : List (List (List (Piece σ)))) (c : List (List
           exact le
         | inr hx' => exact all x hx'
     | isFalse h =>
-      rw [if_neg h]
+      rw [ite_eq_right h]
       obtain ⟨m, le, all⟩ := bestFrom_spec ds c
       refine ⟨?_, le, fun x hx => ?_⟩
       · cases m with
@@ -641,11 +641,11 @@ theorem tryLines_some {room k : Nat} {items : List (Piece σ)} {c : List (List (
     have h' : (if cost d ≤ room then some d else Option.none) = some c := h
     cases Nat.decLe (cost d) room with
     | isTrue hle =>
-      rw [if_pos hle] at h'
+      rw [ite_eq_left hle] at h'
       cases h'
       exact ⟨rfl, hle⟩
     | isFalse hgt =>
-      rw [if_neg hgt] at h'
+      rw [ite_eq_right hgt] at h'
       nomatch h'
 
 /-- Where `tryLines` gives nothing, every breaking into that many lines has a line wider than
@@ -663,7 +663,7 @@ theorem tryLines_none {room k : Nat} {items : List (Piece σ)}
     have h' : (if cost c ≤ room then some c else Option.none) = Option.none := h
     cases Nat.decLe (cost c) room with
     | isTrue hle =>
-      rw [if_pos hle] at h'
+      rw [ite_eq_left hle] at h'
       nomatch h'
     | isFalse hgt => exact Nat.lt_of_lt_of_le (Nat.lt_of_not_le hgt) ((best_spec _ _ hb).2 d hd)
 
@@ -675,7 +675,7 @@ theorem tryLines_mono {room room' k : Nat} (h1 : room ≤ room') {items : List (
   unfold tryLines
   rw [hb]
   show (if cost c ≤ room' then some c else Option.none) = some c
-  rw [if_pos (Nat.le_trans hc h1)]
+  rw [ite_eq_left (Nat.le_trans hc h1)]
 
 /-- What `broken` gives is the first breaking that `tryLines` gives. -/
 theorem broken_some {room rows : Nat} {items : List (Piece σ)} {lines : List (List (Piece σ))}
@@ -809,7 +809,7 @@ theorem broken_one {room rows : Nat} {items : List (Piece σ)} (h : wide items �
   have hc : cost [items] ≤ room := Nat.max_le.mpr ⟨h, Nat.zero_le _⟩
   have ht : tryLines room items 1 = some [items] := by
     show (if cost [items] ≤ room then some [items] else Option.none) = some [items]
-    rw [if_pos hc]
+    rw [ite_eq_left hc]
   have hm : 0 < min rows maxLines := Nat.lt_min.mpr ⟨h0, Nat.succ_pos 2⟩
   unfold broken
   cases hk : min rows maxLines with
@@ -985,18 +985,18 @@ theorem elideFrom_reads (mark j : Nat) : ∀ l : List (Piece π × Nat),
     cases Nat.decLe j pr.2 with
     | isTrue h =>
       refine ⟨?_, fun b a => ?_⟩
-      · rw [elideFrom, if_pos h]
+      · rw [elideFrom, ite_eq_left h]
         exact Reads.piece pr.1.id ihA
-      · rw [elideFrom, if_pos h]
+      · rw [elideFrom, ite_eq_left h]
         exact ⟨some pr.1.id :: ids (elideFrom mark j Option.none l), rfl,
           Reads.mark a (Reads.piece pr.1.id ihA)⟩
     | isFalse h =>
       refine ⟨?_, fun b a => ?_⟩
-      · rw [elideFrom, if_neg h]
+      · rw [elideFrom, ite_eq_right h]
         obtain ⟨rest, e, r⟩ := ihB pr.1.breakAfter pr.1.id
         rw [e]
         exact r
-      · rw [elideFrom, if_neg h]
+      · rw [elideFrom, ite_eq_right h]
         obtain ⟨rest, e, r⟩ := ihB pr.1.breakAfter pr.1.id
         exact ⟨rest, e, Reads.more a r⟩
 
@@ -1009,12 +1009,12 @@ theorem elideFrom_pieces (mark j : Nat) : ∀ (l : List (Piece π × Nat)) (pend
     rw [elideFrom, shownAt]
     cases Nat.decLe j pr.2 with
     | isTrue h =>
-      rw [if_pos h, if_pos h]
+      rw [ite_eq_left h, ite_eq_left h]
       cases pending with
       | none => exact congrArg (pr.1.id :: ·) (elideFrom_pieces mark j l Option.none)
       | some b => exact congrArg (pr.1.id :: ·) (elideFrom_pieces mark j l Option.none)
     | isFalse h =>
-      rw [if_neg h, if_neg h]
+      rw [ite_eq_right h, ite_eq_right h]
       exact elideFrom_pieces mark j l _
 
 /-- **A cut at a lower level shows every piece that a cut at a higher level shows.** -/
@@ -1025,16 +1025,16 @@ theorem shownAt_sublist (j j' : Nat) (h : j' ≤ j) : ∀ l : List (Piece π × 
     rw [shownAt, shownAt]
     cases Nat.decLe j pr.2 with
     | isTrue h1 =>
-      rw [if_pos h1, if_pos (Nat.le_trans h h1)]
+      rw [ite_eq_left h1, ite_eq_left (Nat.le_trans h h1)]
       exact List.Sublist.cons_cons _ (shownAt_sublist j j' h l)
     | isFalse h1 =>
-      rw [if_neg h1]
+      rw [ite_eq_right h1]
       cases Nat.decLe j' pr.2 with
       | isTrue h2 =>
-        rw [if_pos h2]
+        rw [ite_eq_left h2]
         exact List.Sublist.cons _ (shownAt_sublist j j' h l)
       | isFalse h2 =>
-        rw [if_neg h2]
+        rw [ite_eq_right h2]
         exact shownAt_sublist j j' h l
 
 /-- The pieces that a cut shows are pieces of the ranked list, in order. -/
@@ -1045,10 +1045,10 @@ theorem shownAt_sublist_all (j : Nat) : ∀ l : List (Piece π × Nat),
     rw [shownAt]
     cases Nat.decLe j pr.2 with
     | isTrue h =>
-      rw [if_pos h]
+      rw [ite_eq_left h]
       exact List.Sublist.cons_cons _ (shownAt_sublist_all j l)
     | isFalse h =>
-      rw [if_neg h]
+      rw [ite_eq_right h]
       exact List.Sublist.cons _ (shownAt_sublist_all j l)
 
 /-- **A cut text reads as its label**: its pieces are pieces of the label in order, and a mark
@@ -1086,20 +1086,20 @@ theorem elideFrom_apart (mark j : Nat) : ∀ l : List (Piece π × Nat),
     cases Nat.decLe j pr.2 with
     | isTrue h =>
       refine ⟨?_, fun b => ?_⟩
-      · rw [elideFrom, if_pos h]
+      · rw [elideFrom, ite_eq_left h]
         exact MarksApart.piece pr.1.id _ ihA
-      · rw [elideFrom, if_pos h]
+      · rw [elideFrom, ite_eq_left h]
         refine ⟨some pr.1.id :: ids (elideFrom mark j Option.none l), rfl, ?_⟩
         show ((Option.none : Option π) = Option.none → some pr.1.id ≠ Option.none) ∧
           MarksApart (some pr.1.id :: ids (elideFrom mark j Option.none l))
         exact ⟨fun _ e => (nomatch e), MarksApart.piece pr.1.id _ ihA⟩
     | isFalse h =>
       refine ⟨?_, fun b => ?_⟩
-      · rw [elideFrom, if_neg h]
+      · rw [elideFrom, ite_eq_right h]
         obtain ⟨rest, e, r⟩ := ihB pr.1.breakAfter
         rw [e]
         exact r
-      · rw [elideFrom, if_neg h]
+      · rw [elideFrom, ite_eq_right h]
         exact ihB pr.1.breakAfter
 
 /-- **A run of pieces that is left out has one mark**: no two marks of a cut text stand side by
@@ -1130,7 +1130,7 @@ theorem mem_elideFrom (mark j : Nat) : ∀ (l : List (Piece π × Nat)) (pending
     rw [elideFrom] at h
     cases Nat.decLe j pr.2 with
     | isTrue hj =>
-      rw [if_pos hj] at h
+      rw [ite_eq_left hj] at h
       cases List.mem_append.mp h with
       | inl h1 =>
         cases pending with
@@ -1146,7 +1146,7 @@ theorem mem_elideFrom (mark j : Nat) : ∀ (l : List (Piece π × Nat)) (pending
             exact Or.inl ⟨q, List.mem_cons_of_mem pr hq, e⟩
           | inr hm => exact Or.inr hm
     | isFalse hj =>
-      rw [if_neg hj] at h
+      rw [ite_eq_right hj] at h
       cases mem_elideFrom mark j l _ x h with
       | inl hp =>
         obtain ⟨q, hq, e⟩ := hp

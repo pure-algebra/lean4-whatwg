@@ -139,21 +139,21 @@ theorem justify_lt {n : Network ε ν} {order : List ν} (h : Layers.Serves n.st
       else greatest (n.nodes.map (n.depth order))) <
     (if (n.links.any fun x => decide (n.src x = n.dst e)) = true then n.depth order (n.dst e)
       else greatest (n.nodes.map (n.depth order)))
-  rw [if_pos hany]
+  rw [ite_eq_left hany]
   by_cases hb : (n.links.any fun x => decide (n.src x = n.dst e)) = true
-  · rw [if_pos hb]
+  · rw [ite_eq_left hb]
     exact hlt
-  · rw [if_neg hb]
+  · rw [ite_eq_right hb]
     omega
 
 /-! ## Where the nodes stand -/
 
 theorem topIn_cons_self (len : ν → Nat) (gap : Nat) (col : ν → Nat) (v : ν) (us : List ν) :
-    topIn len gap col (v :: us) v = 0 := if_pos rfl
+    topIn len gap col (v :: us) v = 0 := ite_eq_left rfl
 
 theorem topIn_cons_ne (len : ν → Nat) (gap : Nat) (col : ν → Nat) {u v : ν} (h : u ≠ v)
     (us : List ν) : topIn len gap col (u :: us) v =
-      (if col u = col v then len u + gap else 0) + topIn len gap col us v := if_neg h
+      (if col u = col v then len u + gap else 0) + topIn len gap col us v := ite_eq_right h
 
 /-- In a list with no node twice, a node stands below each node of its column that is before
 it, by that node's length and the gap. -/
@@ -165,7 +165,7 @@ theorem topIn_apart (len : ν → Nat) (gap : Nat) (col : ν → Nat) : ∀ l : 
     have nd' : x ∉ xs ∧ xs.Nodup := List.nodup_cons.mp nd
     refine List.Pairwise.cons (fun v hv hc => ?_) ?_
     · have hne : x ≠ v := fun e => nd'.1 (e ▸ hv)
-      rw [topIn_cons_self, topIn_cons_ne len gap col hne, if_pos hc]
+      rw [topIn_cons_self, topIn_cons_ne len gap col hne, ite_eq_left hc]
       omega
     · refine List.Pairwise.imp_of_mem (fun {a b} ha hb h hc => ?_)
         (topIn_apart len gap col xs nd'.2)
@@ -221,10 +221,10 @@ theorem layout_fits (n : Network ε ν) (m : Measure) (col : ν → Nat) : (n.la
 
 /-! ## The bands of the links -/
 
-theorem bump_self (acc : ν → Nat) (v : ν) (x : Nat) : bump acc v x v = acc v + x := if_pos rfl
+theorem bump_self (acc : ν → Nat) (v : ν) (x : Nat) : bump acc v x v = acc v + x := ite_eq_left rfl
 
 theorem bump_ne (acc : ν → Nat) {v k : ν} (h : k ≠ v) (x : Nat) : bump acc v x k = acc k :=
-  if_neg h
+  ite_eq_right h
 
 theorem valuesAt_cons_pos (carry : ε → Nat) {side : ε → ν} {v : ν} {e : ε} (h : side e = v)
     (es : List ε) : valuesAt carry side v (e :: es) = carry e :: valuesAt carry side v es := by

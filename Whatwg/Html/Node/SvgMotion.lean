@@ -772,7 +772,7 @@ theorem _root_.Whatwg.Svg.Scene.Motion.mark_mem [BEq κ] {t : Tag} (m : Motion �
     split
     · rename_i hnil
       exact absurd hnil hne
-    · rw [if_pos hp]
+    · rw [ite_eq_left hp]
       exact List.mem_append_left _ (List.mem_append_right _ List.mem_cons_self)
   unfold Motion.attrs
   exact List.mem_append_left _ hm
@@ -818,7 +818,7 @@ theorem _root_.Whatwg.Svg.Scene.Motion.attrs_inline [BEq κ] {t : Tag} (m : Moti
     rw [h]
     decide
   unfold Motion.attrs
-  rw [if_neg hn]
+  rw [ite_eq_right hn]
 
 /-- A thing with a track is given something to say, whatever its own declarations. -/
 theorem _root_.Whatwg.Svg.Scene.Motion.given_ne_nil [BEq κ] (m : Motion κ) (play : Play)
@@ -852,7 +852,7 @@ theorem _root_.Whatwg.Svg.Scene.Motion.attrs_sheet [BEq κ] {t : Tag} (m : Motio
     (play : Play) (own : Css.Decls) (h : play.reach = .sheet) :
     (m.attrs key play own : List (SvgAttr t)) = m.marks key play := by
   unfold Motion.attrs
-  rw [if_pos h, List.append_nil]
+  rw [ite_eq_left h, List.append_nil]
 
 /-- **By the sheet no attribute of a step is `style`.** A page whose policy refuses a `style`
 attribute takes every attribute that a step gives a thing. -/
@@ -883,7 +883,7 @@ theorem _root_.Whatwg.Svg.Scene.Motion.thing_mem [BEq κ] {t : Tag} (m : Motion 
   split
   · rename_i hnil
     exact absurd hnil hne
-  · rw [if_pos hs]
+  · rw [ite_eq_left hs]
     exact List.mem_append_right _ List.mem_cons_self
 
 /-- A key is one of the keys of a motion exactly when a track of the motion has it. -/
@@ -901,7 +901,7 @@ theorem _root_.Whatwg.Svg.Scene.Motion.thingRule_mem [BEq κ] [LawfulBEq κ] (m 
   unfold Motion.rules
   refine List.mem_append_left _ (List.mem_append_right _ ?_)
   unfold Motion.thingRules
-  rw [if_pos hs]
+  rw [ite_eq_left hs]
   exact List.mem_map.mpr ⟨tr.key, Motion.mem_keys.mpr ⟨tr, h, rfl⟩, rfl⟩
 
 /-- **Two things of a motion have two places.** A key of the motion and another key with the
@@ -929,7 +929,7 @@ theorem _root_.Whatwg.Svg.Scene.Motion.attrsAt_no_style [BEq κ] {t : Tag} (m : 
     ∀ a ∈ (m.attrsAt key moment play own : List (SvgAttr t)), a.key ≠ .attr .style := by
   intro a ha
   unfold Motion.attrsAt at ha
-  rw [if_pos h] at ha
+  rw [ite_eq_left h] at ha
   rcases List.mem_append.mp ha with h1 | h2
   · rw [mem_one h1]
     show SvgAttr.Key.attr .pathLength ≠ .attr .style

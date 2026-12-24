@@ -30,7 +30,7 @@ theorem hex_toDigits (n : Nat) :
     (∀ c ∈ Nat.toDigits 16 n, isHexDigit c = true) ∧ hexValue (Nat.toDigits 16 n) = n := by
   induction n using Nat.strongRecOn with
   | _ n ih =>
-    rw [Nat.toDigits_eq_if (by decide)]
+    rw [Nat.toDigits_eq_ite (by decide)]
     split
     · rename_i hlt
       obtain ⟨h₁, h₂⟩ := hexDigit_digitChar n hlt
@@ -58,14 +58,14 @@ theorem takeWhile_take_append (p : Char → Bool) (digits : List Char) (x : Char
     cases n with
     | zero => rfl
     | succ n =>
-      simp only [List.nil_append, List.take_succ_cons, List.takeWhile_cons, hx, Bool.false_eq_true, if_false]
+      simp only [List.nil_append, List.take_succ_cons, List.takeWhile_cons, hx, Bool.false_eq_true, ite_false]
   | cons d digits ih =>
     cases n with
     | zero => simp only [List.length_cons] at hlen; omega
     | succ n =>
       simp only [List.length_cons] at hlen
       have hd := hall d List.mem_cons_self
-      simp only [List.cons_append, List.take_succ_cons, List.takeWhile_cons, hd, if_true,
+      simp only [List.cons_append, List.take_succ_cons, List.takeWhile_cons, hd, ite_true,
         ih n (by omega) (fun c hc => hall c (List.mem_cons_of_mem d hc))]
 
 theorem drop_length_append (l₁ l₂ : List Char) : (l₁ ++ l₂).drop l₁.length = l₂ := by
@@ -77,7 +77,7 @@ theorem drop_length_append (l₁ l₂ : List Char) : (l₁ ++ l₂).drop l₁.le
 
 theorem consumeEscapedCodePoint_of_not_hex (c : Char) (rest : List Char)
     (h : isHexDigit c = false) : consumeEscapedCodePoint (c :: rest) = (c, rest) := by
-  simp only [consumeEscapedCodePoint, h, Bool.false_eq_true, if_false]
+  simp only [consumeEscapedCodePoint, h, Bool.false_eq_true, ite_false]
 
 /-- **An escape as a code point comes back.** -/
 theorem consumeEscapedCodePoint_hex (c : Char) (rest : List Char) (hc : c.toNat ≠ 0) :
@@ -96,8 +96,8 @@ theorem consumeEscapedCodePoint_hex (c : Char) (rest : List Char) (hc : c.toNat 
         (fun x hx => hall x (List.mem_cons_of_mem d hx)) (by decide)
     have hcode : codePointOfHex c.toNat = c := by
       have h₁ : ¬(c.toNat = 0 ∨ (0xD800 ≤ c.toNat ∧ c.toNat ≤ 0xDFFF) ∨ 0x10FFFF < c.toNat) := by omega
-      simp only [codePointOfHex, h₁, if_false, Char.ofNat_toNat]
-    simp only [List.cons_append, consumeEscapedCodePoint, hall d List.mem_cons_self, if_true, hmore,
+      simp only [codePointOfHex, h₁, ite_false, Char.ofNat_toNat]
+    simp only [List.cons_append, consumeEscapedCodePoint, hall d List.mem_cons_self, ite_true, hmore,
       hvalue, hcode, drop_length_append, List.getElem?_cons_zero, Option.any_some, List.drop_succ_cons,
       List.drop_zero]
     rfl
@@ -107,14 +107,14 @@ theorem consumeEscapedCodePoint_hex (c : Char) (rest : List Char) (hc : c.toNat 
 theorem consumeStringValue_ending (ending : Char) (rest : List Char) :
     consumeStringValue ending (ending :: rest) = (some [], rest) := by
   rw [consumeStringValue.eq_def]
-  simp only [if_true]
+  simp only [ite_true]
 
 theorem consumeStringValue_plain (ending c : Char) (rest : List Char) (h₁ : c ≠ ending)
     (h₂ : isNewline c = false) (h₃ : c ≠ '\\') :
     consumeStringValue ending (c :: rest) =
       ((consumeStringValue ending rest).1.map (c :: ·), (consumeStringValue ending rest).2) := by
   rw [consumeStringValue.eq_def]
-  simp only [h₁, if_false, h₂, Bool.false_eq_true, h₃]
+  simp only [h₁, ite_false, h₂, Bool.false_eq_true, h₃]
 
 theorem consumeStringValue_escape (ending d : Char) (rest : List Char) (he : '\\' ≠ ending)
     (hd : isNewline d = false) :
@@ -123,7 +123,7 @@ theorem consumeStringValue_escape (ending d : Char) (rest : List Char) (he : '\\
           ((consumeEscapedCodePoint (d :: rest)).1 :: ·),
         (consumeStringValue ending (consumeEscapedCodePoint (d :: rest)).2).2) := by
   rw [consumeStringValue.eq_def]
-  simp only [he, if_false, hd, Bool.false_eq_true, if_true]
+  simp only [he, ite_false, hd, Bool.false_eq_true, ite_true]
   rfl
 
 /-- The text of one code point of a string, read back before the rest of the string. -/
@@ -142,7 +142,7 @@ theorem consumeStringValue_codePoint (c : Char) (tail : List Char) (hc : c.toNat
         simp only [isHexDigit, isDigit, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq] at hhex
         simp only [isNewline, beq_eq_false_iff_ne, ne_eq]
         omega
-      simp only [serializeStringCodePoint, hc, if_false, hcontrol, if_true, escapeAsCodePoint, hd,
+      simp only [serializeStringCodePoint, hc, ite_false, hcontrol, ite_true, escapeAsCodePoint, hd,
         List.cons_append, List.append_assoc, List.nil_append]
       rw [consumeStringValue_escape '"' d _ (by decide) hnl]
       rw [List.cons_append] at hescape
@@ -152,7 +152,7 @@ theorem consumeStringValue_codePoint (c : Char) (tail : List Char) (hc : c.toNat
         rcases hq with rfl | rfl <;> decide
       have hnl : isNewline c = false := by
         rcases hq with rfl | rfl <;> decide
-      simp only [serializeStringCodePoint, hc, if_false, hcontrol, Bool.false_eq_true, hq, if_true,
+      simp only [serializeStringCodePoint, hc, ite_false, hcontrol, Bool.false_eq_true, hq, ite_true,
         escapeCharacter, List.cons_append, List.nil_append]
       rw [consumeStringValue_escape '"' c _ (by decide) hnl,
         consumeEscapedCodePoint_of_not_hex c tail hhex]
@@ -160,7 +160,7 @@ theorem consumeStringValue_codePoint (c : Char) (tail : List Char) (hc : c.toNat
         simp only [isControl, Bool.or_eq_true, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq] at hcontrol
         simp only [isNewline, beq_eq_false_iff_ne, ne_eq]
         omega
-      simp only [serializeStringCodePoint, hc, if_false, hcontrol, Bool.false_eq_true, hq, List.cons_append,
+      simp only [serializeStringCodePoint, hc, ite_false, hcontrol, Bool.false_eq_true, hq, List.cons_append,
         List.nil_append]
       exact consumeStringValue_plain '"' c tail (fun e => hq (Or.inl e)) hnl (fun e => hq (Or.inr e))
 

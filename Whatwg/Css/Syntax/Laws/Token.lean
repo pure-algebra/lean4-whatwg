@@ -120,7 +120,7 @@ theorem consumeIdentLikeToken_ident (name rest : List Char) (hn : isNameValue na
     (hr : nameStops rest = true) (hp : rest[0]? ≠ some '(') :
     consumeIdentLikeToken (serializeIdentifier name ++ rest) = (.ident name, rest) := by
   simp only [consumeIdentLikeToken,
-    consumeIdentSequence_serializeIdentifier name rest (isNameValue_facts hn).2 hr, hp, if_false]
+    consumeIdentSequence_serializeIdentifier name rest (isNameValue_facts hn).2 hr, hp, ite_false]
 
 /-- **An identifier comes back.** -/
 theorem consumeToken_identText (name rest : List Char) (hn : isNameValue name = true)
@@ -137,7 +137,7 @@ theorem consumeUrlLeadingWhitespace_quotationMark (rest : List Char) :
   | nil => rfl
   | cons d rest =>
     rw [consumeUrlLeadingWhitespace]
-    simp only [show isWhitespace '"' = false from rfl, Bool.false_eq_true, false_and, if_false]
+    simp only [show isWhitespace '"' = false from rfl, Bool.false_eq_true, false_and, ite_false]
 
 /-- **A function token comes back.** One named `url` is followed by a quotation mark. -/
 theorem consumeToken_functionText (name rest : List Char) (hn : isNameValue name = true)
@@ -157,10 +157,10 @@ theorem consumeToken_functionText (name rest : List Char) (hn : isNameValue name
     | cons q rest =>
       simp only [List.getElem?_cons_zero, Option.some.injEq] at h₀
       subst h₀
-      simp only [consumeIdentLikeToken, hseq, List.getElem?_cons_zero, if_true, hurl, List.drop_succ_cons,
+      simp only [consumeIdentLikeToken, hseq, List.getElem?_cons_zero, ite_true, hurl, List.drop_succ_cons,
         List.drop_zero, consumeUrlLeadingWhitespace_quotationMark, true_or]
-  · simp only [consumeIdentLikeToken, hseq, List.getElem?_cons_zero, if_true, hurl, Bool.false_eq_true,
-      if_false, List.drop_succ_cons, List.drop_zero]
+  · simp only [consumeIdentLikeToken, hseq, List.getElem?_cons_zero, ite_true, hurl, Bool.false_eq_true,
+      ite_false, List.drop_succ_cons, List.drop_zero]
 
 /-- **An at-keyword comes back.** -/
 theorem consumeToken_atKeywordText (name rest : List Char) (hn : isNameValue name = true)
@@ -168,7 +168,7 @@ theorem consumeToken_atKeywordText (name rest : List Char) (hn : isNameValue nam
     consumeToken ('@' :: (serializeIdentifier name ++ rest)) = some (.atKeyword name, rest) := by
   obtain ⟨hne, hall⟩ := isNameValue_facts hn
   rw [consumeToken_at]
-  simp only [wouldStart_serializeIdentifier name rest hne hall, if_true,
+  simp only [wouldStart_serializeIdentifier name rest hne hall, ite_true,
     consumeIdentSequence_serializeIdentifier name rest hall hr]
 
 /-- **A hash token of type "id" comes back.** -/
@@ -178,7 +178,7 @@ theorem consumeToken_hashIdText (name rest : List Char) (hn : isNameValue name =
   obtain ⟨hne, hall⟩ := isNameValue_facts hn
   have hw := wouldStart_serializeIdentifier name rest hne hall
   rw [consumeToken_numberSign]
-  simp only [isIdent_or_escape_of_wouldStart hw, if_true, hw,
+  simp only [isIdent_or_escape_of_wouldStart hw, ite_true, hw,
     consumeIdentSequence_serializeIdentifier name rest hall hr]
 
 theorem nameStops_facts {rest : List Char} (h : nameStops rest = true) :
@@ -232,7 +232,7 @@ theorem wouldStart_of_isPlainRestrictedName (name rest : List Char)
           Option.some.injEq] at h₂
         have : wouldStartIdentSequence (some '-') (some d) tail'[0]? = true := by
           rcases h₂ with h₂ | h₂ | h₂
-          · simp only [wouldStartIdentSequence, if_true, Option.any_some, h₂, Bool.true_or]
+          · simp only [wouldStartIdentSequence, ite_true, Option.any_some, h₂, Bool.true_or]
           · subst h₂
             rfl
           · have hd := Option.some.inj (areValidEscape_first h₂)
@@ -260,7 +260,7 @@ theorem consumeToken_hashRestrictedText (name rest : List Char)
       simp only [List.all_cons, Bool.and_eq_true] at hall
       simp only [List.cons_append, List.getElem?_cons_zero, Option.any_some, hall.1]
   rw [consumeToken_numberSign]
-  simp only [hfirst, true_or, if_true, hw, Bool.false_eq_true, if_false,
+  simp only [hfirst, true_or, ite_true, hw, Bool.false_eq_true, ite_false,
     consumeIdentSequence_append name rest hall hr]
 
 /-! ## Strings -/
@@ -276,7 +276,7 @@ theorem consumeToken_stringText (value rest : List Char)
 
 theorem wouldStartNumber_sign_digit (s d : Char) (c₃ : Option Char) (hs : s = '+' ∨ s = '-')
     (hd : isDigit d = true) : wouldStartNumber (some s) (some d) c₃ = true := by
-  simp only [wouldStartNumber, Option.some.injEq, hs, if_true, Option.any_some, hd, Bool.true_or]
+  simp only [wouldStartNumber, Option.some.injEq, hs, ite_true, Option.any_some, hd, Bool.true_or]
 
 /-- The text of a number starts with its sign character and a digit. -/
 theorem Numeric.text_cons (n : Numeric) (flag : NumberFlag) :
@@ -297,11 +297,11 @@ theorem consumeToken_numberText (n : Numeric) (flag : NumberFlag) (tail : List C
     | plus =>
       simp only [signText, List.cons_append, List.nil_append]
       rw [consumeToken_plus]
-      simp only [List.getElem?_cons_zero, wouldStartNumber_sign_digit '+' d _ (Or.inl rfl) hd, if_true]
+      simp only [List.getElem?_cons_zero, wouldStartNumber_sign_digit '+' d _ (Or.inl rfl) hd, ite_true]
     | minus =>
       simp only [signText, List.cons_append, List.nil_append]
       rw [consumeToken_minus]
-      simp only [List.getElem?_cons_zero, wouldStartNumber_sign_digit '-' d _ (Or.inr rfl) hd, if_true]
+      simp only [List.getElem?_cons_zero, wouldStartNumber_sign_digit '-' d _ (Or.inr rfl) hd, ite_true]
 
 /-- **A number token comes back.** -/
 theorem consumeToken_number (n : Numeric) (flag : NumberFlag) (rest : List Char)
@@ -319,7 +319,7 @@ theorem consumeToken_number (n : Numeric) (flag : NumberFlag) (rest : List Char)
     cases this
   rw [consumeToken_numberText]
   simp only [consumeNumericToken, consumeNumber_text n flag rest hn h₁ h₂ (consumeExponent_none rest ⟨hE, he⟩),
-    h₃, Bool.false_eq_true, if_false, h₄]
+    h₃, Bool.false_eq_true, ite_false, h₄]
 
 /-- **A percentage token comes back.** -/
 theorem consumeToken_percentage (n : Numeric) (rest : List Char)
@@ -333,7 +333,7 @@ theorem consumeToken_percentage (n : Numeric) (rest : List Char)
   have hw : wouldStartIdentSequence (some '%') rest[0]? rest[1]? = false := rfl
   rw [consumeToken_numberText]
   simp only [consumeNumericToken, consumeNumber_text n _ ('%' :: rest) hn rfl h₂ he, List.getElem?_cons_zero,
-    List.getElem?_cons_succ, hw, Bool.false_eq_true, if_false, if_true, List.drop_succ_cons, List.drop_zero]
+    List.getElem?_cons_succ, hw, Bool.false_eq_true, ite_false, ite_true, List.drop_succ_cons, List.drop_zero]
 
 /-- A unit that would not be read as an exponent starts no exponent, before a text that does
 not go on it and does not start with a plus sign and a digit. -/
@@ -381,7 +381,7 @@ theorem consumeExponent_unit (unit rest : List Char) (hall : unit.all isIdent = 
           · exact hrm h
           · exact hp ⟨h, hd⟩
         simp only [consumeExponent, List.cons_append, List.nil_append, List.getElem?_cons_zero,
-          List.getElem?_cons_succ, Option.some.injEq, hc, if_true, hA, Bool.false_eq_true, if_false, hB]
+          List.getElem?_cons_succ, Option.some.injEq, hc, ite_true, hA, Bool.false_eq_true, ite_false, hB]
       | cons x tail' =>
         simp only [List.all_cons, Bool.and_eq_true] at hall
         simp only [List.getElem?_cons_zero, List.getElem?_cons_succ, Option.any_some, Option.some.injEq]
@@ -403,7 +403,7 @@ theorem consumeExponent_unit (unit rest : List Char) (hall : unit.all isIdent = 
               cases hd
           · exact hxp h
         simp only [consumeExponent, List.cons_append, List.getElem?_cons_zero, List.getElem?_cons_succ,
-          Option.some.injEq, hc, if_true, Option.any_some, hx₁, Bool.false_eq_true, if_false, hB]
+          Option.some.injEq, hc, ite_true, Option.any_some, hx₁, Bool.false_eq_true, ite_false, hB]
   · exact consumeExponent_none _ ⟨fun e => he (Or.inl e), fun e => he (Or.inr e)⟩
 
 /-- **A dimension token comes back.** -/
@@ -428,7 +428,7 @@ theorem consumeToken_dimension (n : Numeric) (flag : NumberFlag) (unit rest : Li
   rw [consumeToken_numberText]
   simp only [consumeNumericToken,
     consumeNumber_text n flag (unit ++ rest) hn hfirst.1 h₂ (consumeExponent_unit unit rest hall hexp hr hp),
-    hw, if_true, consumeIdentSequence_append unit rest hall hr]
+    hw, ite_true, consumeIdentSequence_append unit rest hall hr]
 
 /-! ## Whitespace -/
 
@@ -439,7 +439,7 @@ theorem consumeToken_space (rest : List Char) (h : rest[0]?.any isWhitespace = f
     | nil => rfl
     | cons c rest =>
       simp only [List.getElem?_cons_zero, Option.any_some] at h
-      simp only [List.dropWhile_cons, h, Bool.false_eq_true, if_false]
+      simp only [List.dropWhile_cons, h, Bool.false_eq_true, ite_false]
   rw [consumeToken_whitespace ' ' rest false (by decide), hdrop]
 
 end Whatwg.Css.Syntax

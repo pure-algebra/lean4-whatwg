@@ -119,10 +119,10 @@ theorem get?_insert (m : KeyMap κ α) (k j : κ) (v : α) :
   show (((k, v) :: m.entries.filter fun e => !decide (e.1 = k)).find?
     fun e => decide (e.1 = j)).map (·.2) = _
   by_cases hkj : k = j
-  · rw [if_pos hkj,
+  · rw [ite_eq_left hkj,
       List.find?_cons_of_pos (p := fun e : κ × α => decide (e.1 = j)) (decide_eq_true hkj)]
     rfl
-  · rw [if_neg hkj, List.find?_cons_of_neg (p := fun e : κ × α => decide (e.1 = j))
+  · rw [ite_eq_right hkj, List.find?_cons_of_neg (p := fun e : κ × α => decide (e.1 = j))
         (fun e => hkj (of_decide_eq_true e)),
       find?_filter_keep (fun e : κ × α => decide (e.1 = j)) (fun e => !decide (e.1 = k))
         (keep_other hkj) m.entries]
@@ -141,9 +141,9 @@ theorem get?_erase (m : KeyMap κ α) (k j : κ) :
         have h3 : decide (e.1 = k) = true := decide_eq_true ((of_decide_eq_true hd).trans hkj.symm)
         rw [h3] at h2
         exact Bool.false_ne_true h2
-    rw [if_pos hkj, hnone]
+    rw [ite_eq_left hkj, hnone]
     rfl
-  · rw [if_neg hkj,
+  · rw [ite_eq_right hkj,
       find?_filter_keep (fun e : κ × α => decide (e.1 = j)) (fun e => !decide (e.1 = k))
         (keep_other hkj) m.entries]
     rfl
@@ -208,15 +208,15 @@ instance : MovedBy IVec Obj where
   amount_sound {a b d} h := by
     have h' : (if b.rel = a.rel then some (b.anchor - a.anchor) else none) = some d := h
     by_cases e : b.rel = a.rel
-    · rw [if_pos e] at h'
+    · rw [ite_eq_left e] at h'
       have hd : b.anchor - a.anchor = d := Option.some.inj h'
       rw [← hd]
       exact Obj.ext' ((IVec.add_comm _ _).trans (IVec.sub_add_cancel _ _)) e.symm
-    · rw [if_neg e] at h'
+    · rw [ite_eq_right e] at h'
       exact nomatch h'
   amount_complete d a := by
     show (if a.rel = a.rel then some (a.anchor + d - a.anchor) else none).isSome = true
-    rw [if_pos rfl]
+    rw [ite_eq_left rfl]
     rfl
 
 /-! ## Scenes -/
@@ -487,17 +487,17 @@ instance : MovedBy IVec Placed where
     have h' : (if b.key = a.key ∧ b.w = a.w then some (⟨b.x - a.x, b.y - a.y⟩ : IVec) else none) =
         some d := h
     by_cases e : b.key = a.key ∧ b.w = a.w
-    · rw [if_pos e] at h'
+    · rw [ite_eq_left e] at h'
       have hd : (⟨b.x - a.x, b.y - a.y⟩ : IVec) = d := Option.some.inj h'
       rw [← hd]
       exact Placed.ext' e.1.symm (by show a.x + (b.x - a.x) = b.x; omega)
         (by show a.y + (b.y - a.y) = b.y; omega) e.2.symm
-    · rw [if_neg e] at h'
+    · rw [ite_eq_right e] at h'
       exact nomatch h'
   amount_complete d a := by
     show (if a.key = a.key ∧ a.w = a.w then
       some (⟨a.x + d.x - a.x, a.y + d.y - a.y⟩ : IVec) else none).isSome = true
-    rw [if_pos ⟨rfl, rfl⟩]
+    rw [ite_eq_left ⟨rfl, rfl⟩]
     rfl
 
 /-- **The patch of two laid graphs, applied to the first, is the second**, where the keys of

@@ -201,12 +201,12 @@ theorem value?_eq_none {ds : Decls} {name : String} {important : Bool} :
         rcases List.mem_cons.mp he with e1 | e2
         · intro hp
           rw [e1] at hp
-          rw [if_pos hp] at h'
+          rw [ite_eq_left hp] at h'
           exact nomatch h'
         · exact ih.mp hr e e2
     · intro h
       rw [ih.mpr fun e he => h e (List.mem_cons_of_mem d he)]
-      exact if_neg (h d List.mem_cons_self)
+      exact ite_eq_right (h d List.mem_cons_self)
 
 /-- **Two rows in a row say what the second says, and what the first says where the second says
 nothing.** -/
@@ -270,7 +270,7 @@ theorem value?_once (ds : Decls) (name : String) (important : Bool) :
         obtain ⟨e, he, hp⟩ := List.any_eq_true.mp hany
         have hne : d.key ≠ (nameKey name.toList, important) := fun h =>
           value?_eq_none.mp hr e he ((beq_iff_eq.mp hp).trans h)
-        exact (if_neg hne).symm
+        exact (ite_eq_right hne).symm
     · show (value? (once rest) name important).or _ = (value? rest name important).or _
       rw [ih]
 
@@ -284,7 +284,7 @@ theorem once_of_nodup : ∀ {ds : Decls}, (ds.map Decl.key).Nodup → once ds = 
   | d :: rest, h => by
     have h' : d.key ∉ rest.map Decl.key ∧ (rest.map Decl.key).Nodup := List.nodup_cons.mp h
     rw [once, once_of_nodup h'.2]
-    exact if_neg fun hany => by
+    exact ite_eq_right fun hany => by
       obtain ⟨e, he, hp⟩ := List.any_eq_true.mp hany
       exact h'.1 (List.mem_map.mpr ⟨e, he, beq_iff_eq.mp hp⟩)
 

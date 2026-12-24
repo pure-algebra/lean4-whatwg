@@ -61,7 +61,7 @@ theorem print_head {α : Type} (g : Syn α) : ∀ v : α, g.valid v = true →
         rw [hea, hbe h]
         rfl
       · rw [List.nil_append] at h
-        rw [hea, if_pos rfl, CharSet.mem_union, hbf c t h, Bool.or_true]
+        rw [hea, ite_eq_left rfl, CharSet.mem_union, hbf c t h, Bool.or_true]
     | cons c' t' =>
       refine ⟨(fun h => nomatch h), fun c t h => ?_⟩
       rw [List.cons_append, List.cons.injEq] at h
@@ -69,7 +69,7 @@ theorem print_head {α : Type} (g : Syn α) : ∀ v : α, g.valid v = true →
       rw [h.1] at hmem
       cases a.printsEmpty with
       | false => exact hmem
-      | true => rw [if_pos rfl, CharSet.mem_union, hmem, Bool.true_or]
+      | true => rw [ite_eq_left rfl, CharSet.mem_union, hmem, Bool.true_or]
   | alt a b iha ihb =>
     intro v hv
     cases v with
@@ -129,7 +129,7 @@ theorem readMany_progress {α : Type} (step : List Char → Option (α × List C
       | true => exact Or.inr ⟨found.1, found.2, rfl, of_decide_eq_true hlt⟩
       | false =>
         left
-        simp only [readMany, hstep, if_neg (of_decide_eq_false hlt)]
+        simp only [readMany, hstep, ite_eq_right (of_decide_eq_false hlt)]
 
 /-- A successful read consumed nothing, or the text opens with a character of `readFirst`. -/
 theorem read_head {α : Type} (g : Syn α) : ∀ (s : List Char) (v : α) (r : List Char),
@@ -165,11 +165,11 @@ theorem read_head {α : Type} (g : Syn α) : ∀ (s : List Char) (v : α) (r : L
         · rw [hs] at hb
           rcases ihb s fb.1 fb.2 hb with ⟨hs', hbe⟩ | ⟨c, t, hc, hm⟩
           · exact Or.inl ⟨by rw [← h.2, hs'], by rw [hae, hbe]; rfl⟩
-          · exact Or.inr ⟨c, t, hc, by rw [hae, if_pos rfl, CharSet.mem_union, hm, Bool.or_true]⟩
+          · exact Or.inr ⟨c, t, hc, by rw [hae, ite_eq_left rfl, CharSet.mem_union, hm, Bool.or_true]⟩
         · refine Or.inr ⟨c, t, hc, ?_⟩
           cases a.readsEmpty with
           | false => exact hm
-          | true => rw [if_pos rfl, CharSet.mem_union, hm, Bool.true_or]
+          | true => rw [ite_eq_left rfl, CharSet.mem_union, hm, Bool.true_or]
   | alt a b iha ihb =>
     intro s v r h
     simp only [read] at h
@@ -297,7 +297,7 @@ theorem readMany_print {α : Type} (a : Syn α)
       have ih := readMany_print a hread hre hpe hdis xs f rest hvs.2 (Nat.le_of_succ_le_succ hfuel)
         hstops
       rw [List.flatMap_cons, List.append_assoc]
-      simp only [readMany, hx, if_pos hlt, ih]
+      simp only [readMany, hx, ite_eq_left hlt, ih]
 
 /-- Node V1, the retraction: the reader answers a printed value and the text after it, when
 one character decides each choice (`ok`), the value is printable (`valid`), and the text after
@@ -310,7 +310,7 @@ theorem read_print {α : Type} (g : Syn α) : g.ok = true → ∀ (v : α) (rest
     intro _ c rest hv _
     simp only [print, List.cons_append, List.nil_append, read]
     simp only [valid] at hv
-    rw [if_pos hv]
+    rw [ite_eq_left hv]
   | seq a b iha ihb =>
     intro hok v rest hv hstops
     simp only [ok, Bool.and_eq_true] at hok
@@ -320,14 +320,14 @@ theorem read_print {α : Type} (g : Syn α) : g.ok = true → ∀ (v : α) (rest
       simp only [continues] at hstops
       cases hbe : b.printsEmpty with
       | false => rw [hbe] at hstops; exact hstops
-      | true => rw [hbe, if_pos rfl] at hstops; exact hstops.of_union_left
+      | true => rw [hbe, ite_eq_left rfl] at hstops; exact hstops.of_union_left
     have ha : Stops a.continues (b.print v.2 ++ rest) := by
       intro c t hc
       cases hpb : b.print v.2 with
       | nil =>
         rw [hpb, List.nil_append] at hc
         have hbe := (print_head b v.2 hv.2).1 hpb
-        simp only [continues, hbe, if_pos] at hstops
+        simp only [continues, hbe, ite_eq_left] at hstops
         exact hstops.of_union_right c t hc
       | cons c' t' =>
         rw [hpb, List.cons_append, List.cons.injEq] at hc
@@ -343,7 +343,7 @@ theorem read_print {α : Type} (g : Syn α) : g.ok = true → ∀ (v : α) (rest
       simp only [continues] at hstops
       cases hbe : b.printsEmpty with
       | false => rw [hbe] at hstops; exact hstops
-      | true => rw [hbe, if_pos rfl] at hstops; exact hstops.of_union_left
+      | true => rw [hbe, ite_eq_left rfl] at hstops; exact hstops.of_union_left
     cases v with
     | inl x =>
       simp only [print, read, iha hoka x rest hv hunion.of_union_left]
@@ -355,7 +355,7 @@ theorem read_print {α : Type} (g : Syn α) : g.ok = true → ∀ (v : α) (rest
         | nil =>
           rw [hpb, List.nil_append] at hc
           have hbe := (print_head b y hv).1 hpb
-          simp only [continues, hbe, if_pos] at hstops
+          simp only [continues, hbe, ite_eq_left] at hstops
           exact hstops.of_union_right c t hc
         | cons c' t' =>
           rw [hpb, List.cons_append, List.cons.injEq] at hc
@@ -415,13 +415,13 @@ theorem readMany_sound {α : Type} (a : Syn α)
     | some found =>
       cases hlt : decide (found.2.length < s.length) with
       | false =>
-        exact ⟨[], by simp only [readMany, hstep, if_neg (of_decide_eq_false hlt), List.nil_append],
+        exact ⟨[], by simp only [readMany, hstep, ite_eq_right (of_decide_eq_false hlt), List.nil_append],
           .starNil⟩
       | true =>
         obtain ⟨pre₁, hs₁, hm₁⟩ := hread s found.1 found.2 hstep
         obtain ⟨pre₂, hs₂, hm₂⟩ := readMany_sound a hread fuel found.2
         refine ⟨pre₁ ++ pre₂, ?_, .starCons hm₁ hm₂⟩
-        simp only [readMany, hstep, if_pos (of_decide_eq_true hlt)]
+        simp only [readMany, hstep, ite_eq_left (of_decide_eq_true hlt)]
         rw [List.append_assoc, ← hs₂]
         exact hs₁
 
@@ -443,7 +443,7 @@ theorem read_sound {α : Type} (g : Syn α) : ∀ (s : List Char) (v : α) (r : 
       cases hm : set.mem c with
       | false => rw [hm] at h; exact nomatch h
       | true =>
-        simp only [hm, if_pos, Option.some.injEq, Prod.mk.injEq] at h
+        simp only [hm, ite_eq_left, Option.some.injEq, Prod.mk.injEq] at h
         exact ⟨[c], by rw [← h.2]; rfl, .set hm⟩
   | seq a b iha ihb =>
     intro s v r h

@@ -161,12 +161,12 @@ def Apart {σ : Type} [BEq σ] : List (σ × Nat) → Prop
 /-- A step with the state of the first run makes that run one step longer. -/
 theorem lead_same {σ : Type} [BEq σ] {s t : σ} (h : (s == t) = true) (n : Nat)
     (more : List (σ × Nat)) : lead s ((t, n) :: more) = (t, n + 1) :: more :=
-  if_pos h
+  ite_eq_left h
 
 /-- A step with another state than the first run is a run of its own. -/
 theorem lead_other {σ : Type} [BEq σ] {s t : σ} (h : (s == t) = false) (n : Nat)
     (more : List (σ × Nat)) : lead s ((t, n) :: more) = (s, 1) :: (t, n) :: more :=
-  if_neg (ne_true_of_eq_false h)
+  ite_eq_right (Bool.ne_true_of_eq_false h)
 
 /-- One step before some runs, written out, is the step before the runs written out. -/
 theorem lead_expand {σ : Type} [BEq σ] [LawfulBEq σ] (s : σ) : ∀ rs : List (σ × Nat),
@@ -316,12 +316,12 @@ theorem glue_nil_right {σ : Type} [BEq σ] : ∀ front : List (σ × Nat), glue
 /-- Two single runs of one state are one run. -/
 theorem glue_same {σ : Type} [BEq σ] {s t : σ} (h : (s == t) = true) (n m : Nat)
     (back : List (σ × Nat)) : glue [(s, n)] ((t, m) :: back) = (t, n + m) :: back :=
-  if_pos h
+  ite_eq_left h
 
 /-- Two single runs of two states stay two runs. -/
 theorem glue_other {σ : Type} [BEq σ] {s t : σ} (h : (s == t) = false) (n m : Nat)
     (back : List (σ × Nat)) : glue [(s, n)] ((t, m) :: back) = (s, n) :: (t, m) :: back :=
-  if_neg (ne_true_of_eq_false h)
+  ite_eq_right (Bool.ne_true_of_eq_false h)
 
 /-- A run that is not the last of its row is not changed by what comes after the row. -/
 theorem glue_cons {σ : Type} [BEq σ] (r : σ × Nat) {front : List (σ × Nat)} (h : front ≠ [])
@@ -1262,12 +1262,12 @@ theorem pick_get (le : Int → Int → Bool) : ∀ (v : Int) (vs : List Int),
   | v, w :: ws => by
     cases h : le v (pick le w ws).2 with
     | true =>
-      have e : pick le v (w :: ws) = (0, v) := if_pos h
+      have e : pick le v (w :: ws) = (0, v) := ite_eq_left h
       rw [e]
       rfl
     | false =>
       have e : pick le v (w :: ws) = ((pick le w ws).1 + 1, (pick le w ws).2) :=
-        if_neg (ne_true_of_eq_false h)
+        ite_eq_right (Bool.ne_true_of_eq_false h)
       rw [e]
       show (v :: w :: ws)[(pick le w ws).1 + 1]? = some (pick le w ws).2
       rw [List.getElem?_cons_succ]
@@ -1280,12 +1280,12 @@ theorem pick_le (le : Int → Int → Bool) : ∀ (v : Int) (vs : List Int),
   | v, w :: ws => by
     cases h : le v (pick le w ws).2 with
     | true =>
-      have e : pick le v (w :: ws) = (0, v) := if_pos h
+      have e : pick le v (w :: ws) = (0, v) := ite_eq_left h
       rw [e]
       exact Nat.zero_le _
     | false =>
       have e : pick le v (w :: ws) = ((pick le w ws).1 + 1, (pick le w ws).2) :=
-        if_neg (ne_true_of_eq_false h)
+        ite_eq_right (Bool.ne_true_of_eq_false h)
       rw [e]
       exact Nat.succ_le_succ (pick_le le w ws)
 
@@ -1313,7 +1313,7 @@ theorem pick_best (le : Int → Int → Bool) (total : ∀ a b, le a b = false �
     intro x hx
     cases h : le v (pick le w ws).2 with
     | true =>
-      have e : pick le v (w :: ws) = (0, v) := if_pos h
+      have e : pick le v (w :: ws) = (0, v) := ite_eq_left h
       rw [e]
       rcases List.mem_cons.mp hx with ex | hx'
       · rw [ex]
@@ -1321,7 +1321,7 @@ theorem pick_best (le : Int → Int → Bool) (total : ∀ a b, le a b = false �
       · exact trans v _ x h (ih w x hx')
     | false =>
       have e : pick le v (w :: ws) = ((pick le w ws).1 + 1, (pick le w ws).2) :=
-        if_neg (ne_true_of_eq_false h)
+        ite_eq_right (Bool.ne_true_of_eq_false h)
       rw [e]
       rcases List.mem_cons.mp hx with ex | hx'
       · rw [ex]
@@ -1335,12 +1335,12 @@ theorem pick_first (le : Int → Int → Bool) : ∀ (v : Int) (vs : List Int) (
   | v, w :: ws, j, x, hj, hx => by
     cases h : le v (pick le w ws).2 with
     | true =>
-      have e : pick le v (w :: ws) = (0, v) := if_pos h
+      have e : pick le v (w :: ws) = (0, v) := ite_eq_left h
       rw [e] at hj
       exact absurd hj (Nat.not_lt_zero _)
     | false =>
       have e : pick le v (w :: ws) = ((pick le w ws).1 + 1, (pick le w ws).2) :=
-        if_neg (ne_true_of_eq_false h)
+        ite_eq_right (Bool.ne_true_of_eq_false h)
       rw [e] at hj
       rw [e]
       cases j with

@@ -319,16 +319,16 @@ private theorem endBy_eq (budget finish : Nat) (tr : Track κ) :
     tr.endBy budget finish = { tr with timing := endByT budget finish tr.timing } := by
   unfold Track.endBy endByT
   rcases Decidable.em (finish ≤ budget) with h | h
-  · rw [if_pos h, if_pos h]
-  · rw [if_neg h, if_neg h]
+  · rw [ite_eq_left h, ite_eq_left h]
+  · rw [ite_eq_right h, ite_eq_right h]
 
 /-- A retimed transition keeps its easing. -/
 private theorem endByT_ease (budget finish : Nat) (tr : Transition) :
     (endByT budget finish tr).ease = tr.ease := by
   unfold endByT
   rcases Decidable.em (finish ≤ budget) with h | h
-  · rw [if_pos h]
-  · rw [if_neg h]
+  · rw [ite_eq_left h]
+  · rw [ite_eq_right h]
 
 /-- **The kept things of a staged step come to their new places by one transition, with the
 easing of `move`.** The first stage is retimed with one budget and one finish, so two tracks

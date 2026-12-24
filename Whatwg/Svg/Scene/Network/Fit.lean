@@ -78,13 +78,13 @@ theorem sum_ratio_le (num den : Nat) : ∀ xs : List Nat,
 theorem lesser_pos {s best : Nat × Nat} (h : 0 < best.2) : 0 < (lesser s best).2 := by
   unfold lesser
   by_cases h0 : s.2 = 0
-  · rw [if_pos h0]
+  · rw [ite_eq_left h0]
     exact h
-  · rw [if_neg h0]
+  · rw [ite_eq_right h0]
     by_cases hlt : s.1 * best.2 < best.1 * s.2
-    · rw [if_pos hlt]
+    · rw [ite_eq_left hlt]
       omega
-    · rw [if_neg hlt]
+    · rw [ite_eq_right hlt]
       exact h
 
 /-- The lesser of two ratios is no more than the second. -/
@@ -92,13 +92,13 @@ theorem lesser_le_right (s best : Nat × Nat) :
     (lesser s best).1 * best.2 ≤ best.1 * (lesser s best).2 := by
   unfold lesser
   by_cases h0 : s.2 = 0
-  · rw [if_pos h0]
+  · rw [ite_eq_left h0]
     exact Nat.le_refl _
-  · rw [if_neg h0]
+  · rw [ite_eq_right h0]
     by_cases hlt : s.1 * best.2 < best.1 * s.2
-    · rw [if_pos hlt]
+    · rw [ite_eq_left hlt]
       exact Nat.le_of_lt hlt
-    · rw [if_neg hlt]
+    · rw [ite_eq_right hlt]
       exact Nat.le_refl _
 
 /-- The lesser of two ratios is no more than the first, where the first is of some
@@ -106,11 +106,11 @@ quantity. -/
 theorem lesser_le_left {s best : Nat × Nat} (hs : 0 < s.2) :
     (lesser s best).1 * s.2 ≤ s.1 * (lesser s best).2 := by
   unfold lesser
-  rw [if_neg (by omega)]
+  rw [ite_eq_right (by omega)]
   by_cases hlt : s.1 * best.2 < best.1 * s.2
-  · rw [if_pos hlt]
+  · rw [ite_eq_left hlt]
     exact Nat.le_refl _
-  · rw [if_neg hlt]
+  · rw [ite_eq_right hlt]
     omega
 
 /-! ## Sums down a column -/
@@ -149,11 +149,11 @@ theorem topIn_le_column (len : ν → Nat) (gap : Nat) (col : ν → Nat) : ∀ 
       have ih := topIn_le_column len gap col xs v hv
       rw [topIn_cons_ne len gap col hx]
       by_cases hc : col x = col v
-      · rw [if_pos hc,
+      · rw [ite_eq_left hc,
           List.filter_cons_of_pos (p := fun u => decide (col u = col v)) (decide_eq_true hc),
           List.map_cons, List.sum_cons]
         omega
-      · rw [if_neg hc,
+      · rw [ite_eq_right hc,
           List.filter_cons_of_neg (p := fun u => decide (col u = col v))
             (fun hh => hc (of_decide_eq_true hh))]
         omega

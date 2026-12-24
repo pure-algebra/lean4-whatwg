@@ -91,6 +91,14 @@ def isGeneratedSafeRecursor (environment : Environment) (name : Name) : Bool :=
       | none => false
       | _ => false
 
+/-- The compiled form that Lean gives the constructor index of each inductive type, `T.ctorIdx._impl`:
+unsafe, and Lean's own registered implementation of `T.ctorIdx` (since 4.36). -/
+def isGeneratedConstructorIndex (environment : Environment) : Name → Bool
+  | name@(.str index@(.str inductiveName "ctorIdx") "_impl") =>
+      (environment.find? inductiveName).any (· matches .inductInfo _) &&
+        Compiler.getImplementedBy? environment index == some name
+  | _ => false
+
 /-- The body under every leading `fun` binder and metadata wrapper. -/
 def lambdaBody : Expr → Expr
   | .lam _ _ body _ => lambdaBody body
@@ -121,7 +129,7 @@ def environmentFindings (environment : Environment)
   let mut findings : Array String := #[]
   for declaration in declarations do
     let name := declaration.name
-    if isGeneratedSafeRecursor environment name then continue
+    if isGeneratedSafeRecursor environment name || isGeneratedConstructorIndex environment name then continue
     let info ← match environment.find? name with
       | some info => pure info
       | none =>
@@ -142,7 +150,7 @@ def environmentFindings (environment : Environment)
     if isExtern environment name then
       findings := findings.push
         s!"Whatwg trust gate: declaration {name} is `@[extern]`; host code replaces its checked body"
-    if (Compiler.getImplementedBy? environment name).isSome then
+    if (Compiler.getImplementedBy? environment name).any (!isGeneratedConstructorIndex environment ·) then
       findings := findings.push
         s!"Whatwg trust gate: declaration {name} is `@[implemented_by]`; another declaration replaces its checked body in compiled code"
     if let .opaqueInfo opaqueInfo := info then

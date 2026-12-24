@@ -681,7 +681,7 @@ theorem hexValue_digit (byte : Whatwg.Infra.Byte) :
       hexValue byte = Whatwg.Infra.Byte.value byte - 0x30 := by
   intro _ h2
   unfold hexValue
-  rw [if_pos h2]
+  rw [ite_eq_left h2]
 
 /-- Step 3.1 of `op.percent-decode-bytes` [17113,18462), on 0x41 to 0x46. -/
 theorem hexValue_upper (byte : Whatwg.Infra.Byte) :
@@ -689,7 +689,7 @@ theorem hexValue_upper (byte : Whatwg.Infra.Byte) :
       hexValue byte = Whatwg.Infra.Byte.value byte - 0x37 := by
   intro h1 h2
   unfold hexValue
-  rw [if_neg (by omega), if_pos h2]
+  rw [ite_eq_right (by omega), ite_eq_left h2]
 
 /-- Step 3.1 of `op.percent-decode-bytes` [17113,18462), on 0x61 to 0x66. -/
 theorem hexValue_lower (byte : Whatwg.Infra.Byte) :
@@ -697,7 +697,7 @@ theorem hexValue_lower (byte : Whatwg.Infra.Byte) :
       hexValue byte = Whatwg.Infra.Byte.value byte - 0x57 := by
   intro h1 _
   unfold hexValue
-  rw [if_neg (by omega), if_neg (by omega)]
+  rw [ite_eq_right (by omega), ite_eq_right (by omega)]
 
 /-! ### The syntax row and the byte serializer -/
 
@@ -899,7 +899,7 @@ theorem percentDecodeBytes_percent_le (input : Whatwg.Infra.ByteSequence) :
       obtain ⟨h1, h2⟩ := both_hex_of_not_malformed first second hhex
       rw [percentDecodeBytes_pair first second tail h1 h2, filter_percent_cons,
         filter_percent_cons, filter_percent_cons, filter_percent_cons]
-      have hself : (if (0x25 : Whatwg.Infra.Byte) = 0x25 then 1 else 0) = 1 := if_pos rfl
+      have hself : (if (0x25 : Whatwg.Infra.Byte) = 0x25 then 1 else 0) = 1 := ite_eq_left rfl
       have hdecoded :
           (if UInt8.ofNat (hexValue first * 16 + hexValue second) = 0x25 then 1 else 0) ≤ 1 := by
         split <;> omega
@@ -1333,7 +1333,7 @@ private theorem codePoints_of_no_lead (input : Whatwg.Infra.JsString)
       have hu : ¬ (0xD800 ≤ unit.toNat ∧ unit.toNat ≤ 0xDBFF) := by
         have := h unit (by simp)
         omega
-      rw [Whatwg.Infra.JsString.codePoints.eq_2, dif_neg hu, List.map_cons,
+      rw [Whatwg.Infra.JsString.codePoints.eq_2, dite_eq_right hu, List.map_cons,
         ih (fun v hv => h v (List.mem_cons_of_mem _ hv))]
 
 private theorem isAsciiString_of_units (input : Whatwg.Infra.JsString)
@@ -1383,7 +1383,7 @@ private theorem asciiEncode?_eq (input : Whatwg.Infra.JsString)
     have := h u hu
     omega
   unfold Whatwg.Infra.JsString.asciiEncode?
-  rw [dif_pos hA]
+  rw [dite_eq_left hA]
   congr 1
   unfold Whatwg.Infra.JsString.asciiEncode
   rw [isomorphicEncode_eq, codePoints_of_no_lead input hlead, List.map_map]

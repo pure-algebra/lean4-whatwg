@@ -1264,11 +1264,11 @@ private theorem acceptAnswer_promiseTable {α ε : Type} (s : Writable.State α 
   intro h
   unfold Writable.acceptAnswer at h
   by_cases hp : Writable.operationPhase s kind id = some .awaiting
-  · rw [if_pos hp] at h
+  · rw [ite_eq_left hp] at h
     injection h with h
     subst h
     cases kind <;> rfl
-  · rw [if_neg hp] at h
+  · rw [ite_eq_right hp] at h
     exact absurd h (by simp)
 
 /-- The whole effect of one `notify` on the three slots the Q4 bridges read:

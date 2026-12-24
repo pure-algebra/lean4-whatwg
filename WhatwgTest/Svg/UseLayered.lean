@@ -158,8 +158,8 @@ theorem picture_clear (width : GNode → Nat) (g : Graph) : (picture width g).Cl
 /-- Two boxes whose rooms are disjoint are apart, as the check reads it. -/
 theorem apart_of_disjoint {p q : Placed} (hp : p.node.isSome = true) (hq : q.node.isSome = true)
     (h : (Boxed.box p).Disjoint (Boxed.box q)) : Laid.apart p q = true := by
-  have ep : itemH p = (BOXH : Int) := if_pos hp
-  have eq : itemH q = (BOXH : Int) := if_pos hq
+  have ep : itemH p = (BOXH : Int) := ite_eq_left hp
+  have eq : itemH q = (BOXH : Int) := ite_eq_left hq
   have h' : p.x + p.w ≤ q.x ∨ q.x + q.w ≤ p.x ∨ p.y + itemH p ≤ q.y ∨ q.y + itemH q ≤ p.y := h
   rw [ep, eq] at h'
   simp only [Laid.apart, Bool.or_eq_true, decide_eq_true_iff]

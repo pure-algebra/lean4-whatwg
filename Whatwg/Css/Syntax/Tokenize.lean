@@ -134,7 +134,7 @@ theorem wouldStartNumber_of_isDigit (c : Char) (c₂ c₃ : Option Char) (h : is
   have h₁ : c ≠ '+' := by rintro rfl; exact absurd h (by decide)
   have h₂ : c ≠ '-' := by rintro rfl; exact absurd h (by decide)
   have h₃ : c ≠ '.' := by rintro rfl; exact absurd h (by decide)
-  simp only [wouldStartNumber, Option.some.injEq, h₁, h₂, h₃, or_self, if_false, Option.any_some, h]
+  simp only [wouldStartNumber, Option.some.injEq, h₁, h₂, h₃, or_self, ite_false, Option.any_some, h]
 
 /-- `starts-a-unicode-range`: check if three code points would start a unicode-range. -/
 def wouldStartUnicodeRange (c₁ c₂ c₃ : Option Char) : Bool :=
@@ -353,7 +353,7 @@ theorem consumeNumber_length_lt (c : Char) (rest : List Char)
       grind
     by_cases hd : isDigit c = true
     · have : (consumeDigits (c :: rest)).2 = (consumeDigits rest).2 := by
-        simp only [consumeDigits, List.dropWhile_cons, hd, if_true]
+        simp only [consumeDigits, List.dropWhile_cons, hd, ite_true]
       grind
     · have hdot : c = '.' := by grind
       subst hdot

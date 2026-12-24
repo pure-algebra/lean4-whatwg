@@ -408,14 +408,14 @@ theorem Easing.settledBy.go_holds (e : Easing) (slack : Nat) : ∀ (n p : Nat),
     rw [Easing.settledBy.go] at hs
     cases Nat.decLe (e.at n - 1000).natAbs slack with
     | isTrue hn =>
-      rw [if_pos hn] at hs
+      rw [ite_eq_left hn] at hs
       cases Nat.eq_or_lt_of_le (Nat.le_of_lt_succ hp) with
       | inl e1 =>
         rw [e1]
         exact hn
       | inr hlt => exact Easing.settledBy.go_holds e slack n p hs hlt
     | isFalse hn =>
-      rw [if_neg hn] at hs
+      rw [ite_eq_right hn] at hs
       exact absurd hp (Nat.not_lt_of_le hs)
 
 /-- The stop that the search gives is the first: at the stop before it, the easing reads
@@ -428,10 +428,10 @@ theorem Easing.settledBy.go_first (e : Easing) (slack : Nat) : ∀ n : Nat,
     rw [Easing.settledBy.go] at h ⊢
     cases Nat.decLe (e.at n - 1000).natAbs slack with
     | isTrue hn =>
-      rw [if_pos hn] at h ⊢
+      rw [ite_eq_left hn] at h ⊢
       exact Easing.settledBy.go_first e slack n h
     | isFalse hn =>
-      rw [if_neg hn]
+      rw [ite_eq_right hn]
       exact hn
 
 /-- **From the stop `e.settledBy slack` on, the easing reads within `slack` of `1000`**, at

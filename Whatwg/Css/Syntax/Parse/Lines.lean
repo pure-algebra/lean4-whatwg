@@ -56,9 +56,9 @@ theorem stops_serializeAfter_append (R : List Char) (rest : List Token) :
     have ihb := ih b hrest hrun.2 fun l hl => hlast l (by rw [List.getLast?_cons_cons]; exact hl)
     rw [serializeAfter, separator, List.append_assoc, List.append_assoc]
     by_cases hc : needsComment a b = true
-    · rw [if_pos hc]
+    · rw [ite_eq_left hc]
       exact stops_comment a b _ hc
-    · rw [if_neg hc, List.nil_append]
+    · rw [ite_eq_right hc, List.nil_append]
       exact stops_text a b _ hb hab (Bool.eq_false_iff.mpr hc) hne (fun _ _ => ihb)
 
 /-- The text of a token and what is written after it, before a text that stops the last token:
@@ -82,9 +82,9 @@ theorem tokenize_serializeAfter_append (R : List Char) (rest : List Token) :
     have ihb := ih b hrest hrun.2 fun l hl => hlast l (by rw [List.getLast?_cons_cons]; exact hl)
     rw [tokenize_text a _ ha hs, serializeAfter, separator, List.append_assoc, List.append_assoc]
     by_cases hc : needsComment a b = true
-    · rw [if_pos hc]
+    · rw [ite_eq_left hc]
       exact congrArg (a :: ·) ((tokenize_comment _).trans ihb)
-    · rw [if_neg hc, List.nil_append, ihb]
+    · rw [ite_eq_right hc, List.nil_append, ihb]
       rfl
 
 /-- **The tokens of a text come back before more text**, where that text stops the last token:

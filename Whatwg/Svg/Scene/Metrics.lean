@@ -1,3 +1,5 @@
+import Whatwg.Infra.Equality
+
 /-!
 # Whatwg.Svg.Scene.Metrics
 
@@ -322,13 +324,13 @@ theorem find_clip (r : Range) (bo o : Nat × Nat) (rest : List Range) (c : Nat) 
     rw [clip]
     cases Nat.decLe (max r.1 b.1) (min r.2.1 b.2.1) with
     | isTrue h =>
-      rw [if_pos h]
+      rw [ite_eq_left h]
       show (bif covers (max r.1 b.1, min r.2.1 b.2.1, hull r.2.2 b.2.2) c then hull r.2.2 b.2.2
         else find (clip r ((r.1, r.2.1, hull r.2.2 bo) :: rest) bs) o c) = _
       rw [covers_clip, ih]
       cases covers r c <;> cases covers b c <;> rfl
     | isFalse h =>
-      rw [if_neg h, ih]
+      rw [ite_eq_right h, ih]
       cases hr : covers r c with
       | false => rfl
       | true =>

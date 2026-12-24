@@ -493,9 +493,9 @@ theorem renderIn_markup_head (s : PrintState) {node : RawNode} (h : startsMarkup
   | element name attrs children =>
     rw [renderIn_element]
     by_cases hv : voidIn s.ns name = true
-    · rw [if_pos hv]
+    · rw [ite_eq_left hv]
       exact ⟨_, rfl⟩
-    · rw [if_neg hv]
+    · rw [ite_eq_right hv]
       exact ⟨_, rfl⟩
   | comment content => exact ⟨_, renderIn_comment s content⟩
   | text content => exact Bool.noConfusion h
@@ -706,7 +706,7 @@ theorem decode_render : ∀ fuel : Nat,
         dsimp only
         rw [hspan]
         dsimp only
-        rw [if_neg (mt List.isEmpty_iff.mp hesc), unescape_escape, String.ofList_toList]
+        rw [ite_eq_right (mt List.isEmpty_iff.mp hesc), unescape_escape, String.ofList_toList]
       | comment content =>
         have hall : ∀ x ∈ content.toList, x ≠ '>' := by
           simp only [wfIn, List.all_eq_true, bne_iff_ne, ne_eq] at hwf
@@ -753,7 +753,7 @@ theorem decode_render : ∀ fuel : Nat,
         have hofList : String.ofList name.toList = name := String.ofList_toList
         by_cases hv : voidIn s.ns name = true
         · have hnil : children = [] := by
-            rw [if_pos hv] at hchildren
+            rw [ite_eq_left hv] at hchildren
             exact List.isEmpty_iff.mp hchildren
           have hinput : renderIn s (RawNode.element name attrs children) ++ rest
               = '<' :: (name.toList ++ (renderAttrs attrs ++ ('>' :: rest))) := by
@@ -770,10 +770,10 @@ theorem decode_render : ∀ fuel : Nat,
           dsimp only
           rw [afterPrefix_cons_self, afterPrefix_nil]
           dsimp only
-          rw [hofList, if_pos hv, hnil]
-        · rw [if_neg hv] at hchildren
+          rw [hofList, ite_eq_left hv, hnil]
+        · rw [ite_eq_right hv] at hchildren
           by_cases hr : rawIn s.ns name = true
-          · rw [if_pos hr] at hchildren
+          · rw [ite_eq_left hr] at hchildren
             have hstep : s.step name = ⟨s.ns.step name, true⟩ := by
               simp only [PrintState.step, hr]
             obtain ⟨hraw, hback⟩ := rawChildrenOk_facts (s.ns.step name) hchildren
@@ -799,13 +799,13 @@ theorem decode_render : ∀ fuel : Nat,
             dsimp only
             rw [afterPrefix_cons_self, afterPrefix_nil]
             dsimp only
-            rw [hofList, if_neg hv, if_pos hr]
+            rw [hofList, ite_eq_right hv, ite_eq_left hr]
             rw [hspanRaw]
             dsimp only
             rw [decodeClose_render hname]
             dsimp only
             rw [hback]
-          · rw [if_neg hr] at hchildren
+          · rw [ite_eq_right hr] at hchildren
             have hrf : rawIn s.ns name = false := Bool.eq_false_iff.mpr hr
             have hinput : renderIn s (RawNode.element name attrs children) ++ rest
                 = '<' :: (name.toList ++ (renderAttrs attrs
@@ -829,7 +829,7 @@ theorem decode_render : ∀ fuel : Nat,
             dsimp only
             rw [afterPrefix_cons_self, afterPrefix_nil]
             dsimp only
-            rw [hofList, if_neg hv, if_neg hr]
+            rw [hofList, ite_eq_right hv, ite_eq_right hr]
             rw [hkids]
             dsimp only
             rw [decodeClose_render hname]
@@ -874,7 +874,7 @@ theorem decode_render : ∀ fuel : Nat,
           rw [renderAllIn_cons, List.append_assoc]
         rw [hinput, decodeNodesIn?, afterPrefix_close_ne s hs hnode]
         dsimp only
-        rw [if_neg (by
+        rw [ite_eq_right (by
           simp only [List.isEmpty_iff]
           exact List.append_ne_nil_of_left_ne_nil (renderIn_ne_nil s hnode) _)]
         rw [hnode']

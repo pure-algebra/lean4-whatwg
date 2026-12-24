@@ -118,7 +118,7 @@ theorem ofPair?_toPair (p : SvgAttr t) : ofPair? t p.toPair.1 p.toPair.2 = some 
     rw [ofPair?, hname]
     show (if "xmlns" = "xmlns" then
       if svgNamespace = svgNamespace then some xmlns else none else _) = _
-    rw [if_pos rfl, if_pos rfl]
+    rw [ite_eq_left rfl, ite_eq_left rfl]
   | xmlnsXlink =>
     show ofPair? t "xmlns:xlink" xlinkNamespace = some xmlnsXlink
     have hname := SvgAttr.ofChars?_xmlnsXlink
@@ -127,7 +127,7 @@ theorem ofPair?_toPair (p : SvgAttr t) : ofPair? t p.toPair.1 p.toPair.2 = some 
     show (if "xmlns:xlink" = "xmlns" then _ else
       if "xmlns:xlink" = "xmlns:xlink" then
         if xlinkNamespace = xlinkNamespace then some xmlnsXlink else none else _) = _
-    rw [if_neg hne, if_pos rfl, if_pos rfl]
+    rw [ite_eq_right hne, ite_eq_left rfl, ite_eq_left rfl]
 
 /-- An attribute that reads has a value that passes the check of its name on its element. -/
 theorem valueOk_of_ofPair? {name value : String} {p : SvgAttr t}
@@ -264,7 +264,7 @@ theorem ofRaw?_toRaw (ns : Ns) : ∀ node : SvgNode, node.placed ns = true →
   | .raw (.element name attrs children) hv, h => by
     rw [placed, beq_iff_eq] at h
     rw [toRaw, ofRaw?]
-    simp only [h, dif_pos hv]
+    simp only [h, dite_eq_left hv]
   | .raw (.text content) _, h => by
     rw [placed] at h
     exact nomatch h
@@ -325,9 +325,9 @@ theorem ofRaw?_element_eq_some {ns : Ns} {name : String} {attrs : List (String �
   | html =>
     simp only [hns] at h
     obtain hv | hv := Bool.eq_false_or_eq_true (RawNode.element name attrs children).valuesAnywhere
-    · rw [dif_pos hv] at h
+    · rw [dite_eq_left hv] at h
       exact .inr ⟨rfl, hv, (Option.some.inj h).symm⟩
-    · rw [dif_neg (by rw [hv]; exact Bool.false_ne_true)] at h
+    · rw [dite_eq_right (by rw [hv]; exact Bool.false_ne_true)] at h
       exact nomatch h
 
 /-- A forest that reads has a first tree that reads and a rest that reads. -/

@@ -137,7 +137,7 @@ theorem split_sq_le (n : Nat) (h : 2 ≤ n) : (n : Rat) * (split n * split n) �
   have e : (n : Rat) * (1 / (n : Rat)) = 1 := by grind
   have h1 : ¬ n ≤ 1 := by omega
   rw [e] at hm
-  rw [split, if_neg h1]
+  rw [split, ite_eq_right h1]
   exact hm
 
 /-- **da Vinci's rule, from above**: with each share a millionth greater, the squares sum to
@@ -150,7 +150,7 @@ theorem lt_split_succ (n : Nat) (h : 2 ≤ n) :
   have e : (n : Rat) * (1 / (n : Rat)) = 1 := by grind
   have h1 : ¬ n ≤ 1 := by omega
   rw [e] at hm
-  rw [split, if_neg h1]
+  rw [split, ite_eq_right h1]
   exact hm
 
 /-! ## Settings, constants and outlines -/
@@ -336,9 +336,9 @@ theorem stepDown_move (form : Form) (reach : Rat) (a b d : Vec) :
       simp only [Vec.add_def]
       grind
     by_cases h : a.x = b.x
-    · simp only [stepDown, if_pos h, if_pos (hx.mpr h)]
+    · simp only [stepDown, ite_eq_left h, ite_eq_left (hx.mpr h)]
       exact Curve.cubics_move _ d [a, b]
-    · simp only [stepDown, if_neg h, if_neg (fun e => h (hx.mp e))]
+    · simp only [stepDown, ite_eq_right h, ite_eq_right (fun e => h (hx.mp e))]
       exact Curve.cubics_move _ d [a, b]
 
 /-- The length of an arrowhead's two strokes along the segment, in logical pixels

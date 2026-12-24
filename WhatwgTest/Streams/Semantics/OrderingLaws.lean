@@ -115,22 +115,22 @@ the queue half. -/
 
 #whatwg_freeze (@Semantics.Ordering.tick_script_empty :
   ∀ {α ε : Type} (c : Semantics.Ordering.Config α ε),
-    c.active = .script → c.writable.control = [] → Semantics.Ordering.tick c = none) axioms [propext, Quot.sound]
+    c.active = .script → c.writable.control = [] → Semantics.Ordering.tick c = none) axioms [propext]
 
 #whatwg_freeze (@Semantics.Ordering.tick_observer_empty :
   ∀ {α ε : Type} (c : Semantics.Ordering.Config α ε) (job : Semantics.Ordering.Job),
-    c.active = .observer job → c.writable.control = [] → Semantics.Ordering.tick c = none) axioms [propext, Quot.sound]
+    c.active = .observer job → c.writable.control = [] → Semantics.Ordering.tick c = none) axioms [propext]
 
 #whatwg_freeze (@Semantics.Ordering.tick_intrinsic_empty :
   ∀ {α ε : Type} (c : Semantics.Ordering.Config α ε) (job : Semantics.Ordering.Job),
     c.active = .intrinsic job → c.writable.control = [] →
       Semantics.Ordering.tick c =
-        some { c with active := .checkpoint, trace := c.trace ++ [.jobFinished job] }) axioms [propext, Quot.sound]
+        some { c with active := .checkpoint, trace := c.trace ++ [.jobFinished job] }) axioms [propext]
 
 #whatwg_freeze (@Semantics.Ordering.tick_nonempty_foreign :
   ∀ {α ε : Type} (c : Semantics.Ordering.Config α ε),
     c.writable.control ≠ [] → Writable.externalFrontier c.writable = true →
-      Semantics.Ordering.tick c = none) axioms [propext, Quot.sound]
+      Semantics.Ordering.tick c = none) axioms [propext]
 
 /-! ## [A] The `decide` admission equations -/
 
@@ -170,18 +170,18 @@ the queue half. -/
     Semantics.Ordering.Step c d t ↔
       (match d with
         | none => Semantics.Ordering.tick c
-        | some decision => Semantics.Ordering.decide c decision) = some t) axioms [propext, Quot.sound]
+        | some decision => Semantics.Ordering.decide c decision) = some t) axioms [propext]
 
 #whatwg_freeze (@Semantics.Ordering.reaches_append :
   ∀ {α ε : Type} {c mid t : Semantics.Ordering.Config α ε}
     {left right : List (Option (Semantics.Ordering.Decision α ε))},
     Semantics.Ordering.Reaches c left mid → Semantics.Ordering.Reaches mid right t →
-      Semantics.Ordering.Reaches c (left ++ right) t) axioms [propext, Quot.sound]
+      Semantics.Ordering.Reaches c (left ++ right) t) axioms [propext]
 
 #whatwg_freeze (@Semantics.Ordering.episodePrefix_reaches :
   ∀ {α ε : Type} {c t : Semantics.Ordering.Config α ε}
     {labels : List (Option (Semantics.Ordering.Decision α ε))},
-    Semantics.Ordering.EpisodePrefix c labels t → Semantics.Ordering.Reaches c labels t) axioms [propext, Quot.sound]
+    Semantics.Ordering.EpisodePrefix c labels t → Semantics.Ordering.Reaches c labels t) axioms [propext]
 
 /-! ## [A] The trace filter -/
 
@@ -414,17 +414,17 @@ queue alone for the same kind of reason. -/
 
 #whatwg_freeze (@Semantics.Ordering.normalized_iff :
   ∀ {α ε : Type} (c : Semantics.Ordering.Config α ε),
-    Semantics.Ordering.Normalized c ↔ Semantics.Ordering.tick c = none) axioms [propext, Quot.sound]
+    Semantics.Ordering.Normalized c ↔ Semantics.Ordering.tick c = none) axioms [propext]
 
 #whatwg_freeze (@Semantics.Ordering.step_deterministic :
   ∀ {α ε : Type} {c t u : Semantics.Ordering.Config α ε}
     {d : Option (Semantics.Ordering.Decision α ε)},
-    Semantics.Ordering.Step c d t → Semantics.Ordering.Step c d u → t = u) axioms [propext, Quot.sound]
+    Semantics.Ordering.Step c d t → Semantics.Ordering.Step c d u → t = u) axioms [propext]
 
 #whatwg_freeze (@Semantics.Ordering.tick_decide_exclusive :
   ∀ {α ε : Type} {c t : Semantics.Ordering.Config α ε}
     (d : Semantics.Ordering.Decision α ε),
-    Semantics.Ordering.tick c = some t → Semantics.Ordering.decide c d = none) axioms [propext, Quot.sound]
+    Semantics.Ordering.tick c = some t → Semantics.Ordering.decide c d = none) axioms [propext]
 
 #whatwg_freeze (@Semantics.Ordering.step_owner :
   ∀ {α ε : Type} {c t : Semantics.Ordering.Config α ε}
@@ -464,14 +464,14 @@ mentions `c.jobs` has to be restated. -/
     Semantics.Ordering.Reaches c left t → Semantics.Ordering.Reaches c right u →
       Semantics.Ordering.externalWord left = Semantics.Ordering.externalWord right →
       (∃ n : Nat, Semantics.Ordering.Reaches t (List.replicate n none) u) ∨
-        (∃ n : Nat, Semantics.Ordering.Reaches u (List.replicate n none) t)) axioms [propext, Quot.sound]
+        (∃ n : Nat, Semantics.Ordering.Reaches u (List.replicate n none) t)) axioms [propext]
 
 #whatwg_freeze (@Semantics.Ordering.fixed_external_word_normalized_unique :
   ∀ {α ε : Type} {c t u : Semantics.Ordering.Config α ε}
     {left right : List (Option (Semantics.Ordering.Decision α ε))},
     Semantics.Ordering.Reaches c left t → Semantics.Ordering.Reaches c right u →
       Semantics.Ordering.externalWord left = Semantics.Ordering.externalWord right →
-      Semantics.Ordering.Normalized t → Semantics.Ordering.Normalized u → t = u) axioms [propext, Quot.sound]
+      Semantics.Ordering.Normalized t → Semantics.Ordering.Normalized u → t = u) axioms [propext]
 
 /-! ## Q4-owned bridging receipts
 
@@ -520,7 +520,7 @@ a serial where this one takes the whole token, and `observer` is landed as
     Semantics.Ordering.lookup c p =
       (if c.owner = p.owner then
         Whatwg.Ecma262.Promise.Table.get (Writable.promiseTable c.writable) p.cell
-       else none)) axioms [propext, Quot.sound]
+       else none)) axioms [propext]
 
 /-! Registration lookup is `Reactions.get` at the fulfil list. -/
 #whatwg_freeze (@Semantics.Ordering.lookupRegistration_bridge :
@@ -563,7 +563,7 @@ a serial where this one takes the whole token, and `observer` is landed as
       (Semantics.Ordering.register c p callback).map Semantics.Ordering.reactions =
         ((Whatwg.WebIdl.Promise.react (Writable.promiseTable c.writable)
           (Semantics.Ordering.reactions c) Whatwg.Ecma262.Jobs.Queue.empty
-          p.cell (some callback) none).map (fun x => x.2.1))) axioms [propext, Quot.sound]
+          p.cell (some callback) none).map (fun x => x.2.1))) axioms [propext]
 
 /-! ## [Q4-owned] The reaction half of `notifySettled`, and the two cursors
 

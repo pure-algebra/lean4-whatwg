@@ -298,11 +298,11 @@ change. -/
     (job : Whatwg.Streams.Writable.SinkJob α ε)
     (jobs : List (Whatwg.Streams.Writable.SinkJob α ε)),
     Whatwg.Streams.Writable.tick { s with control := [], jobs := job :: jobs } =
-      some { s with control := [.react job], jobs := jobs }) axioms [propext, Quot.sound]
+      some { s with control := [.react job], jobs := jobs }) axioms [propext]
 
 #whatwg_freeze (@Whatwg.Streams.Writable.tick_no_job :
   ∀ {α ε : Type} (s : Whatwg.Streams.Writable.State α ε),
-    s.control = [] → s.jobs = [] → Whatwg.Streams.Writable.tick s = none) axioms [propext, Quot.sound]
+    s.control = [] → s.jobs = [] → Whatwg.Streams.Writable.tick s = none) axioms [propext]
 
 #whatwg_freeze (@Whatwg.Streams.Transform.tick_job_fifo :
   ∀ {α β ε : Type} (s : Whatwg.Streams.Transform.State α β ε)
@@ -319,7 +319,7 @@ change. -/
 
 #whatwg_freeze (@Whatwg.Streams.Readable.runPullJob_suspended :
   ∀ {α ε : Type} (s : Whatwg.Streams.Readable.State α ε),
-    s.frames ≠ [] → Whatwg.Streams.Readable.runPullJob s = none) axioms [propext, Quot.sound]
+    s.frames ≠ [] → Whatwg.Streams.Readable.runPullJob s = none) axioms [propext]
 
 #whatwg_freeze (@Whatwg.Streams.Readable.runPullJob_empty :
   ∀ {α ε : Type} (s : Whatwg.Streams.Readable.State α ε),
@@ -384,12 +384,12 @@ land now and the operation-level generalization is deferred with that reason. -/
       Whatwg.Ecma262.Promise.Table.mk
         (s.promises.map (fun p =>
           (p.1, Whatwg.Ecma262.Promise.Cell.mk p.2 (decide (p.1 ∈ s.handled)))))
-        s.nextPromise) axioms [propext, Quot.sound]
+        s.nextPromise) axioms [propext]
 
 #whatwg_freeze (@Whatwg.Streams.Writable.lookupPromise_bridge :
   ∀ {α ε : Type} (s : Whatwg.Streams.Writable.State α ε) (id : Nat),
     Whatwg.Streams.Writable.lookupPromise s id =
-      Whatwg.Ecma262.Promise.Table.get (Whatwg.Streams.Writable.promiseTable s) id) axioms [propext, Quot.sound]
+      Whatwg.Ecma262.Promise.Table.get (Whatwg.Streams.Writable.promiseTable s) id) axioms [propext]
 
 #whatwg_freeze (@Whatwg.Streams.Writable.freshPromise_bridge :
   ∀ {α ε : Type} (s : Whatwg.Streams.Writable.State α ε)
@@ -416,7 +416,7 @@ the identity list wherever the cell exists. -/
   ∀ {α ε : Type} (s : Whatwg.Streams.Writable.State α ε) (id : Nat),
     (Whatwg.Ecma262.Promise.Table.getCell (Whatwg.Streams.Writable.promiseTable s) id).map
         Whatwg.Ecma262.Promise.Cell.handled =
-      (Whatwg.Streams.Writable.lookupPromise s id).map (fun _ => decide (id ∈ s.handled))) axioms [propext, Quot.sound]
+      (Whatwg.Streams.Writable.lookupPromise s id).map (fun _ => decide (id ∈ s.handled))) axioms [propext]
 
 #whatwg_freeze (@Whatwg.Streams.Readable.readTable_eq :
   ∀ {α ε : Type} (s : Whatwg.Streams.Readable.State α ε),
@@ -469,7 +469,7 @@ lemmas below are that reduction; `tick_job_fifo`, `tick_no_job` and the three
     s.control = [] →
       Whatwg.Streams.Writable.tick s =
         (Whatwg.Ecma262.Jobs.Queue.dequeue (Whatwg.Streams.Writable.jobQueue s)).map
-          (fun p => { s with control := [.react p.1], jobs := p.2.pending })) axioms [propext, Quot.sound]
+          (fun p => { s with control := [.react p.1], jobs := p.2.pending })) axioms [propext]
 
 /-! `E-49`. Mask M2. -/
 #whatwg_freeze (@Whatwg.Streams.Readable.runPullJob_dequeue_bridge :
@@ -592,7 +592,7 @@ the short-circuit but not the returned promise. -/
         Whatwg.WebIdl.Promise.allSettled (Whatwg.Streams.Writable.promiseTable w)
           (ls.filterMap (fun l => match l.write with
             | .submitted _ request => some request
-            | _ => none))) axioms [propext, Quot.sound]
+            | _ => none))) axioms [propext]
 
 #whatwg_freeze (@Whatwg.Streams.Piping.writesSettled_bridge :
   ∀ {α ε : Type} (s : Whatwg.Streams.Piping.Snapshot α ε),

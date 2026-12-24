@@ -193,7 +193,7 @@ theorem Vec.one_le_normSq_unit (v : Vec) (places : Nat) (h : v.norm places ≠ 0
   have hle := rat_div_le_div (Rat.mul_pos hpos hpos) (v.norm_mul_self_le places)
   have e1 : v.norm places * v.norm places / (v.norm places * v.norm places) = 1 := by grind
   have e2 : (v.unit places).normSq = v.normSq / (v.norm places * v.norm places) := by
-    simp only [Vec.unit, if_neg h, Vec.normSq, Vec.dot, Vec.scale]
+    simp only [Vec.unit, ite_eq_right h, Vec.normSq, Vec.dot, Vec.scale]
     grind
   rw [e1] at hle
   rw [e2]
@@ -210,7 +210,7 @@ theorem Vec.normSq_unit_lt (v : Vec) (places : Nat) (h : v.norm places ≠ 0) :
   have hc := ratTen_pow_ne places
   have hlt := rat_div_lt_div (Rat.mul_pos hpos hpos) (lt_sqrtDown_succ v.normSq places)
   have e2 : (v.unit places).normSq = v.normSq / (v.norm places * v.norm places) := by
-    simp only [Vec.unit, if_neg h, Vec.normSq, Vec.dot, Vec.scale]
+    simp only [Vec.unit, ite_eq_right h, Vec.normSq, Vec.dot, Vec.scale]
     grind
   have hn : sqrtDown v.normSq places = v.norm places := rfl
   rw [hn, ← e2] at hlt

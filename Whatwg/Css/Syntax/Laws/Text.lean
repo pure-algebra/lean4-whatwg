@@ -65,13 +65,13 @@ theorem consumeToken_delim_numberSign (r : List Char) (hs : nameStops r = true) 
     consumeToken ('#' :: r) = some (.delim '#', r) := by
   obtain ⟨h₀, h₁⟩ := nameStops_facts hs
   rw [consumeToken_numberSign]
-  simp only [h₀, h₁, Bool.false_eq_true, or_self, if_false]
+  simp only [h₀, h₁, Bool.false_eq_true, or_self, ite_false]
 
 theorem consumeToken_delim_plus (r : List Char)
     (hs : wouldStartNumber (some '+') r[0]? r[1]? = false) :
     consumeToken ('+' :: r) = some (.delim '+', r) := by
   rw [consumeToken_plus]
-  simp only [hs, Bool.false_eq_true, if_false]
+  simp only [hs, Bool.false_eq_true, ite_false]
 
 theorem consumeToken_delim_minus (r : List Char)
     (h₁ : wouldStartNumber (some '-') r[0]? r[1]? = false)
@@ -79,25 +79,25 @@ theorem consumeToken_delim_minus (r : List Char)
     (h₃ : wouldStartIdentSequence (some '-') r[0]? r[1]? = false) :
     consumeToken ('-' :: r) = some (.delim '-', r) := by
   rw [consumeToken_minus]
-  simp only [h₁, Bool.false_eq_true, if_false, h₂, h₃]
+  simp only [h₁, Bool.false_eq_true, ite_false, h₂, h₃]
 
 theorem consumeToken_delim_fullStop (r : List Char)
     (hs : wouldStartNumber (some '.') r[0]? r[1]? = false) :
     consumeToken ('.' :: r) = some (.delim '.', r) := by
   rw [consumeToken_fullStop]
-  simp only [hs, Bool.false_eq_true, if_false]
+  simp only [hs, Bool.false_eq_true, ite_false]
 
 theorem consumeToken_delim_lessThan (r : List Char)
     (hs : ¬(r[0]? = some '!' ∧ r[1]? = some '-' ∧ r[2]? = some '-')) :
     consumeToken ('<' :: r) = some (.delim '<', r) := by
   rw [consumeToken_lessThan]
-  simp only [hs, if_false]
+  simp only [hs, ite_false]
 
 theorem consumeToken_delim_at (r : List Char)
     (hs : wouldStartIdentSequence r[0]? r[1]? r[2]? = false) :
     consumeToken ('@' :: r) = some (.delim '@', r) := by
   rw [consumeToken_at]
-  simp only [hs, Bool.false_eq_true, if_false]
+  simp only [hs, Bool.false_eq_true, ite_false]
 
 /-- A reverse solidus and a newline before whitespace: the delimiter, and the newline is part
 of the whitespace that follows. -/
@@ -142,14 +142,14 @@ theorem consumeToken_delim_other (c : Char) (r : List Char) (hd : isDelimiter c 
   have hu : ¬(c = 'U' ∨ c = 'u') := by
     rintro (rfl | rfl) <;> exact absurd hstart (by decide)
   rw [consumeToken_of_not_named c r false hw hn h₈]
-  simp only [hdigit, Bool.false_eq_true, if_false, hu, hstart]
+  simp only [hdigit, Bool.false_eq_true, ite_false, hu, hstart]
 
 /-! ## Bad strings and units -/
 
 theorem consumeStringValue_newline (ending c : Char) (rest : List Char) (hc : isNewline c = true)
     (hne : c ≠ ending) : consumeStringValue ending (c :: rest) = (none, c :: rest) := by
   rw [consumeStringValue.eq_def]
-  simp only [hne, if_false, hc, if_true]
+  simp only [hne, ite_false, hc, ite_true]
 
 /-- A quotation mark and a newline before whitespace: the bad string, and the newline is part
 of the whitespace that follows. -/
@@ -170,7 +170,7 @@ theorem serializeUnit_of_isPlainIdentifier (unit : List Char) (hu : isPlainIdent
   | nil => rfl
   | cons c rest =>
     rw [serializeUnit]
-    simp only [hexp, Bool.false_eq_true, if_false]
+    simp only [hexp, Bool.false_eq_true, ite_false]
     exact serializeIdentifier_of_isPlainIdentifier _ hu
 
 /-! ## A token comes back -/
@@ -249,7 +249,7 @@ theorem tokenize_text (a : Token) (r : List Char) (ha : a.writable = true)
       simp only [Bool.not_eq_true', beq_eq_false_iff_ne, ne_eq] at hs'
       exact tokenize_of_some (consumeToken_solidus r false hs')
     · refine tokenize_of_some ?_
-      rw [Token.text, if_neg h₇]
+      rw [Token.text, ite_eq_right h₇]
       exact consumeToken_delim_other c r ha h₁ h₂ h₃ h₄ h₅ h₆ h₇ h₈
   | number n flag =>
     simp only [Token.stops, Bool.and_eq_true, Bool.not_eq_true', Bool.and_eq_false_imp, beq_iff_eq,

@@ -1,3 +1,5 @@
+import Whatwg.Infra.Equality
+
 
 /-!
 # Whatwg.Svg.Scene.Layers
@@ -190,9 +192,9 @@ private theorem le_foldl (r : Reading ε ν) (y : ν → Int) (v : ν) : ∀ (l 
     rw [List.foldl_cons]
     refine Int.le_trans ?_ (le_foldl r y v l _)
     by_cases hv : r.dst e = v
-    · rw [if_pos hv]
+    · rw [ite_eq_left hv]
       exact Int.le_max_left _ _
-    · rw [if_neg hv]
+    · rw [ite_eq_right hv]
       exact Int.le_refl _
 
 /-- The fold of `relax` is at least the term of each link into the thing. -/
@@ -206,7 +208,7 @@ private theorem term_le_foldl (r : Reading ε ν) (y : ν → Int) {v : ν} {e :
     cases List.mem_cons.mp he with
     | inl hd =>
       refine Int.le_trans ?_ (le_foldl r y v l _)
-      rw [← hd, if_pos hv]
+      rw [← hd, ite_eq_left hv]
       exact Int.le_max_right _ _
     | inr hl => exact term_le_foldl r y hv l _ hl
 
@@ -220,10 +222,10 @@ private theorem foldl_le (r : Reading ε ν) (y : ν → Int) (v : ν) (b : Int)
     rw [List.foldl_cons]
     refine foldl_le r y v b l _ ?_ fun d hd => h d (List.mem_cons_of_mem e hd)
     by_cases hv : r.dst e = v
-    · rw [if_pos hv]
+    · rw [ite_eq_left hv]
       have ht := h e List.mem_cons_self hv
       omega
-    · rw [if_neg hv]
+    · rw [ite_eq_right hv]
       exact hm
 
 /-- The fold of `relax` from places that are all `d` later, begun `d` later, ends `d` later. -/
@@ -235,12 +237,12 @@ private theorem foldl_move (r : Reading ε ν) (y y' : ν → Int) (d : Int) (v 
   | e :: l, m => by
     rw [List.foldl_cons, List.foldl_cons]
     by_cases hv : r.dst e = v
-    · rw [if_pos hv, if_pos hv, hy (r.src e)]
+    · rw [ite_eq_left hv, ite_eq_left hv, hy (r.src e)]
       have key : max (m + d) (y (r.src e) + d + r.sep e) = max m (y (r.src e) + r.sep e) + d := by
         omega
       rw [key]
       exact foldl_move r y y' d v hy l _
-    · rw [if_neg hv, if_neg hv]
+    · rw [ite_eq_right hv, ite_eq_right hv]
       exact foldl_move r y y' d v hy l m
 
 /-- No thing is placed before the start. -/
@@ -275,7 +277,7 @@ theorem along_of_not_mem (r : Reading ε ν) (links : List ε) (start : Int) :
     have hw : v ≠ w := fun e => hv (e ▸ List.mem_cons_self)
     have hws : v ∉ ws := fun h => hv (List.mem_cons_of_mem w h)
     rw [along_cons, along_of_not_mem r links start ws _ v hws]
-    exact if_neg hw
+    exact ite_eq_right hw
 
 /-- Two orders in a row: the places along the first, and then along the second. -/
 theorem along_append (r : Reading ε ν) (links : List ε) (start : Int) :
@@ -292,9 +294,9 @@ private theorem start_le_along (r : Reading ε ν) (links : List ε) (start : In
     rw [along_cons]
     refine start_le_along r links start vs _ (fun j => ?_) k
     by_cases hj : j = v
-    · rw [if_pos hj]
+    · rw [ite_eq_left hj]
       exact start_le_relax r links y start v
-    · rw [if_neg hj]
+    · rw [ite_eq_right hj]
       exact hy j
 
 /-- Places that are all no later than places that meet every link stay so along an order. -/
@@ -306,13 +308,13 @@ private theorem along_le (r : Reading ε ν) (links : List ε) (start : Int) (z 
     rw [along_cons]
     refine along_le r links start z hs hz vs _ (fun j => ?_) k
     by_cases hj : j = v
-    · rw [if_pos hj, hj]
+    · rw [ite_eq_left hj, hj]
       refine relax_le r (hs v) fun e he hd => ?_
       have h1 := hy (r.src e)
       have h2 := hz e he
       rw [hd] at h2
       omega
-    · rw [if_neg hj]
+    · rw [ite_eq_right hj]
       exact hy j
 
 /-- Places that are all `d` later, along an order from a start `d` later, are all `d` later. -/
@@ -324,9 +326,9 @@ private theorem along_move (r : Reading ε ν) (links : List ε) (start d : Int)
     rw [along_cons, along_cons]
     refine along_move r links start d vs _ _ (fun j => ?_) k
     by_cases hj : j = v
-    · rw [if_pos hj, if_pos hj]
+    · rw [ite_eq_left hj, ite_eq_left hj]
       exact foldl_move r y y' d v hy links start
-    · rw [if_neg hj, if_neg hj]
+    · rw [ite_eq_right hj, ite_eq_right hj]
       exact hy j
 
 /-! ## The layers -/
@@ -354,7 +356,7 @@ theorem heights_meets {r : Reading ε ν} {links : List ε} {order : List ν}
     exact h1
   have hs : r.src e ∈ order.take j := by
     apply List.mem_of_getElem? (i := i)
-    rw [List.getElem?_take, if_pos hij, hi]
+    rw [List.getElem?_take, ite_eq_left hij, hi]
   have nd := h.1
   rw [hsplit] at nd
   have nd' := List.nodup_append.mp nd
@@ -367,13 +369,13 @@ theorem heights_meets {r : Reading ε ν} {links : List ε} {order : List ν}
     show along r links start order (fun _ => start) (r.src e) = _
     rw [hsplit, along_append, along_cons, along_of_not_mem r links start _ _ _ hsr,
       ← hsplit]
-    exact if_neg hne
+    exact ite_eq_right hne
   have e2 : heights r links start order (r.dst e) =
       relax r links (along r links start (order.take j) fun _ => start) start (r.dst e) := by
     show along r links start order (fun _ => start) (r.dst e) = _
     rw [hsplit, along_append, along_cons, along_of_not_mem r links start _ _ _ hdr,
       ← hsplit]
-    exact if_pos rfl
+    exact ite_eq_left rfl
   rw [e1, e2]
   exact term_le_relax r _ start he
 
@@ -451,14 +453,14 @@ private theorem before_places : ∀ (order : List ν) (a b : ν), before order a
   | x :: xs, a, b, h => by
     rw [before] at h
     by_cases hb : x = b
-    · rw [if_pos hb] at h
+    · rw [ite_eq_left hb] at h
       exact nomatch h
-    · rw [if_neg hb] at h
+    · rw [ite_eq_right hb] at h
       by_cases ha : x = a
-      · rw [if_pos ha] at h
+      · rw [ite_eq_left ha] at h
         obtain ⟨j, hj⟩ := List.mem_iff_getElem?.mp (of_decide_eq_true h)
         exact ⟨0, j + 1, Nat.succ_pos j, congrArg some ha, hj⟩
-      · rw [if_neg ha] at h
+      · rw [ite_eq_right ha] at h
         obtain ⟨i, j, hij, hi, hj⟩ := before_places xs a b h
         exact ⟨i + 1, j + 1, Nat.succ_lt_succ hij, hi, hj⟩
 
@@ -474,16 +476,16 @@ private theorem before_of_places : ∀ (order : List ν) (a b : ν), order.Nodup
     | succ j =>
       have hbm : b ∈ xs := List.mem_of_getElem? hj
       have hxb : x ≠ b := fun e => nd'.1 (e ▸ hbm)
-      rw [before, if_neg hxb]
+      rw [before, ite_eq_right hxb]
       cases i with
       | zero =>
         have hxa : x = a := Option.some.inj hi
-        rw [if_pos hxa]
+        rw [ite_eq_left hxa]
         exact decide_eq_true hbm
       | succ i =>
         have ham : a ∈ xs := List.mem_of_getElem? hi
         have hxa : x ≠ a := fun e => nd'.1 (e ▸ ham)
-        rw [if_neg hxa]
+        rw [ite_eq_right hxa]
         exact before_of_places xs a b nd'.2 i j (Nat.lt_of_succ_lt_succ hij) hi hj
 
 /-- **The test is exact**: `serves` answers yes exactly for an order that serves the links. -/

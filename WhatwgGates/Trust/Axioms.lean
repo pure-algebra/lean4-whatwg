@@ -27,7 +27,7 @@ def ceilingText (separator : String) (ceiling : List Name) : String :=
 /-- The three compiler-trust axioms. With `sorryAx` they are the axioms no
 audited constant may reach, and the trust-token pass refuses all four by name. -/
 def forbiddenTrustAxioms : List Name :=
-  [``Lean.ofReduceBool, ``Lean.ofReduceNat, ``Lean.trustCompiler]
+  [`Lean.ofReduceBool, `Lean.ofReduceNat, `Lean.trustCompiler]
 
 /-- Axioms no audited constant may reach. -/
 def forbiddenAxioms : List Name :=

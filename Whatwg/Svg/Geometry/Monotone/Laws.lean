@@ -274,13 +274,13 @@ theorem bound_steffen {σ s m : Rat} (hσ : σ = 1 ∨ σ = -1) (hm0 : 0 ≤ m) 
     Bound s ((σ + sign s) * m) := by
   unfold Bound
   by_cases hs : s < 0
-  · have e1 : sign s = -1 := if_pos hs
-    have e2 : size s = -s := if_pos hs
+  · have e1 : sign s = -1 := ite_eq_left hs
+    have e2 : size s = -s := ite_eq_left hs
     rw [e1]
     rw [e2] at hm
     rcases hσ with rfl | rfl <;> grind
-  · have e1 : sign s = 1 := if_neg hs
-    have e2 : size s = s := if_neg hs
+  · have e1 : sign s = 1 := ite_eq_right hs
+    have e2 : size s = s := ite_eq_right hs
     rw [e1]
     rw [e2] at hm
     rcases hσ with rfl | rfl <;> grind
@@ -299,30 +299,30 @@ theorem slope3_tame (p0 p1 p2 : Vec) :
   generalize p1.y - p0.y = d
   generalize p2.y - p1.y = e
   by_cases ha0 : a = 0
-  · rw [if_pos ha0]
+  · rw [ite_eq_left ha0]
     by_cases hz : b = 0 ∨ d = 0
-    · rw [if_pos hz]
+    · rw [ite_eq_left hz]
       exact ⟨tame_zero a d, tame_zero b e⟩
-    · rw [if_neg hz]
+    · rw [ite_eq_right hz]
       have hb0 : b ≠ 0 := fun h => hz (Or.inl h)
       have t := tame_of_bound (h := b)
         (bound_steffen (upright_cases d b) (size_nonneg (e / b)) Rat.le_refl)
       rw [run_mul_slope hb0] at t
       rw [ha0]
       exact ⟨tame_upright d _, t⟩
-  · rw [if_neg ha0]
+  · rw [ite_eq_right ha0]
     by_cases hb0 : b = 0
-    · rw [if_pos hb0]
+    · rw [ite_eq_left hb0]
       by_cases he : e = 0
-      · rw [if_pos he]
+      · rw [ite_eq_left he]
         exact ⟨tame_zero a d, tame_zero b e⟩
-      · rw [if_neg he]
+      · rw [ite_eq_right he]
         have t := tame_of_bound (h := a)
           (bound_steffen (upright_cases e a) (size_nonneg (d / a)) Rat.le_refl)
         rw [run_mul_slope ha0, Rat.add_comm] at t
         rw [hb0]
         exact ⟨t, tame_upright e _⟩
-    · rw [if_neg hb0]
+    · rw [ite_eq_right hb0]
       have s0 := size_nonneg (d / a)
       have s1 := size_nonneg (e / b)
       have both : ∀ M : Rat, 0 ≤ M → M ≤ size (d / a) → M ≤ size (e / b) →
@@ -334,13 +334,13 @@ theorem slope3_tame (p0 p1 p2 : Vec) :
         rw [run_mul_slope hb0] at t1
         exact ⟨t0, t1⟩
       by_cases hsum : a + b = 0
-      · rw [if_pos hsum]
+      · rw [ite_eq_left hsum]
         by_cases hde : d + e = 0
-        · rw [if_pos hde]
+        · rw [ite_eq_left hde]
           exact ⟨tame_zero a d, tame_zero b e⟩
-        · rw [if_neg hde]
+        · rw [ite_eq_right hde]
           exact both _ (by grind) (by grind) (by grind)
-      · rw [if_neg hsum]
+      · rw [ite_eq_right hsum]
         have hq : 0 ≤ size ((d / a * b + e / b * a) / (a + b)) / 2 := by
           have hp := size_nonneg ((d / a * b + e / b * a) / (a + b))
           grind
@@ -355,9 +355,9 @@ theorem slope2_tame {p0 p1 : Vec} {t : Rat} (h : Tame (p1.x - p0.x) (p1.y - p0.y
   generalize p1.x - p0.x = a at h ⊢
   generalize p1.y - p0.y = d at h ⊢
   by_cases ha : a = 0
-  · rw [if_pos ha]
+  · rw [ite_eq_left ha]
     exact h
-  · rw [if_neg ha]
+  · rw [ite_eq_right ha]
     have e : a * ((3 * d / a - t) / 2) = (3 * d - a * t) / 2 := by grind
     simp only [Tame] at h ⊢
     rw [e]
@@ -642,9 +642,9 @@ theorem distinct_move (d : Vec) : ∀ l : List Vec,
         else (a + d) :: distinct ((b + d) :: rest.map fun p => p + d)) =
       (if a = b then distinct (b :: rest) else a :: distinct (b :: rest)).map fun p => p + d
     by_cases hab : a = b
-    · rw [if_pos hab, if_pos (congrArg (fun p => p + d) hab)]
+    · rw [ite_eq_left hab, ite_eq_left (congrArg (fun p => p + d) hab)]
       exact ih
-    · rw [if_neg hab, if_neg fun e => hab (add_right_cancel e)]
+    · rw [ite_eq_right hab, ite_eq_right fun e => hab (add_right_cancel e)]
       exact congrArg (List.cons (a + d)) ih
 
 end Monotone

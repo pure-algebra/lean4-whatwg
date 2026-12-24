@@ -224,7 +224,7 @@ theorem rootAt_mono (k : Nat) (dataLo dataHi : Int) {lo hi : Int} (h : lo ≤ hi
     (hab : a ≤ b) : rootAt k dataLo dataHi lo hi a ≤ rootAt k dataLo dataHi lo hi b := by
   have hw := share_width_mono k (hi - lo).natAbs dataLo dataHi hab
   unfold rootAt
-  rw [if_pos h, if_pos h]
+  rw [ite_eq_left h, ite_eq_left h]
   omega
 
 /-- On a root that falls, a greater value is drawn no longer. -/
@@ -233,10 +233,10 @@ theorem rootAt_anti (k : Nat) (dataLo dataHi : Int) {lo hi : Int} (h : hi ≤ lo
   have hw := share_width_mono k (hi - lo).natAbs dataLo dataHi hab
   unfold rootAt
   rcases Int.lt_or_le hi lo with hlt | hle
-  · rw [if_neg (Int.not_le.mpr hlt), if_neg (Int.not_le.mpr hlt)]
+  · rw [ite_eq_right (Int.not_le.mpr hlt), ite_eq_right (Int.not_le.mpr hlt)]
     omega
   · have e : (hi - lo).natAbs = 0 := by omega
-    rw [if_pos hle, if_pos hle, e, width_trunk_zero, width_trunk_zero]
+    rw [ite_eq_left hle, ite_eq_left hle, e, width_trunk_zero, width_trunk_zero]
     exact Int.le_refl _
 
 /-! ## A logarithm -/
@@ -280,12 +280,12 @@ theorem stepsAt_mem : ∀ (ls : List (Int × Int)) (cur v : Int),
     show (if t ≤ v then stepsAt rest l v else cur) = cur ∨
       (if t ≤ v then stepsAt rest l v else cur) ∈ l :: rest.map Prod.snd
     rcases Decidable.em (t ≤ v) with h | h
-    · rw [if_pos h]
+    · rw [ite_eq_left h]
       rcases stepsAt_mem rest l v with e | m
       · rw [e]
         exact Or.inr List.mem_cons_self
       · exact Or.inr (List.mem_cons_of_mem l m)
-    · rw [if_neg h]
+    · rw [ite_eq_right h]
       exact Or.inl rfl
 
 /-- **The levels of two values stand as the levels do.** Let `R` hold of each number with
@@ -301,16 +301,16 @@ theorem stepsAt_rel (R : Int → Int → Prop) (hr : ∀ x, R x x) :
       List.pairwise_cons.mp hp
     show R (if t ≤ a then stepsAt rest l a else cur) (if t ≤ b then stepsAt rest l b else cur)
     rcases Decidable.em (t ≤ a) with h | h
-    · rw [if_pos h, if_pos (Int.le_trans h hab)]
+    · rw [ite_eq_left h, ite_eq_left (Int.le_trans h hab)]
       exact stepsAt_rel R hr rest l hp'.2 a b hab
-    · rw [if_neg h]
+    · rw [ite_eq_right h]
       rcases Decidable.em (t ≤ b) with h2 | h2
-      · rw [if_pos h2]
+      · rw [ite_eq_left h2]
         rcases stepsAt_mem rest l b with e | m
         · rw [e]
           exact hp'.1 l List.mem_cons_self
         · exact hp'.1 _ (List.mem_cons_of_mem l m)
-      · rw [if_neg h2]
+      · rw [ite_eq_right h2]
         exact hr cur
 
 end Scale
@@ -498,9 +498,9 @@ theorem fromZero_at (s : Scale) (h : s.fromZero = true) : s.at 0 = 0 := by
     unfold rootAt
     rw [hw]
     rcases Decidable.em ((0 : Int) ≤ hi) with hh | hh
-    · rw [if_pos hh]
+    · rw [ite_eq_left hh]
       rfl
-    · rw [if_neg hh]
+    · rw [ite_eq_right hh]
       rfl
   | log2 dataLo dataHi lo hi => exact nomatch h
   | steps base levels => exact beq_iff_eq.mp h
@@ -542,7 +542,7 @@ power of the whole length, to one unit of length (`rootDown_pow_le`, `lt_rootDow
 theorem root_rising (k : Nat) (dataLo dataHi lo hi v : Int) (h : lo ≤ hi) :
     (Scale.root k dataLo dataHi lo hi).at v =
       lo + ((share dataLo dataHi v).width k (hi - lo).natAbs : Nat) :=
-  if_pos h
+  ite_eq_left h
 
 /-- **A doubling is one step, of the same length each time.** Let a `log2` scale have a whole
 number `u` of units of length for each doubling of its range. Then twice a value of the range

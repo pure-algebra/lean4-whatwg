@@ -334,7 +334,7 @@ theorem consumeDeclaration_tokens {nested : Bool} {d : Declaration}
       cases hb
   rw [Declaration.tokens_append, consumeDeclaration_of_colon, hgather]
   dsimp only
-  rw [hsteps.1, hsteps.2, if_neg hnot]
+  rw [hsteps.1, hsteps.2, ite_eq_right hnot]
 
 /-- **Parsing the tokens of a readable declaration gives the declaration.** -/
 theorem parseDeclaration_tokens {d : Declaration} (h : d.readable false = true) :
@@ -353,14 +353,14 @@ theorem consumeStyleAttribute_nil : consumeStyleAttribute [] = [] := by
 theorem consumeStyleAttribute_discard {token : Token} (rest : List Token)
     (h : token = .whitespace ∨ token = .semicolon) :
     consumeStyleAttribute (token :: rest) = consumeStyleAttribute rest := by
-  rw [consumeStyleAttribute, if_pos h]
+  rw [consumeStyleAttribute, ite_eq_left h]
 
 /-- At an ident token a declaration is consumed, and appended where one is returned. -/
 theorem consumeStyleAttribute_ident (name : List Char) (rest : List Token) :
     consumeStyleAttribute (.ident name :: rest) =
       (consumeDeclaration false (.ident name :: rest)).1.toList ++
         consumeStyleAttribute (consumeDeclaration false (.ident name :: rest)).2 := by
-  rw [consumeStyleAttribute, if_neg (fun h => by rcases h with h | h <;> cases h)]
+  rw [consumeStyleAttribute, ite_eq_right (fun h => by rcases h with h | h <;> cases h)]
   rfl
 
 /-- **Parsing a row of readable declarations gives the row.** The tokens are those of

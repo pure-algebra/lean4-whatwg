@@ -205,7 +205,6 @@ def extensionAllowlist : List ExtensionAllowlistEntry :=
   ⟨"Lean.Elab.Term.termElabAttribute", "read by a pass: term elaborators, today the markup term html! of the listed module Whatwg.Html.Syntax.Elaborator; rule 1 refuses one outside the list, and a term an elaborator builds is kernel-checked and audited"⟩ ::
   ⟨"Lean.Elab.WF.eqnInfoExt", "elaboration hint: the equation-lemma data of a definition by well-founded recursion (Whatwg.Infra.Text.Order); each lemma is a kernel-checked theorem"⟩ ::
   ⟨"Lean.IR.declMapExt", "compiler metadata: each compiled function's IR, which the interpreter and the code generator run; the kernel never reads it"⟩ ::
-  ⟨"Lean.Linter.deprecatedAttr", "bookkeeping: deprecated marks, today on the generated toCtorIdx aliases, which make Lean warn at a use"⟩ ::
   ⟨"Lean.Meta.Grind.grindExt", "elaboration hint: theorems and patterns registered for grind; a proof grind builds is kernel-checked and audited"⟩ ::
   ⟨"Lean.Meta.Match.Extension.extension", "elaboration hint: the matcher information of each auxiliary match function, itself a kernel-checked definition"⟩ ::
   ⟨"Lean.Meta.completionBlackListExt", "bookkeeping: names the editor hides from completion"⟩ ::
@@ -244,8 +243,6 @@ def extensionAllowlist : List ExtensionAllowlistEntry :=
   ⟨"_private.Lean.Util.CollectAxioms.0.Lean.exportedAxiomsExt", "read by a pass: each module's own table of the axioms its declarations reach, which the in-tree command reads through Lean.collectAxioms; the executable never reads it and traverses the kernel declarations itself"⟩ ::
   ⟨"recExt", "elaboration hint: the tag on recursive definitions, which simp reads when it unfolds one"⟩ ::
   ⟨"reducibilityCore", "elaboration hint: reducible, semireducible and irreducible marks, which steer unification and instance search; the kernel ignores them"⟩ ::
-  ⟨"sineQueNon", "bookkeeping: library-suggestion triggers, one entry per module"⟩ ::
-  ⟨"symbolFrequency", "bookkeeping: symbol counts for library suggestions, one entry per module"⟩ ::
   []
 
 /-- This repository's configuration of the trust gate: the one value the in-tree

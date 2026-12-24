@@ -255,13 +255,13 @@ theorem getElem?_foldl_insertIfNew {α κ : Type} [BEq κ] [Hashable κ] [Lawful
     rw [List.foldl_cons, getElem?_foldl_insertIfNew key rest, Std.HashMap.getElem?_insertIfNew,
       List.find?_cons]
     cases hk : key thing == k with
-    | false => rw [if_neg (fun h => Bool.noConfusion h.1)]
+    | false => rw [ite_eq_right (fun h => Bool.noConfusion h.1)]
     | true =>
       have heq : key thing = k := eq_of_beq hk
       by_cases hmem : k ∈ table
-      · rw [if_neg (fun h => h.2 (heq ▸ hmem)), Std.HashMap.getElem?_eq_some_getElem hmem]
+      · rw [ite_eq_right (fun h => h.2 (heq ▸ hmem)), Std.HashMap.getElem?_eq_some_getElem hmem]
         rfl
-      · rw [if_pos ⟨rfl, fun h => hmem (heq ▸ h)⟩, Std.HashMap.getElem?_eq_none hmem]
+      · rw [ite_eq_left ⟨rfl, fun h => hmem (heq ▸ h)⟩, Std.HashMap.getElem?_eq_none hmem]
         rfl
 
 /-- **The table of first things is `List.find?`**: a look in it is the first thing of the list
@@ -289,7 +289,7 @@ theorem wrongTargets_eq_nil_iff (tables : List (List Nat))
       · assumption
       · exact nomatch h
     · intro h
-      rw [if_pos (h o rfl)]
+      rw [ite_eq_left (h o rfl)]
 
 /-! ## Which problems are errors -/
 

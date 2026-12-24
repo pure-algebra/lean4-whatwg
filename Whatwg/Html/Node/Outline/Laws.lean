@@ -42,7 +42,7 @@ theorem tokensFrom_word : ∀ (cs word : List Char), (∀ c ∈ cs, Document.isS
     | nil => exact absurd rfl hne
     | cons c rest => rfl
   | c :: cs, word, h, _ => by
-    rw [Document.tokensFrom, if_neg (ne_true_of_eq_false (h c List.mem_cons_self)),
+    rw [Document.tokensFrom, ite_eq_right (Bool.ne_true_of_eq_false (h c List.mem_cons_self)),
       tokensFrom_word cs (c :: word) (fun d hd => h d (List.mem_cons_of_mem c hd))
         (List.cons_ne_nil _ _),
       List.reverse_cons, List.append_assoc]

@@ -200,9 +200,9 @@ package directory answers the pinned commit. Both are under the Apache License
 
 | Package | Commit / locally verified tag | Committed tree | License at this commit |
 | --- | --- | --- | --- |
-| `hash` | `c906b15dc3e94ebac0c10056270fbb345a1d2b6e`; no tag (`main`) | `15e4bde04887faf982eeca111f50be08eab86e1d` | MIT; `LICENSE` blob `1e7fe3f72d2c0baf370f7375bca9802594a9a6ef`, 1069 bytes, SHA-256 `c51d370d20b9c1b2906d5583a1e9c519eaaf5d2033010eecfc7788e399d8eecf` |
-| `effects` | `a4ee7a14248ee5976039b73039319efa87834986`; `v0.8.0` | `2b705611e5efe66bbd34134b2f6c092b4d9895dd` | MIT; same committed `LICENSE` blob and digest as the hash row |
-| `typescript` | `6afc9b841603796c16b266c0b8b92ded37a9445c`; no tag (lakefile version 0.6.0) | `5aa05b3fb81a7a4d56d2b2dcaac5117fde746ecb` | MIT; same committed `LICENSE` blob and digest as the hash row |
+| `hash` | `2616e9602ef20fa665f525d64ec4feb71ca8add9`; no tag (`lean-4.36`) | `47a62af97cbb362186345b8a61e246f874b6b465` | MIT; `LICENSE` blob `1e7fe3f72d2c0baf370f7375bca9802594a9a6ef`, 1069 bytes, SHA-256 `c51d370d20b9c1b2906d5583a1e9c519eaaf5d2033010eecfc7788e399d8eecf` |
+| `effects` | `3832e4f8e4e7aba22224388b2712991af49943c9`; no tag (lakefile version 0.10.1) | `c46e74459a29ffbe0d0b7c62606c14bb20cc2e41` | MIT; same committed `LICENSE` blob and digest as the hash row |
+| `typescript` | `d6d80afa550ca59d580877c67a37813714ea6ee7`; no tag (lakefile version 0.7.0) | `3bdb649338e5a38e9191e200cfdb13cb108abf36` | MIT; same committed `LICENSE` blob and digest as the hash row |
 
 For each `.lake/packages/<name>`, `git rev-parse HEAD` and
 `git rev-parse HEAD^{tree}` match these rows; `HEAD` agrees with both
@@ -232,7 +232,7 @@ are sealed or byte-identical to those objects.
 
 | Pin | Evidence |
 | --- | --- |
-| `leanprover/lean4:v4.33.1` | `lean-toolchain` SHA-256 `3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71`, both implementations agree; `elan show` lists the toolchain as installed |
+| `leanprover/lean4:v4.36.0` | `lean-toolchain` SHA-256 `582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a`, both implementations agree; `elan show` lists the toolchain as installed |
 | Node v22.23.2 | `node --version` on the P0 host |
 | Bun 1.4.0 | `bun --version` on the P0 host |
 | P0 host | Windows 11 (NT 10.0.26200), AMD Ryzen 7 8700F |

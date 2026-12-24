@@ -487,6 +487,14 @@ def traverseAxioms (environment : Environment) (fuel : Nat)
 
 /-! ## Step 5: the extension allowlist -/
 
+/-- Every `implemented_by` that a module registers is the pair Lean makes for an inductive type (since
+4.36): `T.ctorIdx`, implemented by `T.ctorIdx._impl`. One authored pair, on any constant, and the
+module's entries need the allowlist. -/
+def registersOnlyConstructorIndices (environment : Environment) (index : Nat) : Bool :=
+  (Compiler.implementedByAttr.ext.getModuleEntries environment index).all
+    fun (declaration, implementation) => implementation == .str declaration "_impl" &&
+      isGeneratedConstructorIndex environment implementation
+
 /-- Step 5 (addendum V2e.5): an audited module's entry in an extension the
 allowlist does not name; then each list entry with a blank reason, listed more
 than once, or naming an extension no audited module holds entries in. -/
@@ -499,6 +507,8 @@ def allowlistFindings (config : Config) (environment : Environment) : Array Stri
     let some moduleName := environment.header.moduleNames[index]? | continue
     if (treeOf? config moduleName).isNone then continue
     for (extension, _) in extensionsWithEntries environment index do
+      if extension == Compiler.implementedByAttr.ext.name &&
+          registersOnlyConstructorIndices environment index then continue
       let printed := toString extension
       used := used.insert printed
       unless listed.contains printed do

@@ -152,23 +152,23 @@ theorem moving_nil (place : α → IVec) (move : Transition) (o n : α) :
     moving place move o n = [] ↔ place o = place n := by
   unfold moving
   rcases Decidable.em (place o = place n) with h | h
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
     exact ⟨fun _ => h, fun _ => rfl⟩
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     exact ⟨fun e => (nomatch e), fun e => absurd e h⟩
 
 /-- Where the place changed, `moving` gives the one shift from the old place, by `move`. -/
 theorem moving_of_ne (place : α → IVec) (move : Transition) {o n : α} (h : place o ≠ place n) :
-    moving place move o n = [(.shift (place o - place n) 0, move)] := if_neg h
+    moving place move o n = [(.shift (place o - place n) 0, move)] := ite_eq_right h
 
 /-- `moving` gives one change at most. -/
 theorem length_moving_le (place : α → IVec) (move : Transition) (o n : α) :
     (moving place move o n).length ≤ 1 := by
   unfold moving
   rcases Decidable.em (place o = place n) with h | h
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
     exact Nat.zero_le 1
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     exact Nat.le_refl 1
 
 /-- What `moving` gives is the shift from the old place, by `move`. -/
@@ -305,12 +305,12 @@ def Join.drawn (j : Join α) (new : List α) (t : Nat) : List α :=
 /-- Until the step's end the things that leave are drawn, under the things of the new list. -/
 theorem Join.drawn_before (j : Join α) (new : List α) {t : Nat} (h : t < 1000) :
     j.drawn new t = j.exit ++ new :=
-  congrArg (· ++ new) (if_pos h)
+  congrArg (· ++ new) (ite_eq_left h)
 
 /-- **At the step's end and after, the things drawn are the things of the new list.** -/
 theorem Join.drawn_end (j : Join α) (new : List α) {t : Nat} (h : 1000 ≤ t) :
     j.drawn new t = new :=
-  congrArg (· ++ new) (if_neg (Nat.not_lt_of_le h))
+  congrArg (· ++ new) (ite_eq_right (Nat.not_lt_of_le h))
 
 /-- **The things drawn at a moment of a step have distinct keys**, where the old list and the
 new list have. So the things drawn at an interruption can be the old list of the next join. -/
@@ -319,14 +319,14 @@ theorem Join.drawn_distinct [BEq κ] [LawfulBEq κ] (key : α → κ) (old new :
     Distinct key ((join key old new).drawn new t) := by
   unfold Join.drawn
   rcases Decidable.em (t < 1000) with h | h
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
     show (((join key old new).exit ++ new).map key).Nodup
     rw [List.map_append]
     refine nodup_append_of (distinct_exit key old new ho) hn fun a ha hb => ?_
     obtain ⟨o, hom, rfl⟩ := List.mem_map.mp ha
     obtain ⟨n, hnm, e⟩ := List.mem_map.mp hb
     exact ((mem_exit key old new).mp hom).2 n hnm e
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     exact hn
 
 /-! ## The tracks of a join -/

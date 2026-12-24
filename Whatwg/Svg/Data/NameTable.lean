@@ -51,7 +51,7 @@ theorem read_chars {n : NameTable α} (hg : ∀ a, n.guess (n.chars a) = some a)
     n.read (n.chars a) = some a := by
   unfold read
   rw [hg a]
-  exact if_pos rfl
+  exact ite_eq_left rfl
 
 /-- With the retraction, the spelling is injective. -/
 theorem chars_injective {n : NameTable α} (hg : ∀ a, n.guess (n.chars a) = some a) {a b : α}

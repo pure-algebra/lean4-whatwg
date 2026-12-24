@@ -966,8 +966,8 @@ private theorem lookup_map_other {ε : Type} (ps : List (Nat × Writable.UnitPro
       (fun p => if p.1 == target then (p.1, outcome) else p) := by
     funext p
     by_cases hb : (p.1 == target) = true
-    · rw [if_pos hb, if_pos hb, beq_iff_eq.mp hb]
-    · rw [if_neg hb, if_neg hb]
+    · rw [ite_eq_left hb, ite_eq_left hb, beq_iff_eq.mp hb]
+    · rw [ite_eq_right hb, ite_eq_right hb]
   rw [keyed, Whatwg.Ecma262.Promise.find?_keyUpdate ps target id (fun _ => outcome)]
   cases hf : ps.find? (fun p => p.1 == id) with
   | none => rfl
@@ -975,7 +975,7 @@ private theorem lookup_map_other {ε : Type} (ps : List (Nat × Writable.UnitPro
       have hb := List.find?_some hf
       have hi : e.1 = id := beq_iff_eq.mp hb
       exact congrArg (Option.map Prod.snd ∘ some)
-        (if_neg fun ht => different (hi.symm.trans (beq_iff_eq.mp ht)))
+        (ite_eq_right fun ht => different (hi.symm.trans (beq_iff_eq.mp ht)))
 
 private theorem lookup_settle_other {α ε : Type} (s : Writable.State α ε)
     (id target : Nat) (result : Except (Boundary.Exception ε) Unit) (different : id ≠ target) :

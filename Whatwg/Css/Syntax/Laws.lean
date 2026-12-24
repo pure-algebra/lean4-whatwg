@@ -58,12 +58,12 @@ theorem nameStops_cons (c : Char) (X : List Char) (h₁ : isIdent c = false) (h�
 theorem wouldStartIdentSequence_cons_false (c : Char) (c₂ c₃ : Option Char)
     (h₁ : isIdentStart c = false) (h₂ : c ≠ '-') (h₃ : c ≠ '\\') :
     wouldStartIdentSequence (some c) c₂ c₃ = false := by
-  simp only [wouldStartIdentSequence, Option.some.injEq, h₂, if_false, Option.any_some, h₁,
+  simp only [wouldStartIdentSequence, Option.some.injEq, h₂, ite_false, Option.any_some, h₁,
     Bool.false_eq_true, h₃]
 
 theorem wouldStartNumber_sign_false (s c : Char) (c₃ : Option Char) (hs : s = '+' ∨ s = '-')
     (h₁ : isDigit c = false) (h₂ : c ≠ '.') : wouldStartNumber (some s) (some c) c₃ = false := by
-  simp only [wouldStartNumber, Option.some.injEq, hs, if_true, Option.any_some, h₁,
+  simp only [wouldStartNumber, Option.some.injEq, hs, ite_true, Option.any_some, h₁,
     some_beq_some_false h₂, Bool.false_and, Bool.or_self]
 
 /-- The first code points of the text of a number and what follows it: a digit, a plus sign,
@@ -100,7 +100,7 @@ theorem stops_ident_text (v : List Char) (b : Token) (r : List Char) (hb : b.wri
         exact marked_absurd hc rfl
       obtain ⟨-, -, -, hp, hi⟩ := isDelimiter_facts hb
       have hn := nameStops_cons d r (hi hm) h₀
-      rw [Token.text, if_neg h₀]
+      rw [Token.text, ite_eq_right h₀]
       show (nameStops (d :: r) && !(some d == some '(') && !(some d == some '>' && v == ['-', '-'])) = true
       rw [hn, some_beq_some_false hp]
       by_cases hgt : d = '>'
@@ -135,7 +135,7 @@ theorem stops_name_text (a b : Token) (r : List Char) (hb : b.writable = true)
       · have hm : d ≠ '-' := by
           rintro rfl
           exact marked_absurd hc rfl
-        rw [Token.text, if_neg h₀]
+        rw [Token.text, ite_eq_right h₀]
         exact nameStops_cons d r ((isDelimiter_facts hb).2.2.2.2 hm) h₀
 
 theorem stops_dimension_text (n : Numeric) (f : NumberFlag) (u : List Char) (b : Token)
@@ -157,7 +157,7 @@ theorem stops_dimension_text (n : Numeric) (f : NumberFlag) (u : List Char) (b :
         rintro rfl
         exact marked_absurd hc rfl
       have hn := nameStops_cons d r ((isDelimiter_facts hb).2.2.2.2 hm) h₀
-      rw [Token.text, if_neg h₀]
+      rw [Token.text, ite_eq_right h₀]
       show (nameStops (d :: r) && !(some d == some '+' && r[0]?.any isDigit)) = true
       rw [hn]
       by_cases hplus : d = '+'
@@ -205,7 +205,7 @@ theorem stops_number_text (n : Numeric) (f : NumberFlag) (b : Token) (r : List C
       rw [eq_false_of_not h.2]
       rfl
     · obtain ⟨-, hdigit, hstart, -, -⟩ := isDelimiter_facts hb
-      rw [Token.text, if_neg h₀]
+      rw [Token.text, ite_eq_right h₀]
       show (!isDigit d && !(some d == some '.' && r[0]?.any isDigit) &&
         !wouldStartIdentSequence (some d) r[0]? r[1]? && !(some d == some '%')) = true
       rw [hdigit, some_beq_some_false h₂, wouldStartIdentSequence_cons_false d _ _ hstart h₃ h₀,
@@ -252,13 +252,13 @@ theorem stops_plus_text (b : Token) (r : List Char) (hb : b.writable = true)
       show (!(false || (true && r[0]?.any isDigit))) = true
       rw [h]
       rfl
-    · rw [Token.text, if_neg h₀]
+    · rw [Token.text, ite_eq_right h₀]
       exact key d r (isDelimiter_facts hb).2.1 h₂
 
 theorem wouldStartIdentSequence_minus_false (d : Char) (c₃ : Option Char)
     (h₁ : isIdentStart d = false) (h₂ : d ≠ '-') (h₃ : d ≠ '\\') :
     wouldStartIdentSequence (some '-') (some d) c₃ = false := by
-  simp only [wouldStartIdentSequence, if_true, Option.any_some, h₁, some_beq_some_false h₂,
+  simp only [wouldStartIdentSequence, ite_true, Option.any_some, h₁, some_beq_some_false h₂,
     areValidEscape, some_beq_some_false h₃, Bool.false_and, Bool.or_self]
 
 theorem stops_minus_text (b : Token) (r : List Char) (hb : b.writable = true)
@@ -286,7 +286,7 @@ theorem stops_minus_text (b : Token) (r : List Char) (hb : b.writable = true)
       rw [h]
       rfl
     · obtain ⟨-, hdigit, hstart, -, -⟩ := isDelimiter_facts hb
-      rw [Token.text, if_neg h₀]
+      rw [Token.text, ite_eq_right h₀]
       show (!wouldStartNumber (some '-') (some d) r[0]? && !(some d == some '-' && r[0]? == some '>') &&
         !wouldStartIdentSequence (some '-') (some d) r[0]?) = true
       rw [wouldStartNumber_sign_false '-' d _ (Or.inr rfl) hdigit h₂, some_beq_some_false h₃,
@@ -326,7 +326,7 @@ theorem stops_fullStop_text (b : Token) (r : List Char) (hb : b.writable = true)
     by_cases h₀ : d = '\\'
     · subst h₀
       rfl
-    · rw [Token.text, if_neg h₀]
+    · rw [Token.text, ite_eq_right h₀]
       exact key d r (isDelimiter_facts hb).2.1
 
 theorem stops_solidus_text (b : Token) (r : List Char) (hb : b.writable = true)
@@ -380,7 +380,7 @@ theorem stops_solidus_text (b : Token) (r : List Char) (hb : b.writable = true)
     · have hm : d ≠ '*' := by
         rintro rfl
         exact marked_absurd hc rfl
-      rw [Token.text, if_neg h₀]
+      rw [Token.text, ite_eq_right h₀]
       exact key d r hm
 
 theorem stops_lessThan_text (b : Token) (r : List Char) (hb : b.writable = true)
@@ -434,7 +434,7 @@ theorem stops_lessThan_text (b : Token) (r : List Char) (hb : b.writable = true)
     · have hm : d ≠ '!' := by
         rintro rfl
         exact marked_absurd hc rfl
-      rw [Token.text, if_neg h₀]
+      rw [Token.text, ite_eq_right h₀]
       exact key d r hm
 
 theorem stops_at_text (b : Token) (r : List Char) (hb : b.writable = true)
@@ -479,7 +479,7 @@ theorem stops_at_text (b : Token) (r : List Char) (hb : b.writable = true)
     · have hm : d ≠ '-' := by
         rintro rfl
         exact marked_absurd hc rfl
-      rw [Token.text, if_neg h₀]
+      rw [Token.text, ite_eq_right h₀]
       exact key d r (isDelimiter_facts hb).2.2.1 hm h₀
 
 theorem stops_whitespace_text (b : Token) (r : List Char) (hb : b.writable = true)
@@ -532,7 +532,7 @@ theorem stops_whitespace_text (b : Token) (r : List Char) (hb : b.writable = tru
     by_cases h₀ : d = '\\'
     · subst h₀
       rfl
-    · rw [Token.text, if_neg h₀]
+    · rw [Token.text, ite_eq_right h₀]
       exact key d r (isDelimiter_facts hb).1
 
 theorem stops_function_text (v : List Char) (b : Token) (r : List Char)
@@ -574,7 +574,7 @@ theorem stops_delim_text (c : Char) (b : Token) (r : List Char) (hb : b.writable
   by_cases h₈ : c = '/'
   · subst h₈
     exact stops_solidus_text b r hb hc
-  · simp only [Token.stops, h₁, h₂, h₃, h₄, h₅, h₆, h₇, h₈, if_false]
+  · simp only [Token.stops, h₁, h₂, h₃, h₄, h₅, h₆, h₇, h₈, ite_false]
 
 /-- **The text of the next token stops the one before**, where the pair needs no comment. This
 is the table of `serialization-tables` at work: for each row, the tokens that its cells leave
@@ -611,7 +611,7 @@ theorem stops_comment (a b : Token) (r : List Char) (hc : needsComment a b = tru
     by_cases h₇ : c = '\\'
     · subst h₇
       exact marked_absurd (a := .delim '\\') (b := b) rfl hc
-    · simp only [Token.stops, h₇, if_false]
+    · simp only [Token.stops, h₇, ite_false]
       (repeat' split) <;> rfl
   | _ => rfl
 
@@ -627,7 +627,7 @@ theorem stops_nil (a : Token) (he : a.mayEnd = true) : a.stops [] = true := by
     have hc : c ≠ '\\' := by
       simp only [Token.mayEnd, bne_iff_ne, ne_eq] at he
       exact he
-    simp only [Token.stops, hc, if_false]
+    simp only [Token.stops, hc, ite_false]
     (repeat' split) <;> rfl
   | _ => rfl
 
@@ -661,9 +661,9 @@ theorem stops_serializeAfter (rest : List Token) :
     have hb := writable_of_writableAfter hrest
     rw [serializeAfter, separator]
     by_cases hc : needsComment a b = true
-    · rw [if_pos hc]
+    · rw [ite_eq_left hc]
       exact stops_comment a b _ hc
-    · rw [if_neg hc, List.nil_append]
+    · rw [ite_eq_right hc, List.nil_append]
       refine stops_text a b _ hb hab (Bool.eq_false_iff.mpr hc) (fun h => hne h.1 ?_) ?_
       · rw [h.2]
         rfl
@@ -688,20 +688,20 @@ theorem tokenize_serializeAfter (rest : List Token) :
     · obtain ⟨rfl, rfl⟩ := hws
       have hcol : collapse (.whitespace :: .whitespace :: rest) = collapse (.whitespace :: rest) := by
         rw [collapse]
-        simp only [and_self, if_true]
+        simp only [and_self, ite_true]
       rw [hcol, ← ih .whitespace hrest]
       exact tokenize_whitespace_cons ' ' ' ' _ (by decide) (by decide)
     · have hs := stops_serializeAfter (b :: rest) a hw (fun h₁ h₂ => hws ⟨h₁, Option.some.inj h₂⟩)
       have htail : tokenize (serializeAfter a (b :: rest)) = collapse (b :: rest) := by
         rw [serializeAfter, separator]
         by_cases hc : needsComment a b = true
-        · rw [if_pos hc]
+        · rw [ite_eq_left hc]
           exact (tokenize_comment _).trans (ih b hrest)
-        · rw [if_neg hc, List.nil_append]
+        · rw [ite_eq_right hc, List.nil_append]
           exact ih b hrest
       have hcol : collapse (a :: b :: rest) = a :: collapse (b :: rest) := by
         rw [collapse]
-        simp only [hws, if_false]
+        simp only [hws, ite_false]
       rw [tokenize_text a _ ha hs, htail, hcol]
 
 /-- **The round trip of serialization.** The tokens of what the writer wrote are the tokens it
@@ -726,7 +726,7 @@ theorem collapse_of_noWhitespaceRun (tokens : List Token) (h : noWhitespaceRun t
         beq_iff_eq, beq_eq_false_iff_ne, ne_eq] at h
       have hws : ¬(a = .whitespace ∧ b = .whitespace) := fun hab => h.1 hab.1 hab.2
       rw [collapse]
-      simp only [hws, if_false, ih h.2]
+      simp only [hws, ite_false, ih h.2]
 
 /-- **The round trip, with no run of whitespace**: a list of writable tokens in which no two
 whitespace tokens are next to each other is the list of tokens of its own text. -/

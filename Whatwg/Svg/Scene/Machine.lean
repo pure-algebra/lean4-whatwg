@@ -98,7 +98,7 @@ def fdiv (a b : Int) : Int :=
   else a.tdiv b
 
 /-- A division by `0` gives `0`. -/
-theorem fdiv_zero (a : Int) : fdiv a 0 = 0 := if_pos rfl
+theorem fdiv_zero (a : Int) : fdiv a 0 = 0 := ite_eq_left rfl
 
 /-- **`fdiv` is Lean's `/`**, for a divisor that is not negative. So a reading written with
 `fdiv` is the reading. -/
@@ -112,16 +112,16 @@ theorem fdiv_eq (a b : Int) (hb : 0 ≤ b) : fdiv a b = a / b := by
     have hgt : -b < a.tmod b := Int.lt_tmod_of_pos a hpos
     rw [Int.mul_comm] at hsum
     unfold fdiv
-    rw [if_neg hne]
+    rw [ite_eq_right hne]
     cases Decidable.em (a.tmod b < 0) with
     | inl hr =>
-      rw [if_pos hr]
+      rw [ite_eq_left hr]
       have hq : a.tmod b + b + b * (a.tdiv b - 1) = a := by
         rw [Int.mul_sub, Int.mul_one]
         omega
       exact ((Int.ediv_emod_unique hpos).mpr ⟨hq, by omega, by omega⟩).1.symm
     | inr hr =>
-      rw [if_neg hr]
+      rw [ite_eq_right hr]
       exact ((Int.ediv_emod_unique hpos).mpr ⟨hsum, by omega, hlt⟩).1.symm
 
 /-- `fdiv` is the division of Lean's core that rounds down, `Int.fdiv`, for a divisor that is
@@ -278,7 +278,7 @@ def hold {α : Type} (x : Int) (next : Int → Option α) : Option α :=
 /-- A value that fits is held, and what comes next reads it. -/
 theorem hold_some {α : Type} {x : Int} {next : Int → Option α} {r : α} (h : Fits x)
     (hn : next x = some r) : hold x next = some r :=
-  (if_pos h).trans hn
+  (ite_eq_left h).trans hn
 
 /-- A machine that has a reading held every value on the way to it. -/
 theorem fits_of_hold {α : Type} {x : Int} {next : Int → Option α} {r : α}
@@ -286,10 +286,10 @@ theorem fits_of_hold {α : Type} {x : Int} {next : Int → Option α} {r : α}
   unfold hold at h
   cases Decidable.em (Fits x) with
   | inl hx =>
-    rw [if_pos hx] at h
+    rw [ite_eq_left hx] at h
     exact ⟨hx, h⟩
   | inr hx =>
-    rw [if_neg hx] at h
+    rw [ite_eq_right hx] at h
     exact nomatch h
 
 /-! ## Mixing -/
@@ -652,20 +652,20 @@ theorem at?_eq (tr : Transition) (t : Nat) (h : tr.Small) (ht : t ≤ 1000000000
   cases Decidable.em (tr.delay + tr.duration ≤ t) with
   | inl hover =>
     have hover' : (tr.delay : Int) + tr.duration ≤ (t : Int) := by omega
-    rw [if_pos hover, if_pos hover']
+    rw [ite_eq_left hover, ite_eq_left hover']
     exact Easing.at?_eq tr.ease 1000 h3 (Nat.le_refl 1000)
   | inr hover =>
     have hover' : ¬((tr.delay : Int) + tr.duration ≤ (t : Int)) := by omega
-    rw [if_neg hover, if_neg hover']
+    rw [ite_eq_right hover, ite_eq_right hover']
     cases Decidable.em (t ≤ tr.delay) with
     | inl hbefore =>
       have hbefore' : (t : Int) ≤ tr.delay := by omega
-      rw [if_pos hbefore, if_pos hbefore']
+      rw [ite_eq_left hbefore, ite_eq_left hbefore']
       exact Easing.at?_eq tr.ease 0 h3 (Nat.zero_le 1000)
     | inr hbefore =>
       have hbefore' : ¬((t : Int) ≤ tr.delay) := by omega
       have hcast : (t : Int) - tr.delay = ((t - tr.delay : Nat) : Int) := by omega
-      rw [if_neg hbefore, if_neg hbefore']
+      rw [ite_eq_right hbefore, ite_eq_right hbefore']
       refine hold_some hgap ?_
       show tr.ease.of? ((t : Int) - tr.delay) tr.duration = _
       rw [hcast]
@@ -786,13 +786,13 @@ theorem Change.at?_eq (c : Change) (e : Int) (h : c.Small) (he : Size e 100000) 
         else Pose.shape b)
     cases Decidable.em (a.length = b.length) with
     | inl hl =>
-      rw [if_pos hl, if_pos hl, mixEach?_eq a b e h.1 h.2 he]
+      rw [ite_eq_left hl, ite_eq_left hl, mixEach?_eq a b e h.1 h.2 he]
       rfl
     | inr hl =>
-      rw [if_neg hl, if_neg hl]
+      rw [ite_eq_right hl, ite_eq_right hl]
       cases Decidable.em (e < 500) with
-      | inl h5 => rw [if_pos h5, if_pos h5]
-      | inr h5 => rw [if_neg h5, if_neg h5]
+      | inl h5 => rw [ite_eq_left h5, ite_eq_left h5]
+      | inr h5 => rw [ite_eq_right h5, ite_eq_right h5]
 
 /-- **A small track**: its change is small and its transition is small. -/
 def Track.Small {κ : Type} (tr : Track κ) : Prop := tr.change.Small ∧ tr.timing.Small
@@ -928,24 +928,24 @@ theorem Transition.at?_sound {tr : Transition} {t : Nat} {r : Int} (h : tr.at? t
   cases Decidable.em (tr.delay + tr.duration ≤ t) with
   | inl hover =>
     have hover' : (tr.delay : Int) + tr.duration ≤ (t : Int) := by omega
-    rw [if_pos hover'] at h
-    rw [if_pos hover]
+    rw [ite_eq_left hover'] at h
+    rw [ite_eq_left hover]
     exact Easing.at?_sound (p := 1000) h
   | inr hover =>
     have hover' : ¬((tr.delay : Int) + tr.duration ≤ (t : Int)) := by omega
-    rw [if_neg hover'] at h
-    rw [if_neg hover]
+    rw [ite_eq_right hover'] at h
+    rw [ite_eq_right hover]
     cases Decidable.em (t ≤ tr.delay) with
     | inl hbefore =>
       have hbefore' : (t : Int) ≤ tr.delay := by omega
-      rw [if_pos hbefore'] at h
-      rw [if_pos hbefore]
+      rw [ite_eq_left hbefore'] at h
+      rw [ite_eq_left hbefore]
       exact Easing.at?_sound (p := 0) h
     | inr hbefore =>
       have hbefore' : ¬((t : Int) ≤ tr.delay) := by omega
       have hcast : (t : Int) - tr.delay = ((t - tr.delay : Nat) : Int) := by omega
-      rw [if_neg hbefore'] at h
-      rw [if_neg hbefore]
+      rw [ite_eq_right hbefore'] at h
+      rw [ite_eq_right hbefore]
       have h := (fits_of_hold h).2
       have h : tr.ease.of? ((t : Int) - tr.delay) tr.duration = some r := h
       rw [hcast] at h
@@ -1000,20 +1000,20 @@ theorem Change.at?_sound {c : Change} {e : Int} {r : Pose} (h : c.at? e = some r
       else Pose.shape b)
     cases Decidable.em (a.length = b.length) with
     | inl hl =>
-      rw [if_pos hl] at h
-      rw [if_pos hl]
+      rw [ite_eq_left hl] at h
+      rw [ite_eq_left hl]
       exact map_sound (f := Pose.shape) (fun _ hy => mixEach?_sound a b e hy) h
     | inr hl =>
-      rw [if_neg hl] at h
-      rw [if_neg hl]
+      rw [ite_eq_right hl] at h
+      rw [ite_eq_right hl]
       cases Decidable.em (e < 500) with
       | inl h5 =>
-        rw [if_pos h5] at h
-        rw [if_pos h5]
+        rw [ite_eq_left h5] at h
+        rw [ite_eq_left h5]
         exact (Option.some.inj h).symm
       | inr h5 =>
-        rw [if_neg h5] at h
-        rw [if_neg h5]
+        rw [ite_eq_right h5] at h
+        rw [ite_eq_right h5]
         exact (Option.some.inj h).symm
 
 /-- **Where a machine has a pose of a track, it is the pose of `Track.at`**, on data of any

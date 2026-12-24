@@ -313,7 +313,7 @@ theorem Table.settle_assert {value reason : Type} (t : Table value reason) (id :
     rw [find?_keyUpdate]
     cases hf : List.find? (fun (e : Nat × Cell value reason) => e.1 == id) l with
     | none => rfl
-    | some e => exact congrArg some (if_pos (List.find?_some hf))
+    | some e => exact congrArg some (ite_eq_left (List.find?_some hf))
   rw [Table.settle_pending t id result h]
   simp only [Table.get, Table.getCell] at h ⊢
   rw [key (fun c => Cell.mk (match result with
@@ -338,7 +338,7 @@ theorem Table.settle_handled {value reason : Type} (t : Table value reason) (id 
       rw [find?_keyUpdate]
       cases hf : List.find? (fun (e : Nat × Cell value reason) => e.1 == id) l with
       | none => rfl
-      | some e => exact congrArg some (if_pos (List.find?_some hf))
+      | some e => exact congrArg some (ite_eq_left (List.find?_some hf))
     rw [Table.settle_pending t id result hp]
     simp only [Table.getCell]
     rw [key (fun c => Cell.mk (match result with
@@ -365,8 +365,8 @@ theorem Table.markHandled_idem {value reason : Type} (t : Table value reason) (i
   apply List.map_congr_left
   intro e _
   by_cases hb : (e.1 == id) = true
-  · simp only [Function.comp_apply, if_pos hb]
-  · simp only [Function.comp_apply, if_neg hb]
+  · simp only [Function.comp_apply, ite_eq_left hb]
+  · simp only [Function.comp_apply, ite_eq_right hb]
 
 /-- `G-02`: nothing reads the bit in this packet, and marking does not change
 the promise state. Mask M1. -/
@@ -380,7 +380,7 @@ theorem Table.markHandled_state {value reason : Type} (t : Table value reason) (
     rw [find?_keyUpdate]
     cases hf : List.find? (fun (e : Nat × Cell value reason) => e.1 == id) l with
     | none => rfl
-    | some e => exact congrArg some (if_pos (List.find?_some hf))
+    | some e => exact congrArg some (ite_eq_left (List.find?_some hf))
   simp only [Table.get, Table.getCell, Table.markHandled]
   rw [key (fun c => Cell.mk c.state true) t.entries]
   cases List.find? (fun (e : Nat × Cell value reason) => e.1 == id) t.entries <;> rfl
@@ -930,10 +930,10 @@ theorem triggerReactions_once {value reason body : Type} (rs : Reactions body) (
     | nil => rfl
     | cons r rest ih =>
         by_cases hb : (r.promise == promise && r.phase == ReactionPhase.waiting) = true
-        · simp only [List.map_cons, if_pos hb, List.filter_cons]
-          rw [if_neg (by simp)]
+        · simp only [List.map_cons, ite_eq_left hb, List.filter_cons]
+          rw [ite_eq_right (by simp)]
           exact ih
-        · simp only [List.map_cons, if_neg hb, List.filter_cons]
+        · simp only [List.map_cons, ite_eq_right hb, List.filter_cons]
           exact ih
   cases kind <;> exact key _
 
@@ -963,10 +963,10 @@ theorem triggerReactions_other_promise {value reason body : Type} (rs : Reaction
             simp only [Bool.and_eq_true, beq_iff_eq] at hb
             exact hb.1
           have hpo : promise ≠ other := Ne.symm hne
-          simp only [List.map_cons, if_pos hb, List.filter_cons]
-          rw [if_neg (by simp), if_neg (by simp [hp, hpo])]
+          simp only [List.map_cons, ite_eq_left hb, List.filter_cons]
+          rw [ite_eq_right (by simp), ite_eq_right (by simp [hp, hpo])]
           exact ih
-        · simp only [List.map_cons, if_neg hb, List.filter_cons, ih]
+        · simp only [List.map_cons, ite_eq_right hb, List.filter_cons, ih]
   cases kind <;> exact key _
 
 /-- Mask M1: triggering one list leaves the other list untouched. -/
@@ -1169,7 +1169,7 @@ theorem Table.markHandled_marked {value reason : Type} (t : Table value reason) 
     rw [find?_keyUpdate]
     cases hf : List.find? (fun (e : Nat × Cell value reason) => e.1 == id) l with
     | none => rfl
-    | some e => exact congrArg some (if_pos (List.find?_some hf))
+    | some e => exact congrArg some (ite_eq_left (List.find?_some hf))
   simp only [Table.getCell, Table.markHandled] at hsome ⊢
   rw [key (fun c => Cell.mk c.state true) t.entries]
   cases hf : List.find? (fun (e : Nat × Cell value reason) => e.1 == id) t.entries with
@@ -1309,10 +1309,10 @@ theorem Reactions.clear_waiting {body : Type} (rs : Reactions body) (promise : N
     | nil => rfl
     | cons r rest ih =>
         by_cases hb : (r.promise == promise && r.phase == ReactionPhase.waiting) = true
-        · simp only [List.map_cons, if_pos hb, List.filter_cons]
-          rw [if_neg (by simp)]
+        · simp only [List.map_cons, ite_eq_left hb, List.filter_cons]
+          rw [ite_eq_right (by simp)]
           exact ih
-        · simp only [List.map_cons, if_neg hb, List.filter_cons]
+        · simp only [List.map_cons, ite_eq_right hb, List.filter_cons]
           exact ih
   cases kind <;> exact key _
 
@@ -1340,10 +1340,10 @@ theorem Reactions.clear_other_promise {body : Type} (rs : Reactions body) (promi
             simp only [Bool.and_eq_true, beq_iff_eq] at hb
             exact hb.1
           have hpo : promise ≠ other := Ne.symm hne
-          simp only [List.map_cons, if_pos hb, List.filter_cons]
-          rw [if_neg (by simp), if_neg (by simp [hp, hpo])]
+          simp only [List.map_cons, ite_eq_left hb, List.filter_cons]
+          rw [ite_eq_right (by simp), ite_eq_right (by simp [hp, hpo])]
           exact ih
-        · simp only [List.map_cons, if_neg hb, List.filter_cons, ih]
+        · simp only [List.map_cons, ite_eq_right hb, List.filter_cons, ih]
   cases kind <;> exact key _
 
 /-- Clearing consumes no registration cursor. Mask M1. -/
@@ -1508,7 +1508,7 @@ theorem ResolvingFunctions.callResolveSelf_self {value reason : Type}
           Table.settle t f.promise (Except.error selfError)) := by
   intro h
   have hb : (f.promise == f.promise) = true := beq_iff_eq.mpr rfl
-  rw [ResolvingFunctions.callResolveSelf, if_pos hb,
+  rw [ResolvingFunctions.callResolveSelf, ite_eq_left hb,
     ResolvingFunctions.callReject_fresh f t selfError h]
 
 /-- Off the self branch the operation answers `none` — the `G-04` and `G-05`
@@ -1585,7 +1585,7 @@ theorem SettlementTrace.firstRejection_hit {value reason : Type}
     | nil =>
         intro _
         simp only [List.nil_append, SettlementTrace.firstRejection, List.findSome?_cons]
-        rw [if_pos hid]
+        rw [ite_eq_left hid]
     | cons e rest ih =>
         intro h
         have hrest := ih (fun x hx => h x (List.mem_cons_of_mem e hx))
@@ -1596,7 +1596,7 @@ theorem SettlementTrace.firstRejection_hit {value reason : Type}
                 | Except.ok _ => none
               else none) = (none : Option reason) := by
           rcases h e (List.mem_cons_self ..) with hc | ⟨v, hv⟩
-          · rw [if_neg (by rw [hc]; exact Bool.false_ne_true)]
+          · rw [ite_eq_right (by rw [hc]; exact Bool.false_ne_true)]
           · rw [hv]
             split <;> rfl
         simp only [SettlementTrace.firstRejection] at hrest ⊢

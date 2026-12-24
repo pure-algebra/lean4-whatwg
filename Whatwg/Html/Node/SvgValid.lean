@@ -224,13 +224,13 @@ theorem validAt_toRaw : ∀ (p : Pos) (node : SvgNode), validAt p node.toRaw = o
     rw [toRaw, Content.validAt_element, validAllAt_toRawAll, okAt]
     cases hd : decide (t = .svg) with
     | false =>
-      rw [if_neg (of_decide_eq_false hd)]
+      rw [ite_eq_right (of_decide_eq_false hd)]
     | true =>
       have ht : t = .svg := of_decide_eq_true hd
       subst ht
       have hname : Schema.Tag.ofName? Tag.svg.name = none := by decide +kernel
       have hforeign : Schema.Tag.ofForeignName? Tag.svg.name = some .svg := by decide +kernel
-      rw [if_pos rfl, Content.Pos.child_html_svg hname hforeign, Content.Pos.elementOk]
+      rw [ite_eq_left rfl, Content.Pos.child_html_svg hname hforeign, Content.Pos.elementOk]
       simp only [hname, hforeign, Content.Ctx.admitsWith_svg, Content.svgElementOk,
         SvgAttr.svgAttrsOk_toPairs, svgChildTags_toRawAll, Bool.and_assoc, Pos.belowSvg]
   | p, .text content => by rw [toRaw, Content.validAt_text, okAt]
@@ -273,7 +273,7 @@ of its children but the test of each. -/
 theorem okIn_svg (ctx : Ctx) (attrs : List (SvgAttr .svg)) (children : List SvgNode) :
     okIn ctx (.element .svg attrs children) =
       (ctx.admits .svg && SvgAttr.allOk attrs && okAllAt (Pos.belowSvg ctx) children) := by
-  rw [okIn, okAt, if_pos rfl, Whatwg.Svg.Content.boundsOk_of_bounds_nil rfl, Bool.and_true]
+  rw [okIn, okAt, ite_eq_left rfl, Whatwg.Svg.Content.boundsOk_of_bounds_nil rfl, Bool.and_true]
 
 /-- A group at an SVG position: its admission, its attributes, and its children where the
 marks of a picture stand, whatever stands around the group. -/

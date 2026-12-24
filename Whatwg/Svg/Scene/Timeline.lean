@@ -95,11 +95,11 @@ theorem later_at (tr : Transition) (d t : Nat) : (tr.later d).at (t + d) = tr.at
     (if tr.delay + tr.duration ≤ t then tr.ease.at 1000
       else if t ≤ tr.delay then tr.ease.at 0 else tr.ease.of (t - tr.delay) tr.duration)
   by_cases h1 : tr.delay + tr.duration ≤ t
-  · rw [if_pos h1, if_pos (show tr.delay + d + tr.duration ≤ t + d by omega)]
-  · rw [if_neg h1, if_neg (show ¬ tr.delay + d + tr.duration ≤ t + d by omega)]
+  · rw [ite_eq_left h1, ite_eq_left (show tr.delay + d + tr.duration ≤ t + d by omega)]
+  · rw [ite_eq_right h1, ite_eq_right (show ¬ tr.delay + d + tr.duration ≤ t + d by omega)]
     by_cases h2 : t ≤ tr.delay
-    · rw [if_pos h2, if_pos (show t + d ≤ tr.delay + d by omega)]
-    · rw [if_neg h2, if_neg (show ¬ t + d ≤ tr.delay + d by omega),
+    · rw [ite_eq_left h2, ite_eq_left (show t + d ≤ tr.delay + d by omega)]
+    · rw [ite_eq_right h2, ite_eq_right (show ¬ t + d ≤ tr.delay + d by omega),
         show t + d - (tr.delay + d) = t - tr.delay by omega]
 
 /-- **`Transition.after` is a later start, held inside the step**: the consumer's stagger. -/
@@ -111,8 +111,8 @@ theorem later_before (tr : Transition) {d t : Nat} (h : t < d) :
   show (if tr.delay + d + tr.duration ≤ t then tr.ease.at 1000
       else if t ≤ tr.delay + d then tr.ease.at 0
       else tr.ease.of (t - (tr.delay + d)) tr.duration) = tr.ease.at 0
-  rw [if_neg (show ¬ tr.delay + d + tr.duration ≤ t by omega),
-    if_pos (show t ≤ tr.delay + d by omega)]
+  rw [ite_eq_right (show ¬ tr.delay + d + tr.duration ≤ t by omega),
+    ite_eq_left (show t ≤ tr.delay + d by omega)]
 
 end Transition
 

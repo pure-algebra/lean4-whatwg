@@ -541,10 +541,10 @@ private theorem filterMap_filter {A B : Type} (f : A → Option B) (p : A → Bo
           have hR : ((a :: l).filterMap f) = l.filterMap f := List.filterMap_cons_none hfa
           by_cases hp : p a = true
           · have hL : ((a :: l).filter p) = a :: l.filter p := by
-              rw [filter_cons_eq, if_pos hp]
+              rw [filter_cons_eq, ite_eq_left hp]
             rw [hL, hR, List.filterMap_cons_none hfa, ih]
           · have hL : ((a :: l).filter p) = l.filter p := by
-              rw [filter_cons_eq, if_neg hp]
+              rw [filter_cons_eq, ite_eq_right hp]
             rw [hL, hR, ih]
       | some b =>
           have hpq : p a = q b := h a b hfa
@@ -552,12 +552,12 @@ private theorem filterMap_filter {A B : Type} (f : A → Option B) (p : A → Bo
           by_cases hp : p a = true
           · have hq : q b = true := hpq ▸ hp
             have hL : ((a :: l).filter p) = a :: l.filter p := by
-              rw [filter_cons_eq, if_pos hp]
-            rw [hL, hR, List.filterMap_cons_some hfa, ih, filter_cons_eq, if_pos hq]
+              rw [filter_cons_eq, ite_eq_left hp]
+            rw [hL, hR, List.filterMap_cons_some hfa, ih, filter_cons_eq, ite_eq_left hq]
           · have hq : ¬ (q b = true) := by rw [← hpq]; exact hp
             have hL : ((a :: l).filter p) = l.filter p := by
-              rw [filter_cons_eq, if_neg hp]
-            rw [hL, hR, ih, filter_cons_eq, if_neg hq]
+              rw [filter_cons_eq, ite_eq_right hp]
+            rw [hL, hR, ih, filter_cons_eq, ite_eq_right hq]
 
 /-- Mapping after filtering on the image is filtering after mapping. -/
 private theorem map_filter_comm {A B : Type} (f : A → B) (q : B → Bool) :
@@ -575,7 +575,7 @@ private theorem nodupPairs_filter (p : (Nat × Nat) → Bool) :
       simp only [nodupPairs, Bool.and_eq_true, Bool.not_eq_true'] at h
       obtain ⟨hmem, htail⟩ := h
       by_cases hp : p a = true
-      · rw [filter_cons_eq, if_pos hp]
+      · rw [filter_cons_eq, ite_eq_left hp]
         simp only [nodupPairs, Bool.and_eq_true, Bool.not_eq_true']
         refine ⟨?_, nodupPairs_filter p t htail⟩
         cases hcon : (t.filter p).contains a with
@@ -586,7 +586,7 @@ private theorem nodupPairs_filter (p : (Nat × Nat) → Bool) :
             have h2 : (t.contains a) = true := by simpa using (List.mem_filter.mp h1).1
             rw [hmem] at h2
             exact Bool.noConfusion h2
-      · rw [filter_cons_eq, if_neg hp]
+      · rw [filter_cons_eq, ite_eq_right hp]
         exact nodupPairs_filter p t htail
 
 /-- Clause 2 survives a filter on the attachment index. -/
@@ -625,9 +625,9 @@ private theorem startFinishOk_filter (q : Nat → Bool) :
   | [], _ => rfl
   | [e], h => by
       by_cases hq : q e.2 = true
-      · rw [filter_cons_eq, if_pos hq, List.filter_nil]
+      · rw [filter_cons_eq, ite_eq_left hq, List.filter_nil]
         exact h
-      · rw [filter_cons_eq, if_neg hq, List.filter_nil]
+      · rw [filter_cons_eq, ite_eq_right hq, List.filter_nil]
         rfl
   | e1 :: e2 :: rest, h => by
       simp only [startFinishOk, Bool.and_eq_true, beq_iff_eq] at h
@@ -635,11 +635,11 @@ private theorem startFinishOk_filter (q : Nat → Bool) :
       have hq : q e1.2 = q e2.2 := by rw [h12]
       by_cases hk : q e1.2 = true
       · have hk2 : q e2.2 = true := hq ▸ hk
-        rw [filter_cons_eq, if_pos hk, filter_cons_eq, if_pos hk2]
+        rw [filter_cons_eq, ite_eq_left hk, filter_cons_eq, ite_eq_left hk2]
         simp only [startFinishOk, Bool.and_eq_true, beq_iff_eq]
         exact ⟨⟨⟨h1, h2⟩, h12⟩, startFinishOk_filter q rest hrest⟩
       · have hk2 : ¬ (q e2.2 = true) := by rw [← hq]; exact hk
-        rw [filter_cons_eq, if_neg hk, filter_cons_eq, if_neg hk2]
+        rw [filter_cons_eq, ite_eq_right hk, filter_cons_eq, ite_eq_right hk2]
         exact startFinishOk_filter q rest hrest
 
 /-- Clauses 1 to 5 survive a filter on the attachment index. This is the whole

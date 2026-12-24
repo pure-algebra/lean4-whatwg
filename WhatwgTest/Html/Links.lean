@@ -63,10 +63,10 @@ theorem common_eq_shared : ∀ here there : List String,
   | a :: here, b :: there => by
     cases h : a == b with
     | true =>
-      rw [shared, if_pos h, ← common_eq_shared here there]
+      rw [shared, ite_eq_left h, ← common_eq_shared here there]
       simp only [List.zip_cons_cons, List.takeWhile_cons, h, ↓reduceIte, List.length_cons]
     | false =>
-      rw [shared, if_neg (ne_true_of_eq_false h)]
+      rw [shared, ite_eq_right (Bool.ne_true_of_eq_false h)]
       simp only [List.zip_cons_cons, List.takeWhile_cons, h, Bool.false_eq_true, ↓reduceIte,
         List.length_nil]
 

@@ -44,9 +44,9 @@ theorem magnitude_spec (n : Nat) (h : 1 ≤ n) :
   induction n using Nat.strongRecOn with
   | _ n ih =>
     by_cases hn : n < 10
-    · rw [magnitude, if_pos hn]
+    · rw [magnitude, ite_eq_left hn]
       exact ⟨h, hn⟩
-    · rw [magnitude, if_neg hn]
+    · rw [magnitude, ite_eq_right hn]
       obtain ⟨h1, h2⟩ := ih (n / 10) (by omega) (by omega)
       rw [Nat.pow_succ] at h2
       rw [Nat.pow_succ, Nat.pow_succ, Nat.pow_succ]
@@ -75,7 +75,7 @@ theorem exponent_spec {q : Rat} (h : 0 < q) :
     (10 : Rat) ^ exponent q ≤ q ∧ q < (10 : Rat) ^ (exponent q + 1) := by
   unfold exponent
   by_cases h1 : 1 ≤ q
-  · rw [if_pos h1]
+  · rw [ite_eq_left h1]
     have hf : (1 : Int) ≤ q.floor := Rat.le_floor_iff.mpr (by rw [Rat.intCast_ofNat]; exact h1)
     obtain ⟨m1, m2⟩ := magnitude_spec q.floor.toNat (by omega)
     have e : ((q.floor.toNat : Nat) : Int) = q.floor := Int.toNat_of_nonneg (by omega)
@@ -88,7 +88,7 @@ theorem exponent_spec {q : Rat} (h : 0 < q) :
     have e2 : ((k : Nat) : Int) + 1 = ((k + 1 : Nat) : Int) := by omega
     rw [e2, ten_zpow_natCast, ten_zpow_natCast]
     exact ⟨b1, b2⟩
-  · rw [if_neg h1]
+  · rw [ite_eq_right h1]
     have hx : (1 : Rat) < 1 / q :=
       (Rat.lt_div_iff h).mpr (by rw [Rat.one_mul]; exact Rat.not_le.mp h1)
     have hc : (1 : Int) < (1 / q).ceil := Rat.lt_ceil_iff.mpr (by rw [Rat.intCast_ofNat]; exact hx)
@@ -137,17 +137,17 @@ theorem nearest_mantissa (q : Rat) :
     (nearest q).mantissa = 1 ∨ (nearest q).mantissa = 2 ∨ (nearest q).mantissa = 5 := by
   unfold nearest
   by_cases c1 : 50 ≤ lead q * lead q
-  · rw [if_pos c1]
+  · rw [ite_eq_left c1]
     exact Or.inl rfl
-  · rw [if_neg c1]
+  · rw [ite_eq_right c1]
     by_cases c2 : 10 ≤ lead q * lead q
-    · rw [if_pos c2]
+    · rw [ite_eq_left c2]
       exact Or.inr (Or.inr rfl)
-    · rw [if_neg c2]
+    · rw [ite_eq_right c2]
       by_cases c3 : 2 ≤ lead q * lead q
-      · rw [if_pos c3]
+      · rw [ite_eq_left c3]
         exact Or.inr (Or.inl rfl)
-      · rw [if_neg c3]
+      · rw [ite_eq_right c3]
         exact Or.inl rfl
 
 /-- A round number is more than zero. -/
@@ -184,32 +184,32 @@ theorem nearest_near {q : Rat} (h : 0 < q) : Near (nearest q).toRat q := by
       rw [Rat.intCast_ofNat, Rat.zpow_add_one Decimal.ratTen_ne, Rat.one_mul, Rat.mul_comm]
     have k := near_mul (c := 10) hp (m := lead q) (by grind) (by grind)
     rw [hq] at k
-    rw [if_pos c1, e]
+    rw [ite_eq_left c1, e]
     exact k
-  · rw [if_neg c1]
+  · rw [ite_eq_right c1]
     by_cases c2 : 10 ≤ lead q * lead q
     · have e : (⟨5, exponent q⟩ : Decimal).toRat = 5 * (10 : Rat) ^ exponent q := by
         show ((5 : Int) : Rat) * (10 : Rat) ^ exponent q = 5 * (10 : Rat) ^ exponent q
         rw [Rat.intCast_ofNat]
       have k := near_mul (c := 5) hp (m := lead q) (by grind) (by grind)
       rw [hq] at k
-      rw [if_pos c2, e]
+      rw [ite_eq_left c2, e]
       exact k
-    · rw [if_neg c2]
+    · rw [ite_eq_right c2]
       by_cases c3 : 2 ≤ lead q * lead q
       · have e : (⟨2, exponent q⟩ : Decimal).toRat = 2 * (10 : Rat) ^ exponent q := by
           show ((2 : Int) : Rat) * (10 : Rat) ^ exponent q = 2 * (10 : Rat) ^ exponent q
           rw [Rat.intCast_ofNat]
         have k := near_mul (c := 2) hp (m := lead q) (by grind) (by grind)
         rw [hq] at k
-        rw [if_pos c3, e]
+        rw [ite_eq_left c3, e]
         exact k
       · have e : (⟨1, exponent q⟩ : Decimal).toRat = 1 * (10 : Rat) ^ exponent q := by
           show ((1 : Int) : Rat) * (10 : Rat) ^ exponent q = 1 * (10 : Rat) ^ exponent q
           rw [Rat.intCast_ofNat]
         have k := near_mul (c := 1) hp (m := lead q) (by grind) (by grind)
         rw [hq] at k
-        rw [if_neg c3, e]
+        rw [ite_eq_right c3, e]
         exact k
 
 /-! ## The step of a range -/
@@ -220,16 +220,16 @@ theorem step_cases (start stop : Rat) (count : Nat) :
       step start stop count = plain start stop 2 := by
   unfold step
   by_cases h : count = 1 ∧ high stop (plain start stop 1) < low start (plain start stop 1)
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
     exact Or.inr rfl
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     exact Or.inl rfl
 
 /-- For a count other than `1` the step is the round number nearest the even share. -/
 theorem step_of_ne_one (start stop : Rat) {count : Nat} (h : count ≠ 1) :
     step start stop count = plain start stop count := by
   unfold step
-  rw [if_neg fun hc => h hc.1]
+  rw [ite_eq_right fun hc => h hc.1]
 
 /-- **The step is `1`, `2` or `5` times a power of ten.** -/
 theorem step_mantissa (start stop : Rat) (count : Nat) :
@@ -329,7 +329,7 @@ theorem mem_ticks {start stop : Rat} (h : start < stop) {count : Nat} (hc : coun
         start ≤ (k : Rat) * (step start stop count).toRat ∧
         (k : Rat) * (step start stop count).toRat ≤ stop := by
   unfold ticks
-  rw [if_neg fun hn => hn.elim hc (Rat.ne_of_lt h), if_pos h]
+  rw [ite_eq_right fun hn => hn.elim hc (Rat.ne_of_lt h), ite_eq_left h]
   exact mem_between (step_pos start stop count) t
 
 /-- **A tick lies within the bounds.** -/
@@ -344,9 +344,9 @@ theorem ticks_rising {start stop : Rat} (h : start < stop) (count : Nat) :
     (values start stop count).Pairwise (· < ·) := by
   unfold values ticks
   by_cases hn : count = 0 ∨ start = stop
-  · rw [if_pos hn]
+  · rw [ite_eq_left hn]
     exact List.Pairwise.nil
-  · rw [if_neg hn, if_pos h]
+  · rw [ite_eq_right hn, ite_eq_left h]
     exact between_rising start stop (step_pos start stop count)
 
 /-- **A range that falls has the ticks of the range that rises, in the other order.** -/
@@ -355,10 +355,10 @@ theorem ticks_reverse {start stop : Rat} (h : start < stop) (count : Nat) :
   have hne : ¬ stop < start := Rat.not_lt.mpr (Rat.le_of_lt h)
   unfold ticks
   by_cases hc : count = 0
-  · rw [if_pos (Or.inl hc), if_pos (Or.inl hc)]
+  · rw [ite_eq_left (Or.inl hc), ite_eq_left (Or.inl hc)]
     rfl
-  · rw [if_neg fun hn => hn.elim hc (Rat.ne_of_gt h), if_neg hne,
-      if_neg fun hn => hn.elim hc (Rat.ne_of_lt h), if_pos h]
+  · rw [ite_eq_right fun hn => hn.elim hc (Rat.ne_of_gt h), ite_eq_right hne,
+      ite_eq_right fun hn => hn.elim hc (Rat.ne_of_lt h), ite_eq_left h]
 
 /-! ## How many ticks -/
 

@@ -117,7 +117,7 @@ place. -/
 theorem channel_move (o : Organic) (share : Rat) (a b d : Vec) (leaves meets : Bool) :
     channel o share (a + d) (b + d) leaves meets = (channel o share a b leaves meets).move d := by
   cases leaves <;> cases meets <;>
-    simp only [channel, Bool.false_eq_true, if_false, if_true, sub_move, Vec.add_right_comm _ d,
+    simp only [channel, Bool.false_eq_true, ite_false, ite_true, sub_move, Vec.add_right_comm _ d,
       Cut.facing_move, Ribbon.link_move, Ribbon.flare_move, Ribbon.flareStart_move]
 
 /-- **A channel with a collar ends on the surface it meets**: its last cut has its middle at

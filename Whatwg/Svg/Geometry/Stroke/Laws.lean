@@ -280,7 +280,7 @@ theorem organic_band (seed : Nat) {hw amp : Rat} (hw0 : 0 ≤ hw) (hamp : 0 ≤ 
       organic seed hw amp wave false s whole ≤ hw * (1 + amp) := by
   have henv := Noise.envelope_band (wave / 2) whole s
   have hv := Noise.two_band seed wave s
-  simp only [organic, Bool.false_eq_true, false_and, if_false]
+  simp only [organic, Bool.false_eq_true, false_and, ite_false]
   -- The envelope and the noise are named before the arithmetic, so that the search does not
   -- unfold the noise down to its hash.
   generalize Noise.envelope (wave / 2) whole s = env at henv ⊢

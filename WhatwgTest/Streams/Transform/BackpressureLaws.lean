@@ -174,7 +174,7 @@ open Whatwg.Streams
 
 #whatwg_freeze (@Transform.read_eq :
   ∀ {α β ε : Type} (s : Transform.State α β ε),
-   Transform.read s = Transform.servicePull (Transform.withReadable s (Readable.read s.readable))) axioms [propext, Quot.sound]
+   Transform.read s = Transform.servicePull (Transform.withReadable s (Readable.read s.readable))) axioms [propext]
 
 #whatwg_freeze (@Transform.performTransform_present :
   ∀ {α β ε : Type} (s : Transform.State α β ε) (a : Transform.Algorithms) (request : Nat) (chunk
@@ -194,35 +194,35 @@ open Whatwg.Streams
   ∀ {α β ε : Type} (s : Transform.State α β ε) (request result : Nat) (chunk : α),
    s.writable.status = .writable →
    Transform.react s (.write request chunk result) .fulfilled =
-     Transform.performTransform s request chunk (.adopt result)) axioms [propext, Quot.sound]
+     Transform.performTransform s request chunk (.adopt result)) axioms [propext]
 
 #whatwg_freeze (@Transform.react_write_erroring :
   ∀ {α β ε : Type} (s : Transform.State α β ε) (request result : Nat) (chunk : α) (e :
     Boundary.Exception ε),
    s.writable.status = .erroring e →
    Transform.react s (.write request chunk result) .fulfilled =
-     Transform.settle s result (.rejected e)) axioms [propext, Quot.sound]
+     Transform.settle s result (.rejected e)) axioms [propext]
 
 #whatwg_freeze (@Transform.react_write_closed :
   ∀ {α β ε : Type} (s : Transform.State α β ε) (request result : Nat) (chunk : α),
    s.writable.status = .closed →
-   Transform.react s (.write request chunk result) .fulfilled = none) axioms [propext, Quot.sound]
+   Transform.react s (.write request chunk result) .fulfilled = none) axioms [propext]
 
 #whatwg_freeze (@Transform.react_write_errored :
   ∀ {α β ε : Type} (s : Transform.State α β ε) (request result : Nat) (chunk : α) (e :
     Boundary.Exception ε),
    s.writable.status = .errored e →
-   Transform.react s (.write request chunk result) .fulfilled = none) axioms [propext, Quot.sound]
+   Transform.react s (.write request chunk result) .fulfilled = none) axioms [propext]
 
 #whatwg_freeze (@Transform.react_write_rejected :
   ∀ {α β ε : Type} (s : Transform.State α β ε) (request result : Nat) (chunk : α) (e :
     Boundary.Exception ε),
    Transform.react s (.write request chunk result) (.rejected e) =
-     Transform.settle s result (.rejected e)) axioms [propext, Quot.sound]
+     Transform.settle s result (.rejected e)) axioms [propext]
 
 #whatwg_freeze (@Transform.react_transform_fulfilled :
   ∀ {α β ε : Type} (s : Transform.State α β ε) (result : Nat),
-   Transform.react s (.transform result) .fulfilled = Transform.settle s result .fulfilled) axioms [propext, Quot.sound]
+   Transform.react s (.transform result) .fulfilled = Transform.settle s result .fulfilled) axioms [propext]
 
 #whatwg_freeze (@Transform.react_transform_rejected :
   ∀ {α β ε : Type} (s : Transform.State α β ε) (result : Nat) (e : Boundary.Exception ε),
@@ -230,17 +230,17 @@ open Whatwg.Streams
      (let t := Transform.withReadable s (Readable.error s.readable e)
       some { t with
         algorithms := none,
-        control := .errorWritable e :: .unblock :: .settle result (.rejected e) :: s.control })) axioms [propext, Quot.sound]
+        control := .errorWritable e :: .unblock :: .settle result (.rejected e) :: s.control })) axioms [propext]
 
 #whatwg_freeze (@Transform.react_adopt :
   ∀ {α β ε : Type} (s : Transform.State α β ε) (result : Nat) (a : Readable.PullAnswer ε),
-   Transform.react s (.adopt result) a = Transform.settle s result a) axioms [propext, Quot.sound]
+   Transform.react s (.adopt result) a = Transform.settle s result a) axioms [propext]
 
 #whatwg_freeze (@Transform.error_eq :
   ∀ {α β ε : Type} (s : Transform.State α β ε) (e : Boundary.Exception ε),
    Transform.error s e =
      (let t := Transform.withReadable s (Readable.error s.readable e)
-      { t with algorithms := none, control := .errorWritable e :: .unblock :: s.control })) axioms [propext, Quot.sound]
+      { t with algorithms := none, control := .errorWritable e :: .unblock :: s.control })) axioms [propext]
 
 #whatwg_freeze (@Transform.terminate_eq :
   ∀ {α β ε : Type} (s : Transform.State α β ε),
@@ -248,7 +248,7 @@ open Whatwg.Streams
      (let reason : Boundary.Exception ε := .typeError s.writable.nextError
       let t := Transform.withReadable s (Readable.close s.readable)
       let u := Transform.withWritable t { t.writable with nextError := t.writable.nextError + 1 }
-      { u with algorithms := none, control := .errorWritable reason :: .unblock :: s.control })) axioms [propext, Quot.sound]
+      { u with algorithms := none, control := .errorWritable reason :: .unblock :: s.control })) axioms [propext]
 
 #whatwg_freeze (@Transform.sinkWrite_blocked :
   ∀ {α β ε : Type} (s : Transform.State α β ε) (request : Nat) (chunk : α)
@@ -348,7 +348,7 @@ open Whatwg.Streams
       let t := Transform.withWritable s { s.writable with nextError := s.writable.nextError + 1 }
       some { t with
         nextCall := s.nextCall + 1,
-        trace := t.trace ++ [.enqueueReturned s.nextCall (.error reason)] })) axioms [propext, Quot.sound]
+        trace := t.trace ++ [.enqueueReturned s.nextCall (.error reason)] })) axioms [propext]
 
 #whatwg_freeze (@Transform.enqueue_same_pressure :
   ∀ {α β ε : Type} (s : Transform.State α β ε) (chunk : β) (u : Transform.State α β ε),
@@ -379,19 +379,19 @@ open Whatwg.Streams
   ∀ {α β ε : Type} (s : Transform.State α β ε) (chunk : β),
    Readable.canCloseOrEnqueue s.readable = true →
    (∀ a, s.readable.algorithms = some a → a.size ≠ .one) →
-   Transform.enqueue s chunk = none) axioms [propext, Quot.sound]
+   Transform.enqueue s chunk = none) axioms [propext]
 
 #whatwg_freeze (@Transform.runJob_reaction :
   ∀ {α β ε : Type} (s : Transform.State α β ε) (k : Transform.Reaction α) (a :
     Readable.PullAnswer ε),
-   Transform.runJob s (.reaction k a) = Transform.react s k a) axioms [propext, Quot.sound]
+   Transform.runJob s (.reaction k a) = Transform.react s k a) axioms [propext]
 
 #whatwg_freeze (@Transform.runJob_readable :
   ∀ {α β ε : Type} (s : Transform.State α β ε) (promise : Nat),
    Transform.runJob s (.readable promise) =
      (do
        let r ← Readable.runPullJob s.readable
-       Transform.servicePull (Transform.withReadable s r))) axioms [propext, Quot.sound]
+       Transform.servicePull (Transform.withReadable s r))) axioms [propext]
 
 #whatwg_freeze (@Transform.runJob_writable :
   ∀ {α β ε : Type} (s : Transform.State α β ε) (request : Nat) (job : Writable.SinkJob α ε)
@@ -399,7 +399,7 @@ open Whatwg.Streams
    s.writable.control = [] → s.writable.jobs = job :: tail →
    job.kind = .write → job.request = request →
    Transform.runJob s (.writable request) =
-     (Writable.tick s.writable).map (Transform.withWritable s)) axioms [propext, Quot.sound]
+     (Writable.tick s.writable).map (Transform.withWritable s)) axioms [propext]
 
 #whatwg_freeze (@Transform.runJob_writable_requires_matching :
   ∀ {α β ε : Type} (s : Transform.State α β ε) (request : Nat),
@@ -414,12 +414,12 @@ open Whatwg.Streams
    Transform.tick s =
      (let t := Transform.withWritable s
         { s.writable with control := .errorIfNeeded e :: s.writable.control }
-      some { t with control := .waitWritable s.writable.control.length :: tail })) axioms [propext, Quot.sound]
+      some { t with control := .waitWritable s.writable.control.length :: tail })) axioms [propext]
 
 #whatwg_freeze (@Transform.tick_waitWritable_done :
   ∀ {α β ε : Type} (s : Transform.State α β ε) (depth : Nat) (tail : List (Transform.Control ε)),
    s.control = .waitWritable depth :: tail → s.writable.control.length = depth →
-   Transform.tick s = some { s with control := tail }) axioms [propext, Quot.sound]
+   Transform.tick s = some { s with control := tail }) axioms [propext]
 
 #whatwg_freeze (@Transform.tick_waitWritable_step :
   ∀ {α β ε : Type} (s : Transform.State α β ε) (depth : Nat) (tail : List (Transform.Control ε)),
@@ -429,19 +429,19 @@ open Whatwg.Streams
 #whatwg_freeze (@Transform.tick_unblock :
   ∀ {α β ε : Type} (s : Transform.State α β ε) (tail : List (Transform.Control ε)), s.control =
     .unblock :: tail →
-   Transform.tick s = Transform.unblockWrite { s with control := tail }) axioms [propext, Quot.sound]
+   Transform.tick s = Transform.unblockWrite { s with control := tail }) axioms [propext]
 
 #whatwg_freeze (@Transform.tick_settle :
   ∀ {α β ε : Type} (s : Transform.State α β ε) (result : Nat) (a : Readable.PullAnswer ε)
    (tail : List (Transform.Control ε)), s.control = .settle result a :: tail →
-   Transform.tick s = Transform.settle { s with control := tail } result a) axioms [propext, Quot.sound]
+   Transform.tick s = Transform.settle { s with control := tail } result a) axioms [propext]
 
 #whatwg_freeze (@Transform.tick_await_nested_writable :
   ∀ {α β ε : Type} (s : Transform.State α β ε) (request depth : Nat)
    (completion : Transform.Completion) (tail : List (Transform.Control ε)),
    s.control = .awaitTransform request completion depth :: tail →
    depth < s.writable.control.length →
-   Transform.tick s = (Writable.tick s.writable).map (Transform.withWritable s)) axioms [propext, Quot.sound]
+   Transform.tick s = (Writable.tick s.writable).map (Transform.withWritable s)) axioms [propext]
 
 #whatwg_freeze (@Transform.tick_await_suspended :
   ∀ {α β ε : Type} (s : Transform.State α β ε) (request depth : Nat)
@@ -453,13 +453,13 @@ open Whatwg.Streams
   ∀ {α β ε : Type} (s : Transform.State α β ε),
    s.control = [] → s.writable.control ≠ [] →
    Writable.externalFrontier s.writable = false →
-   Transform.tick s = (Writable.tick s.writable).map (Transform.withWritable s)) axioms [propext, Quot.sound]
+   Transform.tick s = (Writable.tick s.writable).map (Transform.withWritable s)) axioms [propext]
 
 #whatwg_freeze (@Transform.tick_native_write :
   ∀ {α β ε : Type} (s : Transform.State α β ε) (request : Nat) (chunk : α)
    (tail : List (Writable.Control α ε)), s.control = [] →
    s.writable.control = .awaitSink (.write request chunk) :: tail →
-   Transform.tick s = Transform.sinkWrite s) axioms [propext, Quot.sound]
+   Transform.tick s = Transform.sinkWrite s) axioms [propext]
 
 #whatwg_freeze (@Transform.tick_job_fifo :
   ∀ {α β ε : Type} (s : Transform.State α β ε) (job : Transform.Job α ε) (tail : List
@@ -476,7 +476,7 @@ open Whatwg.Streams
 #whatwg_freeze (@Transform.tick_native_pull :
   ∀ {α β ε : Type} (s : Transform.State α β ε),
    s.control = [] → s.writable.control = [] → s.readable.frames ≠ [] →
-   Transform.tick s = Transform.servicePull s) axioms [propext, Quot.sound]
+   Transform.tick s = Transform.servicePull s) axioms [propext]
 
 #whatwg_freeze (@Transform.externalFrontier_native_write :
   ∀ {α β ε : Type} (s : Transform.State α β ε) (request : Nat) (chunk : α)
@@ -492,28 +492,28 @@ open Whatwg.Streams
 
 #whatwg_freeze (@Transform.decide_nonfrontier :
   ∀ {α β ε : Type} (s : Transform.State α β ε) (d : Transform.Decision α β ε),
-   Transform.externalFrontier s = false → Transform.decide s d = none) axioms [propext, Quot.sound]
+   Transform.externalFrontier s = false → Transform.decide s d = none) axioms [propext]
 
 #whatwg_freeze (@Transform.step_iff :
   ∀ {α β ε : Type} (s : Transform.State α β ε) (d : Option (Transform.Decision α β ε)) (t :
     Transform.State α β ε),
    Transform.Step s d t ↔
-     (match d with | none => Transform.tick s | some a => Transform.decide s a) = some t) axioms [propext, Quot.sound]
+     (match d with | none => Transform.tick s | some a => Transform.decide s a) = some t) axioms [propext]
 
 #whatwg_freeze (@Transform.reaches_nil :
-  ∀ {α β ε : Type} (s : Transform.State α β ε), Transform.Reaches s [] s) axioms [propext, Quot.sound]
+  ∀ {α β ε : Type} (s : Transform.State α β ε), Transform.Reaches s [] s) axioms [propext]
 
 #whatwg_freeze (@Transform.reaches_cons :
   ∀ {α β ε : Type} (s : Transform.State α β ε) (d : Option (Transform.Decision α β ε))
    (middle last : Transform.State α β ε) (tape : List (Option (Transform.Decision α β ε))),
    Transform.Step s d middle → Transform.Reaches middle tape last →
-   Transform.Reaches s (d :: tape) last) axioms [propext, Quot.sound]
+   Transform.Reaches s (d :: tape) last) axioms [propext]
 
 #whatwg_freeze (@Transform.reaches_append :
   ∀ {α β ε : Type} (s : Transform.State α β ε) (middle last : Transform.State α β ε)
    (before after : List (Option (Transform.Decision α β ε))),
    Transform.Reaches s before middle → Transform.Reaches middle after last →
-   Transform.Reaches s (before ++ after) last) axioms [propext, Quot.sound]
+   Transform.Reaches s (before ++ after) last) axioms [propext]
 
 #whatwg_freeze (@Transform.tick_waitWritable_undershoot :
   ∀ {α β ε : Type} (s : Transform.State α β ε) (depth : Nat) (tail : List (Transform.Control ε)),
@@ -554,62 +554,62 @@ open Whatwg.Streams
 
 #whatwg_freeze (@Transform.decide_read :
   ∀ {α β ε : Type} (s : Transform.State α β ε), Transform.externalFrontier s = true →
-   Transform.decide s .read = Transform.read s) axioms [propext, Quot.sound]
+   Transform.decide s .read = Transform.read s) axioms [propext]
 
 #whatwg_freeze (@Transform.decide_enqueue :
   ∀ {α β ε : Type} (s : Transform.State α β ε) (chunk : β), Transform.externalFrontier s = true →
-   Transform.decide s (.enqueue chunk) = Transform.enqueue s chunk) axioms [propext, Quot.sound]
+   Transform.decide s (.enqueue chunk) = Transform.enqueue s chunk) axioms [propext]
 
 #whatwg_freeze (@Transform.decide_error :
   ∀ {α β ε : Type} (s : Transform.State α β ε) (reason : Boundary.Exception ε),
     Transform.externalFrontier s = true →
-   Transform.decide s (.error reason) = some (Transform.error s reason)) axioms [propext, Quot.sound]
+   Transform.decide s (.error reason) = some (Transform.error s reason)) axioms [propext]
 
 #whatwg_freeze (@Transform.decide_terminate :
   ∀ {α β ε : Type} (s : Transform.State α β ε), Transform.externalFrontier s = true →
-   Transform.decide s .terminate = some (Transform.terminate s)) axioms [propext, Quot.sound]
+   Transform.decide s .terminate = some (Transform.terminate s)) axioms [propext]
 
 #whatwg_freeze (@Transform.decide_write :
   ∀ {α β ε : Type} (s : Transform.State α β ε) (chunk : α), Transform.externalFrontier s = true →
    Transform.decide s (.write chunk) =
-     (Writable.decide s.writable (.write chunk)).map (Transform.withWritable s)) axioms [propext, Quot.sound]
+     (Writable.decide s.writable (.write chunk)).map (Transform.withWritable s)) axioms [propext]
 
 #whatwg_freeze (@Transform.decide_returnSize :
   ∀ {α β ε : Type} (s : Transform.State α β ε) (a : Data.SizeAnswer Data.DyadicSize
     (Boundary.Exception ε)),
    Transform.externalFrontier s = true →
    Transform.decide s (.returnSize a) =
-     (Writable.decide s.writable (.returnSize a)).map (Transform.withWritable s)) axioms [propext, Quot.sound]
+     (Writable.decide s.writable (.returnSize a)).map (Transform.withWritable s)) axioms [propext]
 
 #whatwg_freeze (@Transform.decide_ready :
   ∀ {α β ε : Type} (s : Transform.State α β ε), Transform.externalFrontier s = true →
    Transform.decide s .ready =
-     (Writable.decide s.writable .queryReady).map (Transform.withWritable s)) axioms [propext, Quot.sound]
+     (Writable.decide s.writable .queryReady).map (Transform.withWritable s)) axioms [propext]
 
 #whatwg_freeze (@Transform.decide_closed :
   ∀ {α β ε : Type} (s : Transform.State α β ε), Transform.externalFrontier s = true →
    Transform.decide s .closed =
-     (Writable.decide s.writable .queryClosed).map (Transform.withWritable s)) axioms [propext, Quot.sound]
+     (Writable.decide s.writable .queryClosed).map (Transform.withWritable s)) axioms [propext]
 
 #whatwg_freeze (@Transform.decide_writerDesiredSize :
   ∀ {α β ε : Type} (s : Transform.State α β ε), Transform.externalFrontier s = true →
    Transform.decide s .writerDesiredSize =
-     (Writable.decide s.writable .queryDesiredSize).map (Transform.withWritable s)) axioms [propext, Quot.sound]
+     (Writable.decide s.writable .queryDesiredSize).map (Transform.withWritable s)) axioms [propext]
 
 #whatwg_freeze (@Transform.decide_desiredSize :
   ∀ {α β ε : Type} (s : Transform.State α β ε), Transform.externalFrontier s = true →
    Transform.decide s .desiredSize =
-     some (Transform.withReadable s (Readable.queryDesiredSize s.readable))) axioms [propext, Quot.sound]
+     some (Transform.withReadable s (Readable.queryDesiredSize s.readable))) axioms [propext]
 
 #whatwg_freeze (@Transform.decide_returnTransform :
   ∀ {α β ε : Type} (s : Transform.State α β ε) (ret : Readable.PullReturn ε),
    Transform.externalFrontier s = true →
-   Transform.decide s (.returnTransform ret) = Transform.returnTransform s ret) axioms [propext, Quot.sound]
+   Transform.decide s (.returnTransform ret) = Transform.returnTransform s ret) axioms [propext]
 
 #whatwg_freeze (@Transform.decide_answerTransform :
   ∀ {α β ε : Type} (s : Transform.State α β ε) (request : Nat) (a : Readable.PullAnswer ε),
    Transform.externalFrontier s = true →
-   Transform.decide s (.answerTransform request a) = Transform.answerTransform s request a) axioms [propext, Quot.sound]
+   Transform.decide s (.answerTransform request a) = Transform.answerTransform s request a) axioms [propext]
 
 #whatwg_freeze (@Transform.coupled_write_read_enqueue :
   ∀ {α β ε : Type} (input : α) (output : β) (seed : Nat),
@@ -668,113 +668,113 @@ open Whatwg.Streams
 #whatwg_freeze (@Transform.observeOrdered_eq :
   ∀ {α β ε : Type} (s : Transform.State α β ε),
    Transform.observeOrdered s =
-     ⟨Transform.observeOutput s, s.trace.filterMap (Transform.visibleEvent s.internalPromises)⟩) axioms [propext, Quot.sound]
+     ⟨Transform.observeOutput s, s.trace.filterMap (Transform.visibleEvent s.internalPromises)⟩) axioms [propext]
 
 #whatwg_freeze (@Transform.observeOrdered_output :
   ∀ {α β ε : Type} (s : Transform.State α β ε),
-   (Transform.observeOrdered s).output = Transform.observeOutput s) axioms [propext, Quot.sound]
+   (Transform.observeOrdered s).output = Transform.observeOutput s) axioms [propext]
 
 #whatwg_freeze (@Transform.visible_readable_settlement :
   ∀ {α β ε : Type} (ids : List Nat) (x : Readable.Settlement β ε),
    Transform.visibleEvent ids (Transform.Event.readable (α := α) (.settled x)) =
-     some (.readableSettlement x)) axioms [propext, Quot.sound]
+     some (.readableSettlement x)) axioms [propext]
 
 #whatwg_freeze (@Transform.visible_readable_query :
   ∀ {α β ε : Type} (ids : List Nat) (x : Option Readable.Size),
    Transform.visibleEvent ids
      (Transform.Event.readable (α := α) (β := β) (ε := ε) (.desiredSizeRead x)) =
-     some (.readableDesiredSize x)) axioms [propext, Quot.sound]
+     some (.readableDesiredSize x)) axioms [propext]
 
 #whatwg_freeze (@Transform.visible_internal_settlement :
   ∀ {α β ε : Type} (ids : List Nat) (id : Nat)
    (a : Except (Boundary.Exception ε) Unit), id ∈ ids →
-   Transform.visibleEvent ids (Transform.Event.writable (α := α) (β := β) (.settled id a)) = none) axioms [propext, Quot.sound]
+   Transform.visibleEvent ids (Transform.Event.writable (α := α) (β := β) (.settled id a)) = none) axioms [propext]
 
 #whatwg_freeze (@Transform.visible_external_settlement :
   ∀ {α β ε : Type} (ids : List Nat) (id : Nat)
    (a : Except (Boundary.Exception ε) Unit), id ∉ ids →
    Transform.visibleEvent ids (Transform.Event.writable (α := α) (β := β) (.settled id a)) =
-     some (.writable (.settled id a))) axioms [propext, Quot.sound]
+     some (.writable (.settled id a))) axioms [propext]
 
 #whatwg_freeze (@Transform.visible_writer_returned :
   ∀ {α β ε : Type} (ids : List Nat) (call promise : Nat),
    Transform.visibleEvent ids
      (Transform.Event.writable (α := α) (β := β) (ε := ε) (.returned call promise)) =
-     some (.writable (.returned call promise))) axioms [propext, Quot.sound]
+     some (.writable (.returned call promise))) axioms [propext]
 
 #whatwg_freeze (@Transform.visible_ready_query :
   ∀ {α β ε : Type} (ids : List Nat) (call promise : Nat),
    Transform.visibleEvent ids
      (Transform.Event.writable (α := α) (β := β) (ε := ε) (.readyRead call promise)) =
-     some (.writable (.readyRead call promise))) axioms [propext, Quot.sound]
+     some (.writable (.readyRead call promise))) axioms [propext]
 
 #whatwg_freeze (@Transform.visible_closed_query :
   ∀ {α β ε : Type} (ids : List Nat) (call promise : Nat),
    Transform.visibleEvent ids
      (Transform.Event.writable (α := α) (β := β) (ε := ε) (.closedRead call promise)) =
-     some (.writable (.closedRead call promise))) axioms [propext, Quot.sound]
+     some (.writable (.closedRead call promise))) axioms [propext]
 
 #whatwg_freeze (@Transform.visible_writer_size_query :
   ∀ {α β ε : Type} (ids : List Nat) (call : Nat)
    (value : Option Writable.Size),
    Transform.visibleEvent ids
      (Transform.Event.writable (α := α) (β := β) (ε := ε) (.desiredSizeRead call value)) =
-     some (.writable (.desiredSizeRead call value))) axioms [propext, Quot.sound]
+     some (.writable (.desiredSizeRead call value))) axioms [propext]
 
 #whatwg_freeze (@Transform.visible_writer_controller_return :
   ∀ {α β ε : Type} (ids : List Nat) (call : Nat),
    Transform.visibleEvent ids
      (Transform.Event.writable (α := α) (β := β) (ε := ε) (.controllerReturned call)) =
-     some (.writable (.controllerReturned call))) axioms [propext, Quot.sound]
+     some (.writable (.controllerReturned call))) axioms [propext]
 
 #whatwg_freeze (@Transform.visible_enqueue_return :
   ∀ {α β ε : Type} (ids : List Nat) (call : Nat)
    (a : Except (Boundary.Exception ε) Unit),
    Transform.visibleEvent ids (Transform.Event.enqueueReturned (α := α) (β := β) call a) =
-     some (.enqueueReturned call a)) axioms [propext, Quot.sound]
+     some (.enqueueReturned call a)) axioms [propext]
 
 #whatwg_freeze (@Transform.visible_nested_readable_enqueue :
   ∀ {α β ε : Type} (ids : List Nat) (call : Nat)
    (a : Except (Boundary.Exception ε) Unit),
    Transform.visibleEvent ids
-     (Transform.Event.readable (α := α) (β := β) (.enqueueReturned call a)) = none) axioms [propext, Quot.sound]
+     (Transform.Event.readable (α := α) (β := β) (.enqueueReturned call a)) = none) axioms [propext]
 
 #whatwg_freeze (@Transform.visible_transform_call :
   ∀ {α β ε : Type} (ids : List Nat) (request algorithm : Nat) (chunk : α),
    Transform.visibleEvent ids
-     (Transform.Event.transformCalled (β := β) (ε := ε) request algorithm chunk) = none) axioms [propext, Quot.sound]
+     (Transform.Event.transformCalled (β := β) (ε := ε) request algorithm chunk) = none) axioms [propext]
 
 #whatwg_freeze (@Transform.visible_transform_return :
   ∀ {α β ε : Type} (ids : List Nat) (request result : Nat),
    Transform.visibleEvent ids
-     (Transform.Event.transformReturned (α := α) (β := β) (ε := ε) request result) = none) axioms [propext, Quot.sound]
+     (Transform.Event.transformReturned (α := α) (β := β) (ε := ε) request result) = none) axioms [propext]
 
 #whatwg_freeze (@Transform.visible_readable_pull_call :
   ∀ {α β ε : Type} (ids : List Nat) (algorithm : Nat),
    Transform.visibleEvent ids
-     (Transform.Event.readable (α := α) (β := β) (ε := ε) (.pullCalled algorithm)) = none) axioms [propext, Quot.sound]
+     (Transform.Event.readable (α := α) (β := β) (ε := ε) (.pullCalled algorithm)) = none) axioms [propext]
 
 #whatwg_freeze (@Transform.visible_readable_size_call :
   ∀ {α β ε : Type} (ids : List Nat) (call algorithm : Nat) (chunk : β),
    Transform.visibleEvent ids
-     (Transform.Event.readable (α := α) (ε := ε) (.sizeCalled call algorithm chunk)) = none) axioms [propext, Quot.sound]
+     (Transform.Event.readable (α := α) (ε := ε) (.sizeCalled call algorithm chunk)) = none) axioms [propext]
 
 #whatwg_freeze (@Transform.visible_writable_sink_call :
   ∀ {α β ε : Type} (ids : List Nat) (algorithm : Nat)
    (op : Writable.SinkOperation α ε),
    Transform.visibleEvent ids
-     (Transform.Event.writable (β := β) (.sinkCalled algorithm op)) = none) axioms [propext, Quot.sound]
+     (Transform.Event.writable (β := β) (.sinkCalled algorithm op)) = none) axioms [propext]
 
 #whatwg_freeze (@Transform.visible_writable_size_call :
   ∀ {α β ε : Type} (ids : List Nat) (call algorithm : Nat) (chunk : α),
    Transform.visibleEvent ids
-     (Transform.Event.writable (β := β) (ε := ε) (.sizeCalled call algorithm chunk)) = none) axioms [propext, Quot.sound]
+     (Transform.Event.writable (β := β) (ε := ε) (.sizeCalled call algorithm chunk)) = none) axioms [propext]
 
 #whatwg_freeze (@Transform.visible_writable_signal_call :
   ∀ {α β ε : Type} (ids : List Nat) (call : Nat)
    (e : Boundary.Exception ε),
    Transform.visibleEvent ids
-     (Transform.Event.writable (α := α) (β := β) (.signalCalled call e)) = none) axioms [propext, Quot.sound]
+     (Transform.Event.writable (α := α) (β := β) (.signalCalled call e)) = none) axioms [propext]
 
 #whatwg_freeze (@Transform.coupled_positive_readable_capacity :
   ∀ {α β ε : Type} (input : α) (output : β) (seed : Nat),

@@ -39,14 +39,14 @@ what it does not catch);
 ## Build and gates
 
 The toolchain is pinned by `lean-toolchain` to exactly
-`leanprover/lean4:v4.33.1`. Three Lake dependencies, each at an exact commit:
+`leanprover/lean4:v4.36.0`. Three Lake dependencies, each at an exact commit:
 `hash` ([lean4-hash](https://github.com/pure-algebra/lean4-hash)) at
-`c906b15`, the proved SHA-256 every gate computes digests with; `effects`
-([lean4-effects](https://github.com/pure-algebra/lean4-effects)) at `a4ee7a1`
-(tag `v0.8.0`), the generic effect algebra the reification strategy builds the
+`2616e96`, the proved SHA-256 every gate computes digests with; `effects`
+([lean4-effects](https://github.com/pure-algebra/lean4-effects)) at `3832e4f`
+(version 0.10.1, untagged), the generic effect algebra the reification strategy builds the
 stateful standards against; and `typescript`
 ([lean4-typescript](https://github.com/pure-algebra/lean4-typescript)) at
-`6afc9b8` (version 0.6.0, untagged), the TypeScript syntax P11 lowers through.
+`d6d80af` (version 0.7.0, untagged), the TypeScript syntax P11 lowers through.
 These are lean4-effect4's pins (ruling R-V3(b)). The `WhatwgGates`
 tooling imports `hash`; under `Whatwg/`, only the `Effects.Signature` face of
 the ECMAScript agent, `Whatwg/Signatures/Ecma262.lean` in the library

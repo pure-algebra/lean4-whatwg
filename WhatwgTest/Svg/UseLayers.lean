@@ -171,9 +171,9 @@ theorem orderFor_serves (h : Nat → Int) {n : Nat} {own dag : List Edge}
       Layers.Serves (reading h) (orderFor n own dag).1 (orderFor n own dag).2 := by
   unfold orderFor
   by_cases hs : Layers.serves (reading fun _ => 0) dag (kahn n dag) = true
-  · rw [if_pos hs]
+  · rw [ite_eq_left hs]
     exact ⟨hsub, serves_any ((Layers.serves_iff _ dag (kahn n dag)).mp hs)⟩
-  · rw [if_neg hs]
+  · rw [ite_eq_right hs]
     exact ⟨fun _ he => he, Layers.serves_range hfwd⟩
 
 /-- **The heights of a part's items**: the consumer's `heightsOf`. `h` is the height of the
@@ -224,8 +224,8 @@ theorem heightsOf_any_order (h : Nat → Int) {n : Nat} {own : List Edge}
   have hown : (orderFor n own own).1 = own := by
     unfold orderFor
     by_cases hk : Layers.serves (reading fun _ => 0) own (kahn n own) = true
-    · rw [if_pos hk]
-    · rw [if_neg hk]
+    · rw [ite_eq_left hk]
+    · rw [ite_eq_right hk]
   unfold heightsOf
   rw [hown] at hs ⊢
   exact Layers.heights_unique hs.2 (Layers.serves_range hfwd) topPad
